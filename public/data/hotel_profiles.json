@@ -1542,10 +1542,11 @@
         {"name": "夕月 YUDUKI Bar", "type_zh": "日式酒吧", "type_en": "Japanese-style bar", "type_ja": "和風バー"}
       ],
       "facilities": {"pool": null, "fitness": null, "spa": true, "sauna": true, "steam_room": true},
+      "facilities_evidence": {"sauna": {"source_type": "official", "source_url": "https://www.kagaya.com.tw/news/%E5%A4%A7%E7%9C%BE%E6%B9%AF%E8%92%B8%E6%B0%A3%E5%AE%A4%E7%83%A4%E7%AE%B1%E6%97%A5%E6%9C%9F%E5%85%AC%E5%91%8A/", "observed_at": "2026-11-30"}, "steam_room": {"source_type": "official", "source_url": "https://www.kagaya.com.tw/news/%E5%A4%A7%E7%9C%BE%E6%B9%AF%E8%92%B8%E6%B0%A3%E5%AE%A4%E7%83%A4%E7%AE%B1%E6%97%A5%E6%9C%9F%E5%85%AC%E5%91%8A/", "observed_at": "2026-11-30"}},
       "facility_notes": {
-        "zh": "2026-10-07 重新核對官方客房指南與客房頁：4 樓大眾湯包含溫泉浴池、烤箱、蒸氣室、水療水床與足湯，7 樓另有預約制北投石岩盤浴。溫泉浴池屬泡湯設施，不列為游泳池；官方逐樓設施表未明列游泳池或健身房，因此兩欄維持待核實，不以未列出推定為無。",
-        "en": "The official guest guide and room pages were rechecked on 2026-10-07. The 4F public hot spring includes bathing pools, a sauna, steam room, spa massage water bed, and foot bath; a reservation-only Beitou-stone thermal room is on 7F. The hot-spring baths are bathing facilities, not a swimming pool. The official floor-by-floor facilities list does not explicitly identify a swimming pool or fitness center, so both fields remain pending rather than being inferred as unavailable.",
-        "ja": "2026-10-07に公式客室ガイドと客室ページを再確認しました。4階の大浴場には温泉浴槽、サウナ、スチームルーム、スパマッサージウォーターベッド、足湯があり、7階には予約制の北投石岩盤浴があります。温泉浴槽は入浴施設であり、プールには含めません。公式のフロア別施設一覧にはプールまたはフィットネスの明記がないため、両項目は『なし』と推定せず未確認のままとします。"
+        "zh": "2026-10-07 重新核對官方客房指南與客房頁：4 樓大眾湯包含溫泉浴池、烤箱、蒸氣室、水療水床與足湯，7 樓另有預約制北投石岩盤浴。溫泉浴池屬泡湯設施，不列為游泳池；官方逐樓設施表未明列游泳池或健身房，因此兩欄維持待核實，不以未列出推定為無。 依飯店 2026 年公告，蒸氣室位於遠山浴場，烤箱位於望月浴場，男女浴場每日對調。大眾湯開放 07:00–23:00，最後入場為 22:00。",
+        "en": "The official guest guide and room pages were rechecked on 2026-10-07. The 4F public hot spring includes bathing pools, a sauna, steam room, spa massage water bed, and foot bath; a reservation-only Beitou-stone thermal room is on 7F. The hot-spring baths are bathing facilities, not a swimming pool. The official floor-by-floor facilities list does not explicitly identify a swimming pool or fitness center, so both fields remain pending rather than being inferred as unavailable. The hotel's 2026 notice identifies the steam room in the Enzan Bath and the sauna in the Bougetsu Bath. The men's and women's baths switch daily. The public baths open from 07:00 to 23:00, with last admission at 22:00.",
+        "ja": "2026-10-07に公式客室ガイドと客室ページを再確認しました。4階の大浴場には温泉浴槽、サウナ、スチームルーム、スパマッサージウォーターベッド、足湯があり、7階には予約制の北投石岩盤浴があります。温泉浴槽は入浴施設であり、プールには含めません。公式のフロア別施設一覧にはプールまたはフィットネスの明記がないため、両項目は『なし』と推定せず未確認のままとします。 2026年の公式案内では、スチームルームは遠山、サウナは望月にあり、男女の浴場は日替わりです。大浴場の営業時間は7:00〜23:00、最終入場は22:00です。"
       },
       "lounge": {"available": false, "name": null, "kind": "none"},
       "room_snapshot": {
@@ -1568,6 +1569,7 @@
         ]
       },
       "source_urls": [
+        "https://www.kagaya.com.tw/news/%E5%A4%A7%E7%9C%BE%E6%B9%AF%E8%92%B8%E6%B0%A3%E5%AE%A4%E7%83%A4%E7%AE%B1%E6%97%A5%E6%9C%9F%E5%85%AC%E5%91%8A/",
         "https://www.kagaya.com.tw/rooms/",
         "https://www.kagaya.com.tw/en/rooms/",
         "https://www.kagaya.com.tw/ja/rooms/",

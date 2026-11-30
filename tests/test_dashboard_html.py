@@ -2566,6 +2566,12 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     }
     assert "溫泉浴池屬泡湯設施，不列為游泳池" in radium_kagaya["facility_notes"]["zh"]
     assert "remain pending" in radium_kagaya["facility_notes"]["en"]
+    evidence = radium_kagaya["facilities_evidence"]
+    assert evidence["steam_room"] == evidence["sauna"]
+    assert evidence["sauna"]["source_type"] == "official"
+    assert evidence["sauna"]["source_url"] in radium_kagaya["source_urls"]
+    assert all("22:00" in radium_kagaya["facility_notes"][lang] for lang in ("zh", "en", "ja"))
+    assert "男女浴場每日對調" in radium_kagaya["facility_notes"]["zh"]
     assert radium_kagaya["room_snapshot"]["source_type"] == "official"
     assert radium_kagaya["room_snapshot"]["observed_at"] == "2026-10-07"
     assert len(radium_kagaya["room_snapshot"]["rooms"]) == 9
