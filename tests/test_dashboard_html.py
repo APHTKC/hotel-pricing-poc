@@ -2295,6 +2295,15 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert by_id["taipei_marriott"]["lounge"]["source_type"] == "official"
     assert by_id["taipei_marriott"]["lounge"]["observed_at"] == "2026-11-21"
     assert "Platinum" in by_id["taipei_marriott"]["lounge"]["access_en"]
+    marriott = by_id["taipei_marriott"]
+    schedule = marriott["lounge"]["service_schedule_evidence"]
+    assert schedule["source_type"] == "official"
+    assert schedule["source_url"] in marriott["source_urls"]
+    assert all("17:30" in marriott["lounge"][f"access_{lang}"] for lang in ("zh", "en", "ja"))
+    assert marriott["service_charge_percent"] == 10
+    assert marriott["service_charge_source_type"] == "official"
+    assert marriott["service_charge_source_url"] == schedule["source_url"]
+    assert "Privilege Room" in marriott["service_charge_note_en"]
     snapshot = by_id["taipei_marriott"]["room_snapshot"]
     assert snapshot["observed_at"] == "2026-11-21"
     assert snapshot["source_type"] == "official"

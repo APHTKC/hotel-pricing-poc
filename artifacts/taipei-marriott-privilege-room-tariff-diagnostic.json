@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "hotel_id": "taipei_marriott",
+  "source_type": "official",
+  "source_url": "https://www.taipeimarriott.com.tw/websev?cat=page&id=14",
+  "observed_at": "2026-12-01",
+  "hotel_page_http_status": 200,
+  "hotel_page_requests": 1,
+  "booking_engine_requests": 0,
+  "observed_booking_url": "https://www.marriott.com/hotels/travel/tpetm-taipei-marriott-hotel/",
+  "status": "same_marriott_flow_and_undated_public_tariff",
+  "advertised_tariff": {
+    "room_label": "Privilege Room",
+    "currency": "TWD",
+    "amount": 20500,
+    "service_charge_percent": 10
+  },
+  "unverified_for_strict_parity": [
+    "stay date",
+    "occupancy",
+    "live availability",
+    "cancellation category",
+    "cancellation deadline",
+    "bookable total"
+  ],
+  "decision": "Retain the published tariff as profile evidence. The hotel page points to the same Marriott property; do not treat the tariff as a live quote or promote the adapter."
+}

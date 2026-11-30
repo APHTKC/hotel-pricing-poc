@@ -936,6 +936,12 @@
         "source_url": "https://www.marriott.com/en-us/hotels/tpetm-taipei-marriott-hotel/overview/"
       },
       "room_inventory": 318,
+      "service_charge_percent": 10,
+      "service_charge_source_type": "official",
+      "service_charge_source_url": "https://www.taipeimarriott.com.tw/websev?cat=page&id=14",
+      "service_charge_note_zh": "飯店官網明載尊榮客房的公開定價另加 10% 住宿服務費。實際訂房方案的稅費與總價以該方案條款為準。",
+      "service_charge_note_en": "The hotel's published Privilege Room tariff excludes a 10% lodging service charge. Check the booked offer for its applicable taxes, fees, and total.",
+      "service_charge_note_ja": "公式サイトのプリビレッジルーム公示料金には、宿泊サービス料10%が別途加算されます。税・手数料と合計金額は予約プランの条件をご確認ください。",
       "restaurants": [
         {"name": "The Dining Place", "type_zh": "粵菜與川菜", "type_en": "Cantonese and Sichuan", "type_ja": "広東料理・四川料理"},
         {"name": "KOUMA Japanese Restaurant", "type_zh": "日本料理與無菜單料理", "type_en": "Japanese and omakase", "type_ja": "日本料理・おまかせ"},
@@ -954,15 +960,20 @@
         "available": true,
         "name": "Executive Lounge",
         "kind": "executive_club",
-        "access_zh": "預訂含行政貴賓廳禮遇的客房或套房住客可使用；萬豪旅享家白金卡、鈦金卡與大使會員住宿期間可免費使用，並可攜一位同行賓客。",
-        "access_en": "Guests booking a room or suite with Executive Lounge access may use the lounge. Marriott Bonvoy Platinum, Titanium, and Ambassador Elite members receive complimentary access during their stay, plus one guest.",
-        "access_ja": "エグゼクティブラウンジ利用特典付き客室・スイートの宿泊者が利用できます。Marriott Bonvoyのプラチナ、チタン、アンバサダーエリート会員は滞在中、同伴者1名とともに無料で利用できます。",
+        "access_zh": "預訂含行政貴賓廳禮遇的客房或套房住客可使用；萬豪旅享家白金卡、鈦金卡與大使會員住宿期間可免費使用，並可攜一位同行賓客。 飯店官網列明尊榮客房含酒廊使用權，歡樂時光為 17:30–19:30。",
+        "access_en": "Guests booking a room or suite with Executive Lounge access may use the lounge. Marriott Bonvoy Platinum, Titanium, and Ambassador Elite members receive complimentary access during their stay, plus one guest. The hotel's Privilege Room page confirms lounge access and happy hour from 17:30 to 19:30.",
+        "access_ja": "エグゼクティブラウンジ利用特典付き客室・スイートの宿泊者が利用できます。Marriott Bonvoyのプラチナ、チタン、アンバサダーエリート会員は滞在中、同伴者1名とともに無料で利用できます。 ホテルのプリビレッジルーム案内にはラウンジ利用特典と、17:30〜19:30のハッピーアワーが明記されています。",
         "benefits_zh": "早餐、全日茶點、晚間飲品與小點。",
         "benefits_en": "Breakfast, all-day refreshments, evening drinks, and hors d'oeuvres.",
         "benefits_ja": "朝食、終日の軽食、イブニングドリンク、オードブル。",
         "source_type": "official",
         "source_url": "https://www.marriott.com/en-us/hotels/tpetm-taipei-marriott-hotel/overview/",
-        "observed_at": "2026-11-21"
+        "observed_at": "2026-11-21",
+        "service_schedule_evidence": {
+          "source_type": "official",
+          "source_url": "https://www.taipeimarriott.com.tw/websev?cat=page&id=14",
+          "observed_at": "2026-12-01"
+        }
       },
       "room_snapshot": {
         "observed_at": "2026-11-21",
@@ -979,6 +990,7 @@
         ]
       },
       "source_urls": [
+        "https://www.taipeimarriott.com.tw/websev?cat=page&id=14",
         "https://www.taiwanstay.net.tw/TSA/web_page/TSA020200.jsp?hohi_id=12199&lang2=cn",
         "https://www.taipeimarriott.com.tw/websev?cat=page&subcat=44",
         "https://www.marriott.com/en-us/hotels/tpetm-taipei-marriott-hotel/overview/",
