@@ -2474,11 +2474,15 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
         "sauna": True,
         "steam_room": True,
     }
-    assert intercontinental_kaohsiung["lounge"] == {
-        "available": True,
-        "name": "洲際行政俱樂部",
-        "kind": "executive_lounge",
-    }
+    kaohsiung_club = intercontinental_kaohsiung["lounge"]
+    assert kaohsiung_club["available"] is True
+    assert kaohsiung_club["name"] == "洲際行政俱樂部"
+    assert kaohsiung_club["kind"] == "executive_lounge"
+    assert kaohsiung_club["source_type"] == "official"
+    assert kaohsiung_club["source_url"] == "https://ickaohsiung.com/facilities/club/"
+    assert kaohsiung_club["source_url"] in intercontinental_kaohsiung["source_urls"]
+    assert all("17:30" in kaohsiung_club[f"access_{lang}"] for lang in ("zh", "en", "ja"))
+    assert "Royal Ambassadors" in kaohsiung_club["access_en"]
     assert intercontinental_kaohsiung["room_snapshot"]["source_type"] == "official"
     assert len(intercontinental_kaohsiung["room_snapshot"]["rooms"]) == 5
     classic = intercontinental_kaohsiung["room_snapshot"]["rooms"][0]
