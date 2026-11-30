@@ -158,12 +158,26 @@
       "district": "Xitun",
       "country": "TW",
       "opening_status": "upcoming",
-      "expected_opening_zh": "待公布（先前預計 2026 年）",
-      "expected_opening_en": "TBD (previously expected in 2026)",
-      "expected_opening_ja": "未定（当初は2026年予定）",
+      "expected_opening_zh": "日期待公布",
+      "expected_opening_en": "Opening date TBD",
+      "expected_opening_ja": "開業日未定",
       "planned_rooms": null,
+      "project_highlights_zh": [
+        "台中市政府將台中 JW 萬豪列為籌備中的旅館。2026 年 11 月媒體報導指向 2027 年，品牌尚未公布開幕日期。",
+        "建築團隊公布的台中之鑽設計含空中泳池與會議空間。飯店實際開放的設施、客房數與房型、餐飲、貴賓廳、入住退房時間及服務費待核實。"
+      ],
+      "project_highlights_en": [
+        "The Taichung city government lists JW Marriott Taichung as a hotel in development. November 2026 reporting points to 2027, with a brand opening date still pending.",
+        "The architect’s design for the bank headquarters complex includes an elevated pool and meeting spaces. Hotel access to those facilities, room inventory and types, dining, lounge access, stay times, and service charges are pending verification."
+      ],
+      "project_highlights_ja": [
+        "台中市政府は台中JWマリオットを開業準備中のホテルとして掲載。2026年11月の報道では2027年の開業見通しで、ブランドの正式発表は未確認です。",
+        "建築チームが公表した本社複合施設の設計には空中プールと会議スペースが含まれます。ホテルでの利用可否、客室数・客室タイプ、飲食施設、クラブラウンジ、滞在時間とサービス料は確認待ち。"
+      ],
       "source_urls": [
-        "https://www.economic.taichung.gov.tw/16103/16153/16163/16181/2880637/2880660/2880928/post"
+        "https://www.economic.taichung.gov.tw/16103/16153/16163/16181/2880637/2880660/2880928/post",
+        "https://www.aedas.com/en/news/taichung-commercial-bank-headquarters-project-is-featured-on-apple-daily/",
+        "https://www.harpersbazaar.com/tw/life/trips/g74459792/2027-new-hotels-opening-in-taiwan/"
       ]
     },
     {
@@ -174,13 +188,31 @@
       "district": "Xitun",
       "country": "TW",
       "opening_status": "upcoming",
-      "expected_opening_zh": "待公布（先前預計 2026 年）",
-      "expected_opening_en": "TBD (previously expected in 2026)",
-      "expected_opening_ja": "未定（当初は2026年予定）",
+      "expected_opening_zh": "業者目標 2027 年，日期待公布",
+      "expected_opening_en": "Developer target: 2027, date TBD",
+      "expected_opening_ja": "事業者目標は2027年、開業日未定",
       "planned_rooms": null,
+      "project_highlights_zh": [
+        "凱悅開發名單列為籌備中。業者 2026 年 6 月對外表示以 2027 年完工開幕為目標，確切日期待公布。",
+        "報導分別列出約 354 間與 250 間客房，最終客房數待核實。媒體披露的餐飲、酒吧、健身房與泳池仍屬規劃。",
+        "正式房型名稱與面積、貴賓廳、入住退房時間及服務費待核實。"
+      ],
+      "project_highlights_en": [
+        "Hyatt lists Andaz Taichung CBD in its pipeline. In June 2026, a company representative cited 2027 as the target for completion and opening. The exact date is pending.",
+        "Published accounts list about 354 rooms and 250 rooms respectively. The final inventory is unverified. Restaurants, a bar, a gym and a pool have been reported as planned.",
+        "Official room names and sizes, club lounge access, check-in and check-out times, and service charges are pending verification."
+      ],
+      "project_highlights_ja": [
+        "ハイアットはアンダーズ台中CBDを開業準備中として掲載。事業者側は2026年6月に2027年の竣工・開業を目指すと説明しており、正式な開業日は未発表。",
+        "報道では客室数が約354室と250室に分かれており、最終客室数は確認待ち。飲食施設、バー、ジム、プールは計画として報じられています。",
+        "正式な客室名と面積、クラブラウンジ、チェックイン・チェックアウト時刻、サービス料は確認待ち。"
+      ],
       "source_urls": [
         "https://www.hyatt.com/development/explore-hotels",
-        "https://www.economic.taichung.gov.tw/16103/16153/16163/16181/2880637/2880660/2880928/post"
+        "https://www.economic.taichung.gov.tw/16103/16153/16163/16181/2880637/2880660/2880928/post",
+        "https://www.highwealthgroup.com.tw/news/Yr_oH_Gx2nD0ts_L_9csU",
+        "https://www.bella.tw/articles/design%26gadget/60247/taichung-six-new-hotels-landmarks",
+        "https://tophotel.news/taiwanese-hotel-groups-branch-out/"
       ]
     },
     {
@@ -195,9 +227,24 @@
       "expected_opening_en": "Developer target: late 2027",
       "expected_opening_ja": "事業者発表：2027年末予定",
       "planned_rooms": 312,
+      "project_highlights_zh": [
+        "開發商以「第一大凱賓斯基酒店」公布烏日 D-ONE 開發案，2024 年品牌簽約時的規劃為 312 間客房，目標 2027 年底開幕。",
+        "開發商公開飯店餐廳及挑空中庭的設計示意。餐廳名單、房型名稱與面積、飯店設施、貴賓廳、入住退房時間及服務費待核實。"
+      ],
+      "project_highlights_en": [
+        "The developer lists Diyida Kempinski Hotel at D-ONE in Wuri. At the 2024 branding agreement, the developer announced plans for 312 rooms and targeted a late-2027 opening.",
+        "The developer has published design renders of a hotel restaurant and an atrium. Venue names, room names and sizes, other hotel facilities, lounge access, stay times, and service charges are pending verification."
+      ],
+      "project_highlights_ja": [
+        "開発事業者は烏日のD-ONE計画に第一大ケンピンスキーホテルを掲載。2024年のブランド契約時点では312室を計画し、2027年末の開業を目標としていました。",
+        "開発事業者はホテル内レストランと吹き抜けのイメージを公開。飲食施設名、客室名と面積、館内施設、クラブラウンジ、滞在時間、サービス料は確認待ち。"
+      ],
       "source_urls": [
         "https://travel.udn.com/travel/story/7934/9491055",
-        "https://www.economic.taichung.gov.tw/16103/16153/16163/16181/2880637/2880660/2880928/post"
+        "https://www.economic.taichung.gov.tw/16103/16153/16163/16181/2880637/2880660/2880928/post",
+        "https://www.d-one.com.tw/",
+        "https://www.d-one.com.tw/html/progress.html",
+        "https://www.nownews.com/news/6453809"
       ]
     },
     {
@@ -251,8 +298,26 @@
       "expected_opening_en": "Date TBD (official pipeline)",
       "expected_opening_ja": "開業日未定（公式パイプライン）",
       "planned_rooms": null,
+      "project_highlights_zh": [
+        "凱悅列為籌備中。業者 2026 年 6 月表示，高雄市立美術館對面的飯店工程仍在進行，開幕日期待公布。",
+        "開發商 2022 年度年報列 173 間，2024 年度年報改列 177 間。最終客房數待核實。",
+        "正式房型名稱與面積、餐飲與設施名單、貴賓廳、入住退房時間及服務費待核實。"
+      ],
+      "project_highlights_en": [
+        "Hyatt lists Hyatt Regency Kaohsiung in its pipeline. In June 2026 the developer reported that construction opposite the Kaohsiung Museum of Fine Arts was ongoing. The opening date is pending.",
+        "The developer’s fiscal 2022 annual report lists 173 rooms. Its fiscal 2024 report lists 177. The final room count remains unverified.",
+        "Official room names and sizes, dining and facilities, club lounge access, check-in and check-out times, and service charges are pending verification."
+      ],
+      "project_highlights_ja": [
+        "ハイアットはハイアット リージェンシー高雄を開業準備中として掲載。事業者は2026年6月、高雄市立美術館向かいのホテルは工事中と説明しており、開業日は未発表。",
+        "開発事業者の2022年度年次報告書には173室、2024年度版には177室と記載。最終客室数は確認待ち。",
+        "正式な客室名と面積、飲食・館内施設、クラブラウンジ、チェックイン・チェックアウト時刻、サービス料は確認待ち。"
+      ],
       "source_urls": [
-        "https://www.hyatt.com/development/explore-hotels"
+        "https://www.hyatt.com/development/explore-hotels",
+        "https://www.highwealthgroup.com.tw/news/Yr_oH_Gx2nD0ts_L_9csU",
+        "https://www.highwealth.com.tw/upload/stakeholder/infor/annual/%E8%88%88%E5%AF%8C%E7%99%BC111%E5%B9%B4%E5%B9%B4%E5%A0%B1%E4%B8%8A%E5%82%B3%E6%AA%94.pdf",
+        "https://www.highwealth.com.tw/upload/stakeholder/infor/annual/%E8%88%88%E5%AF%8C%E7%99%BC113%E5%B9%B4%E5%B9%B4%E5%A0%B1%28%E5%AE%9A%E7%A8%BF%29.pdf"
       ]
     }
   ]

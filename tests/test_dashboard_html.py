@@ -2916,8 +2916,24 @@ def test_hotel_profile_page_lists_upcoming_luxury_hotels_separately():
                 all(str(value) in note for value in (2023, room_count, room_area))
                 for note in hotel[f"project_highlights_{language}"]
             )
-    assert by_id["kempinski_taichung"]["planned_rooms"] == 312
-    assert "2027" in by_id["kempinski_taichung"]["expected_opening_zh"]
+    jw_marriott = by_id["jw_marriott_taichung"]
+    andaz_taichung = by_id["andaz_taichung"]
+    kempinski = by_id["kempinski_taichung"]
+    regency = by_id["hyatt_regency_kaohsiung"]
+    assert "2026" not in jw_marriott["expected_opening_zh"]
+    assert "2027" in andaz_taichung["expected_opening_zh"]
+    assert jw_marriott["planned_rooms"] is None
+    assert andaz_taichung["planned_rooms"] is None
+    assert regency["planned_rooms"] is None
+    assert kempinski["planned_rooms"] == 312
+    assert "2027" in kempinski["expected_opening_zh"]
+    assert "https://www.d-one.com.tw/html/progress.html" in kempinski["source_urls"]
+    for language in ("zh", "en", "ja"):
+        key = f"project_highlights_{language}"
+        assert any("2027" in note for note in jw_marriott[key])
+        assert any("354" in note and "250" in note for note in andaz_taichung[key])
+        assert any("312" in note for note in kempinski[key])
+        assert any("173" in note and "177" in note for note in regency[key])
     capella_kenting = by_id["capella_kenting"]
     assert capella_kenting["city"] == "Pingtung"
     assert capella_kenting["planned_rooms"] == 65
