@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "hotel_id": "courtyard_taipei",
+  "source_type": "official",
+  "source_url": "https://courtyardtaipei.com.tw/floor",
+  "booking_url": "https://apq.hihotel.asia/zhtw.v3.16.43.38.29DOQ3/page",
+  "observed_at": "2026-12-01",
+  "status": "alternative_booking_landing_without_confirmed_complete_quote",
+  "booking_engine_requests": 1,
+  "observation": {
+    "http_status": 200,
+    "property_name_present": true,
+    "price_markup_present": true,
+    "script_application_present": true,
+    "html_forms": 0,
+    "challenge_detected": false
+  },
+  "unverified_for_strict_parity": [
+    "dated availability",
+    "occupancy",
+    "stable room type",
+    "breakfast",
+    "cancellation category",
+    "cancellation deadline",
+    "tax inclusion",
+    "bookable rate total"
+  ],
+  "decision": "Keep as a documented public alternative. Price markup alone does not establish a dated, complete offer. Do not promote the adapter or write fact rows based on this landing-page check."
+}

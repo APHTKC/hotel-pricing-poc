@@ -2783,11 +2783,15 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
         "sauna": None,
         "steam_room": None,
     }
-    assert courtyard_taipei["lounge"] == {
-        "available": True,
-        "name": "行政貴賓廳 Executive Lounge",
-        "kind": "executive_lounge",
-    }
+    courtyard_club = courtyard_taipei["lounge"]
+    assert courtyard_club["available"] is True
+    assert courtyard_club["name"] == "行政貴賓廳 Executive Lounge"
+    assert courtyard_club["kind"] == "executive_lounge"
+    assert courtyard_club["source_type"] == "official"
+    assert courtyard_club["source_url"] == "https://courtyardtaipei.com.tw/floor"
+    assert courtyard_club["source_url"] in courtyard_taipei["source_urls"]
+    assert all("18:00" in courtyard_club[f"access_{lang}"] for lang in ("zh", "en", "ja"))
+    assert "seventh floor" in courtyard_club["access_en"]
     assert courtyard_taipei["room_snapshot"]["source_type"] == "official"
     assert len(courtyard_taipei["room_snapshot"]["rooms"]) == 7
     assert min(room["size_sqm"] for room in courtyard_taipei["room_snapshot"]["rooms"]) == 35

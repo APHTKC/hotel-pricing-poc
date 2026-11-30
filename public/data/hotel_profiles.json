@@ -2063,7 +2063,18 @@
         {"name": "The Lounge", "type_zh": "大廳酒吧、輕食與下午茶", "type_en": "Lobby bar, light dining and afternoon tea", "type_ja": "ロビーバー・軽食・アフタヌーンティー"}
       ],
       "facilities": {"pool": false, "fitness": true, "spa": true, "sauna": null, "steam_room": null},
-      "lounge": {"available": true, "name": "行政貴賓廳 Executive Lounge", "kind": "executive_lounge"},
+      "lounge": {
+        "available": true,
+        "name": "行政貴賓廳 Executive Lounge",
+        "kind": "executive_lounge",
+        "hours": "06:30–22:00",
+        "source_type": "official",
+        "source_url": "https://courtyardtaipei.com.tw/floor",
+        "observed_at": "2026-12-01",
+        "access_zh": "30 樓行政貴賓廳供行政樓層房客及萬豪白金卡以上會員使用。06:30–09:00 自助服務，09:00–22:00 全日服務，18:00–20:00 歡樂時光。符合資格的住客於 7 樓敘日全日餐廳享用早餐（06:30–10:00）。限 12 歲以上，未滿 18 歲須由家長陪同。",
+        "access_en": "The 30th-floor Executive Lounge serves executive-floor guests and Marriott Bonvoy Platinum members and above. Self-service runs 06:30–09:00, staffed service 09:00–22:00, and happy hour 18:00–20:00. Eligible guests have breakfast at Sunrise All Day Dining on the seventh floor, 06:30–10:00. Guests must be at least 12, and those under 18 must be accompanied by a parent.",
+        "access_ja": "30階のエグゼクティブラウンジは、エグゼクティブフロア宿泊者とMarriott Bonvoyプラチナ会員以上が対象です。セルフサービスは6:30〜9:00、スタッフ対応は9:00〜22:00、ハッピーアワーは18:00〜20:00です。対象者の朝食は7階のSunrise All Day Diningで6:30〜10:00に提供されます。利用は12歳以上で、18歳未満は保護者の同伴が必要です。"
+      },
       "room_snapshot": {
         "observed_at": "2026-10-01",
         "source_type": "official",
@@ -2079,6 +2090,7 @@
         ]
       },
       "source_urls": [
+        "https://courtyardtaipei.com.tw/floor",
         "https://www.courtyardtaipei.com.tw/room",
         "https://www.courtyardtaipei.com.tw/room/display/1",
         "https://www.courtyardtaipei.com.tw/room/display/2",
