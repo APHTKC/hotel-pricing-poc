@@ -21,7 +21,29 @@
         {"name": "Simple Sips", "type_zh": "美式餐酒與調酒", "type_en": "American bar dining and cocktails", "type_ja": "アメリカンバーダイニング・カクテル"}
       ],
       "facilities": {"pool": true, "fitness": true, "spa": null, "sauna": null, "steam_room": null},
-      "lounge": {"available": true, "name": "洲際行政俱樂部", "kind": "executive_lounge"},
+      "facilities_evidence": {
+        "pool": {
+          "source_type": "official",
+          "source_url": "https://www.ihg.com/intercontinental/hotels/us/en/taipei/tpepi/hoteldetail/amenities",
+          "observed_at": "2026-11-30"
+        }
+      },
+      "facility_notes": {
+        "zh": "室內溫水泳池開放 06:00–22:00，開放期間有救生員值勤。",
+        "en": "The heated indoor pool is open 06:00–22:00, with a lifeguard on duty during opening hours.",
+        "ja": "屋内温水プールの営業時間は6:00〜22:00で、営業時間中は監視員が常駐します。"
+      },
+      "lounge": {
+        "available": true,
+        "name": "洲際行政俱樂部",
+        "kind": "executive_lounge",
+        "source_type": "dated_media",
+        "source_url": "https://www.vogue.com.tw/article/%E8%87%BA%E5%8C%97%E6%B4%B2%E9%9A%9B%E9%85%92%E5%BA%97-intercontinental-taipei-%E5%8F%B0%E5%8C%97%E5%A4%A7%E5%B7%A8%E8%9B%8B",
+        "observed_at": "2026-11-30",
+        "access_zh": "18 樓洲際行政俱樂部供行政樓層房客使用，提供早餐、全天輕食與晚間餐飲禮遇。",
+        "access_en": "The 18th-floor Club InterContinental serves executive-floor guests and offers breakfast, light refreshments throughout the day, and an evening reception.",
+        "access_ja": "18階のクラブインターコンチネンタルはエグゼクティブフロア宿泊者向けで、朝食、終日の軽食、夕方のレセプションを提供します。"
+      },
       "room_snapshot": {
         "observed_at": "2026-10-13",
         "source_type": "official",
@@ -33,6 +55,8 @@
         ]
       },
       "source_urls": [
+        "https://www.vogue.com.tw/article/%E8%87%BA%E5%8C%97%E6%B4%B2%E9%9A%9B%E9%85%92%E5%BA%97-intercontinental-taipei-%E5%8F%B0%E5%8C%97%E5%A4%A7%E5%B7%A8%E8%9B%8B",
+        "https://www.ihg.com/intercontinental/hotels/us/en/taipei/tpepi/hoteldetail/amenities",
         "https://www.ihgplc.com/en/news-and-media/news-releases/2026/ihg-hotels-and-resorts-opens-intercontinental-taipei-expanding-luxury-portfolio-in-greater-china",
         "https://www.ihg.com/intercontinental/hotels/tw/zh/taipei/tpepi/hoteldetail",
         "https://www.ihg.com/intercontinental/hotels/us/en/taipei/tpepi/hoteldetail/rooms",

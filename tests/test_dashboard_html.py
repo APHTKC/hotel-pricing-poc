@@ -1279,6 +1279,12 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert ic_taipei["facilities"]["pool"] is True
     assert ic_taipei["facilities"]["fitness"] is True
     assert ic_taipei["lounge"]["available"] is True
+    assert ic_taipei["lounge"]["source_type"] == "dated_media"
+    assert ic_taipei["lounge"]["source_url"] in ic_taipei["source_urls"]
+    assert "18th-floor" in ic_taipei["lounge"]["access_en"]
+    assert ic_taipei["facilities_evidence"]["pool"]["source_type"] == "official"
+    assert ic_taipei["facilities_evidence"]["pool"]["source_url"] in ic_taipei["source_urls"]
+    assert all("22:00" in note for note in ic_taipei["facility_notes"].values())
     assert ic_taipei["room_snapshot"]["rooms"][0]["size_sqm"] == 38
     assert "hotel_royal_hsinchu" in by_id
     assert "eda_royal" in by_id
@@ -2870,6 +2876,9 @@ def test_hotel_profile_page_supports_sorting_rate_filter_and_city_colors():
     assert 'class="city-badge"' in html
     assert "rateStatus==='with'" in html
     assert "function loungeDetail(profile)" in html
+    assert "const access=lounge[`access_${lang}`]||lounge.access_en" in html
+    assert "esc(access)" in html
+    assert "upcoming?T[lang].projectSource:T[lang].profileSource" in html
     assert "officialNotListed:'官網未列'" in html
     assert "return note?{value:null,note}:null" in html
     assert "value:10,source:'estimate'" not in html

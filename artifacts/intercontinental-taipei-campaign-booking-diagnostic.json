@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "observed_at": "2026-11-30",
+  "hotel_id": "intercontinental_taipei",
+  "candidate_url": "https://ictaipei.com.tw/",
+  "discovery_source_url": "https://www.kirakacha.com.tw/article/1932",
+  "configured_booking_url": "https://www.ihg.com/intercontinental/hotels/tw/zh/taipei/tpepi/hoteldetail",
+  "outcome": "redirected_to_facebook_login_and_block_page",
+  "candidate_attempts": 1,
+  "booking_engine_requests": 0,
+  "decision": "Stop at the login wall. No alternative public reservation engine was found on this route. The prior IHG blocker remains outside this check; leave the adapter disabled."
+}
