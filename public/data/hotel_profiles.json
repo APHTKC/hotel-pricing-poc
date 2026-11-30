@@ -1072,11 +1072,12 @@
         {"name": "Latitude 25", "type_zh": "大廳酒廊與輕食", "type_en": "Lobby lounge and light dining", "type_ja": "ロビーラウンジ・軽食"},
         {"name": "DRIP & DOUGH", "type_zh": "咖啡、烘焙與輕食", "type_en": "Coffee, bakery and light dining", "type_ja": "コーヒー・ベーカリー・軽食"}
       ],
-      "facilities": {"pool": true, "fitness": true, "spa": false, "sauna": true, "steam_room": null},
+      "facilities": {"pool": true, "fitness": true, "spa": false, "sauna": true, "steam_room": true},
+      "facilities_evidence": {"steam_room": {"source_type": "dated_media", "source_url": "https://the-frequent-traveler.com.tw/taipei-marriott-vs-le-meridien-2026/", "source_checked_at": "2026-11-13", "observed_at": "2026-11-30"}},
       "facility_notes": {
-        "zh": "2026-11-20 依 Marriott 與飯店官網重新核實：館內設有一座室內溫水游泳池；住客可免費使用健身中心，開放時間為 06:00–22:30。既有官方飯店資料明列館內三溫暖；Marriott 目前未列館內 SPA，僅列距離約 0.1 公里的寒舍艾麗 EB SPA，因此 SPA 記為無館內設施。蒸氣室仍未找到明確官方說明，維持待核實。",
-        "en": "Reverified on 2026-11-20 against Marriott and the hotel website: the property has one indoor heated pool, and hotel guests receive complimentary fitness-centre access from 06:00 to 22:30. Existing official hotel evidence identifies an on-site sauna. Marriott currently lists no on-site spa and instead identifies EB Spa at Humble House Taipei approximately 0.1 km away, so the profile records no on-site spa. No explicit official steam-room statement was found, so that field remains pending.",
-        "ja": "2026-11-20にMarriottおよびホテル公式サイトで再確認しました。館内には屋内温水プールが1か所あり、宿泊者は06:00～22:30にフィットネスセンターを無料で利用できます。既存のホテル公式情報では館内サウナも確認済みです。Marriottは館内スパを掲載せず、約0.1km先のHumble House Taipei内EB Spaを案内しているため、館内スパなしとしています。スチームルームは明確な公式記載がなく、引き続き確認待ちです。"
+        "zh": "2026-11-20 依 Marriott 與飯店官網重新核實：館內設有一座室內溫水游泳池；住客可免費使用健身中心，開放時間為 06:00–22:30。既有官方飯店資料明列館內三溫暖；Marriott 目前未列館內 SPA，僅列距離約 0.1 公里的寒舍艾麗 EB SPA，因此 SPA 記為無館內設施。常旅客於 2026-11-13 核對飯店資料，記載 2 樓三溫暖設有蒸氣室，開放 06:00–22:30，限年滿 16 歲使用。",
+        "en": "Reverified on 2026-11-20 against Marriott and the hotel website: the property has one indoor heated pool, and hotel guests receive complimentary fitness-centre access from 06:00 to 22:30. Existing official hotel evidence identifies an on-site sauna. Marriott currently lists no on-site spa and instead identifies EB Spa at Humble House Taipei approximately 0.1 km away, so the profile records no on-site spa. A dated report that checked the hotel's information on 2026-11-13 lists a steam room in the second-floor sauna area, open 06:00–22:30 to guests aged 16 or older.",
+        "ja": "2026-11-20にMarriottおよびホテル公式サイトで再確認しました。館内には屋内温水プールが1か所あり、宿泊者は06:00～22:30にフィットネスセンターを無料で利用できます。既存のホテル公式情報では館内サウナも確認済みです。Marriottは館内スパを掲載せず、約0.1km先のHumble House Taipei内EB Spaを案内しているため、館内スパなしとしています。2026年11月13日にホテル情報を確認した旅行記事によると、2階のサウナエリアにスチームルームがあり、6:00〜22:30に16歳以上の宿泊者が利用できます。"
       },
       "lounge": {
         "available": true,
@@ -1114,6 +1115,7 @@
         ]
       },
       "source_urls": [
+        "https://the-frequent-traveler.com.tw/taipei-marriott-vs-le-meridien-2026/",
         "https://www.lemeridien-taipei.com/websev?cat=&id=460&lang=zh-tw",
         "https://www.marriott.com/en-us/hotels/tpedm-le-meridien-taipei/overview/",
         "https://www.marriott.com/en-us/hotels/tpedm-le-meridien-taipei/rooms/",

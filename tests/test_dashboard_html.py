@@ -2331,7 +2331,12 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert le_meridien["service_charge_percent"] is None
     assert "住宿服務費維持待核實" in le_meridien["service_charge_note_zh"]
     assert len(le_meridien["restaurants"]) == 4
-    assert le_meridien["facilities"] == {"pool": True, "fitness": True, "spa": False, "sauna": True, "steam_room": None}
+    assert le_meridien["facilities"] == {"pool": True, "fitness": True, "spa": False, "sauna": True, "steam_room": True}
+    steam_evidence = le_meridien["facilities_evidence"]["steam_room"]
+    assert steam_evidence["source_type"] == "dated_media"
+    assert steam_evidence["source_checked_at"] == "2026-11-13"
+    assert steam_evidence["source_url"] in le_meridien["source_urls"]
+    assert all("22:30" in note for note in le_meridien["facility_notes"].values())
     assert "室內溫水游泳池" in le_meridien["facility_notes"]["zh"]
     assert "06:00–22:30" in le_meridien["facility_notes"]["zh"]
     assert le_meridien["lounge"]["name"] == "Le Méridien Club Lounge"
