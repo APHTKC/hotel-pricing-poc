@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "hotel_id": "le_meridien_taichung",
+  "source_type": "official",
+  "source_url": "https://www.lemeridien-taichung.com.tw/room-detail/Le_Meridien_Suite/",
+  "observed_at": "2026-12-01",
+  "observed_booking_url": "https://www.marriott.com/zh-hk/hotels/rmqmd-le-meridien-taichung/overview/",
+  "http_status": 200,
+  "status": "same_marriott_property_booking_flow",
+  "hotel_page_requests": 1,
+  "booking_engine_requests": 0,
+  "decision": "The hotel-operated room page links to the same Marriott property code in another locale. Keep the previously unavailable adapter disabled until a materially different flow is documented."
+}

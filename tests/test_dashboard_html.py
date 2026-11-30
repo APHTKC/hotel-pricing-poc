@@ -1459,6 +1459,12 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert le_meridien_taichung["lounge"]["available"] is True
     assert le_meridien_taichung["lounge"]["source_type"] == "official"
     assert le_meridien_taichung["lounge"]["observed_at"] == "2026-11-20"
+    suite_evidence = le_meridien_taichung["lounge"]["suite_access_evidence"]
+    assert suite_evidence["source_type"] == "official"
+    assert set(suite_evidence["source_urls"]) <= set(le_meridien_taichung["source_urls"])
+    assert "Royal suites" in le_meridien_taichung["lounge"]["access_en"]
+    assert le_meridien_taichung["facilities_evidence"]["pool"]["source_url"].endswith("/news-detail/swimmingpool/")
+    assert all("13:30" in note for note in le_meridien_taichung["facility_notes"].values())
     millennium_taichung = by_id["millennium_taichung"]
     assert millennium_taichung["room_inventory"] == 243
     assert millennium_taichung["stay_times"]["check_in"] == "15:00"
