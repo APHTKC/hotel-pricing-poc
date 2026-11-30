@@ -2058,9 +2058,9 @@
       "facilities": {"pool": true, "fitness": true, "spa": true, "sauna": true, "steam_room": true},
       "lounge": {"available": null, "name": null, "kind": "unknown"},
       "facility_notes": {
-        "zh": "2026-11-21 重新核對官方設施頁：館內明列 The Gaia SPA、大眾風呂（含烤箱與蒸氣室）、泳池活水區及房客專屬健身房；大眾風呂為 07:00–23:00，健身房為 07:00–22:00。官網目前未明列行政酒廊，相關欄位維持待核實。",
-        "en": "The official facilities pages were rechecked on 2026-11-21. They list The Gaia Spa, public hot springs with sauna and steam room, the Lohas pool area, and a fitness center reserved for hotel guests. Public hot springs operate 07:00–23:00 and the gym operates 07:00–22:00. The official site does not explicitly list an executive lounge, so that field remains unverified.",
-        "ja": "2026-11-21に公式施設案内を再確認しました。The Gaia Spa、サウナとスチームルームを備えた大浴場、プール・スパ水療エリア、宿泊者専用フィットネスジムが明記されています。大浴場は07:00～23:00、ジムは07:00～22:00です。エグゼクティブラウンジの記載は確認できないため、未確認のままです。"
+        "zh": "2026-11-21 重新核對官方設施頁：館內明列 The Gaia SPA、大眾風呂（含烤箱與蒸氣室）、泳池活水區及房客專屬健身房；大眾風呂為 07:00–23:00，健身房為 07:00–22:00。官網目前未明列行政酒廊，相關欄位維持待核實。另依官網，光陰部落藏書閣 24 小時開放，住客可免費借閱，1 樓商務中心為 07:00–22:00。",
+        "en": "The official facilities pages were rechecked on 2026-11-21. They list The Gaia Spa, public hot springs with sauna and steam room, the Lohas pool area, and a fitness center reserved for hotel guests. Public hot springs operate 07:00–23:00 and the gym operates 07:00–22:00. The official site does not explicitly list an executive lounge, so that field remains unverified. The official site also lists The Library as open 24 hours, with complimentary borrowing for hotel guests, and the first-floor Business Center as open 07:00–22:00.",
+        "ja": "2026-11-21に公式施設案内を再確認しました。The Gaia Spa、サウナとスチームルームを備えた大浴場、プール・スパ水療エリア、宿泊者専用フィットネスジムが明記されています。大浴場は07:00～23:00、ジムは07:00～22:00です。エグゼクティブラウンジの記載は確認できないため、未確認のままです。公式サイトでは光陰部落蔵書閣は24時間開放され、宿泊者は無料で本を借りられます。1階のビジネスセンターは07:00～22:00です。"
       },
       "room_snapshot": {
         "observed_at": "2026-11-21",
@@ -2084,7 +2084,9 @@
         "https://www.thegaiahotel.com/facility/",
         "https://www.thegaiahotel.com/news-detail/silver-2026/",
         "https://www.taiwanstay.net.tw/TSA/web_page/TSA020200.jsp?hohi_id=11222&lang2=en",
-        "https://www.booking.com/hotel/tw/the-gaia-hotel.html"
+        "https://www.booking.com/hotel/tw/the-gaia-hotel.html",
+        "https://www.thegaiahotel.com/facility-detail/43__9/",
+        "https://www.thegaiahotel.com/en/facility/signature-spaces/"
       ]
     },
     {
@@ -2636,9 +2638,9 @@
       "facilities": {"pool": null, "fitness": true, "spa": true, "sauna": null, "steam_room": null},
       "lounge": {"available": null, "name": null, "kind": "unknown"},
       "facility_notes": {
-        "zh": "2026-11-16 複核現行官網：飯店設施頁明確列出 16 樓健身中心（06:00–22:00），Garden SPA 官方頁列有臉部與身體療程（10:00–22:00）。泳池、三溫暖、蒸氣室及行政酒廊未見現行官網明文，因此維持待核實，不推定為未提供。",
-        "en": "Current official pages rechecked on 2026-11-16 explicitly list a 16th-floor fitness center (06:00–22:00) and Garden SPA facial and body treatments (10:00–22:00). The current official site does not explicitly address a pool, sauna, steam room, or executive lounge, so those fields remain pending rather than being inferred as unavailable.",
-        "ja": "2026-11-16に現行公式サイトを再確認しました。16階のフィットネスセンター（06:00～22:00）と、Garden SPAのフェイシャル・ボディトリートメント（10:00～22:00）が明記されています。プール、サウナ、スチームルーム、エグゼクティブラウンジは現行公式情報に明記がないため、未提供とは推定せず確認待ちとします。"
+        "zh": "2026-11-16 複核現行官網：飯店設施頁明確列出 16 樓健身中心（06:00–22:00），Garden SPA 官方頁列有臉部與身體療程（10:00–22:00）。泳池、三溫暖、蒸氣室及行政酒廊未見現行官網明文，因此維持待核實，不推定為未提供。指定住宿專案的 Happy Hour 一般於 15:00–17:00 在饗聚廚房供應，專案公告至 2027-06-30，節日場地與時段以飯店公告為準。宴會頁所列貴賓廳屬宴會場地。",
+        "en": "Current official pages rechecked on 2026-11-16 explicitly list a 16th-floor fitness center (06:00–22:00) and Garden SPA facial and body treatments (10:00–22:00). The current official site does not explicitly address a pool, sauna, steam room, or executive lounge, so those fields remain pending rather than being inferred as unavailable. Select lodging packages include Happy Hour at To-Gather Kitchen, normally 15:00–17:00, through June 30, 2027. Holiday venues and hours follow the hotel’s notices. The VIP Room in the banquet listing is an event venue.",
+        "ja": "2026-11-16に現行公式サイトを再確認しました。16階のフィットネスセンター（06:00～22:00）と、Garden SPAのフェイシャル・ボディトリートメント（10:00～22:00）が明記されています。プール、サウナ、スチームルーム、エグゼクティブラウンジは現行公式情報に明記がないため、未提供とは推定せず確認待ちとします。対象宿泊プランのハッピーアワーは2027年6月30日まで、通常15:00～17:00に饗聚廚房で提供されます。祝日の会場・時間はホテルの案内をご確認ください。宴会案内に掲載されているVIPルームは宴会会場です。"
       },
       "room_snapshot": {
         "observed_at": "2026-11-16",
@@ -2660,7 +2662,9 @@
         "https://www.taipeigarden.com.tw/ja/%E5%BF%AB%E9%81%A9%E3%81%AA%E5%AE%A2%E5%AE%A4/",
         "https://www.taipeigarden.com.tw/en/rooms/premier-double-room/",
         "https://www.taipeigarden.com.tw/en/garden-spa/",
-        "https://www.taipeigarden.com.tw/en/facilities/facilities/"
+        "https://www.taipeigarden.com.tw/en/facilities/facilities/",
+        "https://www.taipeigarden.com.tw/%E5%8F%B0%E5%8C%97%E8%8A%B1%E5%9C%92%E5%A4%A7%E9%85%92%E5%BA%97%E6%8E%A8%E5%87%BA%E5%B0%8A%E5%AF%B5%E7%A6%AE%E9%81%87happy-hour%E4%BD%8F%E6%88%BF%E5%84%AA%E6%83%A0%E6%AF%8F%E6%88%BF4999%E5%85%83/",
+        "https://www.taipeigarden.com.tw/banquets-conferences/banquet-conference/"
       ]
     },
     {
@@ -2732,11 +2736,11 @@
         {"name": "七賢吧", "type_zh": "大廳酒吧與輕食", "type_en": "Lobby bar and light dining", "type_ja": "ロビーバー・軽食"}
       ],
       "facilities": {"pool": true, "fitness": true, "spa": null, "sauna": true, "steam_room": null},
-      "lounge": {"available": null, "name": null, "kind": null},
+      "lounge": {"available": true, "name": "Rosewood Club", "kind": "executive_club", "source_type": "official", "source_url": "https://page.line.me/xat.0000135774.fpp", "observed_at": "2026-11-30", "hours": "07:00–22:00"},
       "facility_notes": {
-        "zh": "飯店官網 About 頁明載健身中心、三溫暖、戶外游泳池及館內 7 間餐廳；2026 年 4 月 8 日官方公告另說明健身器材暫移至客房 836，臨時健身空間不提供蒸氣室與烤箱，戶外游泳池於 2026 全年度暫停開放。本頁先列出近期官網公告可逐一核實的餐飲場所。SPA 與行政酒廊目前維持待核實。",
-        "en": "The hotel's official About page lists a fitness center, sauna, outdoor pool, and seven restaurants. A dated April 8, 2026 hotel notice says the fitness equipment is temporarily relocated to room 836, the temporary gym does not provide a steam room or sauna, and the outdoor pool is closed throughout 2026. This profile names only dining venues individually verified in recent official notices. Spa and executive lounge remain pending verification.",
-        "ja": "ホテル公式Aboutページではフィットネスセンター、サウナ、屋外プール、館内レストラン7店を明記しています。2026年4月8日付の公式案内では、トレーニング機器を客室836へ一時移設し、臨時ジムではスチームルームとサウナを提供せず、屋外プールは2026年通年休止としています。本ページでは最近の公式案内で個別確認できた飲食施設のみ掲載しています。SPAとエグゼクティブラウンジは確認待ちです。"
+        "zh": "飯店官網 About 頁明載健身中心、三溫暖、戶外游泳池及館內 7 間餐廳；2026 年 4 月 8 日官方公告另說明健身器材暫移至客房 836，臨時健身空間不提供蒸氣室與烤箱，戶外游泳池於 2026 全年度暫停開放。本頁先列出近期官網公告可逐一核實的餐飲場所。旅館官方帳號列 Rosewood Club 尊爵行政樓層，公開時段為 07:00–22:00。飯店曾公告有尊爵套房專案排除行政樓層禮遇，現行使用資格與裝修期間調整請依所訂方案確認。SPA 維持待核實。",
+        "en": "The hotel's official About page lists a fitness center, sauna, outdoor pool, and seven restaurants. A dated April 8, 2026 hotel notice says the fitness equipment is temporarily relocated to room 836, the temporary gym does not provide a steam room or sauna, and the outdoor pool is closed throughout 2026. This profile names only dining venues individually verified in recent official notices. The hotel's official account lists the Rosewood Club executive floor and publishes hours of 07:00–22:00. A previous hotel promotion excluded executive-floor benefits even for its Rosewood Suite rate. Confirm eligibility and any renovation adjustments for the rate booked. Spa remains pending verification.",
+        "ja": "ホテル公式Aboutページではフィットネスセンター、サウナ、屋外プール、館内レストラン7店を明記しています。2026年4月8日付の公式案内では、トレーニング機器を客室836へ一時移設し、臨時ジムではスチームルームとサウナを提供せず、屋外プールは2026年通年休止としています。本ページでは最近の公式案内で個別確認できた飲食施設のみ掲載しています。ホテル公式アカウントはエグゼクティブフロアのRosewood Clubと07:00～22:00の営業時間を掲載しています。過去には同フロアの特典対象外となるスイートプランもあり、現在の利用条件や改装に伴う変更は予約プランをご確認ください。SPAは確認待ちです。"
       },
       "room_snapshot": {
         "observed_at": "2026-10-05",
@@ -2752,7 +2756,9 @@
         "https://taipei.howard-hotels.com.tw/zh_TW/HotelBusiness/93/About",
         "https://taipei.howard-hotels.com.tw/zh_TW/HotelBusiness/93/News",
         "https://onlinebooking.howard-hotels.com.tw/Product/Item/7549",
-        "https://taipei.howard-hotels.com.tw/zh_CN/Promo/2002"
+        "https://taipei.howard-hotels.com.tw/zh_CN/Promo/2002",
+        "https://page.line.me/xat.0000135774.fpp",
+        "https://hsinchu.howard-hotels.com.tw/zh_TW/HotelBusiness/91/Promo/1805"
       ]
     },
     {

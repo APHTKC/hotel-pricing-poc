@@ -1369,6 +1369,8 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
         "kind": "unknown",
     }
     assert "06:00–22:00" in taipei_garden["facility_notes"]["zh"]
+    assert "Happy Hour" in taipei_garden["facility_notes"]["en"]
+    assert "饗聚廚房" in taipei_garden["facility_notes"]["zh"]
     caesar_taipei = by_id["caesar_park_taipei"]
     assert caesar_taipei["verified_at"] == "2026-11-16"
     assert caesar_taipei["room_inventory"] == 478
@@ -1418,6 +1420,14 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert howard["facilities"]["sauna"] is True
     assert "館內 7 間餐廳" in howard["facility_notes"]["zh"]
     assert "2026 全年度暫停開放" in howard["facility_notes"]["zh"]
+    assert howard["lounge"]["available"] is True
+    assert howard["lounge"]["name"] == "Rosewood Club"
+    assert howard["lounge"]["kind"] == "executive_club"
+    assert howard["lounge"]["source_url"] == "https://page.line.me/xat.0000135774.fpp"
+    gaia = by_id["the_gaia_taipei"]
+    assert "光陰部落藏書閣" in gaia["facility_notes"]["zh"]
+    assert "24 hours" in gaia["facility_notes"]["en"]
+    assert gaia["lounge"]["available"] is None
     assert not any("HotelBusiness/95" in url for url in howard["source_urls"])
     assert "p.restaurant_count??p.restaurants.length" in html
     le_meridien_taichung = by_id["le_meridien_taichung"]
