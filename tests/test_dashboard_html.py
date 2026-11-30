@@ -1246,7 +1246,6 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     expected_ota_stay_times = {
         "grand_mayfull_taipei": ("16:00", "11:00"),
         "grand_hyatt_taipei": ("15:00", "12:00"),
-        "solaria_nishitetsu_taipei": ("15:00", "11:00"),
         "royal_nikko_taipei": ("15:00", "11:00"),
     }
     for hotel_id, (check_in, check_out) in expected_ota_stay_times.items():
@@ -2186,6 +2185,18 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert len(by_id["solaria_nishitetsu_taipei"]["restaurants"]) == 1
     assert by_id["solaria_nishitetsu_taipei"]["facilities"]["fitness"] is True
     assert by_id["solaria_nishitetsu_taipei"]["facilities"]["pool"] is None
+    assert by_id["solaria_nishitetsu_taipei"]["verified_at"] == "2026-11-21"
+    assert by_id["solaria_nishitetsu_taipei"]["stay_times"] == {
+        "check_in": "15:00",
+        "check_out": "11:00",
+        "source_type": "official",
+        "source_url": "https://solaria-taipei.nnr-h.com/faq/",
+        "observed_at": "2026-11-21",
+    }
+    assert (
+        by_id["solaria_nishitetsu_taipei"]["room_snapshot"]["observed_at"]
+        == "2026-09-23"
+    )
     solaria_rooms = by_id["solaria_nishitetsu_taipei"]["room_snapshot"]["rooms"]
     assert len(solaria_rooms) == 15
     assert min(room["size_sqm"] for room in solaria_rooms) == 18

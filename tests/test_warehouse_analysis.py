@@ -126,7 +126,12 @@ def test_repository_metadata_reviews_preserve_known_source_blockers():
     assert statuses["episode_daan_taipei"] == "blocked_source_unavailable"
     assert statuses["hotel_metropolitan_premier_taipei"] == "blocked_source_unavailable"
     assert statuses["hotel_proverbs_taipei"] == "blocked_source_unavailable"
-    assert statuses["okura_prestige_taipei"] == "blocked_source_unavailable"
+    assert (
+        "okura_prestige_taipei",
+        "official",
+        frozenset({"breakfast_included"}),
+        "blocked_no_explicit_label",
+    ) in signature_statuses
     assert statuses["the_landis_taipei"] == "blocked_source_unavailable"
     assert statuses["mo_taipei"] == "blocked_source_unavailable"
     assert statuses["miramar_garden_taipei"] == "blocked_source_unavailable"

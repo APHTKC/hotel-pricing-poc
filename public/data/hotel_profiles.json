@@ -851,12 +851,13 @@
     },
     {
       "hotel_id": "solaria_nishitetsu_taipei",
-      "verified_at": "2026-10-21",
+      "verified_at": "2026-11-21",
       "stay_times": {
         "check_in": "15:00",
         "check_out": "11:00",
-        "source_type": "ota",
-        "source_url": "https://www.booking.com/hotel/tw/solaria-nisitetsu-taipei-ximen.html"
+        "source_type": "official",
+        "source_url": "https://solaria-taipei.nnr-h.com/faq/",
+        "observed_at": "2026-11-21"
       },
       "room_inventory": 298,
       "restaurants": [
@@ -891,6 +892,7 @@
         "https://solaria-taipei.nnr-h.com/stay/",
         "https://solaria-taipei.nnr-h.com/breakfast/",
         "https://solaria-taipei.nnr-h.com/floorguide/",
+        "https://solaria-taipei.nnr-h.com/faq/",
         "https://www.booking.com/hotel/tw/solaria-nisitetsu-taipei-ximen.html"
       ]
     },

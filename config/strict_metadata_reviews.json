@@ -635,7 +635,18 @@
       "evidence_urls": [
         "https://be.synxis.com/?Hotel=56124&Chain=9542&arrive=2026-10-27&depart=2026-10-28&adult=2&child=0&rooms=1&currency=TWD&productcurrency=TWD&locale=en-US&level=hotel&config=EXCLTAX&theme=OHSBE&themecode=OHSBE&src=ohm"
       ],
-      "note": "2026-11-21 依 warehouse 全歷史精確缺欄集合重新核實：1,110 筆官網觀測中，836 筆缺取消類別與精確期限，307 筆缺商品層級早餐標示；本日最新 SynXis 批次已具明文早餐及十天取消條款，因此不屬 actionable_latest。舊資料的原始結果頁已無法由既有流程重取，不得用本日商品或其他日期回填歷史觀測；來源流程或精確缺欄集合再次變更前不重試。"
+      "note": "2026-11-21 歷史查核：截至該批次，1,110 筆缺欄官網觀測中，836 筆缺取消類別及期限，307 筆缺早餐標示。舊資料的原始結果頁已無法由既有流程重取。"
+    },
+    {
+      "hotel_id": "okura_prestige_taipei",
+      "source_platform": "official",
+      "missing_fields": ["breakfast_included"],
+      "status": "blocked_no_explicit_label",
+      "reviewed_at": "2026-11-30",
+      "evidence_urls": [
+        "https://www.okurataipei.com.tw/news-detail/459/"
+      ],
+      "note": "11/29 批次的 7 筆官網觀測只缺早餐標示：5 筆 WINTER2026（Warm Winter Retreat）、2 筆 SPECIAL DAY OFF RO（Special day offer）。飯店的暖冬公告只列折扣與贈酒，未明示早餐。Special day offer 的留存資料也沒有商品層級早餐證據。兩者均維持 unknown，來源流程或精確缺欄集合變更前不重試。"
     },
     {
       "hotel_id": "howard_plaza_taipei",

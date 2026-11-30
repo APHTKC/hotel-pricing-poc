@@ -2015,17 +2015,7 @@
       }
     }
   ],
-  "actionable_latest_strict_metadata_gap_hotels": [
-    {
-      "hotel_id": "okura_prestige_taipei",
-      "source_platform": "official",
-      "rows": 7,
-      "latest_queried_at": "2026-11-29 03:08:28.237449",
-      "missing_fields": {
-        "breakfast_included": 7
-      }
-    }
-  ],
+  "actionable_latest_strict_metadata_gap_hotels": [],
   "reviewed_strict_metadata_gaps": [
     {
       "hotel_id": "grand_hilai_kaohsiung",
@@ -2231,7 +2221,7 @@
       "review_evidence_urls": [
         "https://be.synxis.com/?Hotel=56124&Chain=9542&arrive=2026-10-27&depart=2026-10-28&adult=2&child=0&rooms=1&currency=TWD&productcurrency=TWD&locale=en-US&level=hotel&config=EXCLTAX&theme=OHSBE&themecode=OHSBE&src=ohm"
       ],
-      "review_note": "2026-11-21 依 warehouse 全歷史精確缺欄集合重新核實：1,110 筆官網觀測中，836 筆缺取消類別與精確期限，307 筆缺商品層級早餐標示；本日最新 SynXis 批次已具明文早餐及十天取消條款，因此不屬 actionable_latest。舊資料的原始結果頁已無法由既有流程重取，不得用本日商品或其他日期回填歷史觀測；來源流程或精確缺欄集合再次變更前不重試。"
+      "review_note": "2026-11-21 歷史查核：截至該批次，1,110 筆缺欄官網觀測中，836 筆缺取消類別及期限，307 筆缺早餐標示。舊資料的原始結果頁已無法由既有流程重取。"
     },
     {
       "hotel_id": "solaria_nishitetsu_taipei",
@@ -2751,6 +2741,21 @@
       "review_note": "官方 EC Hotel 結果頁無法由既有讀取工具存取；最新 15 筆均無商品層級取消文字，不能推定取消類別或精確期限。方案名稱已安全辨識明確的一泊一食、無早餐與「含2早」商品，剩餘 6 筆泛稱方案早餐仍維持 unknown。來源流程或精確缺欄組合變更前不重試。"
     },
     {
+      "hotel_id": "okura_prestige_taipei",
+      "source_platform": "official",
+      "rows": 7,
+      "latest_queried_at": "2026-11-29 03:08:28.237449",
+      "missing_fields": {
+        "breakfast_included": 7
+      },
+      "review_status": "blocked_no_explicit_label",
+      "reviewed_at": "2026-11-30",
+      "review_evidence_urls": [
+        "https://www.okurataipei.com.tw/news-detail/459/"
+      ],
+      "review_note": "11/29 批次的 7 筆官網觀測只缺早餐標示：5 筆 WINTER2026（Warm Winter Retreat）、2 筆 SPECIAL DAY OFF RO（Special day offer）。飯店的暖冬公告只列折扣與贈酒，未明示早餐。Special day offer 的留存資料也沒有商品層級早餐證據。兩者均維持 unknown，來源流程或精確缺欄集合變更前不重試。"
+    },
+    {
       "hotel_id": "taipei_garden_hotel",
       "source_platform": "official",
       "rows": 6,
@@ -2770,8 +2775,8 @@
       "review_note": "2026-11-20 最新批次的五筆 Premier Double Room 官方觀測均已有明確 22㎡面積，但 FastBooking 來源仍未提供商品層級早餐標示、取消類別、精確取消期限與稅費含括標籤。此四欄集合與 2026-10-28 已核實流程一致，因此保存最新精確簽章與首尾 lead-day URL，不重試相同 blocker，也不跨商品、日期或 OTA 推定。"
     }
   ],
-  "strict_metadata_review_registry_entries": 50,
-  "strict_metadata_matched_review_entries": 50,
+  "strict_metadata_review_registry_entries": 51,
+  "strict_metadata_matched_review_entries": 51,
   "strict_metadata_stale_review_entries": [],
   "structured_cancellation_schedules": [
     {
