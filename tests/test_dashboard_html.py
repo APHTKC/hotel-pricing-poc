@@ -2415,11 +2415,17 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
         "sauna": True,
         "steam_room": True,
     }
-    assert intercontinental_taichung["lounge"] == {
+    assert {key: intercontinental_taichung["lounge"][key] for key in ('available', 'name', 'kind')} == {
         "available": True,
         "name": "洲際行政俱樂部",
         "kind": "executive_lounge",
     }
+    assert intercontinental_taichung["lounge"]["source_type"] == "official"
+    assert intercontinental_taichung["lounge"]["source_url"].endswith("/facilities/club-lounge/")
+    assert all("17:30" in intercontinental_taichung["lounge"][f"access_{lang}"] for lang in ("zh", "en", "ja"))
+    assert intercontinental_taichung["facilities_evidence"]["pool"]["source_url"].endswith("/facilities/")
+    assert "20:00" in intercontinental_taichung["facility_notes"]["en"]
+    assert intercontinental_taichung["facilities"]["spa"] is None
     assert intercontinental_taichung["room_snapshot"]["source_type"] == "official"
     assert len(intercontinental_taichung["room_snapshot"]["rooms"]) == 6
     assert {room["name_en"] for room in intercontinental_taichung["room_snapshot"]["rooms"]} == {
