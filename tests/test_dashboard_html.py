@@ -1952,12 +1952,19 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert gracery["facilities"]["spa"] is None
     assert gracery["verified_at"] == "2026-11-17"
     assert gracery["room_inventory"] == 248
-    assert gracery["stay_times"] == {
-        "check_in": "15:00",
-        "check_out": "12:00",
-        "source_type": "official",
-        "source_url": "https://tw.gracery.com/taipei/",
-    }
+    gracery_stay = gracery["stay_times"]
+    assert (gracery_stay["check_in"], gracery_stay["check_out"]) == ("15:00", "12:00")
+    assert gracery_stay["source_type"] == "official"
+    assert gracery_stay["source_url"] == "https://tw.gracery.com/taipei/faq/"
+    assert gracery_stay["source_url"] in gracery["source_urls"]
+    assert gracery_stay["observed_at"] == "2026-12-01"
+    assert set(gracery_stay["notes"]) == {"zh", "en", "ja"}
+    assert all(
+        all(value in note for value in ("13:00", "15:00", "600"))
+        for note in gracery_stay["notes"].values()
+    )
+    assert "times?.notes?.[lang]" in html
+    assert "${esc(note)}</li>" in html
     assert len(gracery["room_snapshot"]["rooms"]) == 19
     assert gracery["room_snapshot"]["observed_at"] == "2026-11-17"
     sized_gracery_rooms = [
