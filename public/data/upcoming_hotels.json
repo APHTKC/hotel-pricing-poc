@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-10-16",
+  "updated_at": "2026-11-30",
   "hotels": [
     {
       "id": "four_seasons_taipei",
@@ -12,10 +12,31 @@
       "expected_opening_zh": "預計 2028 年",
       "expected_opening_en": "Expected in 2028",
       "expected_opening_ja": "2028年開業予定",
-      "planned_rooms": 260,
+      "planned_rooms": null,
+      "planned_facilities": ["Executive club lounge", "Fitness centre", "Outdoor pool", "Spa"],
+      "project_highlights_zh": [
+        "品牌官網列為 2028 年開幕，確切日期待公布。",
+        "2023 年品牌公告與設計資料列約 260 間客房，品牌籌備職缺列 250 間。最終客房數待核實。",
+        "品牌規劃中餐廳、特色餐廳、全日餐廳、特色酒吧、池畔酒吧與大廳酒廊。",
+        "建築團隊列出行政貴賓廳、健身中心、戶外泳池與 SPA 的規劃。客房名稱及面積、貴賓廳使用條件、入住退房時間與服務費待公布。"
+      ],
+      "project_highlights_en": [
+        "The brand lists an opening in 2028. The exact date is pending.",
+        "The 2023 brand announcement and the design materials list about 260 rooms. A brand pre-opening job listing describes 250 rooms. The final count is pending verification.",
+        "Planned dining includes Chinese, specialty and all-day restaurants, a destination bar, a pool bar and a lobby lounge.",
+        "The architect lists plans for an executive club lounge, fitness center, outdoor pool and spa. Room names and sizes, lounge access, check-in and check-out times, and service charges are pending."
+      ],
+      "project_highlights_ja": [
+        "ブランド公式サイトでは2028年開業予定。具体的な開業日は未発表。",
+        "2023年のブランド発表と設計資料では約260室、開業準備の公式求人では250室と記載。最終客室数は確認待ち。",
+        "中国料理、スペシャリティ、オールデイダイニングの各レストランと、バー、プールバー、ロビーラウンジを計画。",
+        "設計チームはエグゼクティブクラブラウンジ、フィットネスセンター、屋外プール、スパを計画。客室名・面積、ラウンジ利用条件、チェックイン・チェックアウト時刻、サービス料は未発表。"
+      ],
       "source_urls": [
         "https://www.fourseasons.com/newopenings/",
-        "https://press.fourseasons.com/news-releases/2023/new-four-seasons-in-taipei/"
+        "https://press.fourseasons.com/news-releases/2023/new-four-seasons-in-taipei/",
+        "https://rshp.com/projects/culture-and-leisure/four-seasons-hotel-taipei/",
+        "https://careers.fourseasons.com/cn/zh/job/REQ10397886/Talent-Acquisition-Manager"
       ]
     },
     {

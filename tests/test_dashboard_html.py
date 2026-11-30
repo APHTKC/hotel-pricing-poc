@@ -2862,8 +2862,13 @@ def test_hotel_profile_page_lists_upcoming_luxury_hotels_separately():
         "hyatt_regency_kaohsiung",
     }
     assert all(hotel["opening_status"] == "upcoming" for hotel in by_id.values())
-    assert by_id["four_seasons_taipei"]["planned_rooms"] == 260
-    assert "2028" in by_id["four_seasons_taipei"]["expected_opening_zh"]
+    four_seasons = by_id["four_seasons_taipei"]
+    assert four_seasons["planned_rooms"] is None
+    assert "2028" in four_seasons["expected_opening_zh"]
+    assert "Executive club lounge" in four_seasons["planned_facilities"]
+    for language in ("zh", "en", "ja"):
+        highlights = four_seasons[f"project_highlights_{language}"]
+        assert any("250" in note and "260" in note for note in highlights)
     assert by_id["kempinski_taichung"]["planned_rooms"] == 312
     assert "2027" in by_id["kempinski_taichung"]["expected_opening_zh"]
     capella_kenting = by_id["capella_kenting"]
