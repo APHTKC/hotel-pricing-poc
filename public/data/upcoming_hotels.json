@@ -51,9 +51,25 @@
       "expected_opening_en": "Date TBD (official pipeline)",
       "expected_opening_ja": "開業日未定（公式パイプライン）",
       "planned_rooms": 178,
+      "project_highlights_zh": [
+        "開發商將台北柏悅配置於 The Sky Taipei 16 至 28 樓。凱悅仍列為籌備中，開幕日期待公布。",
+        "2023 年公開設計資料列出規劃客房 178 間，標準客房約 50 平方公尺。",
+        "同一份設計資料顯示餐廳、酒吧與宴會廳的規劃。最終房型名稱與面積、貴賓廳、入住退房時間及服務費待核實。"
+      ],
+      "project_highlights_en": [
+        "The developer places Park Hyatt Taipei on floors 16–28 of The Sky Taipei. Hyatt lists the hotel in its pipeline, with an opening date pending.",
+        "Design materials published in 2023 show plans for 178 guest rooms and a standard room of about 50 sq m.",
+        "The same design materials show a restaurant, bar and ballroom. Final room names and sizes, executive lounge details, check-in and check-out times, and service charges are pending verification."
+      ],
+      "project_highlights_ja": [
+        "開発事業者はパーク ハイアット 台北を The Sky Taipei の16〜28階に計画。ハイアットは開業準備中とし、開業日は未発表。",
+        "2023年に公開された設計資料では、客室178室、スタンダードルーム約50平方メートルを計画。",
+        "同資料にはレストラン、バー、宴会場の計画も掲載。正式な客室名と面積、クラブラウンジ、チェックイン・チェックアウト時刻、サービス料は確認待ち。"
+      ],
       "source_urls": [
         "https://www.hyatt.com/development/explore-hotels",
-        "https://newsroom.hyatt.com/news-releases?item=124442"
+        "https://www.theskytaipei.com/project",
+        "https://www.elle.com/tw/life/travel/g45074251/the-sky-taipei-parkhyatt-andaz-highlights/"
       ]
     },
     {
@@ -68,9 +84,25 @@
       "expected_opening_en": "Date TBD (official pipeline)",
       "expected_opening_ja": "開業日未定（公式パイプライン）",
       "planned_rooms": 243,
+      "project_highlights_zh": [
+        "開發商將台北安達仕配置於 The Sky Taipei 30 至 49 樓。凱悅仍列為籌備中，開幕日期待公布。",
+        "2023 年公開設計資料列出規劃客房 243 間，基本房型約 35 平方公尺。",
+        "同一份設計資料顯示餐廳、圖書酒吧、泳池與池畔酒吧的規劃。最終房型名稱與面積、貴賓廳、入住退房時間及服務費待核實。"
+      ],
+      "project_highlights_en": [
+        "The developer places Andaz Taipei on floors 30–49 of The Sky Taipei. Hyatt lists the hotel in its pipeline, with an opening date pending.",
+        "Design materials published in 2023 show plans for 243 guest rooms and a standard room of about 35 sq m.",
+        "The same design materials show a restaurant, library bar, pool and poolside bar. Final room names and sizes, executive lounge details, check-in and check-out times, and service charges are pending verification."
+      ],
+      "project_highlights_ja": [
+        "開発事業者はアンダーズ 台北を The Sky Taipei の30〜49階に計画。ハイアットは開業準備中とし、開業日は未発表。",
+        "2023年に公開された設計資料では、客室243室、スタンダードルーム約35平方メートルを計画。",
+        "同資料にはレストラン、ライブラリーバー、プール、プールサイドバーの計画も掲載。正式な客室名と面積、クラブラウンジ、チェックイン・チェックアウト時刻、サービス料は確認待ち。"
+      ],
       "source_urls": [
         "https://www.hyatt.com/development/explore-hotels",
-        "https://digital.silkshotelgroup.com/Downloads/GroupWeb/Investment/2023AnnualReport_EN.pdf"
+        "https://www.theskytaipei.com/project",
+        "https://www.elle.com/tw/life/travel/g45074251/the-sky-taipei-parkhyatt-andaz-highlights/"
       ]
     },
     {

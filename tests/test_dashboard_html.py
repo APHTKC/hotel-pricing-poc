@@ -2869,6 +2869,18 @@ def test_hotel_profile_page_lists_upcoming_luxury_hotels_separately():
     for language in ("zh", "en", "ja"):
         highlights = four_seasons[f"project_highlights_{language}"]
         assert any("250" in note and "260" in note for note in highlights)
+    for hotel_id, room_count, room_area in (
+        ("park_hyatt_taipei", 178, 50),
+        ("andaz_taipei", 243, 35),
+    ):
+        hotel = by_id[hotel_id]
+        assert hotel["planned_rooms"] == room_count
+        assert "https://www.theskytaipei.com/project" in hotel["source_urls"]
+        for language in ("zh", "en", "ja"):
+            assert any(
+                all(str(value) in note for value in (2023, room_count, room_area))
+                for note in hotel[f"project_highlights_{language}"]
+            )
     assert by_id["kempinski_taichung"]["planned_rooms"] == 312
     assert "2027" in by_id["kempinski_taichung"]["expected_opening_zh"]
     capella_kenting = by_id["capella_kenting"]
