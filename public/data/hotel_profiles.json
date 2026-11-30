@@ -2905,10 +2905,11 @@
       ],
       "facilities": {"pool": true, "fitness": true, "spa": null, "sauna": true, "steam_room": true},
       "lounge": {"available": true, "name": "Executive Lounge", "kind": "executive_club", "source_type": "official", "source_url": "https://www.thelin.com.tw/%E8%A1%8C%E6%94%BF%E8%B1%AA%E8%8F%AF%E5%AE%A2%E6%88%BF", "observed_at": "2026-11-21"},
+      "facilities_evidence": {"pool": {"source_type": "official", "source_url": "https://www.thelin.com.tw/%E5%81%A5%E5%BA%B7%E4%BF%B1%E6%A8%82%E9%83%A8", "observed_at": "2026-11-30"}, "fitness": {"source_type": "official", "source_url": "https://www.thelin.com.tw/%E5%81%A5%E5%BA%B7%E4%BF%B1%E6%A8%82%E9%83%A8", "observed_at": "2026-11-30"}, "sauna": {"source_type": "official", "source_url": "https://www.thelin.com.tw/%E5%81%A5%E5%BA%B7%E4%BF%B1%E6%A8%82%E9%83%A8", "observed_at": "2026-11-30"}, "steam_room": {"source_type": "official", "source_url": "https://www.thelin.com.tw/%E5%81%A5%E5%BA%B7%E4%BF%B1%E6%A8%82%E9%83%A8", "observed_at": "2026-11-30"}},
       "facility_notes": {
-        "zh": "官方健康俱樂部頁可核實 6 樓健身房、25 公尺戶外溫水泳池及內含烤箱、蒸氣室、冷熱池的三溫暖；行政樓層客房明載行政酒廊禮遇。泳池雖設有 SPA 水療設備，但尚不足以核實為獨立 SPA 服務，故 SPA 維持待核實。",
-        "en": "The official health-club page verifies a sixth-floor gym, a 25-meter outdoor heated pool, and a sauna area with dry sauna, steam room, and hot/cold pools. Executive-floor rooms explicitly include Executive Lounge privileges. The pool has hydrotherapy equipment, but this does not verify a standalone spa service, so spa remains pending verification.",
-        "ja": "公式ヘルスクラブページで6階のジム、25メートル屋外温水プール、ドライサウナ・スチームルーム・温冷浴槽を備えたサウナエリアを確認済みです。エグゼクティブフロア客室にはラウンジ特典が明記されています。プールに水療設備はありますが、独立したSPAサービスとは確認できないため、SPAは確認待ちです。"
+        "zh": "官方健康俱樂部頁可核實 6 樓健身房、25 公尺戶外溫水泳池及內含烤箱、蒸氣室、冷熱池的三溫暖；行政樓層客房明載行政酒廊禮遇。泳池雖設有 SPA 水療設備，但尚不足以核實為獨立 SPA 服務，故 SPA 維持待核實。 健身房及三溫暖開放 06:30–23:00，房客使用年齡分別為 16 歲以上及 12 歲以上。泳池開放 06:30–12:00、13:00–17:00、18:00–23:00，未滿 12 歲須由家長陪同。",
+        "en": "The official health-club page verifies a sixth-floor gym, a 25-meter outdoor heated pool, and a sauna area with dry sauna, steam room, and hot/cold pools. Executive-floor rooms explicitly include Executive Lounge privileges. The pool has hydrotherapy equipment, but this does not verify a standalone spa service, so spa remains pending verification. The gym and sauna area open 06:30–23:00 for guests aged 16 and older and 12 and older, respectively. The pool opens 06:30–12:00, 13:00–17:00, and 18:00–23:00. Children under 12 must be accompanied by a parent.",
+        "ja": "公式ヘルスクラブページで6階のジム、25メートル屋外温水プール、ドライサウナ・スチームルーム・温冷浴槽を備えたサウナエリアを確認済みです。エグゼクティブフロア客室にはラウンジ特典が明記されています。プールに水療設備はありますが、独立したSPAサービスとは確認できないため、SPAは確認待ちです。 ジムとサウナエリアは6:30〜23:00に営業し、宿泊者の利用はそれぞれ16歳以上、12歳以上です。プールは6:30〜12:00、13:00〜17:00、18:00〜23:00に営業し、12歳未満のお子様は保護者の同伴が必要です。"
       },
       "room_snapshot": {
         "observed_at": "2026-11-21",

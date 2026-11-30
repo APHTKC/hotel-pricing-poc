@@ -3630,3 +3630,15 @@ def test_hotel_profiles_publish_evidenced_michelin_restaurant_statistics():
     assert "michelin_restaurants" in html
     assert "michelinBlock" in html
     assert "有證據的米其林餐廳" in html
+
+
+def test_lin_health_club_hours_and_age_requirements_have_official_evidence():
+    payload = json.loads(Path("public/data/hotel_profiles.json").read_text(encoding="utf-8"))
+    profile = next(row for row in payload["profiles"] if row["hotel_id"] == "the_lin_taichung")
+    evidence = profile["facilities_evidence"]
+    assert set(evidence) == {"pool", "fitness", "sauna", "steam_room"}
+    assert all(item["source_type"] == "official" and item["source_url"] in profile["source_urls"]
+               for item in evidence.values())
+    assert all("17:00" in details and "18:00" in details for details in profile["facility_notes"].values())
+    assert "aged 16 and older and 12 and older, respectively" in profile["facility_notes"]["en"]
+    assert profile["facilities"]["spa"] is None
