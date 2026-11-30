@@ -2551,11 +2551,15 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
         "sauna": True,
         "steam_room": True,
     }
-    assert sheraton_hsinchu["lounge"] == {
-        "available": True,
-        "name": "行政貴賓廳 Sheraton Club",
-        "kind": "executive_lounge",
-    }
+    club = sheraton_hsinchu["lounge"]
+    assert club["available"] is True
+    assert club["name"] == "行政貴賓廳 Sheraton Club"
+    assert club["kind"] == "executive_lounge"
+    assert club["source_type"] == "official"
+    assert club["source_url"] == "https://www.sheraton-hsinchu.com/zh-tw/websev?cat=page&id=21"
+    assert club["source_url"] in sheraton_hsinchu["source_urls"]
+    assert all("19:15" in club[f"access_{lang}"] for lang in ("zh", "en", "ja"))
+    assert "aged 18 or older" in club["access_en"]
     assert sheraton_hsinchu["room_snapshot"]["source_type"] == "official"
     assert len(sheraton_hsinchu["room_snapshot"]["rooms"]) == 8
     assert {room["name_en"] for room in sheraton_hsinchu["room_snapshot"]["rooms"]} >= {
