@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-21",
+  "updated_at": "2026-11-30",
   "profiles": [
     {
       "hotel_id": "intercontinental_taipei",
@@ -2165,13 +2165,13 @@
           {"name_zh": "連通房（可加付費沙發床）", "name_en": "Connecting Rooms (Additional sofa bed available)", "name_ja": "コネクティングルーム（有料ソファベッド追加可）", "size_sqm": 50},
           {"name_zh": "無障礙雙人房", "name_en": "Universal Room (Double Room)", "name_ja": "ユニバーサルルーム（ダブルルーム）", "size_sqm": 25},
           {"name_zh": "無障礙雙床房", "name_en": "Universal Room (Twin Room)", "name_ja": "ユニバーサルルーム（ツインルーム）", "size_sqm": 25},
-          {"name_zh": "Times Parking 聯名雙床房", "name_en": "Times PARKING Collaboration Room (Twin)", "name_ja": "タイムズパーキングコラボレーションルーム（ツイン）"},
+          {"name_zh": "Times Parking 聯名雙床房", "name_en": "Times PARKING Collaboration Room (Twin)", "name_ja": "タイムズパーキングコラボレーションルーム（ツイン）", "size_sqm": 25, "size_evidence": {"approximate": true, "source_type": "ota", "source_url": "https://hotel.travel.rakuten.co.jp/overseas/grmPlanList.do?f_no=183008", "observed_at": "2026-11-30"}},
           {"name_zh": "無障礙家庭房", "name_en": "Universal Room (Family Room)", "name_ja": "ユニバーサルルーム（ファミリールーム）", "size_sqm": 26},
-          {"name_zh": "Times Parking 聯名雙人房", "name_en": "Times PARKING Collaboration Room (Double)", "name_ja": "タイムズパーキングコラボレーションルーム（ダブル）"},
+          {"name_zh": "Times Parking 聯名雙人房", "name_en": "Times PARKING Collaboration Room (Double)", "name_ja": "タイムズパーキングコラボレーションルーム（ダブル）", "size_sqm": 25, "size_evidence": {"approximate": true, "source_type": "ota", "source_url": "https://hotel.travel.rakuten.co.jp/overseas/grmPlanList.do?f_no=183008", "observed_at": "2026-11-30"}},
           {"name_zh": "HANDS 聯名客房", "name_en": "Let's Go on a Trip with HANDS Room (HANDS Room)", "name_ja": "「HANDSと旅行へ行こう」ルーム（ハンズルーム）", "size_sqm": 25},
           {"name_zh": "HANDS 露營主題客房", "name_en": "Let's Go Camping with HANDS Room (Camp Room)", "name_ja": "「HANDSとキャンプへ行こう」ルーム（キャンプルーム）", "size_sqm": 25},
-          {"name_zh": "崎陽軒聯名雙人房", "name_en": "Sakiyoken Collaboration Room (Double)", "name_ja": "崎陽軒コラボレーションルーム（ダブル）"},
-          {"name_zh": "崎陽軒聯名雙床房", "name_en": "Sakiyoken Collaboration Room (Twin)", "name_ja": "崎陽軒コラボレーションルーム（ツイン）"},
+          {"name_zh": "崎陽軒聯名雙人房", "name_en": "Sakiyoken Collaboration Room (Double)", "name_ja": "崎陽軒コラボレーションルーム（ダブル）", "size_sqm": 25, "size_evidence": {"approximate": true, "source_type": "ota", "source_url": "https://hotel.travel.rakuten.co.jp/overseas/grmPlanList.do?f_no=183008", "observed_at": "2026-11-30"}},
+          {"name_zh": "崎陽軒聯名雙床房", "name_en": "Sakiyoken Collaboration Room (Twin)", "name_ja": "崎陽軒コラボレーションルーム（ツイン）", "size_sqm": 25, "size_evidence": {"approximate": true, "source_type": "ota", "source_url": "https://hotel.travel.rakuten.co.jp/overseas/grmPlanList.do?f_no=183008", "observed_at": "2026-11-30"}},
           {"name_zh": "吉豚屋主題客房", "name_en": "Welcome to Katsuya (Katsuya Room)", "name_ja": "いらっしゃいませかつや（かつやルーム）", "size_sqm": 25, "aliases": [{"label": "Welcome to Katsuya !", "language": "en", "source_type": "ota", "source_platform": "booking_com", "room_type_code": "booking:727625411", "source_url": "https://www.booking.com/hotel/tw/ge-la-si-li-tai-bei-fan-dian.zh-tw.html?checkin=2026-12-16&checkout=2026-12-17&group_adults=2&group_children=0&no_rooms=1&selected_currency=TWD", "observed_at": "2026-10-14"}]},
           {"name_zh": "Niseko 主題客房", "name_en": "Niseko Concept Room", "name_ja": "ニセココンセプトルーム", "size_sqm": 25}
         ]

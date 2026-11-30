@@ -321,6 +321,8 @@ def build_room_type_dimension(profiles_payload: dict) -> dict:
                 "normalization_method": "room_class_and_published_area",
                 "strict_parity_eligible": False,
             }
+            if room.get("size_evidence"):
+                row["size_evidence"] = room["size_evidence"]
             rows.append(row)
             summary = counts[hotel_id]
             summary["room_name_count"] += 1

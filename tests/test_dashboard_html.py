@@ -1924,7 +1924,33 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
         room for room in gracery["room_snapshot"]["rooms"] if "size_sqm" in room
     ]
     assert {room["size_sqm"] for room in sized_gracery_rooms} == {25, 26, 50}
-    assert len(sized_gracery_rooms) == 15
+    assert len(sized_gracery_rooms) == 19
+    supplemented_rooms = {
+        room["name_en"]: room["size_evidence"]
+        for room in sized_gracery_rooms
+        if room.get("size_evidence")
+    }
+    assert set(supplemented_rooms) == {
+        "Times PARKING Collaboration Room (Double)",
+        "Times PARKING Collaboration Room (Twin)",
+        "Sakiyoken Collaboration Room (Double)",
+        "Sakiyoken Collaboration Room (Twin)",
+    }
+    assert all(
+        evidence["approximate"]
+        and evidence["source_type"] == "ota"
+        and evidence["source_url"] == "https://hotel.travel.rakuten.co.jp/overseas/grmPlanList.do?f_no=183008"
+        and evidence["observed_at"] == "2026-11-30"
+        for evidence in supplemented_rooms.values()
+    )
+    dimension = json.loads(
+        Path("public/data/room_type_dimension.json").read_text(encoding="utf-8")
+    )
+    assert {
+        room["name_en"]: room["size_evidence"]
+        for room in dimension["room_types"]
+        if room["hotel_id"] == "hotel_gracery_taipei" and room.get("size_evidence")
+    } == supplemented_rooms
     assert "3 樓投幣式洗衣機" in gracery["facility_notes"]["zh"]
     assert any(
         room["name_ja"] == "スタンダードツインルーム"
@@ -2155,7 +2181,8 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert "room.room_count" in room_count_js
     assert 'cell.textContent = Number.isInteger(count)' in room_count_js
     assert "room.size_sqm_min??room.size_sqm" in html
-    assert "r.sizeMax!==r.sizeMin" in html
+    assert "room.sizeMax!==room.sizeMin" in html
+    assert "≈${area}</a>" in html
     assert "function rateRoomLabel(row)" in html
     assert "item.sourceName.includes(room.name_zh)" in html
     assert "['愛心房','Accessible']" in html
