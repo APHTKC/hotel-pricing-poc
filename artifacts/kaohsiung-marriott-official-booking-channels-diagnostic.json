@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "hotel_id": "kaohsiung_marriott",
+  "source_type": "official",
+  "source_url": "https://www.khhmarriott.com/News/Content/bee0b8db-aa54-45ec-9f78-92659bb103e1",
+  "notice_date": "2026-04-10",
+  "observed_at": "2026-12-01",
+  "recognized_channels": [
+    "Marriott.com",
+    "High-Speed Rail package",
+    "hotel main line"
+  ],
+  "booking_engine_requests": 0,
+  "status": "no_independent_general_online_booking_channel_listed",
+  "decision": "Keep the unavailable Marriott adapter disabled. A rail bundle is a different product and phone booking is not a public online quote. Reassess when the general booking flow changes."
+}

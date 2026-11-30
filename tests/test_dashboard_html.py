@@ -2512,11 +2512,15 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
         "sauna": True,
         "steam_room": True,
     }
-    assert kaohsiung_marriott["lounge"] == {
-        "available": True,
-        "name": "行政酒廊 Executive Lounge",
-        "kind": "executive_lounge",
-    }
+    marriott_club = kaohsiung_marriott["lounge"]
+    assert marriott_club["available"] is True
+    assert marriott_club["name"] == "行政酒廊 Executive Lounge"
+    assert marriott_club["kind"] == "executive_lounge"
+    assert marriott_club["source_type"] == "official"
+    assert marriott_club["source_url"] == "https://www.khhmarriott.com/Rooms/Content/EXECUTIVE-LOUNGE_RTR"
+    assert marriott_club["source_url"] in kaohsiung_marriott["source_urls"]
+    assert all("19:00" in marriott_club[f"access_{lang}"] for lang in ("zh", "en", "ja"))
+    assert "under 15" in marriott_club["access_en"]
     assert kaohsiung_marriott["room_snapshot"]["source_type"] == "official"
     assert len(kaohsiung_marriott["room_snapshot"]["rooms"]) == 7
     assert {room["name_en"] for room in kaohsiung_marriott["room_snapshot"]["rooms"]} >= {

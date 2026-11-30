@@ -1450,7 +1450,18 @@
         {"name": "M烘焙坊 M Bread & Pastry", "type_zh": "烘焙坊與甜點", "type_en": "Bakery and patisserie", "type_ja": "ベーカリー・ペストリー"}
       ],
       "facilities": {"pool": true, "fitness": true, "spa": true, "sauna": true, "steam_room": true},
-      "lounge": {"available": true, "name": "行政酒廊 Executive Lounge", "kind": "executive_lounge"},
+      "lounge": {
+        "available": true,
+        "name": "行政酒廊 Executive Lounge",
+        "kind": "executive_lounge",
+        "hours": "06:30–23:00",
+        "source_type": "official",
+        "source_url": "https://www.khhmarriott.com/Rooms/Content/EXECUTIVE-LOUNGE_RTR",
+        "observed_at": "2026-12-01",
+        "access_zh": "33 樓行政酒廊開放 06:30–23:00，餐飲供應至 22:00。早餐 06:30–10:30、輕食吧 10:30–22:00、雞尾酒時光 17:00–19:00。未滿 15 歲須由家長陪同。白金卡以上會員的早餐禮遇於行政酒廊供應。",
+        "access_en": "The 33rd-floor Executive Lounge opens 06:30–23:00, with food and beverage service until 22:00. Breakfast runs 06:30–10:30, light refreshments 10:30–22:00, and cocktails 17:00–19:00. Guests under 15 must be accompanied by a parent. The breakfast benefit for Platinum members and above is served in the lounge.",
+        "access_ja": "33階のエグゼクティブラウンジは6:30〜23:00、飲食サービスは22:00までです。朝食は6:30〜10:30、軽食は10:30〜22:00、カクテルは17:00〜19:00です。15歳未満のお子様は保護者の同伴が必要です。プラチナ会員以上の朝食特典はラウンジで提供されます。"
+      },
       "room_snapshot": {
         "observed_at": "2026-09-30",
         "source_type": "official",
@@ -1466,6 +1477,7 @@
         ]
       },
       "source_urls": [
+        "https://www.khhmarriott.com/Rooms/Content/EXECUTIVE-LOUNGE_RTR",
         "https://www.marriott.com/en-us/hotels/khhmc-kaohsiung-marriott-hotel/overview/",
         "https://www.marriott.com/en-us/hotels/khhmc-kaohsiung-marriott-hotel/rooms/",
         "https://www.khhmarriott.com/Rooms/List",
