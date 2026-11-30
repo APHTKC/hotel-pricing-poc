@@ -1926,6 +1926,13 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
         for name, japanese_name in expected_grand_hotel_japanese_names.items()
     )
     gracery = by_id["hotel_gracery_taipei"]
+    assert gracery["facilities"]["pool"] is False
+    assert gracery["facilities_evidence"]["pool"]["source_type"] == "official"
+    assert gracery["facilities_evidence"]["pool"]["source_url"] == "https://tw.gracery.com/taipei/faq/"
+    assert gracery["facilities"]["fitness"] is False
+    assert gracery["facilities_evidence"]["fitness"]["source_type"] == "official"
+    assert gracery["facilities_evidence"]["fitness"]["source_url"] == "https://tw.gracery.com/taipei/faq/"
+    assert gracery["facilities"]["spa"] is None
     assert gracery["verified_at"] == "2026-11-17"
     assert gracery["room_inventory"] == 248
     assert gracery["stay_times"] == {
@@ -2667,6 +2674,10 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert min(room["size_sqm"] for room in humble_house["room_snapshot"]["rooms"]) == 26
     assert max(room["size_sqm"] for room in humble_house["room_snapshot"]["rooms"]) == 136
     indigo = by_id["indigo_taipei_north"]
+    assert indigo["facilities"]["pool"] is False
+    assert indigo["facilities_evidence"]["pool"]["source_type"] == "official"
+    assert indigo["facilities_evidence"]["pool"]["source_url"] == "https://www.ihg.com/hotelindigo/hotels/us/en/taipei/tpent/hoteldetail"
+    assert indigo["facilities"]["spa"] is None
     assert indigo["verified_at"] == "2026-11-19"
     assert indigo["stay_times"]["observed_at"] == "2026-11-19"
     assert "/tw/zh/" in indigo["stay_times"]["source_url"]
@@ -2674,7 +2685,7 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert "service_charge_percent" not in indigo
     assert len(indigo["restaurants"]) == 2
     assert indigo["facilities"] == {
-        "pool": None,
+        "pool": False,
         "fitness": True,
         "spa": None,
         "sauna": None,

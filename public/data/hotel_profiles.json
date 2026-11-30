@@ -1834,7 +1834,8 @@
         {"name": "Spice Market @T.R", "type_zh": "餐廳", "type_en": "Restaurant", "type_ja": "レストラン"},
         {"name": "BAR DI", "type_zh": "酒吧", "type_en": "Bar", "type_ja": "バー"}
       ],
-      "facilities": {"pool": null, "fitness": true, "spa": null, "sauna": null, "steam_room": null},
+      "facilities": {"pool": false, "fitness": true, "spa": null, "sauna": null, "steam_room": null},
+      "facilities_evidence": {"pool": {"source_type": "official", "source_url": "https://www.ihg.com/hotelindigo/hotels/us/en/taipei/tpent/hoteldetail", "observed_at": "2026-11-30"}},
       "lounge": {"available": null, "name": null, "kind": "unknown"},
       "room_snapshot": {
         "observed_at": "2026-10-01",
@@ -2157,12 +2158,13 @@
       "restaurants": [
         {"name": "KI-A-BIN-SAN", "type_zh": "台灣料理與自助早餐", "type_en": "Taiwanese dining and breakfast buffet", "type_ja": "台湾料理・朝食ビュッフェ"}
       ],
-      "facilities": {"pool": null, "fitness": null, "spa": null, "sauna": null, "steam_room": null},
+      "facilities": {"pool": false, "fitness": false, "spa": null, "sauna": null, "steam_room": null},
+      "facilities_evidence": {"pool": {"source_type": "official", "source_url": "https://tw.gracery.com/taipei/faq/", "observed_at": "2026-11-30"}, "fitness": {"source_type": "official", "source_url": "https://tw.gracery.com/taipei/faq/", "observed_at": "2026-11-30"}},
       "lounge": {"available": null, "name": null, "kind": "unknown"},
       "facility_notes": {
-        "zh": "2026-11-17 重新核對官方設施頁：官網明列全館 Wi-Fi、房卡安全管制、所有客房衛浴分離，以及 3 樓投幣式洗衣機與製冰機；目前未明列游泳池、健身房、SPA、三溫暖、蒸氣室或行政酒廊，相關欄位維持待核實。",
-        "en": "The official facilities page was rechecked on 2026-11-17. It lists property-wide Wi-Fi, card-key security, separate bathrooms and toilets in every room, and coin laundry and ice machines on the third floor. It does not explicitly list a pool, fitness center, spa, sauna, steam room, or executive lounge, so those fields remain unverified.",
-        "ja": "2026-11-17に公式施設案内を再確認しました。全館Wi-Fi、カードキーによるセキュリティ、全客室のバス・トイレ別、3階のコインランドリーと製氷機は明記されています。プール、フィットネス、SPA、サウナ、スチームルーム、エグゼクティブラウンジの記載は確認できないため、該当項目は未確認のままです。"
+        "zh": "官網常見問題明載館內沒有游泳池與健身俱樂部。官網亦列有 3 樓投幣式洗衣機與製冰機。SPA、三溫暖、蒸氣室及行政酒廊仍待核實。",
+        "en": "The official FAQ confirms that the hotel has no pool or fitness club. The official FAQ also lists coin laundry and an ice machine on the third floor. The spa, sauna, steam room, and executive lounge remain unverified.",
+        "ja": "公式FAQによると、館内にプールとフィットネスクラブはありません。3階にはコインランドリーと製氷機があります。スパ、サウナ、スチームルーム、エグゼクティブラウンジは未確認です。"
       },
       "room_snapshot": {
         "observed_at": "2026-11-17",
@@ -2191,6 +2193,7 @@
         ]
       },
       "source_urls": [
+        "https://tw.gracery.com/taipei/faq/",
         "https://tw.gracery.com/taipei/",
         "https://tw.gracery.com/taipei/room/",
         "https://tw.gracery.com/taipei/facilities/",
