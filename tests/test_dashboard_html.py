@@ -1531,7 +1531,7 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert sheraton_grand["room_snapshot"]["observed_at"] == "2026-11-18"
     assert sheraton_grand["lounge"]["name"] == "Sheraton Club Lounge"
     assert sheraton_grand["lounge"]["source_type"] == "official"
-    assert sheraton_grand["lounge"]["observed_at"] == "2026-11-18"
+    assert sheraton_grand["lounge"]["observed_at"] == "2026-12-01"
     tai_urban = by_id["tai_urban_resort"]
     assert tai_urban["room_inventory"] == 208
     assert tai_urban["restaurant_count"] == 6
@@ -2770,8 +2770,13 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert sheraton_taipei["lounge"]["name"] == "Sheraton Club Lounge"
     assert sheraton_taipei["lounge"]["kind"] == "executive_lounge"
     assert sheraton_taipei["lounge"]["source_type"] == "official"
-    assert sheraton_taipei["lounge"]["source_url"].endswith("/rooms/")
-    assert sheraton_taipei["lounge"]["observed_at"] == "2026-11-18"
+    assert sheraton_taipei["lounge"]["source_url"] == (
+        "https://www.marriott.com/en-us/hotels/tpest-sheraton-grand-taipei-hotel/overview/"
+    )
+    assert sheraton_taipei["lounge"]["source_url"] in sheraton_taipei["source_urls"]
+    assert "12 歲以上" in sheraton_taipei["lounge"]["access_zh"]
+    assert "one guest" in sheraton_taipei["lounge"]["access_en"]
+    assert "12歳以上" in sheraton_taipei["lounge"]["access_ja"]
     assert sheraton_taipei["room_snapshot"]["source_type"] == "official"
     assert len(sheraton_taipei["room_snapshot"]["rooms"]) == 14
     assert min(room["size_sqm"] for room in sheraton_taipei["room_snapshot"]["rooms"]) == 32

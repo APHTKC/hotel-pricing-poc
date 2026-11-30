@@ -2004,7 +2004,17 @@
         {"name": "The Deli", "type_zh": "烘焙、甜點與外賣店", "type_en": "Bakery, patisserie and takeaway", "type_ja": "ベーカリー・ペストリー・テイクアウト"}
       ],
       "facilities": {"pool": true, "fitness": true, "spa": true, "sauna": true, "steam_room": true},
-      "lounge": {"available": true, "name": "Sheraton Club Lounge", "kind": "executive_lounge", "source_type": "official", "source_url": "https://www.marriott.com/ja/hotels/tpest-sheraton-grand-taipei-hotel/rooms/", "observed_at": "2026-11-18"},
+      "lounge": {
+        "available": true,
+        "name": "Sheraton Club Lounge",
+        "kind": "executive_lounge",
+        "source_type": "official",
+        "source_url": "https://www.marriott.com/en-us/hotels/tpest-sheraton-grand-taipei-hotel/overview/",
+        "observed_at": "2026-12-01",
+        "access_zh": "行政樓層住客可使用貴賓廳。萬豪旅享家白金卡、鈦金卡及大使級會員可免費攜一位賓客入場。入場年齡為 12 歲以上。",
+        "access_en": "Executive-floor guests have lounge access. Marriott Bonvoy Platinum, Titanium, and Ambassador Elite members receive complimentary access with one guest. Guests must be at least 12 years old.",
+        "access_ja": "エグゼクティブフロアの宿泊者はラウンジを利用できます。Marriott Bonvoyのプラチナ、チタン、アンバサダーエリート会員は同伴者1名と無料で利用できます。利用は12歳以上です。"
+      },
       "room_snapshot": {
         "observed_at": "2026-11-18",
         "source_type": "official",
