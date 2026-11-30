@@ -2,6 +2,61 @@
   "updated_at": "2026-11-30",
   "hotels": [
     {
+      "id": "hyatt_centric_east_taipei",
+      "name": "Hyatt Centric East Taipei",
+      "name_zh": "台北城東凱悅尚萃酒店",
+      "city": "Taipei",
+      "district": "Songshan",
+      "country": "TW",
+      "address_zh": "台北市松山區南京東路五段 30 號",
+      "opening_status": "upcoming",
+      "expected_opening_zh": "已開放預訂，公布自 2027 年 2 月 15 日起可入住",
+      "expected_opening_en": "Reservations open for stays from February 15, 2027",
+      "expected_opening_ja": "2027年2月15日以降の宿泊予約を受付中",
+      "planned_rooms": 200,
+      "planned_room_size_min_sqm": 30,
+      "planned_room_size_max_sqm": 120,
+      "planned_facilities": [
+        "Outdoor pool",
+        "24-hour fitness center",
+        "Sauna",
+        "Steam room",
+        "Yoga space"
+      ],
+      "project_highlights_zh": [
+        "凱悅官網已開放預訂，飯店公布可訂 2027 年 2 月 15 日起入住。正式開幕活動日期待公布。",
+        "官網列全館 200 間客房與套房，公布 9 款房型，面積 30 至 120 平方公尺。",
+        "30 平方公尺：客房（1 張特大床或 2 張單人床）、101 景觀客房（1 張特大床或 2 張單人床）。40 平方公尺：豪華 101 景觀客房（1 張特大床）。",
+        "60 平方公尺：豪華 101 景觀套房、附陽台的 101 景觀尚萃套房。80 平方公尺：尊貴 101 景觀套房。120 平方公尺：附露台的天際線景觀總統套房。以上套房均為 1 張特大床。",
+        "東方美人供應早餐與中式午晚餐。官網列戶外泳池、24 小時健身中心、三溫暖、蒸氣室及瑜珈空間。",
+        "標準入住退房時間、行政貴賓廳使用條件與住宿服務費待核實。"
+      ],
+      "project_highlights_en": [
+        "Hyatt is accepting reservations. The hotel announced stays from February 15, 2027. A formal opening event date is pending.",
+        "Hyatt lists 200 rooms and suites, with nine published room types ranging from 30 to 120 sq m.",
+        "30 sq m: 1 King Bed, 2 Twin Beds, 1 King Bed with 101 View, and 2 Twin Beds with 101 View. 40 sq m: Deluxe 1 King Bed with 101 View.",
+        "60 sq m: Deluxe Suite with 101 View and Centric Suite with 101 View and Balcony. 80 sq m: Premium Suite with 101 View. 120 sq m: Presidential Suite with Skyline View and Terrace. All listed suites have one king bed.",
+        "Oriental Beauty serves breakfast and Chinese lunch and dinner. Hyatt lists an outdoor pool, 24-hour fitness center, sauna, steam room, and yoga space.",
+        "Standard check-in and checkout times, executive lounge access, and lodging service fees remain pending verification."
+      ],
+      "project_highlights_ja": [
+        "ハイアット公式サイトで予約受付中です。ホテルの案内では2027年2月15日から宿泊可能で、開業式の日程は未発表です。",
+        "公式サイトでは全200室、客室とスイートの全9タイプを掲載。面積は30〜120平方メートルです。",
+        "30平方メートル：キング、ツイン、台北101ビューのキング、台北101ビューのツイン。40平方メートル：台北101ビューのデラックスキング。",
+        "60平方メートル：台北101ビューのデラックススイートとバルコニー付きセントリックスイート。80平方メートル：台北101ビューのプレミアムスイート。120平方メートル：テラス付きプレジデンシャルスイート。いずれもキングベッド1台。",
+        "東方美人では朝食と昼・夜の中国料理を提供。公式サイトには屋外プール、24時間営業のジム、サウナ、スチームルーム、ヨガスペースが掲載されています。",
+        "通常のチェックイン・チェックアウト時刻、エグゼクティブラウンジの利用条件、宿泊サービス料は確認待ちです。"
+      ],
+      "source_urls": [
+        "https://www.hyatt.com/hyatt-centric/zh-HK/tsact-hyatt-centric-east-taipei/",
+        "https://www.hyatt.com/hyatt-centric/zh-HK/tsact-hyatt-centric-east-taipei/rooms",
+        "https://www.hyatt.com/hyatt-centric/en-US/tsact-hyatt-centric-east-taipei/rooms",
+        "https://www.hyatt.com/hyatt-centric/en-US/tsact-hyatt-centric-east-taipei/faqs",
+        "https://www.linkedin.com/company/hyattcentric-east-taipei",
+        "https://www.peoplenews.tw/articles/lifestyle/55719"
+      ]
+    },
+    {
       "id": "four_seasons_taipei",
       "name": "Four Seasons Hotel Taipei",
       "name_zh": "台北四季酒店",

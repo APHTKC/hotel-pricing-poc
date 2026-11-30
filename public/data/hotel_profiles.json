@@ -2205,8 +2205,9 @@
       "stay_times": {
         "check_in": "15:00",
         "check_out": "11:00",
-        "source_type": "ota",
-        "source_url": "https://www.booking.com/hotel/tw/royal-taipei.html"
+        "source_type": "official",
+        "source_url": "https://www.ohm.okura-nikko.com/en/sales_manual/worldwide/pageindices/index22.html",
+        "observed_at": "2026-11-30"
       },
       "room_inventory": 202,
       "restaurants": [

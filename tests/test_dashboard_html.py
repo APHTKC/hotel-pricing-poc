@@ -1246,7 +1246,6 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     expected_ota_stay_times = {
         "grand_mayfull_taipei": ("16:00", "11:00"),
         "grand_hyatt_taipei": ("15:00", "12:00"),
-        "royal_nikko_taipei": ("15:00", "11:00"),
     }
     for hotel_id, (check_in, check_out) in expected_ota_stay_times.items():
         stay_times = by_id[hotel_id]["stay_times"]
@@ -1254,6 +1253,13 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
         assert stay_times["check_out"] == check_out
         assert stay_times["source_type"] == "ota"
         assert stay_times["source_url"].startswith("https://www.booking.com/")
+    assert by_id["royal_nikko_taipei"]["stay_times"] == {
+        "check_in": "15:00",
+        "check_out": "11:00",
+        "source_type": "official",
+        "source_url": "https://www.ohm.okura-nikko.com/en/sales_manual/worldwide/pageindices/index22.html",
+        "observed_at": "2026-11-30",
+    }
     assert set(by_id) >= {"capella_taipei", "intercontinental_taipei", "mo_taipei", "grand_hilai_taipei", "okura_prestige_taipei", "shangrila_taipei", "grand_mayfull_taipei", "grand_hyatt_taipei", "w_taipei", "regent_taipei", "hotel_metropolitan_premier_taipei", "eslite_hotel", "solaria_nishitetsu_taipei", "taipei_marriott", "palais_de_chine", "the_gaia_taipei", "grand_hotel_taipei", "hotel_gracery_taipei", "royal_nikko_taipei", "le_meridien_taipei", "hoshinoya_guguan", "intercontinental_taichung", "windsor_taichung", "grand_hilai_kaohsiung", "intercontinental_kaohsiung", "kaohsiung_marriott", "hotel_nikko_kaohsiung", "silks_club_kaohsiung", "tai_urban_resort", "sheraton_hsinchu", "radium_kagaya_taipei", "grand_view_resort_beitou", "kimpton_da_an", "humble_house_taipei", "indigo_taipei_north", "sheraton_grand_taipei", "courtyard_taipei", "hotel_resonance_taipei", "renaissance_taipei_shihlin", "hotel_proverbs_taipei", "mitsui_garden_taipei_zhongxiao", "doubletree_taipei_zhongshan", "courtyard_taipei_downtown", "the_landis_taipei", "taipei_garden_hotel", "miramar_garden_taipei", "howard_plaza_taipei", "le_meridien_taichung", "millennium_taichung", "the_lin_taichung"}
     assert by_id["episode_hsinchu"]["stay_times"] == {
         "check_in": "15:00",
@@ -2897,6 +2903,7 @@ def test_hotel_profile_page_lists_upcoming_luxury_hotels_separately():
 
     assert set(by_id) >= {
         "four_seasons_taipei",
+        "hyatt_centric_east_taipei",
         "park_hyatt_taipei",
         "andaz_taipei",
         "ambassador_palace_hotel_taipei",
@@ -2907,6 +2914,13 @@ def test_hotel_profile_page_lists_upcoming_luxury_hotels_separately():
         "hyatt_regency_kaohsiung",
     }
     assert all(hotel["opening_status"] == "upcoming" for hotel in by_id.values())
+    centric = by_id["hyatt_centric_east_taipei"]
+    assert centric["name_zh"] == "台北城東凱悅尚萃酒店"
+    assert centric["planned_rooms"] == 200
+    assert (centric["planned_room_size_min_sqm"], centric["planned_room_size_max_sqm"]) == (30, 120)
+    assert "2027 年 2 月 15 日" in centric["expected_opening_zh"]
+    assert all(len(centric[f"project_highlights_{language}"]) == 6 for language in ("zh", "en", "ja"))
+    assert any(url.endswith("tsact-hyatt-centric-east-taipei/rooms") for url in centric["source_urls"])
     four_seasons = by_id["four_seasons_taipei"]
     assert four_seasons["planned_rooms"] is None
     assert "2028" in four_seasons["expected_opening_zh"]
