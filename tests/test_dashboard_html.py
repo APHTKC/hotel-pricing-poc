@@ -1543,7 +1543,12 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert tai_urban["stay_times"]["observed_at"] == "2026-11-21"
     assert tai_urban["room_snapshot"]["observed_at"] == "2026-11-21"
     assert tai_urban["lounge"]["source_type"] == "official"
-    assert tai_urban["lounge"]["observed_at"] == "2026-11-21"
+    assert tai_urban["lounge"]["observed_at"] == "2026-11-30"
+    assert tai_urban["lounge"]["source_url"].endswith("/facility-detail/executiveBF/")
+    assert "26th floor" in tai_urban["lounge"]["access_en"]
+    assert "18:00" in tai_urban["lounge"]["access_en"]
+    assert tai_urban["facilities_evidence"]["pool"]["source_url"].endswith("/facility-detail/infinity_pool/")
+    assert all("21:00" in note for note in tai_urban["facility_notes"].values())
     hotel_royal_hsinchu = by_id["hotel_royal_hsinchu"]
     assert hotel_royal_hsinchu["room_inventory"] == 208
     assert hotel_royal_hsinchu["service_charge_percent"] == 10
