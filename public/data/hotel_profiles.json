@@ -3058,7 +3058,17 @@
         {"name": "林酒廊 LIN Lounge", "type_zh": "輕食、甜點、咖啡與酒吧", "type_en": "Light meals, pastries, coffee and bar", "type_ja": "軽食・スイーツ・コーヒー・バー"}
       ],
       "facilities": {"pool": true, "fitness": true, "spa": null, "sauna": true, "steam_room": true},
-      "lounge": {"available": true, "name": "Executive Lounge", "kind": "executive_club", "source_type": "official", "source_url": "https://www.thelin.com.tw/%E8%A1%8C%E6%94%BF%E8%B1%AA%E8%8F%AF%E5%AE%A2%E6%88%BF", "observed_at": "2026-11-21"},
+      "lounge": {
+        "available": true,
+        "name": "Executive Lounge",
+        "kind": "executive_club",
+        "source_type": "official",
+        "source_url": "https://www.thelin.com.tw/%E6%9E%97%E9%85%92%E5%BA%97%E9%A4%90%E5%BB%B3%E8%A8%AD%E8%A8%88%E4%BB%8B%E7%B4%B9",
+        "observed_at": "2026-12-01",
+        "access_zh": "享有行政禮遇、年滿 5 歲的賓客可使用。1 樓行政酒廊開放 09:00–21:00。25 樓天際酒廊僅週六、日開放 13:00–21:00，餐點供應至 20:30。兩處均於 14:00–17:00 供應酒類。",
+        "access_en": "Guests aged 5 or older with executive benefits can enter. The first-floor Executive Lounge opens 09:00–21:00. The 25th-floor Executive Sky Lounge opens Saturdays and Sundays only, 13:00–21:00, with last food orders at 20:30. Both serve alcoholic drinks from 14:00 to 17:00.",
+        "access_ja": "エグゼクティブ特典付きの5歳以上のお客様が利用できます。1階のエグゼクティブラウンジは09:00〜21:00、25階のエグゼクティブスカイラウンジは土・日曜のみ13:00〜21:00（フードのラストオーダーは20:30）です。どちらも14:00〜17:00にアルコールを提供します。"
+      },
       "facilities_evidence": {"pool": {"source_type": "official", "source_url": "https://www.thelin.com.tw/%E5%81%A5%E5%BA%B7%E4%BF%B1%E6%A8%82%E9%83%A8", "observed_at": "2026-11-30"}, "fitness": {"source_type": "official", "source_url": "https://www.thelin.com.tw/%E5%81%A5%E5%BA%B7%E4%BF%B1%E6%A8%82%E9%83%A8", "observed_at": "2026-11-30"}, "sauna": {"source_type": "official", "source_url": "https://www.thelin.com.tw/%E5%81%A5%E5%BA%B7%E4%BF%B1%E6%A8%82%E9%83%A8", "observed_at": "2026-11-30"}, "steam_room": {"source_type": "official", "source_url": "https://www.thelin.com.tw/%E5%81%A5%E5%BA%B7%E4%BF%B1%E6%A8%82%E9%83%A8", "observed_at": "2026-11-30"}},
       "facility_notes": {
         "zh": "官方健康俱樂部頁可核實 6 樓健身房、25 公尺戶外溫水泳池及內含烤箱、蒸氣室、冷熱池的三溫暖；行政樓層客房明載行政酒廊禮遇。泳池雖設有 SPA 水療設備，但尚不足以核實為獨立 SPA 服務，故 SPA 維持待核實。 健身房及三溫暖開放 06:30–23:00，房客使用年齡分別為 16 歲以上及 12 歲以上。泳池開放 06:30–12:00、13:00–17:00、18:00–23:00，未滿 12 歲須由家長陪同。",
@@ -3092,6 +3102,7 @@
         ]
       },
       "source_urls": [
+        "https://www.thelin.com.tw/%E6%9E%97%E9%85%92%E5%BA%97%E9%A4%90%E5%BB%B3%E8%A8%AD%E8%A8%88%E4%BB%8B%E7%B4%B9",
         "https://www.thelin.com.tw/%E5%AE%A2%E6%88%BF%E7%B4%B0%E8%B3%87%E8%A8%8A%E4%BB%8B%E7%B4%B9",
         "https://www.thelin.com.tw/%E5%AE%A2%E6%88%BF%E4%BB%8B%E7%B4%B9",
         "https://www.thelin.com.tw/%E8%A1%8C%E6%94%BF%E8%B1%AA%E8%8F%AF%E5%AE%A2%E6%88%BF",

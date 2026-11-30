@@ -1496,6 +1496,17 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
         "steam_room": True,
     }
     assert the_lin_taichung["lounge"]["available"] is True
+    lin_lounge = the_lin_taichung["lounge"]
+    assert lin_lounge["source_type"] == "official"
+    assert lin_lounge["source_url"] == (
+        "https://www.thelin.com.tw/%E6%9E%97%E9%85%92%E5%BA%97%E9%A4%90%E5%BB%B3%E8%A8%AD%E8%A8%88%E4%BB%8B%E7%B4%B9"
+    )
+    assert lin_lounge["source_url"] in the_lin_taichung["source_urls"]
+    assert lin_lounge["observed_at"] == "2026-12-01"
+    assert "年滿 5 歲" in lin_lounge["access_zh"]
+    assert "Saturdays and Sundays only" in lin_lounge["access_en"]
+    assert "土・日曜のみ" in lin_lounge["access_ja"]
+    assert all("20:30" in lin_lounge[f"access_{lang}"] for lang in ("zh", "en", "ja"))
     the_amnis = by_id["silks_club_kaohsiung"]
     assert the_amnis["verified_at"] == "2026-11-17"
     assert the_amnis["room_inventory"] == 147
