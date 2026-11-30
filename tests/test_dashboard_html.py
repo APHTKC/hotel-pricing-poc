@@ -2099,6 +2099,12 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert next(room for room in grand_hyatt_rooms if room["name_en"] == "Diplomat Suite")["size_sqm"] == 188
     assert {room["name_zh"] for room in grand_hyatt_rooms} >= {"總裁套房", "總統套房"}
     assert "service_charge_percent" not in by_id["grand_hyatt_taipei"]
+    assert by_id["grand_hyatt_taipei"]["service_charge_source_type"] == "event_organizer"
+    assert by_id["grand_hyatt_taipei"]["service_charge_source_url"] == "https://www.topbs.org.tw/ehc-topbs/s/w/year_hotel/article/e7cacbc57feb4cdcafe49158266c8c4a"
+    assert all(
+        "15.5%" in by_id["grand_hyatt_taipei"][f"service_charge_note_{language}"]
+        for language in ("zh", "en", "ja")
+    )
     assert by_id["w_taipei"]["room_inventory"] == 405
     assert len(by_id["w_taipei"]["restaurants"]) == 4
     assert by_id["w_taipei"]["facilities"]["sauna"] is None
@@ -2619,6 +2625,8 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     humble_house = by_id["humble_house_taipei"]
     assert humble_house["room_inventory"] == 235
     assert humble_house["service_charge_percent"] == 10
+    assert humble_house["service_charge_source_type"] == "official"
+    assert humble_house["service_charge_source_url"] == "https://www.humblehousehotels.com/en/websev?cat=page&id=7"
     assert len(humble_house["restaurants"]) == 1
     assert humble_house["facilities"] == {
         "pool": True,
@@ -2825,9 +2833,9 @@ def test_hotel_profile_page_supports_sorting_rate_filter_and_city_colors():
     assert "rateStatus==='with'" in html
     assert "function loungeDetail(profile)" in html
     assert "officialNotListed:'官網未列'" in html
-    assert "serviceChargeEstimated:'估算值（未核實）'" in html
-    assert "if(profile)return{value:10,source:'estimate'" in html
-    assert "不覆寫原始資料或市場指標" in html
+    assert "return note?{value:null,note}:null" in html
+    assert "value:10,source:'estimate'" not in html
+    assert "缺乏依據時顯示「待核實」" in html
     assert "const COMPARISON_FILTER_IDS=['city','affiliation','feature','verification','rateStatus']" in html
     assert "function comparisonItemMatches(item,state)" in html
     assert "function updateComparisonFilterCounts()" in html
