@@ -2541,11 +2541,15 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
         "sauna": True,
         "steam_room": None,
     }
-    assert hotel_nikko_kaohsiung["lounge"] == {
-        "available": True,
-        "name": "日航行政酒廊",
-        "kind": "executive_lounge",
-    }
+    nikko_club = hotel_nikko_kaohsiung["lounge"]
+    assert nikko_club["available"] is True
+    assert nikko_club["name"] == "日航行政酒廊"
+    assert nikko_club["kind"] == "executive_lounge"
+    assert nikko_club["source_type"] == "official"
+    assert nikko_club["source_url"] == "https://www.nikkokaohsiung.com/nikkoclub/"
+    assert nikko_club["source_url"] in hotel_nikko_kaohsiung["source_urls"]
+    assert all("17:00" in nikko_club[f"access_{lang}"] for lang in ("zh", "en", "ja"))
+    assert "under 12" in nikko_club["access_en"]
     assert hotel_nikko_kaohsiung["room_snapshot"]["source_type"] == "official"
     assert len(hotel_nikko_kaohsiung["room_snapshot"]["rooms"]) == 16
     assert {room["name_en"] for room in hotel_nikko_kaohsiung["room_snapshot"]["rooms"]} >= {

@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "hotel_id": "hotel_nikko_kaohsiung",
+  "source_type": "official",
+  "source_url": "https://www.nikkokaohsiung.com/news/room-packages/nikko-winter-stay/",
+  "observed_at": "2026-12-01",
+  "status": "published_offers_without_public_comparable_total",
+  "booking_engine_requests": 0,
+  "offers": [
+    {
+      "offer": "New Year Japanese breakfast",
+      "stay_date": "2026-12-31",
+      "breakfast_adults": 2,
+      "booking_method": "phone_only",
+      "room_total": null
+    },
+    {
+      "offer": "Fall and winter advance purchase",
+      "booking_url": "https://hotelnikko-kaohsiung.com/earlybird",
+      "access": "One Harmony members only",
+      "stay_through": "2027-04-29",
+      "room_total": null
+    }
+  ],
+  "decision": "Keep the published terms as source evidence. The phone-only and member-only offers do not establish a public, bookable room total for strict parity. The existing daily adapter remains on its scheduled collection."
+}

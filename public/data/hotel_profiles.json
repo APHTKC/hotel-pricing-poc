@@ -1512,7 +1512,18 @@
         {"name": "天空酒吧 RB22", "type_zh": "頂樓酒吧與西式餐飲", "type_en": "Rooftop Bar 22 and Western dining", "type_ja": "ルーフトップバー22・洋食"}
       ],
       "facilities": {"pool": true, "fitness": true, "spa": null, "sauna": true, "steam_room": null},
-      "lounge": {"available": true, "name": "日航行政酒廊", "kind": "executive_lounge"},
+      "lounge": {
+        "available": true,
+        "name": "日航行政酒廊",
+        "kind": "executive_lounge",
+        "hours": "07:00–20:00",
+        "source_type": "official",
+        "source_url": "https://www.nikkokaohsiung.com/nikkoclub/",
+        "observed_at": "2026-12-01",
+        "access_zh": "21 樓酒廊禮遇限直訂行政樓層的住客，未滿 12 歲須由家長陪同。開放 07:00–20:00，早餐 07:00–10:30（最後點餐 10:00）、下午茶 14:00–16:00、雞尾酒時光 17:00–20:00。",
+        "access_en": "Benefits at the 21st-floor lounge are for guests who book executive-floor rooms directly. Children under 12 must be accompanied by a parent. The lounge opens 07:00–20:00. Breakfast runs 07:00–10:30 (last order 10:00), afternoon tea 14:00–16:00, and cocktails 17:00–20:00.",
+        "access_ja": "21階のラウンジ特典はエグゼクティブフロアを直接予約した宿泊者が対象です。12歳未満のお子様は保護者の同伴が必要です。営業時間は7:00〜20:00、朝食は7:00〜10:30（最終注文10:00）、アフタヌーンティーは14:00〜16:00、カクテルは17:00〜20:00です。"
+      },
       "room_snapshot": {
         "observed_at": "2026-09-30",
         "source_type": "official",
@@ -1537,6 +1548,7 @@
         ]
       },
       "source_urls": [
+        "https://www.nikkokaohsiung.com/nikkoclub/",
         "https://www.nikkokaohsiung.com/about/",
         "https://www.nikkokaohsiung.com/room/",
         "https://www.nikkokaohsiung.com/en/room/",
