@@ -1750,7 +1750,7 @@
         "check_in": "16:00",
         "check_out": "11:00",
         "source_type": "official",
-        "source_url": "https://www.marriott.com/en-us/hotels/tpern-renaissance-taipei-shihlin-hotel/overview/"
+        "source_url": "https://www.marriott.com/en-us/hotels/tpesh-renaissance-taipei-shihlin-hotel/overview/"
       },
       "room_inventory": 104,
       "restaurants": [
@@ -1760,7 +1760,17 @@
         {"name": "TEA LAB 茶坊", "type_zh": "茶飲、咖啡與輕食", "type_en": "Tea, coffee and light dining", "type_ja": "お茶・コーヒー・軽食"}
       ],
       "facilities": {"pool": true, "fitness": true, "spa": null, "sauna": true, "steam_room": null},
-      "lounge": {"available": true, "name": "行政酒廊 Executive Lounge", "kind": "executive_lounge"},
+      "lounge": {
+        "available": true,
+        "name": "行政酒廊 Executive Lounge",
+        "kind": "executive_lounge",
+        "source_type": "official",
+        "source_url": "https://www.renaissancetaipei.com/%E9%A3%AF%E5%BA%97%E8%A8%AD%E6%96%BD",
+        "observed_at": "2026-12-01",
+        "access_zh": "9 樓行政酒廊開放給萬豪旅享家白金卡、鈦金卡及大使級會員，以及預訂含酒廊禮遇的住客。孩童須年滿 13 歲。12:00–22:00 供應咖啡、茶和軟性飲料，17:00–19:50 供應酒類及小點。",
+        "access_en": "The ninth-floor lounge is open to Marriott Bonvoy Platinum, Titanium, and Ambassador Elite members and guests whose stay includes lounge access. Children must be 13 or older. Coffee, tea, and soft drinks are served 12:00–22:00. Happy hour runs 17:00–19:50.",
+        "access_ja": "9階のラウンジは、Marriott Bonvoyのプラチナ、チタン、アンバサダーエリート会員と、ラウンジ利用付きプランの宿泊者が利用できます。お子様は13歳以上から入場できます。コーヒー、紅茶、ソフトドリンクは12:00〜22:00、ハッピーアワーは17:00〜19:50です。"
+      },
       "room_snapshot": {
         "observed_at": "2026-10-01",
         "source_type": "official",

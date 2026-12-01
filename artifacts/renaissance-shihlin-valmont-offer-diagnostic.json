@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "hotel_id": "renaissance_taipei_shihlin",
+  "source_type": "official",
+  "source_url": "https://www.renaissancetaipei.com/valmont",
+  "observed_at": "2026-12-01",
+  "status": "public_package_without_dated_availability_or_cancellation_terms",
+  "booking_engine_requests": 0,
+  "advertised_terms": {
+    "room_name": "Renaissance Suite",
+    "nights": 1,
+    "breakfast_guests": 2,
+    "offer_stay_end": "2026-12-30",
+    "advertised_total_twd_per_room_per_night": 17325,
+    "advertised_tax_and_service_charge_included": true
+  },
+  "unverified_for_strict_parity": [
+    "bookable_stay_date",
+    "selected_occupancy",
+    "cancellation_category",
+    "cancellation_deadline"
+  ],
+  "decision": "Treat this as published package evidence only. Breakfast for two does not establish the selected occupancy. Do not write a rate fact or match it to an OTA product until a specific available stay and product-level terms can be verified."
+}

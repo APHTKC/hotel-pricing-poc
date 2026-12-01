@@ -2861,11 +2861,25 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
         "sauna": True,
         "steam_room": None,
     }
-    assert renaissance["lounge"] == {
-        "available": True,
-        "name": "行政酒廊 Executive Lounge",
-        "kind": "executive_lounge",
-    }
+    renaissance_lounge = renaissance["lounge"]
+    assert renaissance_lounge["available"] is True
+    assert renaissance_lounge["name"] == "行政酒廊 Executive Lounge"
+    assert renaissance_lounge["kind"] == "executive_lounge"
+    assert renaissance_lounge["source_type"] == "official"
+    assert renaissance_lounge["source_url"] == (
+        "https://www.renaissancetaipei.com/%E9%A3%AF%E5%BA%97%E8%A8%AD%E6%96%BD"
+    )
+    assert renaissance_lounge["source_url"] in renaissance["source_urls"]
+    assert renaissance_lounge["observed_at"] == "2026-12-01"
+    assert "年滿 13 歲" in renaissance_lounge["access_zh"]
+    assert "Titanium" in renaissance_lounge["access_en"]
+    assert "13歳以上" in renaissance_lounge["access_ja"]
+    assert all(
+        "19:50" in renaissance_lounge[f"access_{lang}"] for lang in ("zh", "en", "ja")
+    )
+    assert renaissance["stay_times"]["source_url"] == (
+        "https://www.marriott.com/en-us/hotels/tpesh-renaissance-taipei-shihlin-hotel/overview/"
+    )
     assert renaissance["room_snapshot"]["source_type"] == "official"
     assert len(renaissance["room_snapshot"]["rooms"]) == 7
     assert {room["size_sqm"] for room in renaissance["room_snapshot"]["rooms"]} == {31, 86, 126}
