@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "hotel_id": "indigo_taipei_north",
+  "source_type": "public_event_partner",
+  "source_url": "https://static01-ipass.cdn.hinet.net/ipassweb/doc/Event/Hotel.pdf#page=10",
+  "booking_url": "https://www.indigo-taipei.com/",
+  "observed_at": "2026-12-01",
+  "status": "historical_property_domain_unverified_as_current_booking_source",
+  "probe_count": 1,
+  "observation": {
+    "result": "The web fetcher could not access the property-domain landing. It did not provide an origin status or response body.",
+    "verified_quote_rows": 0
+  },
+  "decision": "Do not promote the historical link, retry this result, or infer the hotel's availability. Continue using the existing public IHG property listing as hotel attribution."
+}

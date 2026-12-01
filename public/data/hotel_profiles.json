@@ -1985,7 +1985,12 @@
         {"name": "BAR DI", "type_zh": "酒吧", "type_en": "Bar", "type_ja": "バー"}
       ],
       "facilities": {"pool": false, "fitness": true, "spa": null, "sauna": null, "steam_room": null},
-      "facilities_evidence": {"pool": {"source_type": "official", "source_url": "https://www.ihg.com/hotelindigo/hotels/us/en/taipei/tpent/hoteldetail", "observed_at": "2026-11-30"}},
+      "facilities_evidence": {"pool": {"source_type": "official", "source_url": "https://www.ihg.com/hotelindigo/hotels/us/en/taipei/tpent/hoteldetail", "observed_at": "2026-11-30"}, "fitness": {"source_type": "official", "source_url": "https://www.ihg.com/hotelindigo/hotels/us/en/taipei/tpent/hoteldetail/amenities", "observed_at": "2026-12-01"}},
+      "facility_notes": {
+        "zh": "飯店官網明載健身房 24 小時開放。每房可免費停放一輛車，車位額滿時恕無法提供，停車場入口位於植福路。",
+        "en": "The fitness center is open 24 hours. Complimentary parking is available for one vehicle per room, subject to capacity. The parking entrance is on Zhifu Road.",
+        "ja": "フィットネスセンターは24時間営業です。駐車場は1室につき1台まで無料で、空き状況によりご利用いただけます。入口は植福路にあります。"
+      },
       "lounge": {"available": null, "name": null, "kind": "unknown"},
       "room_snapshot": {
         "observed_at": "2026-10-01",

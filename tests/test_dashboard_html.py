@@ -2804,6 +2804,18 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert max(room["size_sqm"] for room in humble_house["room_snapshot"]["rooms"]) == 136
     indigo = by_id["indigo_taipei_north"]
     assert indigo["facilities"]["pool"] is False
+    indigo_fitness_source = (
+        "https://www.ihg.com/hotelindigo/hotels/us/en/taipei/tpent/hoteldetail/amenities"
+    )
+    assert indigo["facilities_evidence"]["fitness"] == {
+        "source_type": "official",
+        "source_url": indigo_fitness_source,
+        "observed_at": "2026-12-01",
+    }
+    assert indigo_fitness_source in indigo["source_urls"]
+    assert "24 小時" in indigo["facility_notes"]["zh"]
+    assert "one vehicle per room" in indigo["facility_notes"]["en"]
+    assert "空き状況" in indigo["facility_notes"]["ja"]
     assert indigo["facilities_evidence"]["pool"]["source_type"] == "official"
     assert indigo["facilities_evidence"]["pool"]["source_url"] == "https://www.ihg.com/hotelindigo/hotels/us/en/taipei/tpent/hoteldetail"
     assert indigo["facilities"]["spa"] is None
