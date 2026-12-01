@@ -41,5 +41,17 @@
       "stale_entries": 0
     }
   },
-  "decision": "The current observation is within the recent run-creation delay range. Continue watching the schedule without dispatching a duplicate. GitHub has not exposed a run or a failure cause for this interval as of the observation."
+  "decision": "The current observation is within the recent run-creation delay range. Continue watching the schedule without dispatching a duplicate. GitHub has not exposed a run or a failure cause for this interval as of the observation.",
+  "follow_up": {
+    "observed_at": "2026-12-01T06:29:22.180631+00:00",
+    "status": "scheduled_run_still_absent_beyond_recent_delay_sample",
+    "minutes_since_schedule": 492.4,
+    "minutes_past_sample_maximum": 21.1,
+    "run_count_since_expected_schedule": 0,
+    "latest_schedule_run_id": 46347564096,
+    "github_actions_status": "operational",
+    "github_status_source_url": "https://www.githubstatus.com/api/v2/summary.json",
+    "github_schedule_documentation_url": "https://docs.github.com/en/actions/how-tos/troubleshoot-workflows",
+    "decision": "Classify as a freshness delay with no visible run result. The historical sample is not a scheduler guarantee. Preserve the last successful dataset and avoid manual dispatch while the schedule can still arrive. No repository or platform root cause was established."
+  }
 }
