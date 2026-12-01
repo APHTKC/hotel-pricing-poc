@@ -628,7 +628,13 @@
         {"name": "WOOBAR", "type_zh": "酒吧、下午茶與輕食", "type_en": "Bar, afternoon tea and light dining", "type_ja": "バー・アフタヌーンティー・軽食"},
         {"name": "WET® Bar", "type_zh": "池畔酒吧與輕食", "type_en": "Poolside bar and light dining", "type_ja": "プールサイドバー・軽食"}
       ],
-      "facilities": {"pool": true, "fitness": true, "spa": true, "sauna": null, "steam_room": null},
+      "facilities": {"pool": true, "fitness": true, "spa": true, "sauna": true, "steam_room": true},
+      "facilities_evidence": {"sauna": {"source_type": "official", "source_url": "https://www.marriott.com/marriottassets/marriott/TPEWH/PDF/TPEWH_Away_Spa_Menu_English.pdf#page=2", "observed_at": "2026-12-01"}, "steam_room": {"source_type": "official", "source_url": "https://www.marriott.com/marriottassets/marriott/TPEWH/PDF/TPEWH_Away_Spa_Menu_English.pdf#page=2", "observed_at": "2026-12-01"}},
+      "facility_notes": {
+        "zh": "AWAY Spa 的官方指南列有桑拿、蒸氣室及按摩浴池，供預約 Spa 療程的賓客於療程前後使用。",
+        "en": "The official AWAY Spa guide lists a sauna, steam room, and whirlpool for guests to use before and after spa treatments.",
+        "ja": "AWAY Spaの公式案内では、施術の前後に利用できる設備としてサウナ、スチームルーム、ジャグジーが掲載されています。"
+      },
       "lounge": {"available": true, "name": "WOOBAR", "kind": "bar_lounge"},
       "room_snapshot": {
         "observed_at": "2026-11-12",
@@ -646,6 +652,7 @@
         ]
       },
       "source_urls": [
+        "https://www.marriott.com/marriottassets/marriott/TPEWH/PDF/TPEWH_Away_Spa_Menu_English.pdf#page=2",
         "https://www.marriott.com/en-us/hotels/tpewh-w-taipei/rooms/",
         "https://www.marriott.com/en-us/hotels/tpewh-w-taipei/photos/",
         "https://www.marriott.com/en-us/hotels/tpewh-w-taipei/dining/",

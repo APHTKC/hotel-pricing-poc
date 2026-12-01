@@ -2165,7 +2165,17 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     )
     assert by_id["w_taipei"]["room_inventory"] == 405
     assert len(by_id["w_taipei"]["restaurants"]) == 4
-    assert by_id["w_taipei"]["facilities"]["sauna"] is None
+    w_taipei = by_id["w_taipei"]
+    spa_guide = "https://www.marriott.com/marriottassets/marriott/TPEWH/PDF/TPEWH_Away_Spa_Menu_English.pdf#page=2"
+    for facility in ("sauna", "steam_room"):
+        assert w_taipei["facilities"][facility] is True
+        assert w_taipei["facilities_evidence"][facility] == {
+            "source_type": "official",
+            "source_url": spa_guide,
+            "observed_at": "2026-12-01",
+        }
+    assert spa_guide in w_taipei["source_urls"]
+    assert "before and after spa treatments" in w_taipei["facility_notes"]["en"]
     assert by_id["w_taipei"]["verified_at"] == "2026-11-12"
     assert by_id["w_taipei"]["lounge"] == {
         "available": True,
