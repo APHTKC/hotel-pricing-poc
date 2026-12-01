@@ -1519,7 +1519,13 @@
         "check_in": "15:00",
         "check_out": "12:00",
         "source_type": "official",
-        "source_url": "https://www.nikkokaohsiung.com/en/room/classic-room/"
+        "source_url": "https://www.nikkokaohsiung.com/terms/",
+        "observed_at": "2026-12-01",
+        "notes": {
+          "zh": "延後退房須經飯店同意。依住宿條款，延長 3 小時以內收基準房價的三分之一，超過 3 小時至 6 小時收一半，超過 6 小時收全額。基準以入住或退房當日的最佳可訂房價為準。",
+          "en": "Late checkout requires hotel approval. The hotel charges one-third of its best available rate (BAR) for up to 3 extra hours, half for more than 3 and up to 6 hours, and the full rate for more than 6 hours. The applicable BAR is the check-in or checkout day's rate.",
+          "ja": "レイトチェックアウトにはホテルの承認が必要です。延長が3時間以内の場合は基準宿泊料金の3分の1、3時間超から6時間以内は半額、6時間超は全額がかかります。基準宿泊料金はチェックイン日またはチェックアウト日のベストアベイラブルレートです。"
+        }
       },
       "room_inventory": 260,
       "service_charge_percent": 10,
@@ -1567,6 +1573,7 @@
         ]
       },
       "source_urls": [
+        "https://www.nikkokaohsiung.com/terms/",
         "https://www.nikkokaohsiung.com/nikkoclub/",
         "https://www.nikkokaohsiung.com/about/",
         "https://www.nikkokaohsiung.com/room/",

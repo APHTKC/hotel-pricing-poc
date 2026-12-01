@@ -2569,6 +2569,15 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert max(room["size_sqm"] for room in kaohsiung_marriott["room_snapshot"]["rooms"]) == 92
     hotel_nikko_kaohsiung = by_id["hotel_nikko_kaohsiung"]
     assert hotel_nikko_kaohsiung["room_inventory"] == 260
+    nikko_stay = hotel_nikko_kaohsiung["stay_times"]
+    assert (nikko_stay["check_in"], nikko_stay["check_out"]) == ("15:00", "12:00")
+    assert nikko_stay["source_type"] == "official"
+    assert nikko_stay["source_url"] == "https://www.nikkokaohsiung.com/terms/"
+    assert nikko_stay["source_url"] in hotel_nikko_kaohsiung["source_urls"]
+    assert nikko_stay["observed_at"] == "2026-12-01"
+    assert "三分之一" in nikko_stay["notes"]["zh"]
+    assert "hotel approval" in nikko_stay["notes"]["en"]
+    assert "6時間超" in nikko_stay["notes"]["ja"]
     assert hotel_nikko_kaohsiung["service_charge_percent"] == 10
     assert len(hotel_nikko_kaohsiung["restaurants"]) == 5
     assert hotel_nikko_kaohsiung["facilities"] == {
