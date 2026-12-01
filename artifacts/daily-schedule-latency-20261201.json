@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "workflow": "daily-capella.yml",
+  "branch": "main",
+  "source_url": "https://api.github.com/repos/APHTKC/hotel-pricing-poc/actions/workflows/daily-capella.yml/runs?branch=main",
+  "observed_at": "2026-12-01T04:21:43.172000+00:00",
+  "expected_schedule_utc": "2026-11-30T22:17:00+00:00",
+  "status": "scheduled_run_not_yet_visible",
+  "workflow_state": "active",
+  "minutes_since_schedule": 364.7,
+  "comparison": {
+    "scheduled_run_ids": [
+      46347564096,
+      46218755940,
+      46105337119,
+      45939193506,
+      45753672137,
+      45550095519,
+      45338199028,
+      45102732028,
+      44975500399,
+      44860189705
+    ],
+    "min_creation_delay_minutes": 241.9,
+    "median_creation_delay_minutes": 327.7,
+    "max_creation_delay_minutes": 471.2,
+    "scheduled_at_plus_historical_max_utc": "2026-12-01T06:08:14+00:00"
+  },
+  "latest_completed_schedule": {
+    "run_id": 46347564096,
+    "conclusion": "success"
+  },
+  "published_data": {
+    "latest_fact": "data/rates/2026-11/2026-11-30.jsonl",
+    "latest_rows": 3714,
+    "warehouse_rows": 177155,
+    "actionable_latest": 0,
+    "registry": {
+      "registry_entries": 51,
+      "matched_entries": 51,
+      "stale_entries": 0
+    }
+  },
+  "decision": "The current observation is within the recent run-creation delay range. Continue watching the schedule without dispatching a duplicate. GitHub has not exposed a run or a failure cause for this interval as of the observation."
+}
