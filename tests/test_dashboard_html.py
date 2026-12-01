@@ -1315,6 +1315,16 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     doubletree = by_id["doubletree_taipei_zhongshan"]
     assert doubletree["verified_at"] == "2026-11-21"
     assert doubletree["room_inventory"] == 106
+    la_salle = doubletree["lounge"]
+    assert la_salle["kind"] == "lobby_lounge"
+    assert la_salle["source_type"] == "official"
+    assert la_salle["source_url"] in doubletree["source_urls"]
+    assert la_salle["observed_at"] == "2026-12-01"
+    assert la_salle["hours"] == "11:00–23:00"
+    assert all(
+        all(time in la_salle[f"access_{lang}"] for time in ("21:00", "22:30"))
+        for lang in ("zh", "en", "ja")
+    )
     assert doubletree["stay_times"]["source_type"] == "official"
     assert doubletree["stay_times"]["observed_at"] == "2026-11-21"
     assert doubletree["facilities"]["fitness"] is True

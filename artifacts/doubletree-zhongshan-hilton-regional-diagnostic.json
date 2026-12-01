@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "hotel_id": "doubletree_taipei_zhongshan",
+  "source_type": "official",
+  "source_url": "https://www.hilton.com.cn/zh-hk/hotels/tsatpdi-doubletree-by-hilton-taipei-zhongshan",
+  "observed_at": "2026-12-01",
+  "status": "regional_landing_displays_undated_starting_price",
+  "booking_engine_requests": 0,
+  "observation": {
+    "property_confirmed": true,
+    "date_selection_required": true,
+    "price_display": "Regional currency, starting-from headline",
+    "default_selection": "1 room, 1 adult, 0 children",
+    "cancellation": "Property page refers guests to the date-specific rate plan"
+  },
+  "unverified_for_strict_parity": [
+    "selected_stay_dates",
+    "bookable_occupancy",
+    "stable_room_type",
+    "breakfast",
+    "cancellation_category",
+    "cancellation_deadline",
+    "tax_inclusion",
+    "rate_total"
+  ],
+  "decision": "Keep the regional landing as provenance. The headline lacks a dated room offer. Preserve the existing adapter status and do not write a fact row or retry the blocked global flow."
+}
