@@ -1245,7 +1245,6 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert by_id["regent_taipei"]["stay_times"]["check_out"] == "11:00"
     expected_ota_stay_times = {
         "grand_mayfull_taipei": ("16:00", "11:00"),
-        "grand_hyatt_taipei": ("15:00", "12:00"),
     }
     for hotel_id, (check_in, check_out) in expected_ota_stay_times.items():
         stay_times = by_id[hotel_id]["stay_times"]
@@ -2141,6 +2140,18 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert by_id["grand_hyatt_taipei"]["room_inventory"] == 850
     assert len(by_id["grand_hyatt_taipei"]["restaurants"]) == 8
     assert by_id["grand_hyatt_taipei"]["verified_at"] == "2026-11-20"
+    hyatt_profile = by_id["grand_hyatt_taipei"]
+    hyatt_stay = hyatt_profile["stay_times"]
+    assert (hyatt_stay["check_in"], hyatt_stay["check_out"]) == ("15:00", "12:00")
+    assert hyatt_stay["source_type"] == "official"
+    assert hyatt_stay["source_url"] == (
+        "https://www.hyatt.com/grand-hyatt/en-US/taigh-grand-hyatt-taipei/faqs"
+    )
+    assert hyatt_stay["source_url"] in hyatt_profile["source_urls"]
+    assert hyatt_stay["observed_at"] == "2026-12-01"
+    assert "空房情況" in hyatt_stay["notes"]["zh"]
+    assert "when checking in" in hyatt_stay["notes"]["en"]
+    assert "繁忙期" in hyatt_stay["notes"]["ja"]
     assert by_id["grand_hyatt_taipei"]["lounge"]["name"] == "Grand Club Lounge"
     assert by_id["grand_hyatt_taipei"]["lounge"]["hours"] == "07:00–21:00"
     assert by_id["grand_hyatt_taipei"]["lounge"]["source_type"] == "official"

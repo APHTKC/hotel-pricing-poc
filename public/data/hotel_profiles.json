@@ -533,8 +533,14 @@
       "stay_times": {
         "check_in": "15:00",
         "check_out": "12:00",
-        "source_type": "ota",
-        "source_url": "https://www.booking.com/hotel/tw/grand-hyatt-taipei-taipei50.html"
+        "source_type": "official",
+        "source_url": "https://www.hyatt.com/grand-hyatt/en-US/taigh-grand-hyatt-taipei/faqs",
+        "observed_at": "2026-12-01",
+        "notes": {
+          "zh": "可提出提前入住需求，飯店依空房情況安排。延後退房可於辦理入住時提出，旺季可能無法提供。櫃檯 24 小時服務。",
+          "en": "Early check-in is subject to room availability. Request late checkout when checking in. It may be unavailable during peak periods. The front desk is open 24 hours.",
+          "ja": "アーリーチェックインは空室状況によりご案内します。レイトチェックアウトはチェックイン時にお申し出ください。繁忙期にはご利用いただけない場合があります。フロントは24時間対応しています。"
+        }
       },
       "room_inventory": 850,
       "service_charge_source_type": "event_organizer",
@@ -604,6 +610,7 @@
         ]
       },
       "source_urls": [
+        "https://www.hyatt.com/grand-hyatt/en-US/taigh-grand-hyatt-taipei/faqs",
         "https://www.hyatt.com/grand-hyatt/en-US/taigh-grand-hyatt-taipei",
         "https://www.hyatt.com/grand-hyatt/en-US/taigh-grand-hyatt-taipei/rooms",
         "https://www.hyatt.com/grand-hyatt/zh-HK/taigh-grand-hyatt-taipei/rooms",
