@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "hotel_id": "renaissance_taipei_shihlin",
+  "source_type": "official",
+  "source_url": "https://www.gobooking.com.tw/Renaissance/ShihlinTaipei/Member/Login",
+  "source_attribution": "The terms on this page identify the hotel as the operator of the GoBooking reservation service.",
+  "booking_url": "https://hotel.gobooking.com.tw/zh-TW/RENSL",
+  "observed_at": "2026-12-01",
+  "status": "alternative_booking_redirect_without_verified_product",
+  "probe_count": 1,
+  "observation": {
+    "redirect_target": "https://marriott.gobooking.com.tw/zh-TW/RENSL",
+    "result": "The web fetcher reported a non-retryable inaccessible redirect. The destination response body and origin HTTP status were unavailable.",
+    "verified_quote_rows": 0
+  },
+  "unverified_for_strict_parity": [
+    "stay_dates",
+    "occupancy",
+    "stable_room_type",
+    "breakfast",
+    "cancellation_category",
+    "cancellation_deadline",
+    "tax_inclusion",
+    "rate_total",
+    "queried_at"
+  ],
+  "decision": "Keep the adapter disabled and retain this property-specific alternative for reassessment when evidence shows the landing page is publicly accessible and publishes bookable products. Do not rerun this redirect or infer sold-out inventory from the fetcher result."
+}
