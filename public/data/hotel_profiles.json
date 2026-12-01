@@ -1912,10 +1912,11 @@
         {"name": "LA FARFALLA", "type_zh": "義大利料理", "type_en": "Italian cuisine", "type_ja": "イタリア料理"}
       ],
       "facilities": {"pool": true, "fitness": true, "spa": true, "sauna": null, "steam_room": null},
+      "facilities_evidence": {"pool": {"source_type": "official", "source_url": "https://www.humblehousehotels.com/en/websev?cat=page&id=17", "observed_at": "2026-12-01"}},
       "facility_notes": {
-        "zh": "現行 Hilton 官方飯店資訊頁明確列出室外游泳池與健身中心，官方圖片集另有標示為 Spa 的休憩空間。現行官方資訊未明文說明三溫暖、蒸氣室或行政／貴賓酒廊，因此這些欄位維持待核實，不以官網未列出推定為沒有。",
-        "en": "The current official Hilton hotel-information page explicitly lists an outdoor pool and fitness center, while the official gallery labels a spa seating area. Current official information does not explicitly address a sauna, steam room, or executive/VIP lounge, so those fields remain pending rather than being inferred as unavailable.",
-        "ja": "現行のヒルトン公式ホテル情報ページには屋外プールとフィットネスセンターが明記され、公式ギャラリーにはスパの休憩スペースも掲載されています。サウナ、スチームルーム、エグゼクティブ／VIPラウンジについては現行の公式情報に明記がないため、未提供とは推定せず確認待ちとします。"
+        "zh": "現行 Hilton 官方飯店資訊頁明確列出室外游泳池與健身中心，官方圖片集另有標示為 Spa 的休憩空間。現行官方資訊未明文說明三溫暖、蒸氣室或行政／貴賓酒廊，因此這些欄位維持待核實，不以官網未列出推定為沒有。 飯店公告 7 樓戶外泳池於 2026-11-01 至 2027-03-31 暫停開放以進行冬季維護。一般開放季為 4 至 10 月，開放時間 06:00–22:00，12:00–13:30 清潔暫停。",
+        "en": "The current official Hilton hotel-information page explicitly lists an outdoor pool and fitness center, while the official gallery labels a spa seating area. Current official information does not explicitly address a sauna, steam room, or executive/VIP lounge, so those fields remain pending rather than being inferred as unavailable. The hotel announced that the seventh-floor outdoor pool is closed for winter maintenance from 2026-11-01 through 2027-03-31. Regular pool hours from April through October are 06:00–22:00, with a cleaning break from 12:00 to 13:30.",
+        "ja": "現行のヒルトン公式ホテル情報ページには屋外プールとフィットネスセンターが明記され、公式ギャラリーにはスパの休憩スペースも掲載されています。サウナ、スチームルーム、エグゼクティブ／VIPラウンジについては現行の公式情報に明記がないため、未提供とは推定せず確認待ちとします。 ホテルの案内によると、7階の屋外プールは冬季メンテナンスのため2026-11-01から2027-03-31まで休業します。通常は4月〜10月の06:00〜22:00に営業し、12:00〜13:30は清掃のため利用できません。"
       },
       "lounge": {"available": null, "name": null, "kind": "unknown"},
       "room_snapshot": {
@@ -1936,6 +1937,7 @@
         ]
       },
       "source_urls": [
+        "https://www.humblehousehotels.com/zh-tw/websev",
         "https://www.hilton.com/en/hotels/tsaqqqq-humble-house-taipei/",
         "https://www.hilton.com/en/hotels/tsaqqqq-humble-house-taipei/hotel-info/",
         "https://www.hilton.com/en/hotels/tsaqqqq-humble-house-taipei/events/",

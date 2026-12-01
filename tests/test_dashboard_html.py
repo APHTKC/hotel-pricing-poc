@@ -2750,6 +2750,18 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert humble_house["lounge"] == {"available": None, "name": None, "kind": "unknown"}
     assert "室外游泳池與健身中心" in humble_house["facility_notes"]["zh"]
     assert "屋外プールとフィットネスセンター" in humble_house["facility_notes"]["ja"]
+    pool_source = "https://www.humblehousehotels.com/en/websev?cat=page&id=17"
+    assert humble_house["facilities_evidence"]["pool"] == {
+        "source_type": "official",
+        "source_url": pool_source,
+        "observed_at": "2026-12-01",
+    }
+    assert pool_source in humble_house["source_urls"]
+    assert "https://www.humblehousehotels.com/zh-tw/websev" in humble_house["source_urls"]
+    assert all(
+        all(value in note for value in ("2026-11-01", "2027-03-31", "13:30"))
+        for note in humble_house["facility_notes"].values()
+    )
     assert humble_house["room_snapshot"]["source_type"] == "official"
     assert len(humble_house["room_snapshot"]["rooms"]) == 10
     assert {room["name_zh"] for room in humble_house["room_snapshot"]["rooms"]} >= {
