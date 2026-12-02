@@ -3097,7 +3097,13 @@ def test_hotel_profile_page_lists_upcoming_luxury_hotels_separately():
     assert centric["planned_rooms"] == 200
     assert (centric["planned_room_size_min_sqm"], centric["planned_room_size_max_sqm"]) == (30, 120)
     assert "2027 年 2 月 15 日" in centric["expected_opening_zh"]
-    assert all(len(centric[f"project_highlights_{language}"]) == 6 for language in ("zh", "en", "ja"))
+    assert all(len(centric[f"project_highlights_{language}"]) == 7 for language in ("zh", "en", "ja"))
+    assert "延後退房須提出申請" in centric["project_highlights_zh"][-2]
+    assert "extra charge" in centric["project_highlights_en"][-2]
+    assert "追加料金" in centric["project_highlights_ja"][-2]
+    assert "餐廳另收 10%" in centric["project_highlights_zh"][-1]
+    assert "lodging service charge remains unverified" in centric["project_highlights_en"][-1]
+    assert "https://www.hyatt.com/hyatt-centric/en-US/tsact-hyatt-centric-east-taipei/policies" in centric["source_urls"]
     assert any(url.endswith("tsact-hyatt-centric-east-taipei/rooms") for url in centric["source_urls"])
     four_seasons = by_id["four_seasons_taipei"]
     assert four_seasons["planned_rooms"] is None
