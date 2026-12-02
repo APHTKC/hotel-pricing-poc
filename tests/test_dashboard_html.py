@@ -1504,6 +1504,8 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert le_meridien_taichung["stay_times"]["check_in"] == "16:00"
     assert le_meridien_taichung["stay_times"]["check_out"] == "12:00"
     assert le_meridien_taichung["stay_times"]["source_url"].endswith("/booking/")
+    assert all("18" in note for note in le_meridien_taichung["stay_times"]["notes"].values())
+    assert "accompanied by an adult" in le_meridien_taichung["stay_times"]["notes"]["en"]
     assert le_meridien_taichung["room_snapshot"]["observed_at"] == "2026-11-20"
     assert len(le_meridien_taichung["room_snapshot"]["rooms"]) == 10
     assert [room["size_sqm"] for room in le_meridien_taichung["room_snapshot"]["rooms"]] == [45, 45, 45, 45, 45, 45, 45, 103, 140, 270]
@@ -1521,6 +1523,12 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert all("13:30" in note for note in le_meridien_taichung["facility_notes"].values())
     millennium_taichung = by_id["millennium_taichung"]
     assert millennium_taichung["room_inventory"] == 243
+    assert millennium_taichung["service_charge_percent"] == 10
+    assert millennium_taichung["service_charge_source_type"] == "official"
+    price_list = "https://www.millenniumtaichung.com.tw/room/price.php?index_id=4"
+    assert millennium_taichung["service_charge_source_url"] == price_list
+    assert price_list in millennium_taichung["source_urls"]
+    assert "5% tax" in millennium_taichung["service_charge_note_en"]
     assert millennium_taichung["stay_times"]["check_in"] == "15:00"
     assert millennium_taichung["stay_times"]["check_out"] == "12:00"
     assert len(millennium_taichung["room_snapshot"]["rooms"]) == 9
@@ -1533,7 +1541,6 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
         "steam_room": None,
     }
     assert millennium_taichung["lounge"]["available"] is True
-    assert "service_charge_percent" not in millennium_taichung
     the_lin_taichung = by_id["the_lin_taichung"]
     assert the_lin_taichung["room_inventory"] == 295
     assert the_lin_taichung["service_charge_percent"] == 10
