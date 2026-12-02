@@ -1548,7 +1548,16 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert the_amnis["facilities"]["fitness"] is True
     assert the_amnis["facilities"]["spa"] is True
     assert the_amnis["facilities"]["sauna"] is True
-    assert the_amnis["facilities"]["steam_room"] is None
+    assert the_amnis["facilities"]["steam_room"] is True
+    assert the_amnis["facilities_evidence"].keys() == the_amnis["facilities"].keys()
+    steam_evidence = the_amnis["facilities_evidence"]["steam_room"]
+    assert steam_evidence == {
+        "source_type": "official",
+        "source_url": "https://www.theamnistlc.com/zh-tw/news/3/9/10",
+        "observed_at": "2026-12-02",
+    }
+    assert all(item["source_url"] in the_amnis["source_urls"] for item in the_amnis["facilities_evidence"].values())
+    assert all("13:30" in note for note in the_amnis["facility_notes"].values())
     assert the_amnis["lounge"]["available"] is None
     assert the_amnis["lounge"]["source_type"] == "official"
     assert the_amnis["lounge"]["observed_at"] == "2026-11-17"
