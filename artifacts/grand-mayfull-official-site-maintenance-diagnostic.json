@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "hotel_id": "grand_mayfull_taipei",
+  "source_type": "official",
+  "source_platform": "official",
+  "source_url": "https://www.grandmayfull.com/",
+  "observed_at": "2026-12-03",
+  "status": "hotel_website_under_maintenance_booking_engine_unchanged",
+  "booking_url": "https://book-directonline.com/properties/GrandMayfullHotelTaipeiDirect",
+  "booking_engine_requests": 0,
+  "last_success_at": "2026-10-26T00:34:44.381213+00:00",
+  "last_status": "failed",
+  "cooldown_until": "2026-12-04T04:26:51.356882+00:00",
+  "previously_reviewed_missing_fields": [
+    "tax_inclusion",
+    "cancellation_class",
+    "cancellation_deadline"
+  ],
+  "decision": "The hotel homepage announces a site upgrade and links to the same DirectOnline property as the existing review. The facilities URL now redirects to the maintenance notice. The booking engine was not requested, and no product-level change was established. Retain the existing adapter cooldown and strict metadata review until there is evidence of a substantive booking flow or metadata change."
+}
