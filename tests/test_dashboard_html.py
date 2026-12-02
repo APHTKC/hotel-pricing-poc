@@ -3505,6 +3505,20 @@ def test_hotel_map_includes_upcoming_properties_without_rate_history():
     assert {row["hotel_id"] for row in locations} == {row["id"] for row in upcoming}
     assert all(21.5 <= row["latitude"] <= 26.5 for row in locations)
     assert all(118 <= row["longitude"] <= 123 for row in locations)
+    projects = {hotel["id"]: hotel for hotel in upcoming}
+    points = {point["hotel_id"]: point for point in locations}
+    source = "https://www.hyatt.com/development/explore-hotels/map"
+    for hotel_id, city, coordinates in (
+        ("hyatt_house_kaohsiung_chengqing_lake", "Kaohsiung", (22.658529, 120.363972)),
+        ("caption_by_hyatt_tainan_city_center", "Tainan", (22.991784, 120.188795)),
+    ):
+        hotel, point = projects[hotel_id], points[hotel_id]
+        assert hotel["city"] == city
+        assert hotel["opening_status"] == "upcoming"
+        assert hotel["planned_rooms"] is None
+        assert source in hotel["source_urls"]
+        assert point["coordinate_source_url"] == source
+        assert (point["latitude"], point["longitude"]) == coordinates
     assert "./data/upcoming_hotels.json" in map_html
     assert "./data/upcoming_hotel_locations.json" in map_html
     assert "opening_status==='upcoming'" in map_html

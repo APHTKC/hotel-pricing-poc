@@ -378,6 +378,65 @@
         "https://www.highwealth.com.tw/upload/stakeholder/infor/annual/%E8%88%88%E5%AF%8C%E7%99%BC111%E5%B9%B4%E5%B9%B4%E5%A0%B1%E4%B8%8A%E5%82%B3%E6%AA%94.pdf",
         "https://www.highwealth.com.tw/upload/stakeholder/infor/annual/%E8%88%88%E5%AF%8C%E7%99%BC113%E5%B9%B4%E5%B9%B4%E5%A0%B1%28%E5%AE%9A%E7%A8%BF%29.pdf"
       ]
+    },
+    {
+      "id": "hyatt_house_kaohsiung_chengqing_lake",
+      "name": "Hyatt House Gaoxiong Chengqing Lake",
+      "name_zh": "高雄澄清湖凱悅嘉寓酒店",
+      "city": "Kaohsiung",
+      "district": "Niaosong",
+      "address_zh": "高雄市鳥松區大埤路與忠誠路一帶",
+      "country": "TW",
+      "opening_status": "upcoming",
+      "expected_opening_zh": "日期待公布（凱悅列為籌備中）",
+      "expected_opening_en": "Opening date pending (Hyatt pipeline)",
+      "expected_opening_ja": "開業日未定（ハイアット開発案件）",
+      "planned_rooms": null,
+      "project_highlights_zh": [
+        "凱悅開發地圖列為籌備中，標示位置在澄清湖周邊的大埤路與忠誠路一帶。",
+        "客房數、房型與面積、餐飲、設施、貴賓廳、入住退房時間及服務費待核實。"
+      ],
+      "project_highlights_en": [
+        "Hyatt’s development map lists the property in its pipeline near Dapi Road and Zhongcheng Road by Chengqing Lake.",
+        "Room inventory, room types and sizes, dining, facilities, lounge access, check-in and checkout times, and service charges are pending verification."
+      ],
+      "project_highlights_ja": [
+        "ハイアットの開発マップで開業準備中とされ、澄清湖近くの大埤路と忠誠路周辺に位置します。",
+        "客室数、客室タイプ・面積、飲食・館内施設、ラウンジ、チェックイン・チェックアウト時刻、サービス料は確認待ちです。"
+      ],
+      "source_urls": [
+        "https://www.hyatt.com/development/explore-hotels/map",
+        "https://www.hyatt.com/development/explore-hotels/"
+      ]
+    },
+    {
+      "id": "caption_by_hyatt_tainan_city_center",
+      "name": "Caption by Hyatt Tainan City Center",
+      "name_zh": "台南凱悅嘉薈酒店",
+      "city": "Tainan",
+      "address_zh": "台南市環河段 2547 地號",
+      "country": "TW",
+      "opening_status": "upcoming",
+      "expected_opening_zh": "日期待公布（凱悅列為籌備中）",
+      "expected_opening_en": "Opening date pending (Hyatt pipeline)",
+      "expected_opening_ja": "開業日未定（ハイアット開発案件）",
+      "planned_rooms": null,
+      "project_highlights_zh": [
+        "凱悅開發地圖列為籌備中，標示基地為台南市環河段 2547 地號。",
+        "客房數、房型與面積、餐飲、設施、貴賓廳、入住退房時間及服務費待核實。"
+      ],
+      "project_highlights_en": [
+        "Hyatt’s development map lists the property in its pipeline at lot 2547, Huan He Section, Tainan.",
+        "Room inventory, room types and sizes, dining, facilities, lounge access, check-in and checkout times, and service charges are pending verification."
+      ],
+      "project_highlights_ja": [
+        "ハイアットの開発マップで開業準備中とされ、計画地は台南市環河段2547地番です。",
+        "客室数、客室タイプ・面積、飲食・館内施設、ラウンジ、チェックイン・チェックアウト時刻、サービス料は確認待ちです。"
+      ],
+      "source_urls": [
+        "https://www.hyatt.com/development/explore-hotels/map",
+        "https://www.hyatt.com/development/explore-hotels/"
+      ]
     }
   ]
 }

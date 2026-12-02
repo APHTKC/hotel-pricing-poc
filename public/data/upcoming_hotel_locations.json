@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-11-30",
+  "updated_at": "2026-12-02",
   "source_note": "Project-site coordinates use announced addresses or the documented redevelopment site; district-level points are approximate and must not be used for navigation.",
   "locations": [
     {"hotel_id":"hyatt_centric_east_taipei","latitude":25.0514,"longitude":121.559,"accuracy":"project_site","coordinate_source_url":"https://www.hotelplanner.com/Hotels/275193/Reservations-W-Taipei-Taipei-10-Zhongxiao-East-Rd-Sec-5-110"},
@@ -12,6 +12,8 @@
     {"hotel_id":"andaz_taichung","latitude":24.1634,"longitude":120.6449,"accuracy":"announced_address"},
     {"hotel_id":"kempinski_taichung","latitude":24.1117,"longitude":120.6159,"accuracy":"announced_intersection"},
     {"hotel_id":"capella_kenting","latitude":21.9970,"longitude":120.7150,"accuracy":"announced_area_approximation"},
-    {"hotel_id":"hyatt_regency_kaohsiung","latitude":22.6273,"longitude":120.3014,"accuracy":"city_center"}
+    {"hotel_id":"hyatt_regency_kaohsiung","latitude":22.6273,"longitude":120.3014,"accuracy":"city_center"},
+    {"hotel_id":"hyatt_house_kaohsiung_chengqing_lake","latitude":22.658529,"longitude":120.363972,"accuracy":"announced_intersection","coordinate_source_url":"https://www.hyatt.com/development/explore-hotels/map"},
+    {"hotel_id":"caption_by_hyatt_tainan_city_center","latitude":22.991784,"longitude":120.188795,"accuracy":"project_site","coordinate_source_url":"https://www.hyatt.com/development/explore-hotels/map"}
   ]
 }
