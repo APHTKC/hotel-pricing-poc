@@ -32,6 +32,7 @@
         "官網 FAQ 確認戶外泳池與健身中心位於 16 樓。飯店無館內 SPA 療程，可由櫃檯推薦鄰近店家。",
         "辦理入住者須年滿 18 歲，未成年人須由成人陪同。連通房僅設於無障礙房型，須於訂房時提出需求。",
         "提前入住視抵達當日空房情況而定。延後退房須提出申請，視空房情況而定並另收費。標準入住退房時間與行政貴賓廳使用條件仍待核實。",
+        "官網預付優惠條款載明，入住日前至少 1 天取消可退回全額預付款。入住當日取消、改期或未入住均不退款。活動期間可能適用不同條款，請以所選房價方案為準。",
         "官網載明飯店餐廳另收 10% 服務費。住宿服務費仍待核實。"
       ],
       "project_highlights_en": [
@@ -43,6 +44,7 @@
         "Hyatt’s FAQ confirms that the outdoor pool and fitness center are on level 16. Staff direct guests seeking spa treatments to nearby providers.",
         "The minimum check-in age is 18. An adult must accompany minors. Connecting rooms are available in the accessible room category. Guests can request them when booking.",
         "Early check-in depends on availability on arrival day. Late checkout is available on request, subject to availability and an extra charge. Standard check-in and checkout times and executive lounge access remain unverified.",
+        "Under Hyatt’s published prepaid-offer policy, cancellation at least one day before the check-in date qualifies for a full refund. Cancellations, date changes, or no-shows on the check-in date are nonrefundable. Event periods may have different terms. Check the terms for the selected rate.",
         "Hyatt lists a 10% service charge for hotel restaurant prices. The lodging service charge remains unverified."
       ],
       "project_highlights_ja": [
@@ -54,6 +56,7 @@
         "公式FAQによると、屋外プールとフィットネスセンターは16階にあります。館内でのスパ施術は提供しておらず、近隣の施設を案内しています。",
         "チェックインは18歳以上で、未成年の宿泊には大人の同伴が必要です。コネクティングルームはバリアフリー対応客室にあり、予約時にリクエストできます。",
         "アーリーチェックインは到着当日の空室状況によります。レイトチェックアウトはリクエスト制で、空室がある場合は追加料金で利用できます。通常のチェックイン・チェックアウト時刻とエグゼクティブラウンジの利用条件は未確認です。",
+        "公式の事前払いプラン規定では、チェックイン日の1日以上前に取り消すと前払金が全額返金されます。当日のキャンセル、日程変更、不泊は返金対象外です。イベント期間は条件が異なる場合があるため、選択した料金プランの規定をご確認ください。",
         "公式サイトによると、館内レストランでは10%のサービス料が加算されます。宿泊サービス料は未確認です。"
       ],
       "source_urls": [
@@ -82,21 +85,25 @@
       "project_highlights_zh": [
         "IHG 公布入住 15:00、退房 12:00。地址依 IHG 與福容公布的門牌，地圖以鄰近捷運圓山站標示約略位置。",
         "餐飲包括粵菜 DIMSUM、西式料理 Xianyan、茶飲 LUXE TEA，以及供應宵夜麵食的 Mian+。",
-        "IHG 客房頁列出一般客房與俱樂部客房，並列出俱樂部酒廊的早餐、晚間調酒、茶點禮遇。完整房型名稱與面積、客房總數、設施與住宿服務費仍待核實。"
+        "IHG 客房頁列出一般客房與俱樂部客房，並列出俱樂部酒廊的早餐、晚間調酒、茶點禮遇。完整房型名稱與面積、客房總數、休閒設施與住宿服務費仍待核實。",
+        "IHG 列有禮賓服務及停車設施，交通頁載明無免費接駁。停車地點、費用與使用條件仍待公布。"
       ],
       "project_highlights_en": [
         "IHG lists check-in at 15:00 and checkout at 12:00. IHG and Fullon publish the street address. The map uses nearby Yuanshan MRT station as an approximate location.",
         "The hotel lists Cantonese dining at DIMSUM, Western dishes at Xianyan, tea at LUXE TEA, and late-night noodles at Mian+.",
-        "IHG lists guest rooms and club rooms, with club lounge breakfast, evening cocktails, tea and pastries. Detailed room names and sizes, total inventory, facilities, and accommodation service charges remain unverified."
+        "IHG lists guest rooms and club rooms, with club lounge breakfast, evening cocktails, tea and pastries. Detailed room names and sizes, total inventory, leisure facilities, and accommodation service charges remain unverified.",
+        "IHG lists concierge service and parking. Its transportation page lists no complimentary shuttle. Parking location, fees, and access terms remain unverified."
       ],
       "project_highlights_ja": [
         "IHGの案内ではチェックイン15:00、チェックアウト12:00です。住所はIHGと福容の公式案内に基づき、地図は近隣のMRT圓山駅を目安に表示しています。",
         "飲食施設は広東料理のDIMSUM、洋食のXianyan、中国茶のLUXE TEA、夜食の麺料理を提供するMian+です。",
-        "IHGの客室ページには一般客室とクラブルームが掲載され、クラブラウンジでは朝食、夕方のカクテル、お茶と菓子を提供する予定です。詳しい客室名、面積、総室数、館内設備、宿泊サービス料は確認待ちです。"
+        "IHGの客室ページには一般客室とクラブルームが掲載され、クラブラウンジでは朝食、夕方のカクテル、お茶と菓子を提供する予定です。詳しい客室名、面積、総室数、レジャー施設、宿泊サービス料は確認待ちです。",
+        "IHGはコンシェルジュサービスと駐車場を案内しており、交通案内には無料シャトルなしと記載されています。駐車場の場所、料金、利用条件は確認待ちです。"
       ],
       "source_urls": [
         "https://www.ihg.com/hualuxe/hotels/gb/en/taipei/tpetc/hoteldetail",
         "https://www.ihg.com/hualuxe/hotels/gb/en/taipei/tpetc/hoteldetail/hotel-room-rates",
+        "https://www.ihg.com/hualuxe/hotels/gb/en/taipei/tpetc/hoteldetail/directions",
         "https://www.fullon-hotels.com.tw/tw/news-detail/1022/",
         "https://www.fullon-hotels.com.tw/en/location/business/"
       ]
