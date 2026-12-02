@@ -3644,7 +3644,13 @@
         "check_in": "15:00",
         "check_out": "12:00",
         "source_type": "official",
-        "source_url": "https://www.hilton.com/en/hotels/tsatchi-hilton-taipei-sinban/hotel-info/"
+        "source_url": "https://www.hilton.com/en/hotels/tsatchi-hilton-taipei-sinban/",
+        "observed_at": "2026-12-02",
+        "notes": {
+          "zh": "未滿 12 歲的兒童與父母同床可免費住宿。自助早餐 5 歲以下免費，6 至 11 歲半價。",
+          "en": "Children under 12 stay free when sharing a bed with a parent. The breakfast buffet is complimentary for children age 5 or younger and half price for ages 6–11.",
+          "ja": "12歳未満のお子様は、保護者と添い寝する場合は宿泊無料です。朝食ビュッフェは5歳以下が無料、6～11歳が半額です。"
+        }
       },
       "room_inventory": 399,
       "restaurants": [
@@ -3654,7 +3660,29 @@
       ],
       "restaurant_count": 3,
       "facilities": {"pool": true, "fitness": true, "spa": null, "sauna": null, "steam_room": null},
-      "lounge": {"available": true, "name": "Executive Lounge", "kind": "executive_club"},
+      "facilities_evidence": {
+        "pool": {
+          "source_type": "official",
+          "source_url": "https://www.hilton.com/en/hotels/tsatchi-hilton-taipei-sinban/",
+          "observed_at": "2026-12-02"
+        },
+        "fitness": {
+          "source_type": "official",
+          "source_url": "https://www.hilton.com/en/hotels/tsatchi-hilton-taipei-sinban/hotel-info/",
+          "observed_at": "2026-12-02"
+        }
+      },
+      "lounge": {
+        "available": true,
+        "name": "Executive Lounge",
+        "kind": "executive_club",
+        "source_type": "official",
+        "source_url": "https://www.conf.tw/site/userdata/1666/file/%E9%A3%AF%E5%BA%97%E8%A8%AD%E6%96%BD.pdf#page=1",
+        "observed_at": "2026-12-02",
+        "access_zh": "飯店資料表列明行政客房住客可使用 27 樓行政酒廊，禮遇包括早餐、雞尾酒、點心、露臺與會議室服務。現行開放時間待核實。",
+        "access_en": "The hotel fact sheet lists access to the 27th-floor Executive Lounge for Executive Room guests. It describes breakfast, cocktails, snacks, a terrace, and meeting room services. Current hours are pending verification.",
+        "access_ja": "ホテル資料によると、エグゼクティブルームの宿泊者は27階のエグゼクティブラウンジを利用できます。朝食、カクテル、軽食、テラス、会議室サービスが案内されています。現在の営業時間は確認待ちです。"
+      },
       "facility_notes": {
         "zh": "Hilton 官方頁可核實 399 間客房、頂樓戶外無邊際泳池、健身中心、行政酒廊及三處餐飲空間；SPA、三溫暖與蒸氣室維持待核實。Hilton 官網目前未在可讀頁面公開各房型面積，因此房型尺寸採 2026-10-06 Expedia／Agoda 公開頁面快照。兩家 OTA 對總統套房標示 146㎡ 與約 185㎡，故以範圍呈現，不推定單一數字。住宿服務費未取得官方明確拆項，維持待核實。",
         "en": "Hilton's official pages verify 399 rooms, a rooftop outdoor infinity pool, fitness center, Executive Lounge, and three dining venues; spa, sauna, and steam room remain pending verification. Hilton's readable public pages do not currently publish room sizes, so the room-size catalog uses Expedia and Agoda public snapshots dated 2026-10-06. The two OTAs list 146 sqm and approximately 185 sqm for the Presidential Suite, so a range is retained rather than choosing one figure. No official lodging service-charge breakdown was found, so it remains pending.",
@@ -3681,6 +3709,7 @@
         ]
       },
       "source_urls": [
+        "https://www.conf.tw/site/userdata/1666/file/%E9%A3%AF%E5%BA%97%E8%A8%AD%E6%96%BD.pdf#page=1",
         "https://www.hilton.com/en/hotels/tsatchi-hilton-taipei-sinban/",
         "https://www.hilton.com/en/hotels/tsatchi-hilton-taipei-sinban/hotel-info/",
         "https://www.hilton.com/en/hotels/tsatchi-hilton-taipei-sinban/dining/",

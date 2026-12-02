@@ -1665,6 +1665,15 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
         "steam_room": None,
     }
     assert hilton_sinban["lounge"]["available"] is True
+    lounge = hilton_sinban["lounge"]
+    assert lounge["source_type"] == "official"
+    assert lounge["source_url"] in hilton_sinban["source_urls"]
+    assert all("27" in lounge[f"access_{lang}"] for lang in ("zh", "en", "ja"))
+    assert "hours" not in lounge
+    assert set(hilton_sinban["facilities_evidence"]) == {"pool", "fitness"}
+    assert all(item["source_url"] in hilton_sinban["source_urls"] for item in hilton_sinban["facilities_evidence"].values())
+    assert "half price" in hilton_sinban["stay_times"]["notes"]["en"]
+    assert hilton_sinban["stay_times"]["source_url"] in hilton_sinban["source_urls"]
     presidential = hilton_sinban["room_snapshot"]["rooms"][-1]
     assert presidential["size_sqm_min"] == 146
     assert presidential["size_sqm_max"] == 185
