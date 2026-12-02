@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "observed_at": "2026-12-03",
+  "hotel_id": "hotel_royal_hsinchu",
+  "source_type": "official",
+  "source_platform": "official",
+  "source_url": "https://www.hotelroyal.com.tw/zh-tw/hsinchu/Promotions/5985",
+  "configured_booking_url": "https://tlathena.ec-hotel.net/webhotel-v4/0232/index",
+  "package_urls": {
+    "親子放電": "https://tlathena.ec-hotel.net/webhotel-v4/0232/rmProducts/PG22023",
+    "閨蜜放鬆": "https://tlathena.ec-hotel.net/webhotel-v4/0232/rmProducts/PG22022"
+  },
+  "status": "package_deep_links_share_existing_legacy_booking_engine",
+  "booking_engine_requests": 0,
+  "cooldown_until": "2026-12-04T03:40:53.881887+00:00",
+  "previously_reviewed_missing_fields": ["cancellation_class", "cancellation_deadline"],
+  "decision": "Both current package links use the same EC-Hotel v4 property as the daily adapter. The official promotion describes these packages, but the linked engine was not accessed during cooldown. No new evidence resolved the reviewed cancellation fields, so the daily adapter and strict metadata review stay as configured."
+}
