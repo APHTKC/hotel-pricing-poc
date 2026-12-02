@@ -1596,6 +1596,12 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
         "steam_room": None,
     }
     assert hotel_royal_hsinchu["lounge"]["available"] is None
+    sauna = hotel_royal_hsinchu["facilities_evidence"]["sauna"]
+    assert sauna["source_type"] == "official"
+    assert sauna["source_url"] == "https://www.hotelroyal.com.tw/zh-tw/hsinchu/Facility/1339"
+    assert "16" in hotel_royal_hsinchu["facility_notes"]["zh"]
+    assert "https://www.hotelroyal.com.tw/zh-tw/hsinchu/Promotions/5985" in hotel_royal_hsinchu["source_urls"]
+    assert "已含稅及服務費" in hotel_royal_hsinchu["service_charge_note_zh"]
     eda_royal = by_id["eda_royal"]
     assert eda_royal["room_inventory"] == 650
     assert eda_royal["service_charge_percent"] == 10
