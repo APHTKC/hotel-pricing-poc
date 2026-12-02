@@ -1287,7 +1287,15 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert ic_taipei["facilities"]["pool"] is True
     assert ic_taipei["facilities"]["fitness"] is True
     assert ic_taipei["lounge"]["available"] is True
-    assert ic_taipei["lounge"]["source_type"] == "dated_media"
+    assert ic_taipei["lounge"]["source_type"] == "official"
+    assert ic_taipei["lounge"]["access_source_type"] == "dated_media"
+    assert ic_taipei["lounge"]["access_source_url"] in ic_taipei["source_urls"]
+    assert all("Vogue Taiwan" in ic_taipei["lounge"][f"access_{lang}"] for lang in ("zh", "en", "ja"))
+    assert ic_taipei["facilities_evidence"]["fitness"] == {
+        "source_type": "official",
+        "source_url": ic_taipei["lounge"]["source_url"],
+        "observed_at": "2026-12-02",
+    }
     assert ic_taipei["lounge"]["source_url"] in ic_taipei["source_urls"]
     assert "18th-floor" in ic_taipei["lounge"]["access_en"]
     assert ic_taipei["facilities_evidence"]["pool"]["source_type"] == "official"

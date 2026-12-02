@@ -26,6 +26,11 @@
           "source_type": "official",
           "source_url": "https://www.ihg.com/intercontinental/hotels/us/en/taipei/tpepi/hoteldetail/amenities",
           "observed_at": "2026-11-30"
+        },
+        "fitness": {
+          "source_type": "official",
+          "source_url": "https://www.ihgplc.com/en/news-and-media/news-releases/2026/ihg-hotels-and-resorts-opens-intercontinental-taipei-expanding-luxury-portfolio-in-greater-china",
+          "observed_at": "2026-12-02"
         }
       },
       "facility_notes": {
@@ -37,12 +42,15 @@
         "available": true,
         "name": "洲際行政俱樂部",
         "kind": "executive_lounge",
-        "source_type": "dated_media",
-        "source_url": "https://www.vogue.com.tw/article/%E8%87%BA%E5%8C%97%E6%B4%B2%E9%9A%9B%E9%85%92%E5%BA%97-intercontinental-taipei-%E5%8F%B0%E5%8C%97%E5%A4%A7%E5%B7%A8%E8%9B%8B",
-        "observed_at": "2026-11-30",
-        "access_zh": "18 樓洲際行政俱樂部供行政樓層房客使用，提供早餐、全天輕食與晚間餐飲禮遇。",
-        "access_en": "The 18th-floor Club InterContinental serves executive-floor guests and offers breakfast, light refreshments throughout the day, and an evening reception.",
-        "access_ja": "18階のクラブインターコンチネンタルはエグゼクティブフロア宿泊者向けで、朝食、終日の軽食、夕方のレセプションを提供します。"
+        "source_type": "official",
+        "source_url": "https://www.ihgplc.com/en/news-and-media/news-releases/2026/ihg-hotels-and-resorts-opens-intercontinental-taipei-expanding-luxury-portfolio-in-greater-china",
+        "observed_at": "2026-12-02",
+        "access_zh": "18 樓洲際行政俱樂部供行政樓層房客使用，提供早餐、全天輕食與晚間餐飲禮遇。（樓層與餐飲禮遇依 Vogue Taiwan 報導。）",
+        "access_en": "The 18th-floor Club InterContinental serves executive-floor guests and offers breakfast, light refreshments throughout the day, and an evening reception. Vogue Taiwan reports the floor and dining benefits.",
+        "access_ja": "18階のクラブインターコンチネンタルはエグゼクティブフロア宿泊者向けで、朝食、終日の軽食、夕方のレセプションを提供します。 階数と飲食サービスはVogue Taiwanの報道によります。",
+        "access_source_type": "dated_media",
+        "access_source_url": "https://www.vogue.com.tw/article/%E8%87%BA%E5%8C%97%E6%B4%B2%E9%9A%9B%E9%85%92%E5%BA%97-intercontinental-taipei-%E5%8F%B0%E5%8C%97%E5%A4%A7%E5%B7%A8%E8%9B%8B",
+        "access_observed_at": "2026-11-30"
       },
       "room_snapshot": {
         "observed_at": "2026-10-13",
