@@ -1271,6 +1271,10 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
         "source_url": "https://www.hyatt.com/jdv-by-hyatt/en-US/hsujd-episode-hsinchu/policies",
     }
     ic_taipei = by_id["intercontinental_taipei"]
+    assert ic_taipei["facilities_evidence"]["pool"]["source_url"].endswith("/tpepi/hoteldetail/amenities")
+    assert "入住當日 12:00 至退房時免費停車" in ic_taipei["facility_notes"]["zh"]
+    assert "Subject to space availability" in ic_taipei["facility_notes"]["en"]
+    assert "車いす" in ic_taipei["facility_notes"]["ja"]
     assert ic_taipei["room_inventory"] == 347
     assert {key: value for key, value in ic_taipei["stay_times"].items() if key != "notes"} == {
         "check_in": "15:00",
