@@ -2409,6 +2409,11 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
         assert evidence["source_type"] == "official"
         assert evidence["source_url"] in metropolitan["source_urls"]
         assert evidence["observed_at"] == "2026-12-02"
+    assert metropolitan["facilities_evidence"]["pool"]["source_url"].endswith("/spa/pool.html")
+    assert metropolitan["facilities_evidence"]["sauna"]["source_url"].endswith("/spa/pool.html")
+    assert metropolitan["facilities_evidence"]["fitness"]["source_url"].endswith("/spa/Fitness.html")
+    for note in metropolitan["facility_notes"].values():
+        assert all(term in note for term in ("06:30", "22:30", "12:30", "13:30", "18:00", "18:30", "15:30", "17"))
     assert metropolitan["stay_times"]["observed_at"] == "2026-11-20"
     assert metropolitan["room_snapshot"]["observed_at"] == "2026-11-20"
     assert "288 間" in metropolitan["room_snapshot"]["count_note_zh"]
