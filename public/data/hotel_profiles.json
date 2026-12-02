@@ -2666,8 +2666,13 @@
         "check_in": "15:00",
         "check_out": "12:00",
         "source_type": "official",
-        "source_url": "https://www.gardenhotels.co.jp/taipei-zhongxiao/tw/room/",
-        "observed_at": "2026-11-19"
+        "source_url": "https://www.gardenhotels.co.jp/taipei-zhongxiao/tw/faq/",
+        "observed_at": "2026-12-02",
+        "notes": {
+          "zh": "提早入住依房況而定。預約提早入住會按房間定價收費，飯店會提前保留一整天的客房。延遲退房依當日訂房狀況安排，費用依房型而異。",
+          "en": "Early check-in depends on availability. To guarantee early access, the hotel holds the room for an extra day at the full room rate. Late checkout depends on availability and incurs a fee that varies by room type.",
+          "ja": "早めのチェックインは空室状況によります。事前確約の場合、客室を前日から確保するため、客室の正規料金がかかります。レイトチェックアウトも空室状況により、追加料金は客室タイプごとに異なります。"
+        }
       },
       "room_inventory": 297,
       "service_charge_source_type": "pending",
@@ -2678,12 +2683,41 @@
       "restaurants": [
         {"name": "JAPOLI pizza pasta cafe", "type_zh": "義大利料理、早餐與酒吧", "type_en": "Italian dining, breakfast and bar", "type_ja": "イタリア料理・朝食・バー"}
       ],
-      "facilities": {"pool": null, "fitness": null, "spa": null, "sauna": null, "steam_room": null},
-      "lounge": {"available": true, "name": "Guest Lounge", "kind": "guest_lounge", "hours": "06:00-24:00", "source_type": "official", "source_url": "https://www.gardenhotels.co.jp/taipei-zhongxiao/", "observed_at": "2026-11-19"},
+      "facilities": {
+        "pool": false,
+        "fitness": false,
+        "spa": null,
+        "sauna": null,
+        "steam_room": null
+      },
+      "facilities_evidence": {
+        "pool": {
+          "source_type": "official",
+          "source_url": "https://www.gardenhotels.co.jp/taipei-zhongxiao/tw/faq/",
+          "observed_at": "2026-12-02"
+        },
+        "fitness": {
+          "source_type": "official",
+          "source_url": "https://www.gardenhotels.co.jp/taipei-zhongxiao/tw/faq/",
+          "observed_at": "2026-12-02"
+        }
+      },
+      "lounge": {
+        "available": true,
+        "name": "Guest Lounge",
+        "kind": "guest_lounge",
+        "hours": "06:00-24:00",
+        "source_type": "official",
+        "source_url": "https://www.gardenhotels.co.jp/taipei-zhongxiao/eng/facility/",
+        "observed_at": "2026-12-02",
+        "access_zh": "2 樓休憩區供住客使用，備有咖啡、茶、飲水、製冰機、插座與無線網路。",
+        "access_en": "The second-floor lounge is reserved for hotel guests. It offers coffee, tea, drinking water, an ice machine, power outlets, and Wi-Fi.",
+        "access_ja": "2階のラウンジは宿泊者専用です。コーヒー、お茶、飲料水、製氷機、電源、Wi-Fiを利用できます。"
+      },
       "facility_notes": {
-        "zh": "17 樓大浴場供住客免費使用。開放時間為 06:00–10:00、15:00–24:00，每日 18:30–19:00 暫停入浴消毒。SPA、游泳池及三溫暖待核實。",
-        "en": "The 17th-floor public bath is complimentary for hotel guests. It is open 06:00–10:00 and 15:00–24:00, with a daily cleaning closure from 18:30 to 19:00. Spa, pool, and sauna availability remains unverified.",
-        "ja": "17階の大浴場は宿泊者が無料で利用できます。利用時間は06:00～10:00、15:00～24:00で、毎日18:30～19:00は消毒のため利用できません。SPA、プール、サウナの有無は確認待ちです。"
+        "zh": "17 樓大浴場供住客免費使用。開放時間為 06:00–10:00、15:00–24:00，每日 18:30–19:00 暫停入浴消毒。",
+        "en": "The 17th-floor public bath is complimentary for hotel guests. It is open 06:00–10:00 and 15:00–24:00, with a daily cleaning closure from 18:30 to 19:00.",
+        "ja": "17階の大浴場は宿泊者が無料で利用できます。利用時間は06:00～10:00、15:00～24:00で、毎日18:30～19:00は消毒のため利用できません。"
       },
       "room_snapshot": {
         "observed_at": "2026-11-19",
@@ -2707,6 +2741,7 @@
         ]
       },
       "source_urls": [
+        "https://www.gardenhotels.co.jp/taipei-zhongxiao/tw/faq/",
         "https://www.gardenhotels.co.jp/taipei-zhongxiao/eng/faq/",
         "https://www.gardenhotels.co.jp/taipei-zhongxiao/eng/",
         "https://www.gardenhotels.co.jp/taipei-zhongxiao/eng/room/",

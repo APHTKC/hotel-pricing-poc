@@ -1310,7 +1310,7 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert mitsui["stay_times"]["source_type"] == "official"
     assert mitsui["stay_times"]["check_in"] == "15:00"
     assert mitsui["stay_times"]["check_out"] == "12:00"
-    assert mitsui["stay_times"]["observed_at"] == "2026-11-19"
+    assert mitsui["stay_times"]["observed_at"] == "2026-12-02"
     assert mitsui["room_snapshot"]["observed_at"] == "2026-11-19"
     assert len(mitsui["room_snapshot"]["rooms"]) == 14
     assert min(room["size_sqm"] for room in mitsui["room_snapshot"]["rooms"]) == 21
@@ -1323,15 +1323,26 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert mitsui["service_charge_source_type"] == "pending"
     assert mitsui["service_charge_source_url"] == "https://www.gardenhotels.co.jp/taipei-zhongxiao/eng/faq/"
     assert mitsui["service_charge_source_url"] in mitsui["source_urls"]
-    assert mitsui["lounge"] == {
+    assert {key: value for key, value in mitsui["lounge"].items() if not key.startswith("access_")} == {
         "available": True,
         "name": "Guest Lounge",
         "kind": "guest_lounge",
         "hours": "06:00-24:00",
         "source_type": "official",
-        "source_url": "https://www.gardenhotels.co.jp/taipei-zhongxiao/",
-        "observed_at": "2026-11-19",
+        "source_url": "https://www.gardenhotels.co.jp/taipei-zhongxiao/eng/facility/",
+        "observed_at": "2026-12-02",
     }
+    faq = "https://www.gardenhotels.co.jp/taipei-zhongxiao/tw/faq/"
+    assert mitsui["stay_times"]["source_url"] == faq
+    assert "full room rate" in mitsui["stay_times"]["notes"]["en"]
+    assert "second-floor" in mitsui["lounge"]["access_en"]
+    assert mitsui["facilities"] == {
+        "pool": False, "fitness": False, "spa": None, "sauna": None, "steam_room": None,
+    }
+    for facility in ("pool", "fitness"):
+        assert mitsui["facilities_evidence"][facility]["source_type"] == "official"
+        assert mitsui["facilities_evidence"][facility]["source_url"] == faq
+    assert faq in mitsui["source_urls"]
     assert any("/taipei-zhongxiao/tw/room/" in url for url in mitsui["source_urls"])
     assert any("mgh-mitsui-garden-taipei-zhongxiao" in url for url in mitsui["source_urls"])
 
