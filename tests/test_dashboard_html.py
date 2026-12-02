@@ -3247,6 +3247,11 @@ def test_hotel_profile_page_lists_upcoming_luxury_hotels_separately():
         hotel = by_id[hotel_id]
         assert hotel["planned_rooms"] == room_count
         assert "https://www.theskytaipei.com/project" in hotel["source_urls"]
+        assert "https://www.theskytaipei.com/designteam" in hotel["source_urls"]
+        assert "https://www.marieclaire.com.tw/lifestyle/travel/96328" in hotel["source_urls"]
+        for language in ("zh", "en", "ja"):
+            assert "2027" in hotel[f"expected_opening_{language}"]
+            assert "Urban Club" in hotel[f"project_highlights_{language}"][-1]
         for language in ("zh", "en", "ja"):
             assert any(
                 all(str(value) in note for value in (2023, room_count, room_area))
