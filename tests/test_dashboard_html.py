@@ -4059,3 +4059,57 @@ assert.equal(location.hash,'#capella_taipei');
         encoding="utf-8", capture_output=True, timeout=15,
     )
     assert result.returncode == 0, result.stderr
+
+
+def test_hotel_map_popup_distinguishes_approximate_projects_from_bookable_hotels():
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("Node.js is required for the map popup regression")
+
+    html = Path("public/map.html").read_text(encoding="utf-8")
+    implementation = html[html.index("const approximateProjectPoint"):html.index("renderKey=function")]
+    script = r"""
+const assert = require('node:assert/strict');
+const lang = 'en';
+const view = 'taiwan';
+const historyByHotel = new Map();
+const CITY_LABELS = {};
+const label = (_labels, value) => value;
+const hotelName = row => row.hotel_id;
+const esc = value => String(value).replaceAll('&', '&amp;');
+const openingLabel = () => 'Opening pending';
+const T = {en: {
+  upcoming:'Upcoming', projectLocationNote:'Announced project location',
+  approximateProjectLocation:'Approximate location', booking:'Official booking',
+  projectSource:'Project details', locationSource:'Location source',
+  profile:'Hotel profile', noPrice:'No price', historyMedian:'Historical median'
+}};
+let popup;
+"""
+    checks = r"""
+const project = {
+  hotel_id:'portrait_taipei', city:'Taipei', opening_status:'upcoming',
+  accuracy:'nearby_landmark_approximation', source_url:'https://example.com/project',
+  coordinate_source_url:'https://example.com/location',
+  booking_url:'https://example.com/booking'
+};
+const approximate = popup(project);
+assert.match(approximate, /Approximate location/);
+assert.match(approximate, /Project details/);
+assert.match(approximate, /Location source/);
+assert.ok(approximate.includes('href="https://example.com/location"'));
+assert.match(approximate, /https:\/\/example\.com\/project/);
+assert.doesNotMatch(approximate, /Official booking|example\.com\/booking|Historical median/);
+const exact = popup({...project, accuracy:'project_site', coordinate_source_url:project.source_url});
+assert.match(exact, /Announced project location/);
+assert.doesNotMatch(exact, /Approximate location|Location source/);
+const operating = popup({...project, opening_status:'operating'});
+assert.match(operating, /Official booking/);
+assert.match(operating, /Historical median/);
+assert.doesNotMatch(operating, /Approximate location|Project details|Location source/);
+"""
+    result = subprocess.run(
+        [node], input=script + implementation + checks,
+        encoding="utf-8", capture_output=True, timeout=15,
+    )
+    assert result.returncode == 0, result.stderr
