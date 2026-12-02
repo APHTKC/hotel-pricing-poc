@@ -102,6 +102,41 @@
       ]
     },
     {
+      "id": "voco_taipei_shihlin",
+      "name": "voco Taipei Shihlin",
+      "name_zh": "台北士林 voco 酒店",
+      "city": "Taipei",
+      "district": "Shilin",
+      "address_zh": "台北市士林區捷運士林站 2 號出口旁（五號倉庫都更案）",
+      "country": "TW",
+      "opening_status": "upcoming",
+      "expected_opening_zh": "開發商目標 2027 年試營運，日期待公布",
+      "expected_opening_en": "Developer targets a 2027 soft opening. Date pending.",
+      "expected_opening_ja": "開発事業者は2027年のプレオープンを予定。日付は未発表。",
+      "planned_rooms": null,
+      "project_highlights_zh": [
+        "IHG 的招募公告確認台北士林 voco 正籌備開幕。士紙 2025 年 12 月 22 日法說會將五號倉庫旅館案的試營運目標列為 2027 年。",
+        "開發案鄰近捷運士林站 2 號出口，規劃地上 12 層、地下 3 層。地圖以士林站標示約略位置。",
+        "IHG 的招募公告提及規劃南歐料理。餐廳名稱、客房總數、房型與面積、設施、酒廊、入住退房時間及住宿服務費仍待核實。"
+      ],
+      "project_highlights_en": [
+        "An IHG recruitment posting confirms voco Taipei Shihlin is preparing to open. The developer's December 22, 2025 investor briefing targets a 2027 soft opening for the Warehouse No. 5 hotel project.",
+        "The project is near Exit 2 of Shilin MRT station and is planned with 12 floors above ground and three below. The map uses the station as an approximate location.",
+        "An IHG recruitment posting describes plans for Southern European cuisine. The restaurant name, room inventory, categories and sizes, facilities, lounge, check-in and checkout times, and accommodation service charges remain unverified."
+      ],
+      "project_highlights_ja": [
+        "IHGの採用情報にvoco Taipei Shihlinの開業準備が記載されています。開発事業者の2025年12月22日の投資家向け説明では、5号倉庫のホテル計画は2027年のプレオープンを予定しています。",
+        "計画地はMRT士林駅2番出口の近くで、地上12階、地下3階を予定しています。地図は士林駅を目安に表示しています。",
+        "IHGの採用情報では南欧料理を計画しています。店名、総室数、客室タイプと面積、館内施設、ラウンジ、チェックイン・チェックアウト時刻、宿泊サービス料は確認待ちです。"
+      ],
+      "source_urls": [
+        "https://www.shihlin.com.tw/download/2025/20251222rsc.pdf#page=14",
+        "https://tw.linkedin.com/jobs/view/chef-de-cuisine-at-ihg-hotels-resorts-4486370042",
+        "https://www.cna.com.tw/news/afe/202512220306.aspx",
+        "https://www.bella.tw/articles/travel%26foodies/55935/taipei-voco-hotel"
+      ]
+    },
+    {
       "id": "four_seasons_taipei",
       "name": "Four Seasons Hotel Taipei",
       "name_zh": "台北四季酒店",

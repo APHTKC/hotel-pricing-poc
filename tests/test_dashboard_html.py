@@ -3188,6 +3188,15 @@ def test_hotel_profile_page_lists_upcoming_luxury_hotels_separately():
         "hyatt_regency_kaohsiung",
     }
     assert all(hotel["opening_status"] == "upcoming" for hotel in by_id.values())
+    voco = by_id["voco_taipei_shihlin"]
+    assert voco["district"] == "Shilin"
+    assert voco["planned_rooms"] is None
+    assert "2027 年試營運" in voco["expected_opening_zh"]
+    assert "https://www.shihlin.com.tw/download/2025/20251222rsc.pdf#page=14" in voco["source_urls"]
+    for lang in ("zh", "en", "ja"):
+        highlights = voco[f"project_highlights_{lang}"]
+        assert "2027" in highlights[0]
+        assert "12" in highlights[1]
     hualuxe = by_id["hualuxe_taipei"]
     assert hualuxe["name_zh"] == "台北福容華邑酒店"
     assert hualuxe["district"] == "Datong"
@@ -3575,6 +3584,7 @@ def test_hotel_map_includes_upcoming_properties_without_rate_history():
     assert all(118 <= row["longitude"] <= 123 for row in locations)
     projects = {hotel["id"]: hotel for hotel in upcoming}
     points = {point["hotel_id"]: point for point in locations}
+    assert points["voco_taipei_shihlin"]["accuracy"] == "nearby_station_approximation"
     assert points["hualuxe_taipei"]["accuracy"] == "nearby_station_approximation"
     assert "約略位置" in projects["hualuxe_taipei"]["project_highlights_zh"][0]
     source = "https://www.hyatt.com/development/explore-hotels/map"
