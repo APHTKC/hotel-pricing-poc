@@ -1570,6 +1570,28 @@
         {"name": "天空酒吧 RB22", "type_zh": "頂樓酒吧與西式餐飲", "type_en": "Rooftop Bar 22 and Western dining", "type_ja": "ルーフトップバー22・洋食"}
       ],
       "facilities": {"pool": true, "fitness": true, "spa": null, "sauna": true, "steam_room": null},
+      "facilities_evidence": {
+        "pool": {
+          "source_type": "official",
+          "source_url": "https://www.nikkokaohsiung.com/facilities/swimming-pool/",
+          "observed_at": "2026-12-02"
+        },
+        "fitness": {
+          "source_type": "official",
+          "source_url": "https://www.nikkokaohsiung.com/facilities/gym/",
+          "observed_at": "2026-12-02"
+        },
+        "sauna": {
+          "source_type": "official",
+          "source_url": "https://www.nikkokaohsiung.com/facilities/sauna/",
+          "observed_at": "2026-12-02"
+        }
+      },
+      "facility_notes": {
+        "zh": "7 樓設有 20 公尺半戶外泳池、健身房與三溫暖，均開放 06:30–22:00，最晚 21:30 入場。三溫暖為大眾裸湯區，館方禁止使用電子裝置。蒸氣室與 SPA 療程待核實。",
+        "en": "The seventh floor has a 20-meter semi-outdoor pool, fitness center, and sauna area. All three open 06:30–22:00, with last entry at 21:30. The communal sauna baths are clothing-free, and the hotel prohibits electronic devices in the area. Steam room and spa treatment availability remain unverified.",
+        "ja": "7階に全長20メートルの半屋外プール、フィットネスジム、サウナがあります。いずれも06:30～22:00、最終入場は21:30です。サウナの共用浴場は裸で利用し、電子機器の使用は禁止されています。スチームルームとスパ施術は確認待ちです。"
+      },
       "lounge": {
         "available": true,
         "name": "日航行政酒廊",
@@ -1606,6 +1628,8 @@
         ]
       },
       "source_urls": [
+        "https://www.nikkokaohsiung.com/facilities/swimming-pool/",
+        "https://www.nikkokaohsiung.com/facilities/gym/",
         "https://www.nikkokaohsiung.com/terms/",
         "https://www.nikkokaohsiung.com/nikkoclub/",
         "https://www.nikkokaohsiung.com/about/",

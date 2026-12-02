@@ -2643,6 +2643,16 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert "三分之一" in nikko_stay["notes"]["zh"]
     assert "hotel approval" in nikko_stay["notes"]["en"]
     assert "6時間超" in nikko_stay["notes"]["ja"]
+    facilities = hotel_nikko_kaohsiung["facilities"]
+    evidence = hotel_nikko_kaohsiung["facilities_evidence"]
+    assert facilities["steam_room"] is None and facilities["spa"] is None
+    for field, page in (("pool", "swimming-pool"), ("fitness", "gym"), ("sauna", "sauna")):
+        assert facilities[field] is True
+        source = evidence[field]["source_url"]
+        assert evidence[field]["source_type"] == "official"
+        assert source == f"https://www.nikkokaohsiung.com/facilities/{page}/"
+        assert source in hotel_nikko_kaohsiung["source_urls"]
+    assert all("21:30" in note for note in hotel_nikko_kaohsiung["facility_notes"].values())
     assert hotel_nikko_kaohsiung["service_charge_percent"] == 10
     assert len(hotel_nikko_kaohsiung["restaurants"]) == 5
     assert hotel_nikko_kaohsiung["facilities"] == {
