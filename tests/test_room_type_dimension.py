@@ -2199,19 +2199,28 @@ def test_taipei_garden_official_luxury_code_matches_catalog_room():
     assert matched["room_match_status"] == "matched_evidenced_source_code"
 
 
-def test_renamed_intercontinental_taipei_junior_suite_keeps_published_identity():
+def test_renamed_intercontinental_taipei_rooms_keep_published_identities():
     profile_path = Path(__file__).resolve().parents[1] / "public/data/hotel_profiles.json"
     profiles = json.loads(profile_path.read_text(encoding="utf-8"))
     dimension = build_room_type_dimension(profiles)
-    stable_id = "rt_13a24fe5b993938c"
-    room = next(room for room in dimension["room_types"] if room["stable_room_type_id"] == stable_id)
-    assert room["name_zh"] == "開放式套房"
-    assert room["name_ja"] == "ジュニア スイートルーム"
     lookup = build_room_type_lookup(dimension)
-    for name in ("開放式套房", "普通套房", "Junior Suite", "ジュニア スイートルーム"):
-        match = match_room_type({
-            "hotel_id": "intercontinental_taipei",
-            "room_type_name": name,
-            "room_size_sqm": 48,
-        }, lookup)
-        assert match["stable_room_type_id"] == stable_id
+    hotel_id = "intercontinental_taipei"
+    rooms = {
+        room["stable_room_type_id"]: room
+        for room in dimension["room_types"]
+        if room["hotel_id"] == hotel_id
+    }
+    cases = (
+        ("rt_13a24fe5b993938c", "開放式套房", "ジュニア スイートルーム", "Junior Suite", "普通套房", 48),
+        ("rt_e93edc9baa96f581", "豪華經典房", "Classic 客室", "Classic Room", "經典客房", 38),
+    )
+    for stable_id, name_zh, name_ja, name_en, old_name, size in cases:
+        assert rooms[stable_id]["name_zh"] == name_zh
+        assert rooms[stable_id]["name_ja"] == name_ja
+        for name in (name_zh, name_ja, name_en, old_name):
+            match = match_room_type({
+                "hotel_id": hotel_id,
+                "room_type_name": name,
+                "room_size_sqm": size,
+            }, lookup)
+            assert match["stable_room_type_id"] == stable_id
