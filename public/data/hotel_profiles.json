@@ -1244,7 +1244,39 @@
         {"name": "In-Room Dining", "type_zh": "客房餐飲與單點料理", "type_en": "In-room dining and à la carte", "type_ja": "インルームダイニング・アラカルト"}
       ],
       "facilities": {"pool": true, "fitness": null, "spa": true, "sauna": true, "steam_room": null},
-      "lounge": {"available": false, "name": null, "kind": "none"},
+      "facilities_evidence": {
+        "pool": {
+          "source_type": "official",
+          "source_url": "https://hoshinoresorts.com/zh_tw/hotels/hoshinoyaguguan/sp/hotspring_spa_pool/",
+          "observed_at": "2026-12-02"
+        },
+        "spa": {
+          "source_type": "official",
+          "source_url": "https://hoshinoresorts.com/zh_tw/hotels/hoshinoyaguguan/sp/hotspring_spa_pool/",
+          "observed_at": "2026-12-02"
+        },
+        "sauna": {
+          "source_type": "official",
+          "source_url": "https://hoshinoresorts.com/zh_tw/hotels/hoshinoyaguguan/sp/maintenance/",
+          "observed_at": "2026-12-02"
+        }
+      },
+      "facility_notes": {
+        "zh": "官網介紹戶外泳池、SPA 療程及男女分開的室內與露天溫泉浴場。飯店公告另明列桑拿室。健身房、蒸氣室與桑拿的常態營業時段仍待核實。",
+        "en": "The resort lists an outdoor pool, spa treatments, and indoor and open-air hot spring baths separated by gender. A resort notice also identifies a sauna. Fitness center and steam room availability and regular sauna hours remain unverified.",
+        "ja": "公式サイトには屋外プール、スパ施術、男女別の内湯と露天風呂が案内されています。ホテルのお知らせにはサウナも記載されています。ジム、スチームルーム、サウナの通常営業時間は確認待ちです。"
+      },
+      "lounge": {
+        "available": true,
+        "name": "閱覽休息室 Library Lounge",
+        "kind": "guest_lounge",
+        "source_type": "official",
+        "source_url": "https://hoshinoresorts.com/en/news/05/2020/28799/",
+        "observed_at": "2026-12-02",
+        "access_zh": "品牌將閱覽休息室列為館內公共設施。使用時段與行政酒廊禮遇待核實。",
+        "access_en": "The brand lists the Library Lounge among the resort facilities. Hours and executive lounge benefits remain unverified.",
+        "access_ja": "ブランドはライブラリーラウンジを館内施設として案内しています。利用時間とエグゼクティブラウンジ特典は確認待ちです。"
+      },
       "room_snapshot": {
         "observed_at": "2026-09-30",
         "source_type": "official",
@@ -1258,6 +1290,8 @@
         ]
       },
       "source_urls": [
+        "https://hoshinoresorts.com/zh_tw/hotels/hoshinoyaguguan/sp/maintenance/",
+        "https://hoshinoresorts.com/en/news/05/2020/28799/",
         "https://hoshinoresorts.com/zh_tw/hotels/hoshinoyaguguan/",
         "https://hoshinoresorts.com/zh/presscenter/04/2026/204407/",
         "https://hoshinoresorts.com/zh_tw/hotels/hoshinoyaguguan/dining/",

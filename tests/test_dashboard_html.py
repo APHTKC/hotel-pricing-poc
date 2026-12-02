@@ -2505,7 +2505,17 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
         "sauna": True,
         "steam_room": None,
     }
-    assert hoshinoya["lounge"] == {"available": False, "name": None, "kind": "none"}
+    lounge = hoshinoya["lounge"]
+    assert lounge["available"] is True
+    assert lounge["kind"] == "guest_lounge"
+    assert lounge["source_type"] == "official"
+    assert lounge["source_url"] in hoshinoya["source_urls"]
+    assert "hours" in lounge["access_en"].lower()
+    assert set(hoshinoya["facilities_evidence"]) == {"pool", "spa", "sauna"}
+    for evidence in hoshinoya["facilities_evidence"].values():
+        assert evidence["source_type"] == "official"
+        assert evidence["source_url"] in hoshinoya["source_urls"]
+    assert "regular sauna hours remain unverified" in hoshinoya["facility_notes"]["en"]
     assert hoshinoya["room_snapshot"]["source_type"] == "official"
     assert [room["name_zh"] for room in hoshinoya["room_snapshot"]["rooms"]] == [
         "水明",
