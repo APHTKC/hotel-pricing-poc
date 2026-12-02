@@ -1,7 +1,11 @@
 import ast
 import json
 import re
+import shutil
+import subprocess
 from pathlib import Path
+
+import pytest
 
 
 def test_home_separates_primary_navigation_locale_and_exports():
@@ -2307,7 +2311,6 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert "room.sizeMax!==room.sizeMin" in html
     assert "≈${area}</a>" in html
     assert "function rateRoomLabel(row)" in html
-    assert "item.sourceName.includes(room.name_zh)" in html
     assert "['愛心房','Accessible']" in html
     metropolitan = by_id["hotel_metropolitan_premier_taipei"]
     assert metropolitan["verified_at"] == "2026-11-20"
@@ -3218,7 +3221,6 @@ def test_hotel_profile_page_lists_upcoming_luxury_hotels_separately():
     assert "PROJECT_HIGHLIGHT_LABELS" in html
     assert "project_highlights_${lang}" in html
     assert "id='projectHighlights'" in html
-    assert "item.sourceName.includes('�')" in html
 
 
 def test_hotel_comparison_shows_compact_opening_years_and_sticky_headers():
@@ -3712,7 +3714,7 @@ def test_frontend_adr_paths_prefer_nightly_normalized_values():
     assert "display_nightly_adr" in home
     assert "r.nightly_adr_twd??r.total_twd" in history
     assert "'nightly_adr_twd'" in history
-    assert "r.nightly_adr_twd??r.total_twd" in hotels
+    assert "rate.nightly_adr_twd??rate.total_twd" in hotels
     assert "row.nightly_adr_twd ?? row.total_twd" in charts
 
 
@@ -3849,3 +3851,51 @@ def test_lin_health_club_hours_and_age_requirements_have_official_evidence():
     assert all("17:00" in details and "18:00" in details for details in profile["facility_notes"].values())
     assert "aged 16 and older and 12 and older, respectively" in profile["facility_notes"]["en"]
     assert profile["facilities"]["spa"] is None
+
+
+
+def test_hotel_room_table_uses_published_room_ids():
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("Node.js is required for the hotel room table regression")
+    html = Path("public/hotels.html").read_text(encoding="utf-8")
+    room_rows = re.search(r"^function roomRows\(id\)\{.*?^\}", html, re.M | re.S).group()
+    script = r"""
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const load = path => JSON.parse(fs.readFileSync('public/data/' + path,'utf8'));
+const id = 'intercontinental_taipei';
+const profiles = new Map(load('hotel_profiles.json').profiles.map(room => [room.hotel_id,room]));
+const roomTypesByHotel = new Map([[id,new Map(load('room_type_dimension.json').room_types
+  .filter(room => room.hotel_id === id).map(room => [room.stable_room_type_id,room]))]]);
+const lang = 'ja';
+const locale = {ja:'ja-JP'};
+const roomLabel = room => room.name_ja;
+const rateRoomLabel = rate => rate.room_type_name;
+const suiteId = 'rt_13a24fe5b993938c';
+const rates = [
+  {hotel_id:id,stable_room_type_id:suiteId,room_type_code:'source-a',
+    room_type_name:'Broken�label',room_size_sqm:48,nightly_adr_twd:21090},
+  {hotel_id:id,stable_room_type_id:suiteId,room_type_code:'source-b',
+    room_type_name:'Junior Suite',room_size_sqm:43,nightly_adr_twd:20000}
+];
+rates.push({hotel_id:id,room_type_code:'unmatched',room_type_name:'Different suite',
+  room_size_sqm:48,nightly_adr_twd:99999});
+rates.push({hotel_id:id,room_type_code:'invalid',room_type_name:'Broken�label',
+  room_size_sqm:48,nightly_adr_twd:88888});
+const rows = roomRows(id);
+assert.ok(rows.every(row => !row.values.includes(88888)));
+const suites = rows.filter(row => row.name === 'ジュニア スイートルーム');
+assert.equal(suites.length, 1);
+assert.equal(suites[0].sizeMin, 43);
+assert.equal(suites[0].sizeMax, 48);
+assert.deepEqual(suites[0].values, [21090,20000]);
+assert.deepEqual(rows.find(row => row.name === 'Different suite').values,[99999]);
+roomTypesByHotel.clear();
+assert.ok(roomRows(id).some(row => row.name === 'ジュニア スイートルーム'));
+"""
+    result = subprocess.run(
+        [node], input=room_rows + "\n" + script, encoding="utf-8",
+        capture_output=True, timeout=15,
+    )
+    assert result.returncode == 0, result.stderr
