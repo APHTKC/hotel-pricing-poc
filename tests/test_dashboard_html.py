@@ -3015,6 +3015,12 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
         "sauna": True,
         "steam_room": None,
     }
+    assert set(renaissance["facilities_evidence"]) == {"pool", "fitness", "sauna"}
+    for evidence in renaissance["facilities_evidence"].values():
+        assert evidence["source_type"] == "official"
+        assert evidence["source_url"] in renaissance["source_urls"]
+    for note in renaissance["facility_notes"].values():
+        assert all(time in note for time in ("09:00", "17:30", "12:00", "13:00", "06:00", "22:00"))
     renaissance_lounge = renaissance["lounge"]
     assert renaissance_lounge["available"] is True
     assert renaissance_lounge["name"] == "行政酒廊 Executive Lounge"

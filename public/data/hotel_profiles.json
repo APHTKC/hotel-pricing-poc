@@ -1888,6 +1888,28 @@
         {"name": "TEA LAB 茶坊", "type_zh": "茶飲、咖啡與輕食", "type_en": "Tea, coffee and light dining", "type_ja": "お茶・コーヒー・軽食"}
       ],
       "facilities": {"pool": true, "fitness": true, "spa": null, "sauna": true, "steam_room": null},
+      "facilities_evidence": {
+        "pool": {
+          "source_type": "official",
+          "source_url": "https://www.renaissancetaipei.com/%E9%A3%AF%E5%BA%97%E8%A8%AD%E6%96%BD",
+          "observed_at": "2026-12-02"
+        },
+        "fitness": {
+          "source_type": "official",
+          "source_url": "https://www.renaissancetaipei.com/%E9%A3%AF%E5%BA%97%E8%A8%AD%E6%96%BD",
+          "observed_at": "2026-12-02"
+        },
+        "sauna": {
+          "source_type": "official",
+          "source_url": "https://www.renaissancetaipei.com/%E9%A3%AF%E5%BA%97%E8%A8%AD%E6%96%BD",
+          "observed_at": "2026-12-02"
+        }
+      },
+      "facility_notes": {
+        "zh": "頂樓戶外無邊際泳池每日 09:00–17:30 開放，12:00–13:00 暫停保養。10 樓健身房與檜木烤箱每日開放 06:00–22:00。SPA 與蒸氣室仍待核實。",
+        "en": "The rooftop outdoor infinity pool opens daily from 09:00 to 17:30, with a maintenance break from 12:00 to 13:00. The tenth-floor gym and dry sauna open daily from 06:00 to 22:00. Spa and steam room availability remain unverified.",
+        "ja": "屋上の屋外インフィニティプールは毎日09:00～17:30に営業し、12:00～13:00はメンテナンスのため休止します。10階のジムとドライサウナは毎日06:00～22:00です。スパとスチームルームは確認待ちです。"
+      },
       "lounge": {
         "available": true,
         "name": "行政酒廊 Executive Lounge",
