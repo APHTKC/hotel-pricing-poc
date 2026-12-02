@@ -1816,9 +1816,19 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
         "pool": True,
         "fitness": True,
         "spa": True,
-        "sauna": None,
-        "steam_room": None,
+        "sauna": True,
+        "steam_room": True,
     }
+    announcement = "https://www.hotelroyal.com.tw/zh-tw/chihpen/about/Announcement/5963"
+    for facility in ("sauna", "steam_room"):
+        assert chihpen["facilities_evidence"][facility] == {
+            "source_type": "official",
+            "source_url": announcement,
+            "observed_at": "2026-12-02",
+        }
+    assert announcement in chihpen["source_urls"]
+    assert "https://www.hotelroyal.com.tw/zh-tw/chihpen/Facility/1052" in chihpen["source_urls"]
+    assert chihpen["lounge"]["available"] is None
     mu_jiaoxi = by_id["mu_jiaoxi_reserve"]
     assert mu_jiaoxi["room_inventory"] == 190
     assert mu_jiaoxi["service_charge_percent"] == 10

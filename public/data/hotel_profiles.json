@@ -3976,12 +3976,24 @@
         {"name": "中庭咖啡吧 Lobby Lounge", "type_zh": "咖啡、酒飲與輕食", "type_en": "Coffee, drinks and light fare", "type_ja": "カフェ・ドリンク・軽食"}
       ],
       "restaurant_count": 4,
-      "facilities": {"pool": true, "fitness": true, "spa": true, "sauna": null, "steam_room": null},
+      "facilities": {"pool": true, "fitness": true, "spa": true, "sauna": true, "steam_room": true},
+      "facilities_evidence": {
+        "sauna": {
+          "source_type": "official",
+          "source_url": "https://www.hotelroyal.com.tw/zh-tw/chihpen/about/Announcement/5963",
+          "observed_at": "2026-12-02"
+        },
+        "steam_room": {
+          "source_type": "official",
+          "source_url": "https://www.hotelroyal.com.tw/zh-tw/chihpen/about/Announcement/5963",
+          "observed_at": "2026-12-02"
+        }
+      },
       "lounge": {"available": null, "name": null, "kind": null},
       "facility_notes": {
-        "zh": "知本老爺官方網站可核實 183 間客房、八類中文房型、四個餐飲場所、室內外溫泉風呂、游泳池、休閒／健身設施與寬 SPA；客房定價與 2026 住房專案明列另加 10% 服務費。英文官網目前只列七類房型，新增的溫馨家庭套房英文名稱採 2026-10-06 Klook 公開快照的 Standard Family Suite (No Balcony) 對照；其餘名稱與面積均使用官方中英文頁。三溫暖、蒸氣室與行政／貴賓廳未取得明確官方證據，維持待核實。EC-hotel v4 官方流程目前尚未產出可發布房價，系統正持續改由可驗證的替代公開來源蒐集。",
-        "en": "The official Hotel Royal Chihpen website verifies 183 rooms, eight room types on the Chinese site, four dining venues, indoor and outdoor hot-spring baths, a swimming pool, leisure/fitness facilities, and Quan SPA. Published room rates and 2026 stay offers are subject to a 10% service charge. The English site currently lists seven room types; the added Cozy Family Suite is matched to the public Klook label Standard Family Suite (No Balcony), observed on 2026-10-06. All other names and areas come from the official Chinese and English pages. Sauna, steam room, and executive/VIP lounge remain pending verification. The EC-hotel v4 official flow has not yet produced publishable rates, so collection continues through verified alternative public sources.",
-        "ja": "知本老爺ホテルの公式サイトで客室183室、中国語ページの客室8タイプ、飲食施設4か所、屋内外温泉、プール、レジャー／フィットネス設備、Quan SPAを確認済みです。客室公示料金と2026年宿泊プランには10%のサービス料が加算されます。英語公式ページは現在7タイプのみのため、追加された溫馨家庭套房の英語名は2026-10-06時点のKlook公開表記 Standard Family Suite (No Balcony) と照合しました。その他の名称と面積は公式中英ページによります。サウナ、スチームルーム、エグゼクティブ／VIPラウンジは確認待ちです。EC-hotel v4の公式フローでは公開可能な料金がまだ取得できていないため、検証可能な代替公開ソースで収集を継続しています。"
+        "zh": "知本老爺官方網站可核實 183 間客房、八類中文房型、四個餐飲場所、室內外溫泉風呂、游泳池、休閒／健身設施與寬 SPA；客房定價與 2026 住房專案明列另加 10% 服務費。英文官網目前只列七類房型，新增的溫馨家庭套房英文名稱採 2026-10-06 Klook 公開快照的 Standard Family Suite (No Balcony) 對照；其餘名稱與面積均使用官方中英文頁。二樓室內心采風呂設有桑拿及蒸氣室。浴場限滿 7 歲者入場，7 至 11 歲須由同性別成人陪同。行政／貴賓廳待核實。EC-hotel v4 官方流程目前尚未產出可發布房價，系統正持續改由可驗證的替代公開來源蒐集。",
+        "en": "The official Hotel Royal Chihpen website verifies 183 rooms, eight room types on the Chinese site, four dining venues, indoor and outdoor hot-spring baths, a swimming pool, leisure/fitness facilities, and Quan SPA. Published room rates and 2026 stay offers are subject to a 10% service charge. The English site currently lists seven room types; the added Cozy Family Suite is matched to the public Klook label Standard Family Suite (No Balcony), observed on 2026-10-06. All other names and areas come from the official Chinese and English pages. The second-floor indoor hot-spring bath has a sauna and steam room. Bathers must be at least 7, and children aged 7 to 11 must be accompanied by an adult of the same sex. Executive/VIP lounge availability is pending verification. The EC-hotel v4 official flow has not yet produced publishable rates, so collection continues through verified alternative public sources.",
+        "ja": "知本老爺ホテルの公式サイトで客室183室、中国語ページの客室8タイプ、飲食施設4か所、屋内外温泉、プール、レジャー／フィットネス設備、Quan SPAを確認済みです。客室公示料金と2026年宿泊プランには10%のサービス料が加算されます。英語公式ページは現在7タイプのみのため、追加された溫馨家庭套房の英語名は2026-10-06時点のKlook公開表記 Standard Family Suite (No Balcony) と照合しました。その他の名称と面積は公式中英ページによります。2階の屋内浴場「心采風呂」にはサウナとスチームルームがあります。浴場は7歳以上が利用でき、7歳から11歳までは同性の大人の同伴が必要です。エグゼクティブ／VIPラウンジは確認待ちです。EC-hotel v4の公式フローでは公開可能な料金がまだ取得できていないため、検証可能な代替公開ソースで収集を継続しています。"
       },
       "room_snapshot": {
         "observed_at": "2026-10-06",
@@ -4005,6 +4017,8 @@
         "https://www.hotelroyal.com.tw/en-us/chihpen/dining",
         "https://www.hotelroyal.com.tw/en-us/chihpen/facility/1057",
         "https://www.hotelroyal.com.tw/en-us/chihpen/facility/1060",
+        "https://www.hotelroyal.com.tw/zh-tw/chihpen/about/Announcement/5963",
+        "https://www.hotelroyal.com.tw/zh-tw/chihpen/Facility/1052",
         "https://www.klook.com/zh-TW/hotels/detail/416286-hotel-royal-chihpen/"
       ]
     },
