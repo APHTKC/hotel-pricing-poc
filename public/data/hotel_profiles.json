@@ -1332,19 +1332,29 @@
       "facilities_evidence": {
         "pool": {
           "source_type": "official",
-          "source_url": "https://taichungic.com/facilities/",
-          "observed_at": "2026-11-30"
+          "source_url": "https://taichungic.com/facilities/outdoor-swimming-pool/",
+          "observed_at": "2026-12-02"
         },
         "fitness": {
           "source_type": "official",
-          "source_url": "https://taichungic.com/facilities/",
-          "observed_at": "2026-11-30"
+          "source_url": "https://taichungic.com/facilities/health-club/",
+          "observed_at": "2026-12-02"
+        },
+        "sauna": {
+          "source_type": "official",
+          "source_url": "https://taichungic.com/facilities/outdoor-swimming-pool/",
+          "observed_at": "2026-12-02"
+        },
+        "steam_room": {
+          "source_type": "official",
+          "source_url": "https://taichungic.com/facilities/outdoor-swimming-pool/",
+          "observed_at": "2026-12-02"
         }
       },
       "facility_notes": {
-        "zh": "官網列出戶外泳池開放 07:00–20:00，住客健身中心 24 小時開放。",
-        "en": "The hotel lists outdoor pool hours of 07:00–20:00 and 24-hour fitness center access for staying guests.",
-        "ja": "公式サイトでは屋外プールは7:00〜20:00、宿泊者向けフィットネスセンターは24時間営業です。"
+        "zh": "5 樓戶外泳池 07:00–20:00 開放，設有溫水按摩池。未滿 16 歲須由成人全程陪同入池，並須穿著泳衣或泳褲。男更衣室設有桑拿，女更衣室設有蒸氣室。泳池及 24 小時健身中心供住客免費使用。",
+        "en": "The fifth-floor outdoor pool is open 07:00–20:00 and has a heated whirlpool. Children under 16 must be accompanied by an adult in the pool at all times. Swimwear is required. The men's changing room has a sauna and the women's has a steam room. The pool and 24-hour fitness center are complimentary for registered guests.",
+        "ja": "5階の屋外プールは7:00〜20:00に営業し、温水ジャグジーを備えています。16歳未満のお子さまの入水には成人の付き添いが常時必要です。水着を着用してください。男性用更衣室にはサウナ、女性用更衣室にはスチームルームがあります。宿泊者はプールと24時間営業のフィットネスセンターを無料で利用できます。"
       },
       "room_snapshot": {
         "observed_at": "2026-09-30",
@@ -1389,7 +1399,8 @@
         "https://www.ihg.com/intercontinental/hotels/tw/zh/taichung/rmqtt/hoteldetail/rooms",
         "https://www.ihg.com/intercontinental/hotels/us/en/taichung/rmqtt/hoteldetail/dining",
         "https://www.ihg.com/intercontinental/hotels/tw/zh/taichung/rmqtt/hoteldetail/amenities",
-        "https://taichungic.com/facilities/outdoor-swimming-pool/"
+        "https://taichungic.com/facilities/outdoor-swimming-pool/",
+        "https://taichungic.com/facilities/health-club/"
       ]
     },
     {

@@ -2585,7 +2585,13 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert intercontinental_taichung["lounge"]["source_type"] == "official"
     assert intercontinental_taichung["lounge"]["source_url"].endswith("/facilities/club-lounge/")
     assert all("17:30" in intercontinental_taichung["lounge"][f"access_{lang}"] for lang in ("zh", "en", "ja"))
-    assert intercontinental_taichung["facilities_evidence"]["pool"]["source_url"].endswith("/facilities/")
+    evidence = intercontinental_taichung["facilities_evidence"]
+    for facility in ("pool", "sauna", "steam_room"):
+        assert evidence[facility]["source_type"] == "official"
+        assert evidence[facility]["source_url"] == "https://taichungic.com/facilities/outdoor-swimming-pool/"
+    assert evidence["fitness"]["source_type"] == "official"
+    assert evidence["fitness"]["source_url"] == "https://taichungic.com/facilities/health-club/"
+    assert all("16" in intercontinental_taichung["facility_notes"][language] for language in ("zh", "en", "ja"))
     assert "20:00" in intercontinental_taichung["facility_notes"]["en"]
     assert intercontinental_taichung["facilities"]["spa"] is None
     assert intercontinental_taichung["room_snapshot"]["source_type"] == "official"
