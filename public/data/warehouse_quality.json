@@ -432,16 +432,6 @@
       }
     },
     {
-      "hotel_id": "hotel_nikko_kaohsiung",
-      "source_platform": "official",
-      "rows": 4857,
-      "missing_fields": {
-        "cancellation_class": 4857,
-        "cancellation_deadline": 4857,
-        "breakfast_included": 6
-      }
-    },
-    {
       "hotel_id": "royal_nikko_taipei",
       "source_platform": "official",
       "rows": 2566,
@@ -706,23 +696,11 @@
       }
     }
   ],
-  "actionable_latest_strict_metadata_gaps": [
-    {
-      "hotel_id": "hotel_nikko_kaohsiung",
-      "source_platform": "official",
-      "rows": 14,
-      "latest_queried_at": "2026-12-01 11:10:32.475132",
-      "missing_fields": {
-        "cancellation_class": 14,
-        "cancellation_deadline": 14,
-        "breakfast_included": 6
-      }
-    }
-  ],
+  "actionable_latest_strict_metadata_gaps": [],
   "strict_metadata_review_coverage": {
-    "registry_entries": 51,
-    "matched_entries": 49,
-    "stale_entries": 2
+    "registry_entries": 50,
+    "matched_entries": 50,
+    "stale_entries": 0
   },
   "reviewed_strict_metadata_gaps": [
     {
@@ -853,6 +831,23 @@
       "review_note": "官方 Direct Booking 結果頁無法由既有讀取工具存取；最新 98 筆皆無商品層級稅費標示，其中 28 筆取消欄僅為「將收取取消費用」的一般通知，不能推定取消類別或期限。來源流程或精確缺欄組合變更前不重試。"
     },
     {
+      "hotel_id": "hotel_nikko_kaohsiung",
+      "source_platform": "official",
+      "rows": 4857,
+      "missing_fields": {
+        "cancellation_class": 4857,
+        "cancellation_deadline": 4857,
+        "breakfast_included": 6
+      },
+      "review_status": "blocked_source_unavailable",
+      "reviewed_at": "2026-12-02",
+      "review_evidence_urls": [
+        "https://be.synxis.com/?adult=2&arrive=2026-11-23&chain=9542&child=0&currency=TWD&depart=2026-11-24&hotel=47062&level=hotel&locale=zh-TW&productcurrency=TWD&rooms=1",
+        "https://be.synxis.com/?adult=2&arrive=2026-12-02&chain=9542&child=0&currency=TWD&depart=2026-12-03&hotel=47062&level=hotel&locale=zh-TW&productcurrency=TWD&rooms=1"
+      ],
+      "review_note": "12/01 批次官方 SynXis 共 14 筆缺取消類別與精確期限。其中 MBRWS26RO 方案同名，但 KSTN、KSUP、TSTN、KDXN、TDXN、TFRN 六筆缺早餐證據，另外六筆同方案已有含早標示。保留原始觀測，不能將共用方案名稱套用至缺欄房型。12/02 單次讀取本批商品頁時，工具未能取得內容或來源 HTTP 狀態。保留新缺欄集合與前次網址，來源流程或缺欄集合未變前不重試。"
+    },
+    {
       "hotel_id": "grand_hilai_taipei",
       "source_platform": "official",
       "rows": 4668,
@@ -974,9 +969,12 @@
       "reviewed_at": "2026-10-28",
       "review_evidence_urls": [
         "https://redirect.fastbooking.com/DIRECTORY/preresa.phtml?style=DIRECT&Hotelnames=ASIATWHTLTGarden&rate=Best-Available-Rate&FirstRoomName=Premier-Double&FSTBKNGTrackLink=quotation&FirstDate=270123%3B1%3B2%3B0%3B0&CurrencyLabel=TWD&accessCode=",
-        "https://redirect.fastbooking.com/DIRECTORY/preresa.phtml?style=DIRECT&Hotelnames=ASIATWHTLTGarden&rate=Best-Available-Rate&FirstRoomName=Premier-Triple&FSTBKNGTrackLink=quotation&FirstDate=261029%3B1%3B2%3B0%3B0&CurrencyLabel=TWD&accessCode="
+        "https://redirect.fastbooking.com/DIRECTORY/preresa.phtml?style=DIRECT&Hotelnames=ASIATWHTLTGarden&rate=Best-Available-Rate&FirstRoomName=Premier-Triple&FSTBKNGTrackLink=quotation&FirstDate=261029%3B1%3B2%3B0%3B0&CurrencyLabel=TWD&accessCode=",
+        "https://redirect.fastbooking.com/DIRECTORY/preresa.phtml?style=DIRECT&Hotelnames=ASIATWHTLTGarden&rate=Best-Available-Rate&FirstRoomName=Premier-Double&FSTBKNGTrackLink=quotation&FirstDate=261127%3B1%3B2%3B0%3B0&CurrencyLabel=TWD&accessCode=",
+        "https://redirect.fastbooking.com/DIRECTORY/preresa.phtml?style=DIRECT&Hotelnames=ASIATWHTLTGarden&rate=Best-Available-Rate&FirstRoomName=Premier-Double&FSTBKNGTrackLink=quotation&FirstDate=270218%3B1%3B2%3B0%3B0&CurrencyLabel=TWD&accessCode=",
+        "https://redirect.fastbooking.com/DIRECTORY/preresa.phtml?style=DIRECT&Hotelnames=ASIATWHTLTGarden&rate=Best-Available-Rate&FirstRoomName=Premier-Twin&FSTBKNGTrackLink=quotation&FirstDate=261208%3B1%3B2%3B0%3B0&CurrencyLabel=TWD&accessCode="
       ],
-      "review_note": "官方 FastBooking 的兩個精確批次均已分別核實：2026-10-26 批次全數缺早餐、取消類別、精確取消期限與稅費標籤，Premier Twin 另缺單一房型面積；2026-10-28 批次的 Premier Double／Triple／Family 已有 22㎡或 25㎡面積，但仍缺前述四項商品 metadata，且精確日期頁回傳 HTTP 403。登錄的五欄集合是目前歷史 hotel_id + source 聚合後的完整缺欄聯集；各批次證據與 URL 均保留，不跨批次補值，也不以其他商品、日期、房型或 OTA 推定。來源流程或此完整缺欄集合變更前不重試。"
+      "review_note": "官方 FastBooking 的兩個精確批次均已分別核實：2026-10-26 批次全數缺早餐、取消類別、精確取消期限與稅費標籤，Premier Twin 另缺單一房型面積；2026-10-28 批次的 Premier Double／Triple／Family 已有 22㎡或 25㎡面積，但仍缺前述四項商品 metadata，且精確日期頁回傳 HTTP 403。登錄的五欄集合是目前歷史 hotel_id + source 聚合後的完整缺欄聯集；各批次證據與 URL 均保留，不跨批次補值，也不以其他商品、日期、房型或 OTA 推定。來源流程或此完整缺欄集合變更前不重試。 2026-11-20 僅有前四欄的最新批次簽章已由新批次取代。12/01 共六筆仍缺前四欄，另 12/08 Premier-Twin 標準價單筆缺精確面積，命中既存五欄審查，未重試。"
     },
     {
       "hotel_id": "hotel_metropolitan_premier_taipei",
