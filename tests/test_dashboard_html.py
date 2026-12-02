@@ -2102,17 +2102,24 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     royal_nikko = by_id["royal_nikko_taipei"]
     assert royal_nikko["verified_at"] == "2026-11-20"
     assert royal_nikko["facilities"] == {
-        "pool": None,
-        "fitness": None,
+        "pool": True,
+        "fitness": True,
         "spa": True,
-        "sauna": None,
+        "sauna": True,
         "steam_room": None,
     }
-    assert "維持待核實" in royal_nikko["facility_notes"]["zh"]
+    assert "泳池當季開放日期及蒸氣室仍待核實" in royal_nikko["facility_notes"]["zh"]
     assert "sauna cabinet" in royal_nikko["facility_notes"]["en"]
     assert "10:00–22:30" in royal_nikko["facility_notes"]["zh"]
     assert royal_nikko["lounge"]["hours"] == "14:00-21:00"
     assert royal_nikko["lounge"]["source_type"] == "official"
+    brand_url = "https://okura.com/zh-hant/taiwan/taipei/hotel-royal-nikko-taipei/"
+    for facility in ("pool", "fitness", "sauna"):
+        evidence = royal_nikko["facilities_evidence"][facility]
+        assert evidence["source_type"] == "official"
+        assert evidence["source_url"] == brand_url
+    assert "NT$200" in royal_nikko["lounge"]["access_en"]
+    assert royal_nikko.get("service_charge_percent") is None
     capella = by_id["capella_taipei"]
     assert capella["verified_at"] == "2026-11-20"
     assert len(capella["restaurants"]) == 5
@@ -2475,7 +2482,7 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     royal_nikko = by_id["royal_nikko_taipei"]
     assert royal_nikko["room_inventory"] == 202
     assert len(royal_nikko["restaurants"]) == 5
-    assert royal_nikko["facilities"] == {"pool": None, "fitness": None, "spa": True, "sauna": None, "steam_room": None}
+    assert royal_nikko["facilities"] == {"pool": True, "fitness": True, "spa": True, "sauna": True, "steam_room": None}
     assert royal_nikko["lounge"]["name"] == "Royal VIP Lounge"
     assert royal_nikko["room_snapshot"]["source_type"] == "official"
     assert royal_nikko["room_snapshot"]["observed_at"] == "2026-11-20"

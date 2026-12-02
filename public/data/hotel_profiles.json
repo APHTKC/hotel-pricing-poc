@@ -2578,12 +2578,52 @@
         {"name": "Nakayama", "type_zh": "日本料理", "type_en": "Japanese", "type_ja": "日本料理"},
         {"name": "Ming Court", "type_zh": "粵菜與港式點心", "type_en": "Cantonese and dim sum", "type_ja": "広東料理・点心"}
       ],
-      "facilities": {"pool": null, "fitness": null, "spa": true, "sauna": null, "steam_room": null},
-      "lounge": {"available": true, "name": "Royal VIP Lounge", "kind": "vip_lounge", "hours": "14:00-21:00", "access": "Registered hotel guests; non-guests only when accompanied by a guest; NT$400 + 10% per person per visit", "source_type": "official", "source_url": "https://www.royal-taipei.com.tw/facility-detail/2/", "observed_at": "2026-11-20"},
+      "facilities": {
+        "pool": true,
+        "fitness": true,
+        "spa": true,
+        "sauna": true,
+        "steam_room": null
+      },
+      "facilities_evidence": {
+        "pool": {
+          "source_type": "official",
+          "source_url": "https://okura.com/zh-hant/taiwan/taipei/hotel-royal-nikko-taipei/",
+          "observed_at": "2026-12-02"
+        },
+        "fitness": {
+          "source_type": "official",
+          "source_url": "https://okura.com/zh-hant/taiwan/taipei/hotel-royal-nikko-taipei/",
+          "observed_at": "2026-12-02"
+        },
+        "sauna": {
+          "source_type": "official",
+          "source_url": "https://okura.com/zh-hant/taiwan/taipei/hotel-royal-nikko-taipei/",
+          "observed_at": "2026-12-02"
+        },
+        "spa": {
+          "source_type": "official",
+          "source_url": "https://www.royal-taipei.com.tw/facility-detail/2/",
+          "observed_at": "2026-12-02"
+        }
+      },
+      "lounge": {
+        "available": true,
+        "name": "Royal VIP Lounge",
+        "kind": "vip_lounge",
+        "hours": "14:00-21:00",
+        "access": "Registered hotel guests; non-guests only when accompanied by a guest; NT$400 + 10% per person per visit",
+        "source_type": "official",
+        "source_url": "https://www.royal-taipei.com.tw/facility-detail/1/",
+        "observed_at": "2026-12-02",
+        "access_zh": "地下 1 樓。外客須由住客陪同。每人每次 0–5 歲免費，6–12 歲 NT$200 加 10%，13 歲以上 NT$400 加 10%。",
+        "access_en": "On B1. Non-guests must be accompanied by a hotel guest. Per visit, ages 0–5 enter free, ages 6–12 pay NT$200 plus 10%, and ages 13 and up pay NT$400 plus 10%.",
+        "access_ja": "地下1階。宿泊者以外は宿泊者の同伴が必要です。1回の利用につき、0〜5歳は無料、6〜12歳はNT$200＋10％、13歳以上はNT$400＋10％です。"
+      },
       "facility_notes": {
-        "zh": "2026-11-20 重新核對官方設施：地下 1 樓 Royal VIP Lounge 營業時間為 14:00–21:00，每人每次 NT$400 加 10% 服務費；非住客須由住客陪同。4 樓 SPA Room 營業時間為 10:00–22:30。官網未列住宿泳池、健身房、公共三溫暖或蒸氣室，未列出的設施維持待核實，不以『無』取代。尊爵套房與皇家套房內的私人 sauna cabinet 屬個別房型設備，不視為飯店公共三溫暖。",
-        "en": "Official facilities were rechecked on 2026-11-20. The Royal VIP Lounge on B1 operates from 14:00 to 21:00 and charges NT$400 plus 10% per person per visit; non-guests must be accompanied by a registered guest. The SPA Room on 4F operates from 10:00 to 22:30. The official site does not list a guest pool, fitness center, public sauna, or steam room, so unlisted facilities remain pending rather than being treated as unavailable. Private sauna cabinets in the Premier and Royal suites are in-room amenities, not a public hotel sauna.",
-        "ja": "2026-11-20に公式施設案内を再確認しました。地下1階のRoyal VIP Loungeは14:00～21:00、料金は1名1回NT$400＋10％で、宿泊者以外は宿泊者の同伴が必要です。4階のSPA Roomは10:00～22:30です。公式サイトには宿泊者用プール、フィットネス、共用サウナ、スチームルームの記載がないため、記載のない項目は『なし』とせず確認待ちとします。Premier SuiteとRoyal Suiteの専用sauna cabinetは客室内設備であり、共用サウナには含めません。"
+        "zh": "大倉日航官網列有免費戶外泳池、健身房與桑拿。泳池當季開放日期及蒸氣室仍待核實。4 樓 SPA Room 營業時間為 10:00–22:30。尊爵套房與老爺套房另設房內專用桑拿。",
+        "en": "Okura Nikko lists a complimentary outdoor pool, fitness room and sauna. Current pool opening dates and steam room availability remain unverified. The fourth-floor SPA Room is open 10:00–22:30. The Premier and Royal suites also have private sauna cabinets.",
+        "ja": "オークラ ニッコーの公式サイトには、無料の屋外プール、フィットネスルーム、サウナの案内があります。プールの今季の営業日程とスチームルームの有無は確認待ちです。4階のSPA Roomは10:00〜22:30に営業します。プレミアスイートとロイヤルスイートには客室専用のサウナもあります。"
       },
       "room_snapshot": {
         "observed_at": "2026-11-20",
@@ -2600,6 +2640,8 @@
         ]
       },
       "source_urls": [
+        "https://okura.com/zh-hant/taiwan/taipei/hotel-royal-nikko-taipei/",
+        "https://www.royal-taipei.com.tw/facility-detail/1/",
         "https://www.royal-taipei.com.tw/",
         "https://www.royal-taipei.com.tw/room-detail/R1/",
         "https://www.royal-taipei.com.tw/room-detail/R2/",
