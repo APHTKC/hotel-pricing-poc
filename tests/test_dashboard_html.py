@@ -3919,3 +3919,55 @@ assert.ok(roomRows(id).some(row => row.name === 'ジュニア スイートルー
         capture_output=True, timeout=15,
     )
     assert result.returncode == 0, result.stderr
+
+
+def test_hotel_profile_fragment_selects_catalog_entry_without_reload():
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("Node.js is required for the hotel profile fragment regression")
+    html = Path("public/hotels.html").read_text(encoding="utf-8")
+    implementation = html.split("function hotelIdFromHash(){", 1)[1].split(
+        "function activateComparisonRows()", 1
+    )[0]
+    script = r"""
+const assert = require('node:assert/strict');
+const catalog = ['capella_taipei','hyatt_centric_east_taipei','caption_by_hyatt_tainan_city_center']
+  .map(id=>({id}));
+const location = {hash:'#capella_taipei'};
+let selectedId='capella_taipei';
+let displayed = selectedId;
+let onHashChange;
+const loading=[];
+const active=new Map();
+const rows=catalog.map(({id})=>({dataset:{hotel:id},
+  closest:()=>({setAttribute:(_name,value)=>active.set(id,value)})}));
+const window={addEventListener:(name,callback)=>{assert.equal(name,'hashchange');onHashChange=callback}};
+const document={querySelectorAll:()=>rows,querySelector:()=>({scrollIntoView(){}})};
+const history={replaceState:(_state,_title,hash)=>{location.hash=hash}};
+const renderDetail=()=>{displayed=selectedId};
+const loadHotelRateDetails=id=>{loading.push(id);return Promise.resolve()};
+"""
+    checks = r"""
+location.hash='#hyatt_centric_east_taipei';
+onHashChange();
+assert.equal(displayed,'hyatt_centric_east_taipei');
+assert.equal(active.get(displayed),'true');
+assert.equal(active.get('capella_taipei'),'false');
+location.hash='#caption%5Fby%5Fhyatt%5Ftainan%5Fcity%5Fcenter';
+onHashChange();
+assert.equal(displayed,'caption_by_hyatt_tainan_city_center');
+location.hash='#%E0%A4%A';
+onHashChange();
+assert.equal(displayed,'caption_by_hyatt_tainan_city_center');
+location.hash='#no-such-hotel';
+onHashChange();
+assert.equal(loading.length,2);
+openHotelProfile('capella_taipei');
+assert.equal(displayed,'capella_taipei');
+assert.equal(location.hash,'#capella_taipei');
+"""
+    result = subprocess.run(
+        [node], input=script + "function hotelIdFromHash(){" + implementation + checks,
+        encoding="utf-8", capture_output=True, timeout=15,
+    )
+    assert result.returncode == 0, result.stderr
