@@ -1632,7 +1632,10 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     sauna = hotel_royal_hsinchu["facilities_evidence"]["sauna"]
     assert sauna["source_type"] == "official"
     assert sauna["source_url"] == "https://www.hotelroyal.com.tw/zh-tw/hsinchu/Facility/1339"
-    assert "16" in hotel_royal_hsinchu["facility_notes"]["zh"]
+    for note in hotel_royal_hsinchu["facility_notes"].values():
+        assert all(time in note for time in ("06:30", "12:00", "13:30", "18:00", "22:00"))
+        assert "1.2" in note
+        assert "16" in note
     assert "https://www.hotelroyal.com.tw/zh-tw/hsinchu/Promotions/5985" in hotel_royal_hsinchu["source_urls"]
     assert "已含稅及服務費" in hotel_royal_hsinchu["service_charge_note_zh"]
     eda_royal = by_id["eda_royal"]
