@@ -2009,12 +2009,15 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert gracery_stay["source_type"] == "official"
     assert gracery_stay["source_url"] == "https://tw.gracery.com/taipei/faq/"
     assert gracery_stay["source_url"] in gracery["source_urls"]
-    assert gracery_stay["observed_at"] == "2026-12-01"
+    assert gracery_stay["observed_at"] == "2026-12-02"
     assert set(gracery_stay["notes"]) == {"zh", "en", "ja"}
     assert all(
         all(value in note for value in ("13:00", "15:00", "600"))
         for note in gracery_stay["notes"].values()
     )
+    assert "附照片的有效證件" in gracery_stay["notes"]["zh"]
+    assert "two children under 6" in gracery_stay["notes"]["en"]
+    assert "6歳以上は大人と同条件" in gracery_stay["notes"]["ja"]
     assert "times?.notes?.[lang]" in html
     assert "${esc(note)}</li>" in html
     assert len(gracery["room_snapshot"]["rooms"]) == 19

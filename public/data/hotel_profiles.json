@@ -2343,11 +2343,11 @@
         "check_out": "12:00",
         "source_type": "official",
         "source_url": "https://tw.gracery.com/taipei/faq/",
-        "observed_at": "2026-12-01",
+        "observed_at": "2026-12-02",
         "notes": {
-          "zh": "可向櫃檯詢問自 13:00 起提前入住，每房每小時新台幣 600 元（未稅）。延後退房需事先聯繫櫃檯，每小時新台幣 600 元（未稅），視住宿方案最晚至 15:00。兩項服務均視空房情況而定。",
-          "en": "Ask the front desk about early check-in from 13:00 at NT$600 per room per hour before tax. Request late checkout in advance at NT$600 per hour before tax, up to 15:00 depending on the rate plan. Both are subject to availability.",
-          "ja": "アーリーチェックインは13:00から、1室1時間につき600台湾ドル（税別）で、フロントにご相談ください。レイトチェックアウトは事前にフロントへご連絡ください。1時間につき600台湾ドル（税別）で、宿泊プランにより最長15:00まで延長できます。いずれも空室状況によります。"
+          "zh": "可向櫃檯詢問自 13:00 起提前入住，每房每小時新台幣 600 元（未稅）。延後退房需事先聯繫櫃檯，每小時新台幣 600 元（未稅），視住宿方案最晚至 15:00。兩項服務均視空房情況而定。 辦理入住須出示附照片的有效證件。未滿 6 歲兒童與成人同床免費，每房最多 2 名，含餐方案的兒童餐點需另計。年滿 6 歲依成人條件及價格入住。",
+          "en": "Ask the front desk about early check-in from 13:00 at NT$600 per room per hour before tax. Request late checkout in advance at NT$600 per hour before tax, up to 15:00 depending on the rate plan. Both are subject to availability. A valid photo ID is required at check-in. Up to two children under 6 per room may share an adult’s bed at no extra charge. Meal plans exclude their meals. Children aged 6 and older stay under the same terms and rates as adults.",
+          "ja": "アーリーチェックインは13:00から、1室1時間につき600台湾ドル（税別）で、フロントにご相談ください。レイトチェックアウトは事前にフロントへご連絡ください。1時間につき600台湾ドル（税別）で、宿泊プランにより最長15:00まで延長できます。いずれも空室状況によります。 チェックイン時には有効な顔写真付き身分証明書をご提示ください。6歳未満のお子様は1室につき2名まで、大人と添い寝する場合は無料です。食事付きプランのお子様の食事は別料金です。6歳以上は大人と同条件・同料金です。"
         }
       },
       "room_inventory": 248,
