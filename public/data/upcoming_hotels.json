@@ -67,6 +67,41 @@
       ]
     },
     {
+      "id": "hualuxe_taipei",
+      "name": "HUALUXE Taipei",
+      "name_zh": "台北福容華邑酒店",
+      "city": "Taipei",
+      "district": "Datong",
+      "address_zh": "台北市大同區承德路三段255號",
+      "country": "TW",
+      "opening_status": "upcoming",
+      "expected_opening_zh": "福容預計 2027 年試營運，日期待公布",
+      "expected_opening_en": "Fullon targets a 2027 soft opening. Date pending.",
+      "expected_opening_ja": "福容は2027年のプレオープンを予定。日付は未発表。",
+      "planned_rooms": null,
+      "project_highlights_zh": [
+        "IHG 公布入住 15:00、退房 12:00。地址依 IHG 與福容公布的門牌，地圖以鄰近捷運圓山站標示約略位置。",
+        "餐飲包括粵菜 DIMSUM、西式料理 Xianyan、茶飲 LUXE TEA，以及供應宵夜麵食的 Mian+。",
+        "IHG 客房頁列出一般客房與俱樂部客房，並列出俱樂部酒廊的早餐、晚間調酒、茶點禮遇。完整房型名稱與面積、客房總數、設施與住宿服務費仍待核實。"
+      ],
+      "project_highlights_en": [
+        "IHG lists check-in at 15:00 and checkout at 12:00. IHG and Fullon publish the street address. The map uses nearby Yuanshan MRT station as an approximate location.",
+        "The hotel lists Cantonese dining at DIMSUM, Western dishes at Xianyan, tea at LUXE TEA, and late-night noodles at Mian+.",
+        "IHG lists guest rooms and club rooms, with club lounge breakfast, evening cocktails, tea and pastries. Detailed room names and sizes, total inventory, facilities, and accommodation service charges remain unverified."
+      ],
+      "project_highlights_ja": [
+        "IHGの案内ではチェックイン15:00、チェックアウト12:00です。住所はIHGと福容の公式案内に基づき、地図は近隣のMRT圓山駅を目安に表示しています。",
+        "飲食施設は広東料理のDIMSUM、洋食のXianyan、中国茶のLUXE TEA、夜食の麺料理を提供するMian+です。",
+        "IHGの客室ページには一般客室とクラブルームが掲載され、クラブラウンジでは朝食、夕方のカクテル、お茶と菓子を提供する予定です。詳しい客室名、面積、総室数、館内設備、宿泊サービス料は確認待ちです。"
+      ],
+      "source_urls": [
+        "https://www.ihg.com/hualuxe/hotels/gb/en/taipei/tpetc/hoteldetail",
+        "https://www.ihg.com/hualuxe/hotels/gb/en/taipei/tpetc/hoteldetail/hotel-room-rates",
+        "https://www.fullon-hotels.com.tw/tw/news-detail/1022/",
+        "https://www.fullon-hotels.com.tw/en/location/business/"
+      ]
+    },
+    {
       "id": "four_seasons_taipei",
       "name": "Four Seasons Hotel Taipei",
       "name_zh": "台北四季酒店",

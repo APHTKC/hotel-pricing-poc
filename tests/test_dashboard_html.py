@@ -3188,6 +3188,15 @@ def test_hotel_profile_page_lists_upcoming_luxury_hotels_separately():
         "hyatt_regency_kaohsiung",
     }
     assert all(hotel["opening_status"] == "upcoming" for hotel in by_id.values())
+    hualuxe = by_id["hualuxe_taipei"]
+    assert hualuxe["name_zh"] == "台北福容華邑酒店"
+    assert hualuxe["district"] == "Datong"
+    assert hualuxe["planned_rooms"] is None
+    assert "2027 年試營運" in hualuxe["expected_opening_zh"]
+    for lang in ("zh", "en", "ja"):
+        highlights = " ".join(hualuxe[f"project_highlights_{lang}"])
+        assert all(term in highlights for term in ("15:00", "12:00", "DIMSUM", "Mian+"))
+    assert "https://www.fullon-hotels.com.tw/tw/news-detail/1022/" in hualuxe["source_urls"]
     centric = by_id["hyatt_centric_east_taipei"]
     assert centric["name_zh"] == "台北城東凱悅尚萃酒店"
     assert centric["planned_rooms"] == 200
@@ -3566,6 +3575,8 @@ def test_hotel_map_includes_upcoming_properties_without_rate_history():
     assert all(118 <= row["longitude"] <= 123 for row in locations)
     projects = {hotel["id"]: hotel for hotel in upcoming}
     points = {point["hotel_id"]: point for point in locations}
+    assert points["hualuxe_taipei"]["accuracy"] == "nearby_station_approximation"
+    assert "約略位置" in projects["hualuxe_taipei"]["project_highlights_zh"][0]
     source = "https://www.hyatt.com/development/explore-hotels/map"
     for hotel_id, city, coordinates in (
         ("hyatt_house_kaohsiung_chengqing_lake", "Kaohsiung", (22.658529, 120.363972)),
