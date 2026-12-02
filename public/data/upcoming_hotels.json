@@ -137,6 +137,40 @@
       ]
     },
     {
+      "id": "portrait_taipei",
+      "name": "PORTRAIT Hotel",
+      "name_zh": "PORTRAIT 鉑萃酒店",
+      "city": "Taipei",
+      "district": "Zhongzheng",
+      "address_zh": "台北市中正區中山南路二巷3號",
+      "country": "TW",
+      "opening_status": "upcoming",
+      "expected_opening_zh": "2026 年 12 月報導預計 2027 年初，確切日期待公布",
+      "expected_opening_en": "December 2026 reporting points to early 2027. Exact date pending.",
+      "expected_opening_ja": "2026年12月の報道では2027年初めを予定。具体的な開業日は未発表。",
+      "planned_rooms": 80,
+      "project_highlights_zh": [
+        "GQ Taiwan 於 2026 年 12 月 1 日報導，全館規劃 80 間客房，其中 11 間有戶外露臺，另有 2 間鉑萃套房。",
+        "已公布的餐飲據點包括全日餐廳時筵 SHŌEN 與 1953 COCKTAILS & BAR。",
+        "飯店位於中山南路二巷，地圖以鄰近的省道公路原點約略標示。完整房型與面積、設施、貴賓廳、入住退房時間及住宿服務費仍待核實。"
+      ],
+      "project_highlights_en": [
+        "On December 1, 2026, GQ Taiwan reported 80 planned guest rooms, including 11 with outdoor terraces, and identified two PORTRAIT suites.",
+        "Announced dining venues include the all-day restaurant SHŌEN and 1953 COCKTAILS & BAR.",
+        "The hotel is on Lane 2 of Zhongshan South Road. The map uses the nearby provincial highway origin as an approximate location. The full room list and sizes, facilities, executive lounge, check-in and checkout times, and accommodation service charges remain unverified."
+      ],
+      "project_highlights_ja": [
+        "2026年12月1日付のGQ Taiwanによると、全80室のうち11室に屋外テラスがあり、鉑萃スイートは2室です。",
+        "飲食施設として、オールデイダイニングの時筵 SHŌENと1953 COCKTAILS & BARが発表されています。",
+        "所在地は中山南路二巷です。地図は近くの台湾省道の起点を目安に表示しています。客室タイプと面積の全容、館内施設、クラブラウンジ、チェックイン・チェックアウト時刻、宿泊サービス料は確認待ちです。"
+      ],
+      "source_urls": [
+        "https://www.gq.com.tw/article/portrait-hotel",
+        "https://www.xinmedia.com/article/305420",
+        "https://www.104.com.tw/company/1a2x6bnk83"
+      ]
+    },
+    {
       "id": "four_seasons_taipei",
       "name": "Four Seasons Hotel Taipei",
       "name_zh": "台北四季酒店",

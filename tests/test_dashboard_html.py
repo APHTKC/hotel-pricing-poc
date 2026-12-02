@@ -3188,6 +3188,14 @@ def test_hotel_profile_page_lists_upcoming_luxury_hotels_separately():
         "hyatt_regency_kaohsiung",
     }
     assert all(hotel["opening_status"] == "upcoming" for hotel in by_id.values())
+    portrait = by_id["portrait_taipei"]
+    assert portrait["district"] == "Zhongzheng"
+    assert portrait["planned_rooms"] == 80
+    assert "2027 年初" in portrait["expected_opening_zh"]
+    assert portrait["source_urls"][0] == "https://www.gq.com.tw/article/portrait-hotel"
+    for lang in ("zh", "en", "ja"):
+        highlights = " ".join(portrait[f"project_highlights_{lang}"])
+        assert all(term in highlights for term in ("80", "11", "SHŌEN", "1953"))
     voco = by_id["voco_taipei_shihlin"]
     assert voco["district"] == "Shilin"
     assert voco["planned_rooms"] is None
@@ -3584,6 +3592,7 @@ def test_hotel_map_includes_upcoming_properties_without_rate_history():
     assert all(118 <= row["longitude"] <= 123 for row in locations)
     projects = {hotel["id"]: hotel for hotel in upcoming}
     points = {point["hotel_id"]: point for point in locations}
+    assert points["portrait_taipei"]["accuracy"] == "nearby_landmark_approximation"
     assert points["voco_taipei_shihlin"]["accuracy"] == "nearby_station_approximation"
     assert points["hualuxe_taipei"]["accuracy"] == "nearby_station_approximation"
     assert "約略位置" in projects["hualuxe_taipei"]["project_highlights_zh"][0]

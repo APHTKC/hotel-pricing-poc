@@ -1,11 +1,12 @@
 {
   "schema_version": "1.0",
   "updated_at": "2026-12-02",
-  "source_note": "Project-site coordinates use announced addresses or the documented redevelopment site; district-level and nearby-station points are approximate and must not be used for navigation.",
+  "source_note": "Project-site coordinates use announced addresses or the documented redevelopment site; district-level and nearby-landmark points are approximate and must not be used for navigation.",
   "locations": [
     {"hotel_id":"hyatt_centric_east_taipei","latitude":25.0514,"longitude":121.559,"accuracy":"project_site","coordinate_source_url":"https://www.hotelplanner.com/Hotels/275193/Reservations-W-Taipei-Taipei-10-Zhongxiao-East-Rd-Sec-5-110"},
     {"hotel_id":"hualuxe_taipei","latitude":25.07142,"longitude":121.52014,"accuracy":"nearby_station_approximation","coordinate_source_url":"https://mapcarta.com/15676512"},
     {"hotel_id":"voco_taipei_shihlin","latitude":25.09349,"longitude":121.52623,"accuracy":"nearby_station_approximation","coordinate_source_url":"https://taipei.exploremetro.com/metro/pedia/station/shilin/"},
+    {"hotel_id":"portrait_taipei","latitude":25.0456,"longitude":121.5196,"accuracy":"nearby_landmark_approximation","coordinate_source_url":"https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg019247/ch06/type3/gov50/num33/OEg.pdf#page=2"},
     {"hotel_id":"four_seasons_taipei","latitude":25.0338,"longitude":121.5682,"accuracy":"project_site"},
     {"hotel_id":"park_hyatt_taipei","latitude":25.0351,"longitude":121.5677,"accuracy":"project_site"},
     {"hotel_id":"andaz_taipei","latitude":25.0347,"longitude":121.5684,"accuracy":"project_site"},
