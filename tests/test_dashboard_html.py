@@ -1299,6 +1299,13 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert min(room["size_sqm"] for room in mitsui["room_snapshot"]["rooms"]) == 21
     assert max(room["size_sqm"] for room in mitsui["room_snapshot"]["rooms"]) == 60.4
     assert "大浴場" in mitsui["facility_notes"]["zh"]
+    for lang in ("zh", "en", "ja"):
+        assert "18:30" in mitsui["facility_notes"][lang]
+        assert "1,000" in mitsui[f"service_charge_note_{lang}"]
+    assert mitsui.get("service_charge_percent") is None
+    assert mitsui["service_charge_source_type"] == "pending"
+    assert mitsui["service_charge_source_url"] == "https://www.gardenhotels.co.jp/taipei-zhongxiao/eng/faq/"
+    assert mitsui["service_charge_source_url"] in mitsui["source_urls"]
     assert mitsui["lounge"] == {
         "available": True,
         "name": "Guest Lounge",
