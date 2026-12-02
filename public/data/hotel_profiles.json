@@ -792,12 +792,51 @@
         {"name": "PREMIER SWEET", "type_zh": "烘焙坊與甜點", "type_en": "Patisserie and bakery", "type_ja": "ペストリー・ベーカリー"}
       ],
       "facilities": {"pool": true, "fitness": true, "spa": true, "sauna": true, "steam_room": true},
+      "facilities_evidence": {
+        "pool": {
+          "source_type": "official",
+          "source_url": "https://taipei.metropolitan.tw/spa/pool.html",
+          "observed_at": "2026-12-02"
+        },
+        "fitness": {
+          "source_type": "official",
+          "source_url": "https://taipei.metropolitan.tw/spa/Fitness.html",
+          "observed_at": "2026-12-02"
+        },
+        "spa": {
+          "source_type": "official",
+          "source_url": "https://taipei.metropolitan.tw/spa/spa.html",
+          "observed_at": "2026-12-02"
+        },
+        "sauna": {
+          "source_type": "official",
+          "source_url": "https://taipei.metropolitan.tw/spa/pool.html",
+          "observed_at": "2026-12-02"
+        },
+        "steam_room": {
+          "source_type": "official",
+          "source_url": "https://taipei.metropolitan.tw/spa/pool.html",
+          "observed_at": "2026-12-02"
+        }
+      },
       "facility_notes": {
         "zh": "2026-11-20 依飯店官網重新核實：9 樓設有室內恆溫游泳池、健身房、三溫暖與蒸氣浴；SPA & WELLNESS 頁另列 AN Spa 芳療。2 樓行政酒廊供行政樓層客房與套房住客使用。官網設施總覽記載 4 間餐廳、2 間酒吧及 1 間烘焙坊，本頁因此列出 7 個具名餐飲據點。",
         "en": "Reverified on 2026-11-20 against the hotel website: the ninth floor has an indoor heated pool, fitness room, sauna and steam bath, while the SPA & WELLNESS page separately lists AN Spa. The second-floor Executive Lounge is for guests staying in Executive Floor rooms and suites. The official facilities overview lists four restaurants, two bars and one bakery, so this profile presents seven named dining venues.",
         "ja": "2026-11-20にホテル公式サイトで再確認しました。9階には屋内温水プール、フィットネスルーム、サウナ、スチームバスがあり、SPA & WELLNESSページにはAN Spaも掲載されています。2階のエグゼクティブラウンジはエグゼクティブフロア客室およびスイートの宿泊者向けです。公式施設概要はレストラン4軒、バー2軒、ベーカリー1軒を記載しているため、本プロフィールでは計7つの飲食施設を掲載しています。"
       },
-      "lounge": {"available": true, "name": "Executive Lounge", "kind": "executive_club", "hours": "10:00-22:00", "access": "Executive Floor rooms and suites", "source_type": "official", "source_url": "https://taipei.hotel-metropolitan.com/facility/", "observed_at": "2026-11-20"},
+      "lounge": {
+        "available": true,
+        "name": "Executive Lounge",
+        "kind": "executive_club",
+        "hours": "10:00-22:00",
+        "access": "Executive Floor rooms and suites",
+        "source_type": "official",
+        "source_url": "https://taipei.metropolitan.tw/download/m665430000004ouq-att/WelcomeletterCN.pdf#page=1",
+        "observed_at": "2026-12-02",
+        "access_zh": "行政樓層客房及套房房客可享酒廊禮遇，使用期間為入住當日 14:00 至退房當日 13:00。會議室須預約，每房每日可免費使用 1 小時。訪客依現場安排單次收費，17:00–19:00 為 NT$1,200，其餘開放時段為 NT$600，6 至 12 歲半價。",
+        "access_en": "Guests in Executive Floor rooms and suites can use the lounge from 14:00 on arrival day until 13:00 on departure day. Meeting rooms require reservations and are complimentary for one hour per room per day. Subject to availability, visitors pay NT$1,200 per entry from 17:00 to 19:00 or NT$600 during other opening hours. Children ages 6 to 12 pay half price.",
+        "access_ja": "エグゼクティブフロアの客室とスイートの宿泊者は、チェックイン日の14:00からチェックアウト日の13:00までラウンジを利用できます。会議室は予約制で、1室につき1日1時間まで無料です。ビジターは混雑状況に応じて入場でき、1回につき17:00～19:00はNT$1,200、その他の営業時間はNT$600です。6～12歳は半額です。"
+      },
       "room_snapshot": {
         "observed_at": "2026-11-20",
         "source_type": "official",
@@ -830,6 +869,11 @@
         ]
       },
       "source_urls": [
+        "https://taipei.metropolitan.tw/stay/roomservice/index.html",
+        "https://taipei.metropolitan.tw/download/m665430000004ouq-att/WelcomeletterCN.pdf#page=1",
+        "https://taipei.metropolitan.tw/spa/pool.html",
+        "https://taipei.metropolitan.tw/spa/Fitness.html",
+        "https://taipei.metropolitan.tw/spa/spa.html",
         "https://taipei.metropolitan.tw/stay/rooms/",
         "https://taipei.metropolitan.tw/stay/guide/guide.html",
         "https://taipei.metropolitan.tw/facility/",

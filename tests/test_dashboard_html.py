@@ -2329,7 +2329,17 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert metropolitan["lounge"]["kind"] == "executive_club"
     assert metropolitan["lounge"]["hours"] == "10:00-22:00"
     assert metropolitan["lounge"]["source_type"] == "official"
-    assert metropolitan["lounge"]["observed_at"] == "2026-11-20"
+    assert metropolitan["lounge"]["observed_at"] == "2026-12-02"
+    lounge = metropolitan["lounge"]
+    assert lounge["source_url"].endswith("/WelcomeletterCN.pdf#page=1")
+    assert lounge["source_url"] in metropolitan["source_urls"]
+    for lang in ("zh", "en", "ja"):
+        assert all(term in lounge[f"access_{lang}"] for term in ("14:00", "13:00", "NT$1,200", "NT$600"))
+    assert metropolitan["facilities_evidence"].keys() == metropolitan["facilities"].keys()
+    for evidence in metropolitan["facilities_evidence"].values():
+        assert evidence["source_type"] == "official"
+        assert evidence["source_url"] in metropolitan["source_urls"]
+        assert evidence["observed_at"] == "2026-12-02"
     assert metropolitan["stay_times"]["observed_at"] == "2026-11-20"
     assert metropolitan["room_snapshot"]["observed_at"] == "2026-11-20"
     assert "288 間" in metropolitan["room_snapshot"]["count_note_zh"]
