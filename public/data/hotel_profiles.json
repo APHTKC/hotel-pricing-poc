@@ -1523,6 +1523,33 @@
         {"name": "大廳酒廊", "type_zh": "酒廊與輕食", "type_en": "Lobby lounge and light dining", "type_ja": "ロビーラウンジ・軽食"}
       ],
       "facilities": {"pool": true, "fitness": true, "spa": false, "sauna": true, "steam_room": true},
+      "facilities_evidence": {
+        "pool": {
+          "source_type": "official",
+          "source_url": "https://www.grand-hilai.com/fac-detail/swimming-pool/",
+          "observed_at": "2026-12-02"
+        },
+        "fitness": {
+          "source_type": "official",
+          "source_url": "https://www.grand-hilai.com/fac-detail/fitness-center/",
+          "observed_at": "2026-12-02"
+        },
+        "sauna": {
+          "source_type": "official",
+          "source_url": "https://www.grand-hilai.com/fac-detail/sauna/",
+          "observed_at": "2026-12-02"
+        },
+        "steam_room": {
+          "source_type": "official",
+          "source_url": "https://www.grand-hilai.com/fac-detail/sauna/",
+          "observed_at": "2026-12-02"
+        }
+      },
+      "facility_notes": {
+        "zh": "11 樓設有 25 公尺戶外泳池及兒童池，開放 06:30–21:30，12:00–13:00 清潔暫停開放。健身房全天開放，三溫暖含蒸氣室，開放 08:30–22:00，最後入場 21:30。2026 年 12 月 7 日及 21 日例行維修，泳池及健身房 12:00–17:00 暫停使用，三溫暖全天暫停開放。",
+        "en": "The level 11 outdoor pool is 25 meters long and has a children’s pool. Hours are 06:30–21:30, with cleaning from 12:00 to 13:00. The gym is open around the clock. The sauna area includes steam rooms and opens 08:30–22:00, with last entry at 21:30. During scheduled maintenance on December 7 and 21, 2026, the pool and gym close 12:00–17:00 and the sauna area closes all day.",
+        "ja": "11階に全長25メートルの屋外プールと子ども用プールがあります。営業時間は06:30〜21:30で、12:00〜13:00は清掃のため休止します。ジムは24時間営業です。スチームルームを備えたサウナは08:30〜22:00、最終入場は21:30です。2026年12月7日と21日は定期点検のためプールとジムが12:00〜17:00休止し、サウナは終日休業します。"
+      },
       "lounge": {"available": true, "name": "商務貴賓軒", "kind": "executive_lounge"},
       "room_snapshot": {
         "observed_at": "2026-09-30",
@@ -1561,6 +1588,9 @@
         ]
       },
       "source_urls": [
+        "https://www.grand-hilai.com/fac-detail/swimming-pool/",
+        "https://www.grand-hilai.com/fac-detail/fitness-center/",
+        "https://www.grand-hilai.com/fac-detail/sauna/",
         "https://www.grand-hilai.com/floor/",
         "https://www.grand-hilai.com/room/",
         "https://www.grand-hilai.com/room-detail/superior-room/",
@@ -1666,7 +1696,13 @@
         "check_in": "15:00",
         "check_out": "12:00",
         "source_type": "official",
-        "source_url": "https://www.marriott.com/en-us/hotels/khhmc-kaohsiung-marriott-hotel/overview/"
+        "source_url": "https://www.marriott.com/en-us/hotels/khhmc-kaohsiung-marriott-hotel/overview/",
+        "observed_at": "2026-12-02",
+        "notes": {
+          "zh": "辦理入住的最低年齡為 18 歲，住宿期間住客可免費停車。",
+          "en": "The minimum check-in age is 18. Parking is complimentary for hotel guests during their stay.",
+          "ja": "チェックインの最低年齢は18歳です。宿泊者は滞在中、無料で駐車できます。"
+        }
       },
       "room_inventory": 700,
       "restaurants": [
@@ -1682,6 +1718,38 @@
         {"name": "M烘焙坊 M Bread & Pastry", "type_zh": "烘焙坊與甜點", "type_en": "Bakery and patisserie", "type_ja": "ベーカリー・ペストリー"}
       ],
       "facilities": {"pool": true, "fitness": true, "spa": true, "sauna": true, "steam_room": true},
+      "facilities_evidence": {
+        "pool": {
+          "source_type": "official",
+          "source_url": "https://www.khhmarriott.com/Gym/Content/swimming_pool",
+          "observed_at": "2026-12-02"
+        },
+        "fitness": {
+          "source_type": "official",
+          "source_url": "https://www.khhmarriott.com/Gym/Content/gym",
+          "observed_at": "2026-12-02"
+        },
+        "spa": {
+          "source_type": "official",
+          "source_url": "https://www.khhmarriott.com/SPA/Content",
+          "observed_at": "2026-12-02"
+        },
+        "sauna": {
+          "source_type": "official",
+          "source_url": "https://www.khhmarriott.com/Gym/Content/spa",
+          "observed_at": "2026-12-02"
+        },
+        "steam_room": {
+          "source_type": "official",
+          "source_url": "https://www.khhmarriott.com/Gym/Content/spa",
+          "observed_at": "2026-12-02"
+        }
+      },
+      "facility_notes": {
+        "zh": "12 樓室內恆溫泳池開放 07:00–22:00，設有蒸氣室及烤箱的水療區開放 08:00–22:00。兩區每日 12:00–13:00、18:00–19:00 清潔暫停開放，水域設施另於每月第一個星期二 07:00–13:00 維護。12 樓健身房開放 06:00–22:30，須年滿 16 歲。另有 SWISSPA 芳療中心。",
+        "en": "On level 12, the heated indoor pool opens 07:00–22:00, and the hydrotherapy area with steam and sauna opens 08:00–22:00. Both close for cleaning 12:00–13:00 and 18:00–19:00. The pool and wet areas close for scheduled maintenance 07:00–13:00 on the first Tuesday of each month. The level 12 gym opens 06:00–22:30 for guests aged 16 and up. The hotel also has a SWISSPA treatment center.",
+        "ja": "12階の屋内温水プールは07:00〜22:00、スチームルームとサウナを備えた水療エリアは08:00〜22:00に営業します。両エリアとも12:00〜13:00と18:00〜19:00は清掃のため利用できません。毎月第1火曜の07:00〜13:00はプールと水療エリアの点検を行います。12階のジムは06:00〜22:30、16歳以上が利用できます。館内にはSWISSPAのトリートメント施設もあります。"
+      },
       "lounge": {
         "available": true,
         "name": "行政酒廊 Executive Lounge",
@@ -1709,6 +1777,7 @@
         ]
       },
       "source_urls": [
+        "https://www.khhmarriott.com/SPA/Content",
         "https://www.khhmarriott.com/Rooms/Content/EXECUTIVE-LOUNGE_RTR",
         "https://www.marriott.com/en-us/hotels/khhmc-kaohsiung-marriott-hotel/overview/",
         "https://www.marriott.com/en-us/hotels/khhmc-kaohsiung-marriott-hotel/rooms/",

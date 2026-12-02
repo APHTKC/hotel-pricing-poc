@@ -2657,6 +2657,10 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
         "sauna": True,
         "steam_room": True,
     }
+    facilities = grand_hilai_kaohsiung["facilities_evidence"]
+    assert facilities["pool"]["source_url"].endswith("/fac-detail/swimming-pool/")
+    assert facilities["steam_room"]["source_url"].endswith("/fac-detail/sauna/")
+    assert "December 7 and 21, 2026" in grand_hilai_kaohsiung["facility_notes"]["en"]
     assert grand_hilai_kaohsiung["lounge"] == {
         "available": True,
         "name": "商務貴賓軒",
@@ -2721,6 +2725,12 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
         "sauna": True,
         "steam_room": True,
     }
+    facilities = kaohsiung_marriott["facilities_evidence"]
+    assert set(facilities) == {"pool", "fitness", "spa", "sauna", "steam_room"}
+    assert facilities["spa"]["source_url"].endswith("/SPA/Content")
+    assert facilities["steam_room"]["source_url"].endswith("/Gym/Content/spa")
+    assert "first Tuesday" in kaohsiung_marriott["facility_notes"]["en"]
+    assert all("18" in note for note in kaohsiung_marriott["stay_times"]["notes"].values())
     marriott_club = kaohsiung_marriott["lounge"]
     assert marriott_club["available"] is True
     assert marriott_club["name"] == "行政酒廊 Executive Lounge"
