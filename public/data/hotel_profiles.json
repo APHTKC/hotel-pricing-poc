@@ -1778,6 +1778,11 @@
         "source_url": "https://www.marriott.com/en-us/hotels/tpesh-renaissance-taipei-shihlin-hotel/overview/"
       },
       "room_inventory": 104,
+      "service_charge_source_type": "pending",
+      "service_charge_source_url": "https://hotel.gobooking.com.tw/zh-TW/RENSL/Packages/Details/b527811c-fd34-42dd-b3c9-9780994928c6",
+      "service_charge_note_zh": "官方訂房網站的「生日假期」專案載明，2026 年 1 月 1 日至 2027 年 1 月 1 日的適用入住期間內，該專案訂房總額已含 10% 服務費與 5% 政府稅。一般住房服務費比例待核實。",
+      "service_charge_note_en": "The official Birthday Holiday package for stays from January 1, 2026 through January 1, 2027 includes a 10% service charge and 5% government tax in its booking total. The service-charge percentage for regular stays remains unverified.",
+      "service_charge_note_ja": "公式予約サイトの「生日假期」プランは、2026年1月1日から2027年1月1日までの宿泊を対象とし、予約総額にサービス料10%と政府税5%が含まれます。通常宿泊のサービス料率は確認待ちです。",
       "restaurants": [
         {"name": "士林廚房 Shihlin Kitchen", "type_zh": "多國料理與全日餐廳", "type_en": "International cuisine and all-day dining", "type_ja": "各国料理・オールデイダイニング"},
         {"name": "萬麗軒 Wan Li Restaurant", "type_zh": "中華料理與粵菜", "type_en": "Chinese and Cantonese cuisine", "type_ja": "中華料理・広東料理"},
@@ -1811,6 +1816,7 @@
         ]
       },
       "source_urls": [
+        "https://hotel.gobooking.com.tw/zh-TW/RENSL/Packages/Details/b527811c-fd34-42dd-b3c9-9780994928c6",
         "https://www.renaissancetaipei.com/%E5%AE%A2%E6%88%BF%E4%BB%8B%E7%B4%B9",
         "https://www.renaissancetaipei.com/%E9%A4%90%E9%A3%B2%E7%BE%8E%E9%A5%8C",
         "https://www.renaissancetaipei.com/%E9%A3%AF%E5%BA%97%E8%A8%AD%E6%96%BD",

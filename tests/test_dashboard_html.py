@@ -2946,6 +2946,12 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     renaissance = by_id["renaissance_taipei_shihlin"]
     assert renaissance["room_inventory"] == 104
     assert "service_charge_percent" not in renaissance
+    assert renaissance["service_charge_source_type"] == "pending"
+    assert renaissance["service_charge_source_url"] == "https://hotel.gobooking.com.tw/zh-TW/RENSL/Packages/Details/b527811c-fd34-42dd-b3c9-9780994928c6"
+    assert renaissance["service_charge_source_url"] in renaissance["source_urls"]
+    for lang in ("zh", "en", "ja"):
+        note = renaissance[f"service_charge_note_{lang}"]
+        assert all(term in note for term in ("10%", "5%", "2027"))
     assert len(renaissance["restaurants"]) == 4
     assert renaissance["facilities"] == {
         "pool": True,
