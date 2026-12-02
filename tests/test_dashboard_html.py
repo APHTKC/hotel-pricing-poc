@@ -2337,12 +2337,18 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert by_id["regent_taipei"]["room_inventory"] == 538
     assert len(by_id["regent_taipei"]["restaurants"]) == 8
     assert by_id["regent_taipei"]["facilities"]["sauna"] is True
-    assert by_id["regent_taipei"]["facilities"]["steam_room"] is None
+    assert regent["facilities"]["steam_room"] is True
+    assert regent["facilities_evidence"]["steam_room"] == {
+        "source_type": "official",
+        "source_url": "https://www.regenttaiwan.com/wellness",
+        "observed_at": "2026-12-02",
+    }
+    assert regent["facilities_evidence"]["steam_room"]["source_url"] in regent["source_urls"]
     assert by_id["regent_taipei"]["lounge"]["name"] == "Tai Pan Lounge"
     assert by_id["regent_taipei"]["lounge"]["kind"] == "executive_lounge"
     assert by_id["regent_taipei"]["lounge"]["source_type"] == "official"
     assert "2026 年 9 月 24 日至 11 月 30 日" in by_id["regent_taipei"]["facility_notes"]["zh"]
-    assert "維持未知" in by_id["regent_taipei"]["facility_notes"]["zh"]
+    assert "三溫暖區設有蒸氣室" in regent["facility_notes"]["zh"]
     assert by_id["taipei_marriott"]["room_inventory"] == 318
     assert any("taiwanstay.net.tw" in url for url in by_id["taipei_marriott"]["source_urls"])
     assert len(by_id["taipei_marriott"]["restaurants"]) == 6
