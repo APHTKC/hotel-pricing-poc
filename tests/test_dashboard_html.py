@@ -1275,6 +1275,11 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
         "source_url": "https://www.ihg.com/intercontinental/hotels/tw/zh/taipei/tpepi/hoteldetail/amenities",
     }
     assert len(ic_taipei["restaurants"]) == 7
+    dining = {venue["name"]: venue for venue in ic_taipei["restaurants"]}
+    assert "breakfast and lunch buffets" in dining["逸匯 Yi Social"]["type_en"]
+    assert "cocktails" in dining["初卉 Thea Lounge"]["type_en"]
+    assert "https://www.ihg.com/intercontinental/hotels/tw/zh/taipei/tpepi/hoteldetail/dining" in ic_taipei["source_urls"]
+    assert "minimum check-in age of 18" in ic_taipei["facility_notes"]["en"]
     assert ic_taipei["facilities"]["pool"] is True
     assert ic_taipei["facilities"]["fitness"] is True
     assert ic_taipei["lounge"]["available"] is True
