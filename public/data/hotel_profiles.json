@@ -1530,7 +1530,13 @@
         "check_in": "15:00",
         "check_out": "12:00",
         "source_type": "official",
-        "source_url": "https://www.ihg.com/intercontinental/hotels/tw/zh/kaohsiung-city/khhkt/hoteldetail/amenities"
+        "source_url": "https://www.ihg.com/intercontinental/hotels/tw/zh/kaohsiung-city/khhkt/hoteldetail/amenities",
+        "observed_at": "2026-12-02",
+        "notes": {
+          "zh": "辦理入住的最低年齡為 18 歲。",
+          "en": "The minimum check-in age is 18.",
+          "ja": "チェックインの最低年齢は18歳です。"
+        }
       },
       "room_inventory": 253,
       "restaurants": [
@@ -1542,6 +1548,33 @@
         {"name": "高雄洲際烘焙坊 Delicatesse", "type_zh": "烘焙、甜點、咖啡與輕食", "type_en": "Bakery, patisserie, coffee and light dining", "type_ja": "ベーカリー・ペストリー・コーヒー・軽食"}
       ],
       "facilities": {"pool": true, "fitness": true, "spa": null, "sauna": true, "steam_room": true},
+      "facilities_evidence": {
+        "pool": {
+          "source_type": "official",
+          "source_url": "https://ickaohsiung.com/facilities/swimmingpool/",
+          "observed_at": "2026-12-02"
+        },
+        "fitness": {
+          "source_type": "official",
+          "source_url": "https://ickaohsiung.com/facilities/gym/",
+          "observed_at": "2026-12-02"
+        },
+        "sauna": {
+          "source_type": "official",
+          "source_url": "https://ickaohsiung.com/facilities/swimmingpool/",
+          "observed_at": "2026-12-02"
+        },
+        "steam_room": {
+          "source_type": "official",
+          "source_url": "https://ickaohsiung.com/facilities/swimmingpool/",
+          "observed_at": "2026-12-02"
+        }
+      },
+      "facility_notes": {
+        "zh": "5 樓室內溫水泳池長 20 公尺，07:00–21:00 開放。身高未滿 130 公分的兒童須由成人全程陪同入池，並須穿戴泳裝與泳帽。泳池區另有熱水池、溫水水療池、男女蒸氣室及桑拿。健身房 24 小時開放供住客使用。",
+        "en": "The 20-meter heated indoor pool on the fifth floor is open 07:00–21:00. Children under 130 cm must have an adult accompany them in the pool throughout. Swimwear and a swim cap are required. The pool area also has hot and warm hydrotherapy pools, plus steam rooms and saunas for men and women. The gym is open 24 hours to hotel guests.",
+        "ja": "5階にある全長20メートルの屋内温水プールは07:00〜21:00に営業します。身長130 cm未満のお子さまが入水する際は、成人がプール内で常に付き添う必要があります。水着とスイムキャップを着用してください。プールエリアには温浴槽、温水のハイドロセラピープール、男女別のスチームルームとサウナもあります。フィットネスジムは宿泊者向けに24時間営業しています。"
+      },
       "lounge": {
         "available": true,
         "name": "洲際行政俱樂部",
@@ -1573,7 +1606,8 @@
         "https://www.ihg.com/intercontinental/hotels/gb/en/kaohsiung-city/khhkt/hoteldetail/dining",
         "https://www.ihg.com/intercontinental/hotels/us/en/kaohsiung-city/khhkt/hoteldetail/amenities",
         "https://ickaohsiung.com/facilities/",
-        "https://ickaohsiung.com/facilities/swimmingpool/"
+        "https://ickaohsiung.com/facilities/swimmingpool/",
+        "https://ickaohsiung.com/facilities/gym/"
       ]
     },
     {

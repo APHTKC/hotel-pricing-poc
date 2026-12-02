@@ -2660,6 +2660,18 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
         "sauna": True,
         "steam_room": True,
     }
+    kaohsiung_facilities = intercontinental_kaohsiung["facilities_evidence"]
+    pool_url = "https://ickaohsiung.com/facilities/swimmingpool/"
+    gym_url = "https://ickaohsiung.com/facilities/gym/"
+    for facility in ("pool", "steam_room", "sauna"):
+        assert kaohsiung_facilities[facility]["source_type"] == "official"
+        assert kaohsiung_facilities[facility]["source_url"] == pool_url
+    assert kaohsiung_facilities["fitness"]["source_url"] == gym_url
+    assert pool_url in intercontinental_kaohsiung["source_urls"]
+    assert gym_url in intercontinental_kaohsiung["source_urls"]
+    for language in ("zh", "en", "ja"):
+        assert "130" in intercontinental_kaohsiung["facility_notes"][language]
+        assert "18" in intercontinental_kaohsiung["stay_times"]["notes"][language]
     kaohsiung_club = intercontinental_kaohsiung["lounge"]
     assert kaohsiung_club["available"] is True
     assert kaohsiung_club["name"] == "洲際行政俱樂部"
