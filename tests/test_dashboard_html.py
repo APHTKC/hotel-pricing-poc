@@ -1606,7 +1606,7 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert "service_charge_percent" not in the_amnis
     sheraton_grand = by_id["sheraton_grand_taipei"]
     assert sheraton_grand["verified_at"] == "2026-11-18"
-    assert sheraton_grand["stay_times"]["observed_at"] == "2026-11-18"
+    assert sheraton_grand["stay_times"]["observed_at"] == "2026-12-02"
     assert "/tpest-" in sheraton_grand["stay_times"]["source_url"]
     assert "/tpesi-" not in sheraton_grand["stay_times"]["source_url"]
     assert sheraton_grand["room_snapshot"]["observed_at"] == "2026-11-18"
@@ -3015,6 +3015,10 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert {room["size_sqm"] for room in indigo["room_snapshot"]["rooms"]} == {35, 40, 60, 73, 135}
     assert any("/jp/ja/" in url and url.endswith("/rooms") for url in indigo["source_urls"])
     sheraton_taipei = by_id["sheraton_grand_taipei"]
+    assert "January and February" in sheraton_taipei["facility_notes"]["en"]
+    assert "aged 15 and up" in sheraton_taipei["facility_notes"]["en"]
+    assert sheraton_taipei["facilities_evidence"]["steam_room"]["source_type"] == "official"
+    assert "18" in sheraton_taipei["stay_times"]["notes"]["en"]
     assert sheraton_taipei["room_inventory"] == 683
     assert sheraton_taipei["service_charge_percent"] == 10
     assert len(sheraton_taipei["restaurants"]) == 10
@@ -3044,6 +3048,11 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert courtyard_taipei["room_inventory"] == 465
     assert courtyard_taipei["service_charge_percent"] == 10
     assert courtyard_taipei["service_charge_source_type"] == "observed"
+    assert "no additional 10% charge" in courtyard_taipei["service_charge_note_en"]
+    assert "https://courtyardtaipei.com.tw/newsPage/196" in courtyard_taipei["source_urls"]
+    assert courtyard_taipei["facilities_evidence"]["spa"]["source_url"] == "https://courtyardtaipei.com.tw/floor"
+    assert "10:00–22:00" in courtyard_taipei["facility_notes"]["en"]
+    assert "18" in courtyard_taipei["stay_times"]["notes"]["en"]
     assert courtyard_taipei["service_charge_observed_at"] == "2026-10-14"
     assert courtyard_taipei["service_charge_source_url"].startswith(
         "https://www.booking.com/hotel/tw/courtyard-by-marriott-taipei"

@@ -2380,9 +2380,14 @@
       "stay_times": {
         "check_in": "15:00",
         "check_out": "12:00",
-        "observed_at": "2026-11-18",
+        "observed_at": "2026-12-02",
         "source_type": "official",
-        "source_url": "https://www.marriott.com/ja/hotels/tpest-sheraton-grand-taipei-hotel/overview/"
+        "source_url": "https://www.marriott.com/en-us/hotels/tpest-sheraton-grand-taipei-hotel/overview/",
+        "notes": {
+          "zh": "辦理入住的最低年齡為 18 歲，住宿旅客可免費停車。",
+          "en": "The minimum check-in age is 18. Complimentary parking is available for hotel guests.",
+          "ja": "チェックインの最低年齢は18歳です。宿泊者は無料で駐車できます。"
+        }
       },
       "room_inventory": 683,
       "service_charge_percent": 10,
@@ -2399,6 +2404,38 @@
         {"name": "The Deli", "type_zh": "烘焙、甜點與外賣店", "type_en": "Bakery, patisserie and takeaway", "type_ja": "ベーカリー・ペストリー・テイクアウト"}
       ],
       "facilities": {"pool": true, "fitness": true, "spa": true, "sauna": true, "steam_room": true},
+      "facilities_evidence": {
+        "pool": {
+          "source_type": "official",
+          "source_url": "https://www.marriott.com/en-us/hotels/tpest-sheraton-grand-taipei-hotel/experiences/",
+          "observed_at": "2026-12-02"
+        },
+        "fitness": {
+          "source_type": "official",
+          "source_url": "https://www.marriott.com/en-us/hotels/tpest-sheraton-grand-taipei-hotel/overview/",
+          "observed_at": "2026-12-02"
+        },
+        "spa": {
+          "source_type": "official",
+          "source_url": "https://www.marriott.com/en-us/hotels/tpest-sheraton-grand-taipei-hotel/overview/",
+          "observed_at": "2026-12-02"
+        },
+        "sauna": {
+          "source_type": "official",
+          "source_url": "https://www.marriott.com/en-us/hotels/tpest-sheraton-grand-taipei-hotel/overview/",
+          "observed_at": "2026-12-02"
+        },
+        "steam_room": {
+          "source_type": "official",
+          "source_url": "https://www.marriott.com/en-us/hotels/tpest-sheraton-grand-taipei-hotel/overview/",
+          "observed_at": "2026-12-02"
+        }
+      },
+      "facility_notes": {
+        "zh": "戶外泳池於 1 月及 2 月暫停開放。喜來登俱樂部水療區設有男女分區、桑拿與蒸氣室。水療區與健身中心均限年滿 15 歲使用。",
+        "en": "The outdoor pool closes in January and February. The Sheraton Taipei Club has separate wellness areas for men and women, with saunas and steam rooms. The wellness areas and fitness center are for guests aged 15 and up.",
+        "ja": "屋外プールは1月と2月に休業します。シェラトン台北クラブには男女別の温浴エリアがあり、サウナとスチームルームを備えています。温浴エリアとフィットネスセンターは15歳以上が利用できます。"
+      },
       "lounge": {
         "available": true,
         "name": "Sheraton Club Lounge",
@@ -2467,19 +2504,50 @@
         "check_in": "15:00",
         "check_out": "11:00",
         "source_type": "official",
-        "source_url": "https://www.marriott.com/en-us/hotels/tpecy-courtyard-taipei/overview/"
+        "source_url": "https://www.marriott.com/en-us/hotels/tpecy-courtyard-taipei/overview/",
+        "observed_at": "2026-12-02",
+        "notes": {
+          "zh": "辦理入住的最低年齡為 18 歲。",
+          "en": "The minimum check-in age is 18.",
+          "ja": "チェックインの最低年齢は18歳です。"
+        }
       },
       "room_inventory": 465,
       "service_charge_percent": 10,
       "service_charge_source_type": "observed",
       "service_charge_observed_at": "2026-10-14",
       "service_charge_source_url": "https://www.booking.com/hotel/tw/courtyard-by-marriott-taipei.zh-tw.html?checkin=2026-12-16&checkout=2026-12-17&group_adults=2&group_children=0&no_rooms=1&selected_currency=TWD",
+      "service_charge_note_zh": "已觀察到的房價方案列出 10% 服務費。另有官網「花漾時光」專案（2026/10/01–12/20 入住）明列房價已含稅及服務費，無須另加 10%。實際稅費以所選方案為準。",
+      "service_charge_note_en": "The observed rate lists a 10% service charge. The hotel’s floral stay package for October 1–December 20, 2026 includes tax and service charge in the quoted price, with no additional 10% charge. Check the terms for the selected rate.",
+      "service_charge_note_ja": "確認した料金プランには10%のサービス料が記載されています。2026年10月1日〜12月20日宿泊分の公式フローラル宿泊プランは税・サービス料込みで、10%の追加はありません。選択した料金プランの条件をご確認ください。",
       "restaurants": [
         {"name": "Sunrise All Day Dining", "type_zh": "國際自助餐與全日餐廳", "type_en": "International buffet and all-day dining", "type_ja": "各国料理ビュッフェ・オールデイダイニング"},
         {"name": "Moonlight Cantonese Restaurant", "type_zh": "粵菜與港式點心", "type_en": "Cantonese cuisine and dim sum", "type_ja": "広東料理・点心"},
         {"name": "The Lounge", "type_zh": "大廳酒吧、輕食與下午茶", "type_en": "Lobby bar, light dining and afternoon tea", "type_ja": "ロビーバー・軽食・アフタヌーンティー"}
       ],
       "facilities": {"pool": false, "fitness": true, "spa": true, "sauna": null, "steam_room": null},
+      "facilities_evidence": {
+        "pool": {
+          "source_type": "official",
+          "source_url": "https://www.marriott.com/en-us/hotels/tpecy-courtyard-taipei/experiences/",
+          "observed_at": "2026-12-02"
+        },
+        "fitness": {
+          "source_type": "official",
+          "source_url": "https://courtyardtaipei.com.tw/floor",
+          "observed_at": "2026-12-02"
+        },
+        "spa": {
+          "source_type": "official",
+          "source_url": "https://courtyardtaipei.com.tw/floor",
+          "observed_at": "2026-12-02"
+        }
+      },
+      "facility_notes": {
+        "zh": "11 樓設有 24 小時健身房及 BEING Spa。Spa 營業時間為 10:00–22:00。萬豪官網確認館內無泳池。",
+        "en": "The 11th floor has a 24-hour gym and BEING spa. The spa opens 10:00–22:00. Marriott confirms that the hotel has no on-site pool.",
+        "ja": "11階に24時間営業のジムとBEING spaがあります。スパの営業時間は10:00〜22:00です。マリオット公式サイトでは館内プールなしと案内しています。"
+      },
       "lounge": {
         "available": true,
         "name": "行政貴賓廳 Executive Lounge",
@@ -2507,6 +2575,7 @@
         ]
       },
       "source_urls": [
+        "https://courtyardtaipei.com.tw/newsPage/196",
         "https://courtyardtaipei.com.tw/floor",
         "https://www.courtyardtaipei.com.tw/room",
         "https://www.courtyardtaipei.com.tw/room/display/1",
