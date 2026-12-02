@@ -19,8 +19,13 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      release_sha: ${{ steps.metadata.outputs.release_sha }}
     steps:
+      # A delayed push event can run after daily has published newer rate data.
       - uses: actions/checkout@v4
+        with:
+          ref: refs/heads/main
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -31,7 +36,11 @@ jobs:
       - name: Validate dashboard release
         run: python -m pytest -q
       - name: Generate deployment metadata
-        run: python -m scripts.build_site_meta
+        id: metadata
+        run: |
+          release_sha=$(git rev-parse HEAD)
+          GITHUB_SHA="$release_sha" python -m scripts.build_site_meta
+          echo "release_sha=$release_sha" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v5
         with:
           path: public
@@ -44,6 +53,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.build.outputs.release_sha }}
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -55,7 +66,9 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v5
       - name: Verify public dashboard
+        env:
+          RELEASE_SHA: ${{ needs.build.outputs.release_sha }}
         run: >-
           python -m scripts.verify_pages_deployment
           --url "${{ steps.deployment.outputs.page_url }}"
-          --expected-build "${GITHUB_SHA::7}"
+          --expected-build "${RELEASE_SHA::7}"

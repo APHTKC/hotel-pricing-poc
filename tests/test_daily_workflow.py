@@ -112,7 +112,23 @@ def test_pages_workflows_verify_the_public_build_after_deployment() -> None:
 
         assert deploy < verify
         assert '--url "${{ steps.deployment.outputs.page_url }}"' in workflow
-        assert '--expected-build "${GITHUB_SHA::7}"' in workflow
+        if path == WORKFLOW:
+            assert '--expected-build "${GITHUB_SHA::7}"' in workflow
+        else:
+            assert '--expected-build "${RELEASE_SHA::7}"' in workflow
+
+
+def test_dashboard_publish_uses_current_main_for_delayed_push_events() -> None:
+    workflow = PUBLISH_WORKFLOW.read_text(encoding="utf-8")
+    build, publish = workflow.split("\n  publish:", 1)
+
+    assert "ref: refs/heads/main" in build
+    assert 'release_sha=$(git rev-parse HEAD)' in build
+    assert 'GITHUB_SHA="$release_sha" python -m scripts.build_site_meta' in build
+    assert 'echo "release_sha=$release_sha" >> "$GITHUB_OUTPUT"' in build
+    assert "release_sha: ${{ steps.metadata.outputs.release_sha }}" in build
+    assert "ref: ${{ needs.build.outputs.release_sha }}" in publish
+    assert "RELEASE_SHA: ${{ needs.build.outputs.release_sha }}" in publish
 
 
 def test_pages_artifact_upload_and_deployment_use_separate_jobs() -> None:
