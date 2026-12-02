@@ -907,14 +907,31 @@
         "check_in": "15:00",
         "check_out": "11:00",
         "source_type": "official",
-        "source_url": "https://solaria-taipei.nnr-h.com/faq/",
-        "observed_at": "2026-11-21"
+        "source_url": "https://solaria-taipei.nnr-h.com/",
+        "observed_at": "2026-12-02",
+        "notes": {
+          "zh": "提前入住最早自 12:00 起，延後退房最晚至 14:00，均視空房情況而定，每房每小時 NT$500。退房當天可使用自助置物櫃至午夜。",
+          "en": "Early check-in from 12:00 and late checkout until 14:00 are subject to availability and cost NT$500 per room per hour. Self-service luggage lockers are available until midnight on checkout day.",
+          "ja": "アーリーチェックインは12:00から、レイトチェックアウトは14:00まで、空室状況に応じて1室1時間につき500台湾ドルで利用できます。チェックアウト当日は深夜0時までセルフロッカーを利用できます。"
+        }
       },
       "room_inventory": 298,
       "restaurants": [
         {"name": "7F Restaurant", "type_zh": "日式、西式與中式自助早餐", "type_en": "Japanese, Western and Chinese breakfast buffet", "type_ja": "和洋中朝食ビュッフェ"}
       ],
       "facilities": {"pool": null, "fitness": true, "spa": null, "sauna": null, "steam_room": null},
+      "facilities_evidence": {
+        "fitness": {
+          "source_type": "official",
+          "source_url": "https://solaria-taipei.nnr-h.com/stay/premium-room",
+          "observed_at": "2026-12-02"
+        }
+      },
+      "facility_notes": {
+        "zh": "6 樓健身房 24 小時開放，限住客使用。",
+        "en": "The sixth-floor fitness center is open 24 hours and reserved for hotel guests.",
+        "ja": "6階のフィットネスジムは宿泊者専用で、24時間利用できます。"
+      },
       "lounge": {"available": null, "name": null, "kind": "unknown"},
       "room_snapshot": {
         "observed_at": "2026-09-23",
@@ -939,6 +956,8 @@
         ]
       },
       "source_urls": [
+        "https://solaria-taipei.nnr-h.com/",
+        "https://solaria-taipei.nnr-h.com/stay/premium-room",
         "https://www.nishitetsu.co.jp/en/group/business/hotel_and_leisure.html",
         "https://solaria-taipei.nnr-h.com/stay/",
         "https://solaria-taipei.nnr-h.com/breakfast/",

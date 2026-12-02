@@ -2342,13 +2342,17 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert by_id["solaria_nishitetsu_taipei"]["facilities"]["fitness"] is True
     assert by_id["solaria_nishitetsu_taipei"]["facilities"]["pool"] is None
     assert by_id["solaria_nishitetsu_taipei"]["verified_at"] == "2026-11-21"
-    assert by_id["solaria_nishitetsu_taipei"]["stay_times"] == {
-        "check_in": "15:00",
-        "check_out": "11:00",
-        "source_type": "official",
-        "source_url": "https://solaria-taipei.nnr-h.com/faq/",
-        "observed_at": "2026-11-21",
-    }
+    solaria = by_id["solaria_nishitetsu_taipei"]
+    solaria_stay = solaria["stay_times"]
+    assert (solaria_stay["check_in"], solaria_stay["check_out"]) == ("15:00", "11:00")
+    assert solaria_stay["source_type"] == "official"
+    assert solaria_stay["source_url"] == "https://solaria-taipei.nnr-h.com/"
+    assert solaria_stay["source_url"] in solaria["source_urls"]
+    assert solaria_stay["observed_at"] == "2026-12-02"
+    for note in solaria_stay["notes"].values():
+        assert all(value in note for value in ("12:00", "14:00", "500"))
+    assert solaria["facilities_evidence"]["fitness"]["source_url"] == "https://solaria-taipei.nnr-h.com/stay/premium-room"
+    assert "24 hours" in solaria["facility_notes"]["en"]
     assert (
         by_id["solaria_nishitetsu_taipei"]["room_snapshot"]["observed_at"]
         == "2026-09-23"
