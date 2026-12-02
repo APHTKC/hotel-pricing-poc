@@ -74,6 +74,12 @@ def bed_type(room: dict) -> str:
 
 
 def _stable_id(hotel_id: str, room: dict, area_key: str | None) -> str:
+    # Pin an existing ID when correcting the display names of a published room.
+    existing_id = room.get("stable_room_type_id")
+    if existing_id is not None:
+        if not isinstance(existing_id, str) or not re.fullmatch(r"rt_[0-9a-f]{16}", existing_id):
+            raise ValueError(f"Invalid stable room type ID for {hotel_id}: {existing_id!r}")
+        return existing_id
     identity = "|".join(
         str(value or "").strip().casefold()
         for value in (
@@ -263,6 +269,7 @@ def match_room_type(row: dict, lookup: dict[tuple[str, str], tuple[dict, ...]]) 
 
 def build_room_type_dimension(profiles_payload: dict) -> dict:
     rows = []
+    stable_ids = set()
     incomplete_code_only_aliases = []
     counts = defaultdict(lambda: {"room_name_count": 0, "area_spec_keys": set(), "room_family_keys": set()})
     for profile in profiles_payload.get("profiles", []):
@@ -297,9 +304,13 @@ def build_room_type_dimension(profiles_payload: dict) -> dict:
             # Conservative physical family: class + published area.  It is a
             # reporting aid, not yet sufficient for strict rate parity.
             family_key = f"{classification}:{area_key or 'unknown'}"
+            stable_id = _stable_id(hotel_id, room, area_key)
+            if stable_id in stable_ids:
+                raise ValueError(f"Duplicate stable room type ID for {hotel_id}: {stable_id}")
+            stable_ids.add(stable_id)
             row = {
                 "hotel_id": hotel_id,
-                "stable_room_type_id": _stable_id(hotel_id, room, area_key),
+                "stable_room_type_id": stable_id,
                 "normalized_room_family": family_key,
                 "room_class": classification,
                 "name_zh": room.get("name_zh"),
