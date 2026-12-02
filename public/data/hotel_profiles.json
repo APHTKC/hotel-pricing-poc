@@ -8,7 +8,13 @@
         "check_in": "15:00",
         "check_out": "12:00",
         "source_type": "official",
-        "source_url": "https://www.ihg.com/intercontinental/hotels/tw/zh/taipei/tpepi/hoteldetail/amenities"
+        "source_url": "https://www.ihg.com/intercontinental/hotels/us/en/taipei/tpepi/hoteldetail",
+        "observed_at": "2026-12-02",
+        "notes": {
+          "zh": "辦理入住的最低年齡為 18 歲。如需提早入住或延遲退房，請直接洽詢飯店。",
+          "en": "The minimum check-in age is 18. Contact the hotel directly for early check-in or late checkout options.",
+          "ja": "チェックインの最低年齢は18歳です。アーリーチェックインやレイトチェックアウトについては、ホテルに直接お問い合わせください。"
+        }
       },
       "room_inventory": 347,
       "restaurants": [
@@ -63,6 +69,7 @@
         ]
       },
       "source_urls": [
+        "https://www.ihg.com/intercontinental/hotels/us/en/taipei/tpepi/hoteldetail",
         "https://www.ihg.com/intercontinental/hotels/tw/zh/taipei/tpepi/hoteldetail/rooms",
         "https://www.ihg.com/intercontinental/hotels/jp/ja/taipei/tpepi/hoteldetail/rooms",
         "https://www.ihg.com/intercontinental/hotels/tw/zh/taipei/tpepi/hoteldetail/dining",
@@ -667,7 +674,13 @@
         "check_in": "15:00",
         "check_out": "12:00",
         "source_type": "official",
-        "source_url": "https://www.marriott.com/en-us/hotels/tpewh-w-taipei/overview/"
+        "source_url": "https://www.marriott.com/en-us/hotels/tpewh-w-taipei/overview/",
+        "observed_at": "2026-12-02",
+        "notes": {
+          "zh": "辦理入住的最低年齡為 18 歲。飯店提供住客每房一個免費停車位。",
+          "en": "The minimum check-in age is 18. The hotel offers one complimentary parking space per guest room.",
+          "ja": "チェックインの最低年齢は18歳です。宿泊者は1室につき駐車スペース1台分を無料で利用できます。"
+        }
       },
       "room_inventory": 405,
       "restaurants": [
@@ -1055,7 +1068,13 @@
         "check_in": "15:00",
         "check_out": "12:00",
         "source_type": "official",
-        "source_url": "https://www.marriott.com/en-us/hotels/tpetm-taipei-marriott-hotel/overview/"
+        "source_url": "https://www.marriott.com/en-us/hotels/tpetm-taipei-marriott-hotel/overview/",
+        "observed_at": "2026-12-02",
+        "notes": {
+          "zh": "辦理入住的最低年齡為 18 歲。住宿旅客可免費停車，依現場車位供應情況而定。",
+          "en": "The minimum check-in age is 18. Complimentary parking for hotel guests is subject to availability.",
+          "ja": "チェックインの最低年齢は18歳です。宿泊者は空き状況に応じて無料で駐車できます。"
+        }
       },
       "room_inventory": 318,
       "service_charge_percent": 10,
@@ -1074,9 +1093,9 @@
       ],
       "facilities": {"pool": true, "fitness": true, "spa": true, "sauna": true, "steam_room": null},
       "facility_notes": {
-        "zh": "2026-11-21 依萬豪官網重新核實：19 樓設有 24 小時健身中心、SKY19 SPA、三溫暖與淋浴設施；飯店另設戶外高空泳池。官方頁面未明列蒸氣室，因此維持待核實。",
-        "en": "Reverified on 2026-11-21 against Marriott's official pages: Level 19 has a 24-hour fitness center, SKY19 SPA, saunas, and showers; the hotel also has an outdoor rooftop pool. The official pages do not explicitly list a steam room, so it remains unverified.",
-        "ja": "2026-11-21にマリオット公式ページで再確認しました。19階には24時間営業のフィットネス、SKY19 SPA、サウナ、シャワーがあり、ホテルには屋外ルーフトッププールもあります。公式ページにスチームルームの明記はないため、未確認のままです。"
+        "zh": "2026-11-21 依萬豪官網重新核實：19 樓設有 24 小時健身中心、SKY19 SPA、三溫暖與淋浴設施；飯店另設戶外高空泳池。官方頁面未明列蒸氣室，因此維持待核實。 戶外泳池於 2027 年 1 月 5 日至 17 日因年度保養暫停開放。",
+        "en": "Reverified on 2026-11-21 against Marriott's official pages: Level 19 has a 24-hour fitness center, SKY19 SPA, saunas, and showers; the hotel also has an outdoor rooftop pool. The official pages do not explicitly list a steam room, so it remains unverified. The outdoor pool will close for annual maintenance January 5–17, 2027.",
+        "ja": "2026-11-21にマリオット公式ページで再確認しました。19階には24時間営業のフィットネス、SKY19 SPA、サウナ、シャワーがあり、ホテルには屋外ルーフトッププールもあります。公式ページにスチームルームの明記はないため、未確認のままです。 屋外プールは2027年1月5日から17日まで年次点検のため休業します。"
       },
       "lounge": {
         "available": true,

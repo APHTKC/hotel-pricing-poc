@@ -1272,12 +1272,22 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     }
     ic_taipei = by_id["intercontinental_taipei"]
     assert ic_taipei["room_inventory"] == 347
-    assert ic_taipei["stay_times"] == {
+    assert {key: value for key, value in ic_taipei["stay_times"].items() if key != "notes"} == {
         "check_in": "15:00",
         "check_out": "12:00",
         "source_type": "official",
-        "source_url": "https://www.ihg.com/intercontinental/hotels/tw/zh/taipei/tpepi/hoteldetail/amenities",
+        "source_url": "https://www.ihg.com/intercontinental/hotels/us/en/taipei/tpepi/hoteldetail",
+        "observed_at": "2026-12-02",
     }
+    assert "early check-in or late checkout" in ic_taipei["stay_times"]["notes"]["en"]
+    for hotel_id in ("intercontinental_taipei", "w_taipei", "taipei_marriott"):
+        profile = by_id[hotel_id]
+        stay_times = profile["stay_times"]
+        assert stay_times["source_url"] in profile["source_urls"]
+        assert stay_times["source_type"] == "official"
+        assert all("18" in stay_times["notes"][language] for language in ("zh", "en", "ja"))
+    assert "one complimentary parking space" in by_id["w_taipei"]["stay_times"]["notes"]["en"]
+    assert "January 5–17, 2027" in by_id["taipei_marriott"]["facility_notes"]["en"]
     assert len(ic_taipei["restaurants"]) == 7
     dining = {venue["name"]: venue for venue in ic_taipei["restaurants"]}
     assert "breakfast and lunch buffets" in dining["逸匯 Yi Social"]["type_en"]
