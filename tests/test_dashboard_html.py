@@ -2437,6 +2437,10 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
         assert all(value in note for value in ("12:00", "14:00", "500"))
     assert solaria["facilities_evidence"]["fitness"]["source_url"] == "https://solaria-taipei.nnr-h.com/stay/premium-room"
     assert "24 hours" in solaria["facility_notes"]["en"]
+    assert "https://solaria-taipei.nnr-h.com/stay/compact-queen" in solaria["source_urls"]
+    for note in solaria["facility_notes"].values():
+        assert "15" in note and "13" in note
+    assert "The Compact Queen cannot accommodate a crib." in solaria["facility_notes"]["en"]
     assert (
         by_id["solaria_nishitetsu_taipei"]["room_snapshot"]["observed_at"]
         == "2026-09-23"

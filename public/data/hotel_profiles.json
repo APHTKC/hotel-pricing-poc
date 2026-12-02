@@ -1023,9 +1023,9 @@
         }
       },
       "facility_notes": {
-        "zh": "6 樓健身房 24 小時開放，限住客使用。",
-        "en": "The sixth-floor fitness center is open 24 hours and reserved for hotel guests.",
-        "ja": "6階のフィットネスジムは宿泊者専用で、24時間利用できます。"
+        "zh": "6 樓健身房 24 小時開放，限住客使用。 官網客房頁列有洗衣服務，並可借用嬰兒床（15 公斤以下）、嬰兒浴盆（13 公斤以下）、床欄、輪椅及淋浴椅。用品數量有限，可在訂房時提出需求。精巧大床房無法加設嬰兒床。",
+        "en": "The sixth-floor fitness center is open 24 hours and reserved for hotel guests. The hotel lists laundry service and loan items including cribs (up to 15 kg), baby bathtubs (up to 13 kg), bed rails, wheelchairs and shower chairs. Supplies are limited and can be requested when booking. The Compact Queen cannot accommodate a crib.",
+        "ja": "6階のフィットネスジムは宿泊者専用で、24時間利用できます。 ランドリーサービスのほか、ベビーベッド（15kgまで）、ベビーバス（13kgまで）、ベッドガード、車いす、介護用の風呂いすを用意しています。貸出品には数に限りがあり、予約時に申し出ることができます。コンパクトクイーンにはベビーベッドを設置できません。"
       },
       "lounge": {"available": null, "name": null, "kind": "unknown"},
       "room_snapshot": {
@@ -1053,6 +1053,7 @@
       "source_urls": [
         "https://solaria-taipei.nnr-h.com/",
         "https://solaria-taipei.nnr-h.com/stay/premium-room",
+        "https://solaria-taipei.nnr-h.com/stay/compact-queen",
         "https://www.nishitetsu.co.jp/en/group/business/hotel_and_leisure.html",
         "https://solaria-taipei.nnr-h.com/stay/",
         "https://solaria-taipei.nnr-h.com/breakfast/",
