@@ -361,10 +361,37 @@
         {"name": "The Pearl Lounge & Bar", "type_zh": "酒吧與輕食", "type_en": "Bar and light dining", "type_ja": "バー・軽食"}
       ],
       "facilities": {"pool": true, "fitness": true, "spa": true, "sauna": true, "steam_room": true},
+      "facilities_evidence": {
+        "pool": {
+          "source_type": "official",
+          "source_url": "https://www.okurataipei.com.tw/fac-detail/pool/",
+          "observed_at": "2026-12-02"
+        },
+        "fitness": {
+          "source_type": "official",
+          "source_url": "https://www.okurataipei.com.tw/en/fac-detail/gym/",
+          "observed_at": "2026-12-02"
+        },
+        "spa": {
+          "source_type": "official",
+          "source_url": "https://www.okurataipei.com.tw/fac-detail/spa-massage/",
+          "observed_at": "2026-12-02"
+        },
+        "sauna": {
+          "source_type": "official",
+          "source_url": "https://www.okurataipei.com.tw/fac-detail/sauna/",
+          "observed_at": "2026-12-02"
+        },
+        "steam_room": {
+          "source_type": "official",
+          "source_url": "https://www.okurataipei.com.tw/fac-detail/sauna/",
+          "observed_at": "2026-12-02"
+        }
+      },
       "facility_notes": {
-        "zh": "2026-11-20 依飯店官方設施頁與交通部觀光署旅宿網重新核實：21 樓設有頂樓戶外溫水泳池，20 樓設有 Technogym 健身房、SPA／按摩與包含冷熱水池、蒸氣室及烤箱的三溫暖。官網另公告上述設施將於 2027 年 3 月 9 日至 15 日年度保養，3 月 16 日恢復開放。",
-        "en": "Reverified on 2026-11-20 against the hotel's official facilities page and the Taiwan Tourism Administration registry: the heated rooftop outdoor pool is on Level 21, while the Technogym fitness room, spa and massage facilities, and sauna with hot and cold baths, steam room and dry sauna are on Level 20. The official site also announces annual maintenance from March 9 through 15, 2027, with reopening on March 16.",
-        "ja": "2026-11-20にホテル公式施設ページと台湾交通部観光署の旅宿網で再確認しました。21階に屋外温水ルーフトッププール、20階にTechnogymを備えたジム、スパ／マッサージ、冷温浴槽・スチームルーム・ドライサウナを備えたサウナがあります。公式サイトは2027年3月9日から15日まで年次保守を行い、3月16日に営業再開すると案内しています。"
+        "zh": "21 樓戶外溫水泳池開放 06:00–22:00，最後入場 21:30，須戴泳帽。20 樓 Technogym 健身房及含蒸氣室、烤箱與冷熱水池的三溫暖開放 06:00–24:00，最後入場 23:00，限年滿 16 歲。20 樓芳療按摩服務時間為 10:00–22:00，最晚預約時間為 19:00。泳池、健身房與三溫暖於 2027 年 3 月 9 日至 15 日保養，3 月 16 日恢復開放。",
+        "en": "The heated outdoor pool on level 21 is open 06:00–22:00, with last entry at 21:30. Swim caps are required. The Technogym fitness room and the sauna area with steam, dry sauna, and hot and cold baths are on level 20. Both are open 06:00–24:00, with last entry at 23:00, for guests aged 16 and up. Level 20 spa and massage services run 10:00–22:00, with a 19:00 booking cutoff. The pool, gym, and sauna close for maintenance March 9–15, 2027, and reopen March 16.",
+        "ja": "21階の屋外温水プールは06:00〜22:00、最終入場は21:30です。スイムキャップを着用してください。20階のTechnogymを備えたジムと、スチームルーム・ドライサウナ・冷温浴槽を備えたサウナは、16歳以上が利用でき、営業時間は06:00〜24:00、最終入場は23:00です。20階のスパ・マッサージは10:00〜22:00、最終予約受付は19:00です。プール、ジム、サウナは2027年3月9日〜15日に点検のため休業し、3月16日に再開します。"
       },
       "lounge": {"available": false, "name": null, "kind": "none"},
       "room_snapshot": {
@@ -386,6 +413,9 @@
         ]
       },
       "source_urls": [
+        "https://www.okurataipei.com.tw/en/fac-detail/gym/",
+        "https://www.okurataipei.com.tw/fac-detail/spa-massage/",
+        "https://www.okurataipei.com.tw/en/fac-detail/sauna/",
         "https://www.okurataipei.com.tw/about/",
         "https://www.okurataipei.com.tw/fac/",
         "https://www.okurataipei.com.tw/fac-detail/pool/",
@@ -1807,6 +1837,33 @@
         "access_en": "The East Tower's 22nd-floor club is open 06:30–22:00 for guests aged 18 or older. Breakfast runs 06:30–10:30 in two sittings on weekends and public holidays. Cocktails are served 18:00–20:00, with reservations for 18:00–19:00 or 19:15–20:15 on Saturdays and public holidays.",
         "access_ja": "東館22階のクラブラウンジは6:30〜22:00、18歳以上の方が利用できます。朝食は6:30〜10:30で、土日・祝日は2部制です。カクテルは18:00〜20:00で、土曜・祝日は18:00〜19:00または19:15〜20:15の予約制です。"
       },
+      "facilities_evidence": {
+        "pool": {
+          "source_type": "official",
+          "source_url": "https://www.sheraton-hsinchu.com/zh-tw/websev?cat=page&id=19",
+          "observed_at": "2026-12-02"
+        },
+        "fitness": {
+          "source_type": "official",
+          "source_url": "https://www.sheraton-hsinchu.com/en/websev?cat=page&id=18",
+          "observed_at": "2026-12-02"
+        },
+        "sauna": {
+          "source_type": "official",
+          "source_url": "https://www.sheraton-hsinchu.com/zh-tw/websev?cat=page&id=20",
+          "observed_at": "2026-12-02"
+        },
+        "steam_room": {
+          "source_type": "official",
+          "source_url": "https://www.sheraton-hsinchu.com/zh-tw/websev?cat=page&id=20",
+          "observed_at": "2026-12-02"
+        }
+      },
+      "facility_notes": {
+        "zh": "東館 5 樓設有室內恆溫泳池、健身中心及三溫暖。飯店 2026/10/22 營運公告列出泳池每日 09:00–22:00，三溫暖每日 06:00–22:00，兩者皆於 12:00–13:00 暫停消毒。三溫暖設有按摩池、蒸氣室及烤箱。健身中心 24 小時開放，每日 12:00–13:00 暫停消毒，21:00–09:00 須以房卡進入。健身中心與三溫暖限年滿 16 歲。",
+        "en": "The East Tower’s fifth floor has a heated indoor pool, fitness center, and sauna. The hotel’s October 22, 2026 operations notice lists daily pool hours of 09:00–22:00 and sauna hours of 06:00–22:00. Both close for cleaning 12:00–13:00. The sauna area includes whirlpools, steam rooms, and dry saunas. The gym offers 24-hour access, with a cleaning closure 12:00–13:00 and keycard entry required 21:00–09:00. Both the gym and sauna require guests to be at least 16.",
+        "ja": "東館5階に屋内温水プール、フィットネスセンター、サウナがあります。2026年10月22日付の営業案内では、プールは毎日09:00〜22:00、サウナは毎日06:00〜22:00で、いずれも12:00〜13:00は消毒のため利用できません。サウナエリアにはジェットバス、スチームルーム、ドライサウナがあります。ジムは24時間営業で、12:00〜13:00は消毒のため休止し、21:00〜09:00はカードキーで入室します。ジムとサウナは16歳以上が対象です。"
+      },
       "room_snapshot": {
         "observed_at": "2026-09-30",
         "source_type": "official",
@@ -1823,6 +1880,9 @@
         ]
       },
       "source_urls": [
+        "https://www.sheraton-hsinchu.com/zh-tw/websev?cat=page&id=19",
+        "https://www.sheraton-hsinchu.com/en/websev?cat=page&id=18",
+        "https://www.sheraton-hsinchu.com/zh-tw/websev?cat=news&id=371",
         "https://www.marriott.com/en-us/hotels/tpehs-sheraton-hsinchu-hotel/overview/",
         "https://www.marriott.com/en-us/hotels/tpehs-sheraton-hsinchu-hotel/rooms/",
         "https://www.marriott.com/en-us/hotels/tpehs-sheraton-hsinchu-hotel/dining/",

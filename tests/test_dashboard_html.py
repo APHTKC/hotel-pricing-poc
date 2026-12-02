@@ -2194,6 +2194,11 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert any("news-detail/447/" in url for url in okura["source_urls"])
     assert "208 間" in okura["room_snapshot"]["count_note_zh"]
     assert "https://www.taiwanstay.net.tw/TSA/web_page/TSA020200.jsp?hohi_id=824&lang2=cn" in okura["source_urls"]
+    okura_facilities = okura["facilities_evidence"]
+    assert set(okura_facilities) == {"pool", "fitness", "spa", "sauna", "steam_room"}
+    assert okura_facilities["spa"]["source_url"].endswith("/fac-detail/spa-massage/")
+    assert okura_facilities["steam_room"]["source_url"].endswith("/fac-detail/sauna/")
+    assert all("21:30" in note and "19:00" in note for note in okura["facility_notes"].values())
     okura_rooms = okura["room_snapshot"]["rooms"]
     assert len(okura_rooms) == 8
     assert {room["size_sqm"] for room in okura_rooms} == {44, 56, 75, 82, 228}
@@ -2776,6 +2781,12 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
         "sauna": True,
         "steam_room": True,
     }
+    hsinchu_facilities = sheraton_hsinchu["facilities_evidence"]
+    assert set(hsinchu_facilities) == {"pool", "fitness", "sauna", "steam_room"}
+    assert hsinchu_facilities["pool"]["source_url"].endswith("cat=page&id=19")
+    assert hsinchu_facilities["steam_room"]["source_url"].endswith("cat=page&id=20")
+    assert all("09:00" in note and "12:00" in note for note in sheraton_hsinchu["facility_notes"].values())
+    assert any(url.endswith("cat=news&id=371") for url in sheraton_hsinchu["source_urls"])
     club = sheraton_hsinchu["lounge"]
     assert club["available"] is True
     assert club["name"] == "行政貴賓廳 Sheraton Club"
