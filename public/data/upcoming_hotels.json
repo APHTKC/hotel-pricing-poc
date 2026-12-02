@@ -564,6 +564,53 @@
         "https://www.hyatt.com/development/explore-hotels/map",
         "https://www.hyatt.com/development/explore-hotels/"
       ]
+    },
+    {
+      "id": "signia_hilton_tainan",
+      "name": "Signia Hilton Tainan",
+      "name_zh": "台南希爾頓世家酒店",
+      "city": "Tainan",
+      "district": "West Central",
+      "country": "TW",
+      "address_zh": "台南市中西區西門路一段 660 號",
+      "opening_status": "upcoming",
+      "expected_opening_zh": "希爾頓預計 2027 年 3 月開幕，尚未開放訂房",
+      "expected_opening_en": "Hilton plans to open in March 2027. Reservations are pending.",
+      "expected_opening_ja": "ヒルトンは2027年3月開業予定と案内。宿泊予約は受付前。",
+      "planned_rooms": 344,
+      "planned_facilities": [
+        "Indoor pool",
+        "Fitness center",
+        "Executive lounge",
+        "Spa"
+      ],
+      "project_highlights_zh": [
+        "希爾頓公布規劃 344 間客房，為世家品牌亞太首店。台南市政府確認飯店由原大億麗緻酒店改裝，位於西門路一段 660 號。",
+        "飯店官網公布入住 16:00、退房 12:00，並列有室內泳池、健身中心與行政貴賓廳。",
+        "品牌簽約公告規劃全日餐廳、特色餐廳、大廳酒廊及 Spa，並說明 Club Signia 客房與套房住客可使用 Club Signia。",
+        "正式房型中英文名稱與面積、餐廳名稱、貴賓廳完整使用條件及住宿服務費仍待核實。"
+      ],
+      "project_highlights_en": [
+        "Hilton plans 344 rooms at the first Signia in Asia Pacific. The Tainan City Government confirms the former Tayih Landis Hotel is being renovated for the project at 660 Ximen Road, Section 1.",
+        "The hotel lists check-in at 16:00 and checkout at 12:00, along with an indoor pool, fitness center, and executive lounge.",
+        "Hilton’s signing announcement outlines an all-day restaurant, a specialty restaurant, a lobby lounge, and a spa. It lists Club Signia access for guests in Club Signia rooms and suites.",
+        "Official room names and sizes, restaurant names, full lounge access terms, and the lodging service charge remain unverified."
+      ],
+      "project_highlights_ja": [
+        "ヒルトンによるとアジア太平洋初のシグニアで、344室を計画。台南市は西門路一段660号の旧タイイー・ランディスホテルを改装すると発表しています。",
+        "ホテル公式サイトではチェックイン16:00、チェックアウト12:00。屋内プール、フィットネスセンター、エグゼクティブラウンジが掲載されています。",
+        "ヒルトンの契約発表では、オールデイダイニング、スペシャリティレストラン、ロビーラウンジ、スパを計画。Club Signiaの客室・スイートの宿泊者はClub Signiaを利用できます。",
+        "正式な客室名と面積、レストラン名、ラウンジの詳しい利用条件、宿泊サービス料は確認待ちです。"
+      ],
+      "source_urls": [
+        "https://www.hilton.com/zh-hant/hotels/tnnsasa-signia-tainan/",
+        "https://www.hilton.com/en/hotels/tnnsasa-signia-tainan/",
+        "https://www.hilton.com/en/hotels/tnnsasa-signia-tainan/hotel-info/",
+        "https://www.hilton.com/en/hotels/tnnsasa-signia-tainan/rooms/",
+        "https://stories.hilton.com/emea/releases/hilton-luxury-sets-the-stage-for-2027",
+        "https://stories.hilton.com/apac/releases/signing-of-signia-by-hilton-tainan",
+        "https://www.tainan.gov.tw/News_Content.aspx?n=13370&s=8779687"
+      ]
     }
   ]
 }

@@ -3315,6 +3315,19 @@ def test_hotel_profile_page_lists_upcoming_luxury_hotels_separately():
     assert "lodging service charge remains unverified" in centric["project_highlights_en"][-1]
     assert "https://www.hyatt.com/hyatt-centric/en-US/tsact-hyatt-centric-east-taipei/policies" in centric["source_urls"]
     assert any(url.endswith("tsact-hyatt-centric-east-taipei/rooms") for url in centric["source_urls"])
+    signia = by_id["signia_hilton_tainan"]
+    assert signia["name_zh"] == "台南希爾頓世家酒店"
+    assert signia["opening_status"] == "upcoming"
+    assert signia["planned_rooms"] == 344
+    assert "2027 年 3 月" in signia["expected_opening_zh"]
+    assert "Reservations are pending" in signia["expected_opening_en"]
+    assert "Executive lounge" in signia["planned_facilities"]
+    assert all(
+        "16:00" in signia[f"project_highlights_{language}"][1]
+        and "12:00" in signia[f"project_highlights_{language}"][1]
+        for language in ("zh", "en", "ja")
+    )
+    assert "https://www.hilton.com/en/hotels/tnnsasa-signia-tainan/hotel-info/" in signia["source_urls"]
     four_seasons = by_id["four_seasons_taipei"]
     assert four_seasons["planned_rooms"] is None
     assert "2028" in four_seasons["expected_opening_zh"]
@@ -3679,6 +3692,10 @@ def test_hotel_map_includes_upcoming_properties_without_rate_history():
     assert all(118 <= row["longitude"] <= 123 for row in locations)
     projects = {hotel["id"]: hotel for hotel in upcoming}
     points = {point["hotel_id"]: point for point in locations}
+    signia_point = points["signia_hilton_tainan"]
+    assert signia_point["accuracy"] == "project_site"
+    assert (signia_point["latitude"], signia_point["longitude"]) == (22.9879, 120.19793)
+    assert signia_point["coordinate_source_url"] == "https://mapcarta.com/32112000"
     assert points["portrait_taipei"]["accuracy"] == "nearby_landmark_approximation"
     assert points["voco_taipei_shihlin"]["accuracy"] == "nearby_station_approximation"
     assert points["hualuxe_taipei"]["accuracy"] == "nearby_station_approximation"
