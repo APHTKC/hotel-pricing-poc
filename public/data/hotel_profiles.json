@@ -2928,7 +2928,30 @@
         {"name": "The SOCIAL by LayLow", "type_zh": "生活風格酒廊、咖啡與現場音樂", "type_en": "Lifestyle lounge, coffee and live music", "type_ja": "ライフスタイルラウンジ・カフェ・ライブ音楽"}
       ],
       "facilities": {"pool": null, "fitness": true, "spa": null, "sauna": null, "steam_room": null},
-      "lounge": {"available": true, "name": "The SOCIAL by LayLow", "kind": "guest_living_room"},
+      "facilities_evidence": {
+        "fitness": {
+          "source_type": "official",
+          "source_url": "https://www.hyatt.com/jdv-by-hyatt/en-US/tpejd-jdv-episode-daan-taipei",
+          "observed_at": "2026-12-03"
+        }
+      },
+      "facility_notes": {
+        "zh": "健身房 24 小時開放。指定房型可攜帶寵物，須至少提前 2 天預約，每房最多 2 隻；攜帶 2 隻時須電話訂房。寵物在公共區域須繫牽繩或置於推車內。",
+        "en": "The fitness center is open 24 hours. Pets are welcome in designated rooms by reservation at least two days in advance. Up to two pets are allowed per room. Guests bringing two pets must book by phone. Keep pets leashed or in a stroller in public areas.",
+        "ja": "フィットネスセンターは24時間利用できます。ペット同伴は対象客室で、2日前までの予約が必要です。1室につき2匹まで同伴でき、2匹の場合は電話で予約してください。共用エリアではリードを着用させるか、カートに乗せてください。"
+      },
+      "lounge": {
+        "available": true,
+        "name": "The SOCIAL by LayLow",
+        "kind": "guest_living_room",
+        "hours": "24 hours",
+        "source_type": "official",
+        "source_url": "https://www.hyatt.com/jdv-by-hyatt/en-US/tpejd-jdv-episode-daan-taipei/dining",
+        "observed_at": "2026-12-03",
+        "access_zh": "5 樓公共休憩空間全天開放。酒吧供應時段為週日至週四 15:00–23:00，週五及週六 15:00–次日 01:00。",
+        "access_en": "The fifth-floor lounge space is open around the clock. Bar service is 15:00–23:00 Sunday through Thursday and 15:00–01:00 Friday and Saturday.",
+        "access_ja": "5階のラウンジスペースは24時間開放されています。バーは日曜から木曜が15:00～23:00、金曜と土曜が15:00～翌01:00です。"
+      },
       "room_snapshot": {
         "observed_at": "2026-10-01",
         "source_type": "official",
@@ -2951,6 +2974,7 @@
         "https://www.hyatt.com/jdv-by-hyatt/en-US/tpejd-jdv-episode-daan-taipei/rooms",
         "https://www.hyatt.com/jdv-by-hyatt/en-US/tpejd-jdv-episode-daan-taipei/dining",
         "https://www.hyatt.com/jdv-by-hyatt/en-US/tpejd-jdv-episode-daan-taipei/hotel-info",
+        "https://www.hyatt.com/jdv-by-hyatt/en-US/tpejd-jdv-episode-daan-taipei/policies",
         "https://newsroom.hyatt.com/news-releases?asPDF=1&item=124498",
         "https://www.travelweekly.com/Hotels/Taipei-Taiwan/EPISODE-Daan-Taipei-p59542287"
       ]

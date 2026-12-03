@@ -3146,6 +3146,19 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert "交通部觀光署資料" in html
     assert len(resonance["room_snapshot"]["rooms"]) == 8
     assert {room["size_sqm"] for room in resonance["room_snapshot"]["rooms"]} == {30, 34, 40, 45, 52}
+    episode = by_id["episode_daan_taipei"]
+    assert episode["facilities_evidence"]["fitness"]["source_type"] == "official"
+    assert episode["facilities_evidence"]["fitness"]["source_url"] in episode["source_urls"]
+    lounge = episode["lounge"]
+    assert lounge["kind"] == "guest_living_room"
+    assert lounge["hours"] == "24 hours"
+    assert lounge["source_type"] == "official"
+    assert lounge["source_url"].endswith("/tpejd-jdv-episode-daan-taipei/dining")
+    assert lounge["source_url"] in episode["source_urls"]
+    for lang in ("zh", "en", "ja"):
+        assert all(time in lounge[f"access_{lang}"] for time in ("15:00", "23:00", "01:00"))
+    assert "at least two days in advance" in episode["facility_notes"]["en"]
+    assert "https://www.hyatt.com/jdv-by-hyatt/en-US/tpejd-jdv-episode-daan-taipei/policies" in episode["source_urls"]
     renaissance = by_id["renaissance_taipei_shihlin"]
     assert renaissance["room_inventory"] == 104
     assert "service_charge_percent" not in renaissance
