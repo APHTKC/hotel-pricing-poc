@@ -3282,6 +3282,10 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     for lang in ("zh", "en", "ja"):
         assert all(time in lounge[f"access_{lang}"] for time in ("15:00", "23:00", "01:00"))
     assert "at least two days in advance" in episode["facility_notes"]["en"]
+    assert all("81" in note for note in episode["facility_notes"].values())
+    assert "accessible routes from the public entrance" in episode["facility_notes"]["en"]
+    assert "Service animals are welcome" in episode["facility_notes"]["en"]
+    assert "https://www.hyatt.com/jdv-by-hyatt/en-US/tpejd-jdv-episode-daan-taipei/hotel-info" in episode["source_urls"]
     assert "https://www.hyatt.com/jdv-by-hyatt/en-US/tpejd-jdv-episode-daan-taipei/policies" in episode["source_urls"]
     hsinchu_episode = by_id["episode_hsinchu"]
     fitness = hsinchu_episode["facilities_evidence"]["fitness"]
