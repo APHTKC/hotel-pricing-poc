@@ -2442,7 +2442,12 @@
         }
       },
       "room_inventory": 683,
-      "service_charge_percent": 10,
+      "service_charge_percent": null,
+      "service_charge_source_type": "pending",
+      "service_charge_source_url": "https://en.rocdown-syndrome.org.tw/news_detail/1603",
+      "service_charge_note_zh": "2026 年 12 月亞太唐氏症聯盟年會的訂房資訊列明豪華客房另收稅及服務費合計 15.5%。一般住房服務費比例待核實。",
+      "service_charge_note_en": "The December 2026 Asia Pacific Down Syndrome Federation AGM booking information lists a combined 15.5% in tax and service charge on the Deluxe King rate. The general room service-charge percentage remains unverified.",
+      "service_charge_note_ja": "2026年12月のアジア太平洋ダウン症連盟年次総会の宿泊案内では、デラックスキングの料金に税・サービス料が合計15.5%加算されます。通常の宿泊サービス料率は確認待ちです。",
       "restaurants": [
         {"name": "The Lounge", "type_zh": "大廳酒吧與輕食", "type_en": "Lobby bar and light dining", "type_ja": "ロビーバー・軽食"},
         {"name": "Kitchen 12", "type_zh": "國際自助餐", "type_en": "International buffet", "type_ja": "各国料理ビュッフェ"},
@@ -2539,6 +2544,7 @@
         }
       ],
       "source_urls": [
+        "https://en.rocdown-syndrome.org.tw/news_detail/1603",
         "https://www.sheratongrandtaipei.com/?cat=1&id=3&lang=zh-tw",
         "https://www.sheratongrandtaipei.com/websev?cat=1&id=1&lang=zh-tw&ref=pages",
         "https://www.sheratongrandtaipei.com/websev?cat=1&id=13&lang=zh-tw&ref=pages",
@@ -3326,8 +3332,12 @@
       "hotel_id": "caesar_park_taipei",
       "verified_at": "2026-11-16",
       "room_inventory": 478,
-      "service_charge_percent": 10,
-      "service_charge_source_type": "official",
+      "service_charge_percent": null,
+      "service_charge_source_type": "pending",
+      "service_charge_source_url": "https://taipei.caesarpark.com.tw/room-detail/DeluxeRoom/",
+      "service_charge_note_zh": "官網豪華客房頁列明加床費另收 10% 服務費。一般住房服務費比例待核實。",
+      "service_charge_note_en": "The official Deluxe Room page lists a 10% service charge on extra beds. The general room service-charge percentage remains unverified.",
+      "service_charge_note_ja": "公式のデラックスルーム案内では、エキストラベッド料金にサービス料10%が加算されます。通常の宿泊サービス料率は確認待ちです。",
       "stay_times": {
         "check_in": "15:00",
         "check_out": "12:00",
@@ -3391,6 +3401,7 @@
         ]
       },
       "source_urls": [
+        "https://taipei.caesarpark.com.tw/room-detail/DeluxeRoom/",
         "https://taipei.caesarpark.com.tw/",
         "https://taipei.caesarpark.com.tw/jp/about/",
         "https://taipei.caesarpark.com.tw/room/",
@@ -4267,7 +4278,12 @@
         "source_url": "https://www.shangri-la.com/tc/tainan/fareasternplazashangrila/about/local-guide/explore-tainan/quick-facts/"
       },
       "room_inventory": 331,
-      "service_charge_percent": 10,
+      "service_charge_percent": null,
+      "service_charge_source_type": "pending",
+      "service_charge_source_url": "https://www.shangri-la.com/tc/tainan/fareasternplazashangrila/dining/restaurants/cafe-at-far-eastern/",
+      "service_charge_note_zh": "遠東 Café 官網公告的 10% 服務費適用於餐飲。一般住房服務費比例待核實。",
+      "service_charge_note_en": "The official Café at Far Eastern page lists a 10% dining service charge. The general room service-charge percentage remains unverified.",
+      "service_charge_note_ja": "遠東カフェの公式案内にある10%のサービス料は飲食料金に適用されます。通常の宿泊サービス料率は確認待ちです。",
       "restaurants": [
         {"name": "遠東 Café Café at Far Eastern", "type_zh": "自助餐與國際料理", "type_en": "Buffet and international cuisine", "type_ja": "ビュッフェ・多国籍料理"},
         {"name": "醉月樓 Shanghai Pavilion", "type_zh": "江浙、台式與粵式點心", "type_en": "Jiangnan, Taiwanese and Cantonese dim sum", "type_ja": "江南・台湾料理・広東点心"},
@@ -4300,6 +4316,7 @@
         ]
       },
       "source_urls": [
+        "https://www.shangri-la.com/tc/tainan/fareasternplazashangrila/dining/restaurants/cafe-at-far-eastern/",
         "https://www.shangri-la.com/en/tainan/fareasternplazashangrila/rooms-suites/",
         "https://www.shangri-la.com/tainan/fareasternplazashangrila/about/services-facilities/",
         "https://www.shangri-la.com/tainan/fareasternplazashangrila/health-leisure/",
@@ -4471,6 +4488,10 @@
       "room_inventory": 237,
       "service_charge_percent": 10,
       "service_charge_source_type": "official",
+      "service_charge_source_url": "https://www.formosayacht.com.tw/room/",
+      "service_charge_note_zh": "官網客房價目列明房價另收 10% 服務費。",
+      "service_charge_note_en": "The official room price list states that a 10% service charge applies to the listed room rates.",
+      "service_charge_note_ja": "公式の客室料金表には、表示された宿泊料金にサービス料10%が加算されると記載されています。",
       "restaurants": [
         {"name": "湖光中餐廳 Lakeside Restaurant", "type_zh": "中華料理與包廂餐飲", "type_en": "Chinese cuisine and private dining", "type_ja": "中華料理・個室ダイニング"},
         {"name": "威尼斯西餐廳 Venice Restaurant", "type_zh": "自助餐與國際料理", "type_en": "Buffet and international cuisine", "type_ja": "ビュッフェ・多国籍料理"},
@@ -4511,6 +4532,7 @@
         ]
       },
       "source_urls": [
+        "https://www.formosayacht.com.tw/room/",
         "https://www.formosayacht.com.tw/about/Highlights/",
         "https://www.formosayacht.com.tw/en/room/",
         "https://www.formosayacht.com.tw/en/cuisine/",

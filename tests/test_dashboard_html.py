@@ -1451,7 +1451,10 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     caesar_taipei = by_id["caesar_park_taipei"]
     assert caesar_taipei["verified_at"] == "2026-11-16"
     assert caesar_taipei["room_inventory"] == 478
-    assert caesar_taipei["service_charge_percent"] == 10
+    assert caesar_taipei["service_charge_percent"] is None
+    assert caesar_taipei["service_charge_source_type"] == "pending"
+    assert caesar_taipei["service_charge_source_url"] == "https://taipei.caesarpark.com.tw/room-detail/DeluxeRoom/"
+    assert caesar_taipei["service_charge_source_url"] in caesar_taipei["source_urls"]
     assert len(caesar_taipei["room_snapshot"]["rooms"]) == 9
     assert caesar_taipei["redevelopment"]["status"] == "operating_redevelopment_planned"
     assert caesar_taipei["redevelopment"]["formal_filing_date"] == "2026-05-21"
@@ -1776,7 +1779,10 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert fleur["lounge"]["name"] == "Ciao Club"
     shangrila_tainan = by_id["shangrila_tainan"]
     assert shangrila_tainan["room_inventory"] == 331
-    assert shangrila_tainan["service_charge_percent"] == 10
+    assert shangrila_tainan["service_charge_percent"] is None
+    assert shangrila_tainan["service_charge_source_type"] == "pending"
+    assert shangrila_tainan["service_charge_source_url"] == "https://www.shangri-la.com/tc/tainan/fareasternplazashangrila/dining/restaurants/cafe-at-far-eastern/"
+    assert shangrila_tainan["service_charge_source_url"] in shangrila_tainan["source_urls"]
     assert shangrila_tainan["restaurant_count"] == 4
     assert shangrila_tainan["stay_times"]["check_in"] == "15:00"
     assert shangrila_tainan["stay_times"]["check_out"] == "12:00"
@@ -1849,6 +1855,8 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     }
     assert formosa_yacht["service_charge_percent"] == 10
     assert formosa_yacht["service_charge_source_type"] == "official"
+    assert formosa_yacht["service_charge_source_url"] == "https://www.formosayacht.com.tw/room/"
+    assert formosa_yacht["service_charge_source_url"] in formosa_yacht["source_urls"]
     assert formosa_yacht["restaurant_count"] == 3
     assert formosa_yacht["room_snapshot"]["source_type"] == "official"
     assert formosa_yacht["room_snapshot"]["observed_at"] == "2026-10-06"
@@ -3096,7 +3104,10 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert sheraton_taipei["facilities_evidence"]["steam_room"]["source_type"] == "official"
     assert "18" in sheraton_taipei["stay_times"]["notes"]["en"]
     assert sheraton_taipei["room_inventory"] == 683
-    assert sheraton_taipei["service_charge_percent"] == 10
+    assert sheraton_taipei["service_charge_percent"] is None
+    assert sheraton_taipei["service_charge_source_type"] == "pending"
+    assert sheraton_taipei["service_charge_source_url"] == "https://en.rocdown-syndrome.org.tw/news_detail/1603"
+    assert sheraton_taipei["service_charge_source_url"] in sheraton_taipei["source_urls"]
     assert len(sheraton_taipei["restaurants"]) == 10
     assert sheraton_taipei["facilities"] == {
         "pool": True,
