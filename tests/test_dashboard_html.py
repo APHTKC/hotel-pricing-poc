@@ -3026,7 +3026,11 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert indigo["facilities_evidence"]["pool"]["source_url"] == "https://www.ihg.com/hotelindigo/hotels/us/en/taipei/tpent/hoteldetail"
     assert indigo["facilities"]["spa"] is None
     assert indigo["verified_at"] == "2026-11-19"
-    assert indigo["stay_times"]["observed_at"] == "2026-11-19"
+    assert indigo["stay_times"]["observed_at"] == "2026-12-03"
+    assert all("18" in note for note in indigo["stay_times"]["notes"].values())
+    assert "two accessible rooms" in indigo["facility_notes"]["en"]
+    assert "guide dogs and service animals only" in indigo["facility_notes"]["en"]
+    assert "https://www.ihg.com/hotelindigo/hotels/us/en/taipei/tpent/hoteldetail/directions" in indigo["source_urls"]
     assert "/tw/zh/" in indigo["stay_times"]["source_url"]
     assert indigo["room_inventory"] == 149
     assert "service_charge_percent" not in indigo
