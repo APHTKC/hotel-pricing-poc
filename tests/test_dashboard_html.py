@@ -3511,8 +3511,8 @@ def test_hotel_profile_page_lists_upcoming_luxury_hotels_separately():
     assert "prepaid-offer policy" in centric["project_highlights_en"][-2]
     assert "selected rate" in centric["project_highlights_en"][-2]
     assert "事前払いプラン" in centric["project_highlights_ja"][-2]
-    assert "no complimentary shuttle" in hualuxe["project_highlights_en"][-1]
-    assert "Parking location, fees, and access terms remain unverified." in hualuxe["project_highlights_en"][-1]
+    assert any("no complimentary shuttle" in note for note in hualuxe["project_highlights_en"])
+    assert any("Parking location, fees, and access terms remain unverified." in note for note in hualuxe["project_highlights_en"])
     assert "餐廳另收 10%" in centric["project_highlights_zh"][-1]
     assert "lodging service charge remains unverified" in centric["project_highlights_en"][-1]
     assert "https://www.hyatt.com/hyatt-centric/en-US/tsact-hyatt-centric-east-taipei/policies" in centric["source_urls"]
@@ -3521,6 +3521,11 @@ def test_hotel_profile_page_lists_upcoming_luxury_hotels_separately():
     assert signia["name_zh"] == "台南希爾頓世家酒店"
     assert signia["opening_status"] == "upcoming"
     assert signia["planned_rooms"] == 344
+    assert "https://www.hilton.com/en/hotels/tnnsasa-signia-tainan/gallery/" in signia["source_urls"]
+    assert "https://www.hilton.com/en-gb/hotels/tnnsasa-signia-tainan/hotel-info/" in signia["source_urls"]
+    assert "two queen beds" in signia["project_highlights_en"][-2]
+    assert "breakfast for a fee" in signia["project_highlights_en"][-1]
+    assert "first hotel in Taiwan" in by_id["hualuxe_taipei"]["project_highlights_en"][-1]
     assert "2027 年 3 月" in signia["expected_opening_zh"]
     assert "Reservations are pending" in signia["expected_opening_en"]
     assert "Executive lounge" in signia["planned_facilities"]
