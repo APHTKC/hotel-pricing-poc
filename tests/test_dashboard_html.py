@@ -3393,9 +3393,13 @@ def test_hotel_profile_page_lists_upcoming_luxury_hotels_separately():
     assert "2027 年 2 月 15 日" in centric["expected_opening_zh"]
     for language in ("zh", "en", "ja"):
         highlights = centric[f"project_highlights_{language}"]
-        assert len(highlights) == 10
+        assert len(highlights) == 12
         assert "16" in highlights[5]
         assert "18" in highlights[6]
+        assert "24" in highlights[7]
+    assert "嬰兒床與加床" in centric["project_highlights_zh"][7]
+    assert "subject to availability" in centric["project_highlights_en"][8]
+    assert "シャワーチェア" in centric["project_highlights_ja"][8]
     assert "無障礙房型" in centric["project_highlights_zh"][6]
     assert "nearby providers" in centric["project_highlights_en"][5]
     assert "延後退房須提出申請" in centric["project_highlights_zh"][-3]
