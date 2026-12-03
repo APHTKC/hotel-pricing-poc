@@ -675,11 +675,11 @@
         "check_out": "12:00",
         "source_type": "official",
         "source_url": "https://www.marriott.com/en-us/hotels/tpewh-w-taipei/overview/",
-        "observed_at": "2026-12-02",
+        "observed_at": "2026-12-03",
         "notes": {
-          "zh": "辦理入住的最低年齡為 18 歲。飯店提供住客每房一個免費停車位。",
-          "en": "The minimum check-in age is 18. The hotel offers one complimentary parking space per guest room.",
-          "ja": "チェックインの最低年齢は18歳です。宿泊者は1室につき駐車スペース1台分を無料で利用できます。"
+          "zh": "辦理入住的最低年齡為 18 歲。飯店提供住客每房一個免費停車位。 萬豪官網列有無障礙停車位、輪椅可進入的淋浴間，以及從公共入口通往泳池、健身中心、SPA 與餐廳的無障礙動線。",
+          "en": "The minimum check-in age is 18. The hotel offers one complimentary parking space per guest room. Marriott lists accessible parking, roll-in showers, and accessible routes from the public entrance to the pool, fitness center, spa, and restaurants.",
+          "ja": "チェックインの最低年齢は18歳です。宿泊者は1室につき駐車スペース1台分を無料で利用できます。 マリオット公式サイトでは、バリアフリー対応の駐車区画、車いすで入れるシャワー、共用入口からプール、フィットネスセンター、スパ、レストランへのバリアフリー経路を案内しています。"
         }
       },
       "room_inventory": 405,

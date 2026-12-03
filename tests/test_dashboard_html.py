@@ -1291,6 +1291,11 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
         assert stay_times["source_type"] == "official"
         assert all("18" in stay_times["notes"][language] for language in ("zh", "en", "ja"))
     assert "one complimentary parking space" in by_id["w_taipei"]["stay_times"]["notes"]["en"]
+    w_stay = by_id["w_taipei"]["stay_times"]
+    assert w_stay["observed_at"] == "2026-12-03"
+    assert "無障礙停車位" in w_stay["notes"]["zh"]
+    assert "roll-in showers" in w_stay["notes"]["en"]
+    assert "車いすで入れるシャワー" in w_stay["notes"]["ja"]
     assert "January 5–17, 2027" in by_id["taipei_marriott"]["facility_notes"]["en"]
     assert len(ic_taipei["restaurants"]) == 7
     dining = {venue["name"]: venue for venue in ic_taipei["restaurants"]}
