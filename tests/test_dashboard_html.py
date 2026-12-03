@@ -1375,7 +1375,11 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
         for lang in ("zh", "en", "ja")
     )
     assert doubletree["stay_times"]["source_type"] == "official"
-    assert doubletree["stay_times"]["observed_at"] == "2026-11-21"
+    stay = doubletree["stay_times"]
+    assert stay["observed_at"] == "2026-12-03"
+    assert stay["source_url"] == "https://www.hilton.com/en/hotels/tsatpdi-doubletree-taipei-zhongshan/"
+    assert all("18" in note and "12" in note for note in stay["notes"].values())
+    assert "cannot be reserved" in stay["notes"]["en"]
     assert doubletree["facilities"]["fitness"] is True
     assert "免費自助停車" in doubletree["facility_notes"]["zh"]
     assert any("/hotel-info/" in url for url in doubletree["source_urls"])
@@ -3223,6 +3227,13 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert max(room["size_sqm"] for room in courtyard_taipei["room_snapshot"]["rooms"]) == 168
     resonance = by_id["hotel_resonance_taipei"]
     assert resonance["room_inventory"] == 175
+    stay = resonance["stay_times"]
+    assert stay["source_type"] == "official"
+    assert stay["source_url"] == "https://www.hilton.com/en/hotels/tsaupup-hotel-resonance-taipei/hotel-info/"
+    assert stay["source_url"] in resonance["source_urls"]
+    assert stay["observed_at"] == "2026-12-03"
+    assert all("500" in note for note in stay["notes"].values())
+    assert "charging" in stay["notes"]["en"]
     assert resonance["service_charge_percent"] == 10
     assert resonance["service_charge_source_type"] == "observed"
     assert len(resonance["restaurants"]) == 1

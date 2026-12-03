@@ -2687,11 +2687,17 @@
       "hotel_id": "hotel_resonance_taipei",
       "verified_at": "2026-11-13",
       "stay_times": {
-        "check_in": "15:00",
-        "check_out": "12:00",
-        "source_type": "official",
-        "source_url": "https://www.hilton.com/en/hotels/tsaupup-hotel-resonance-taipei/"
-      },
+          "check_in": "15:00",
+          "check_out": "12:00",
+          "source_type": "official",
+          "source_url": "https://www.hilton.com/en/hotels/tsaupup-hotel-resonance-taipei/hotel-info/",
+          "observed_at": "2026-12-03",
+          "notes": {
+            "zh": "館內自助停車每日新台幣 500 元。官網列有室內停車場，無代客停車、電動車充電或同日自由進出服務。",
+            "en": "On-site self-parking costs NT$500 per day. Hilton lists covered parking and states that valet parking, EV charging, and in-and-out privileges are unavailable.",
+            "ja": "館内のセルフパーキングは1日500台湾ドルです。ヒルトンは屋内駐車場を案内しており、バレーパーキング、EV充電、当日の自由な出入庫には対応していません。"
+          }
+        },
       "room_inventory": 175,
       "service_charge_percent": 10,
       "service_charge_source_type": "observed",
@@ -2723,6 +2729,7 @@
         ]
       },
       "source_urls": [
+          "https://www.hilton.com/en/hotels/tsaupup-hotel-resonance-taipei/hotel-info/",
         "https://www.hilton.com/zh-hant/hotels/tsaupup-hotel-resonance-taipei/",
         "https://www.hilton.com/ja/hotels/tsaupup-hotel-resonance-taipei/",
         "https://www.hilton.com/en/hotels/tsaupup-hotel-resonance-taipei/rooms/",
@@ -3169,12 +3176,17 @@
       "hotel_id": "doubletree_taipei_zhongshan",
       "verified_at": "2026-11-21",
       "stay_times": {
-        "check_in": "15:00",
-        "check_out": "12:00",
-        "source_type": "official",
-        "source_url": "https://www.hilton.com/zh-hant/hotels/tsatpdi-doubletree-taipei-zhongshan/hotel-info/",
-        "observed_at": "2026-11-21"
-      },
+          "check_in": "15:00",
+          "check_out": "12:00",
+          "source_type": "official",
+          "source_url": "https://www.hilton.com/en/hotels/tsatpdi-doubletree-taipei-zhongshan/",
+          "observed_at": "2026-12-03",
+          "notes": {
+            "zh": "未滿 18 歲的兒童與付費成人同住並使用現有床鋪，可免費住宿。12 歲以下兒童的早餐依年齡於現場收費，年滿 12 歲按成人收費。免費自助停車位有限，且無法預約。",
+            "en": "Children under 18 stay free in existing beds with a paying adult. Breakfast for children under 12 is charged on-site by age, and guests aged 12 or older pay the adult breakfast price. Complimentary self-parking spaces are limited and cannot be reserved.",
+            "ja": "18歳未満のお子様は、有料で宿泊する大人と同室で既存のベッドを利用する場合、宿泊無料です。12歳未満の朝食は年齢に応じて現地で精算し、12歳以上は大人料金です。無料のセルフパーキングは台数に限りがあり、予約できません。"
+          }
+        },
       "room_inventory": 106,
       "restaurants": [
         {"name": "Alley", "type_zh": "全日餐廳與早餐", "type_en": "All-day dining and breakfast", "type_ja": "オールデイダイニング・朝食"},
