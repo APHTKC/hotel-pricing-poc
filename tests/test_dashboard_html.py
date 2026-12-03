@@ -2409,7 +2409,10 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     regent = by_id["regent_taipei"]
     regent_rooms = regent["room_snapshot"]["rooms"]
     assert regent["verified_at"] == "2026-11-17"
-    assert regent["stay_times"]["observed_at"] == "2026-11-17"
+    assert regent["stay_times"]["observed_at"] == "2026-12-03"
+    assert "無障礙客房" in regent["stay_times"]["notes"]["zh"]
+    assert "first-come, first-served" in regent["stay_times"]["notes"]["en"]
+    assert "バリアフリー客室" in regent["stay_times"]["notes"]["ja"]
     assert regent["stay_times"]["source_url"].endswith("/news/faq")
     assert regent["room_snapshot"]["source_type"] == "official"
     assert regent["room_snapshot"]["observed_at"] == "2026-11-17"

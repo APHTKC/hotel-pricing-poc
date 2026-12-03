@@ -733,9 +733,14 @@
       "stay_times": {
         "check_in": "15:00",
         "check_out": "11:00",
-        "observed_at": "2026-11-17",
+        "observed_at": "2026-12-03",
         "source_type": "official",
-        "source_url": "https://www.regenttaiwan.com/news/faq"
+        "source_url": "https://www.regenttaiwan.com/news/faq",
+        "notes": {
+          "zh": "提早入住或延後退房須提前告知，視房況可能收費。地下停車場供住客免費使用，車位先到先停。飯店提供無障礙客房、坡道及電梯，有需求請於訂房時告知。",
+          "en": "Request early check-in or late checkout in advance. Availability and fees may vary. Guests can use the complimentary underground parking on a first-come, first-served basis. The hotel offers accessible guest rooms, ramps, and elevators, and asks guests to note accessibility needs when booking.",
+          "ja": "アーリーチェックインやレイトチェックアウトは事前にご相談ください。空室状況により、追加料金がかかる場合があります。宿泊者は地下駐車場を先着順で無料利用できます。バリアフリー客室、スロープ、エレベーターがあり、ご要望は予約時にお伝えください。"
+        }
       },
       "service_charge_note_zh": "飯店官方住宿券條款僅公告每房每晚加價另收服務費及政府稅合計 15.5%，未單獨列出服務費比例。",
       "service_charge_note_en": "The hotel's official accommodation-voucher terms state a combined 15.5% service charge and government tax on nightly supplements, without separating the service-charge percentage.",
