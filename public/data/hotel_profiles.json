@@ -1877,9 +1877,9 @@
         }
       },
       "facility_notes": {
-        "zh": "7 樓設有 20 公尺半戶外泳池、健身房與三溫暖，均開放 06:30–22:00，最晚 21:30 入場。三溫暖為大眾裸湯區，館方禁止使用電子裝置。蒸氣室與 SPA 療程待核實。",
-        "en": "The seventh floor has a 20-meter semi-outdoor pool, fitness center, and sauna area. All three open 06:30–22:00, with last entry at 21:30. The communal sauna baths are clothing-free, and the hotel prohibits electronic devices in the area. Steam room and spa treatment availability remain unverified.",
-        "ja": "7階に全長20メートルの半屋外プール、フィットネスジム、サウナがあります。いずれも06:30～22:00、最終入場は21:30です。サウナの共用浴場は裸で利用し、電子機器の使用は禁止されています。スチームルームとスパ施術は確認待ちです。"
+        "zh": "7 樓設有 20 公尺半戶外泳池、健身房與三溫暖，均開放 06:30–22:00，最晚 21:30 入場。三溫暖為大眾裸湯區，館方禁止使用電子裝置。蒸氣室與 SPA 療程待核實。 2027 年 1 月 4 日至 8 日年度保養期間，健身房照常開放，三溫暖於 1 月 7 日 12:00 恢復開放，泳池於 1 月 8 日 15:00 恢復開放。",
+        "en": "The seventh floor has a 20-meter semi-outdoor pool, fitness center, and sauna area. All three open 06:30–22:00, with last entry at 21:30. The communal sauna baths are clothing-free, and the hotel prohibits electronic devices in the area. Steam room and spa treatment availability remain unverified. The gym will remain open during maintenance from January 4 to 8, 2027. The sauna reopens January 7 at 12:00, and the pool reopens January 8 at 15:00.",
+        "ja": "7階に全長20メートルの半屋外プール、フィットネスジム、サウナがあります。いずれも06:30～22:00、最終入場は21:30です。サウナの共用浴場は裸で利用し、電子機器の使用は禁止されています。スチームルームとスパ施術は確認待ちです。 2027年1月4日から8日までの年次点検期間中もジムは通常どおり利用できます。サウナは1月7日12:00、プールは1月8日15:00から利用を再開します。"
       },
       "lounge": {
         "available": true,
@@ -1917,6 +1917,7 @@
         ]
       },
       "source_urls": [
+        "https://www.nikkokaohsiung.com/news/announcements/fitnessclub-announcement/",
         "https://www.nikkokaohsiung.com/news/room-packages/esteelauder/",
         "https://www.nikkokaohsiung.com/facilities/swimming-pool/",
         "https://www.nikkokaohsiung.com/facilities/gym/",

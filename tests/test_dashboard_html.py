@@ -2874,6 +2874,12 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
         assert source == f"https://www.nikkokaohsiung.com/facilities/{page}/"
         assert source in hotel_nikko_kaohsiung["source_urls"]
     assert all("21:30" in note for note in hotel_nikko_kaohsiung["facility_notes"].values())
+    maintenance = hotel_nikko_kaohsiung["facility_notes"]
+    assert all(all(value in note for value in ("2027", "12:00", "15:00")) for note in maintenance.values())
+    assert "gym will remain open" in maintenance["en"]
+    assert "sauna reopens January 7 at 12:00" in maintenance["en"]
+    assert "pool reopens January 8 at 15:00" in maintenance["en"]
+    assert "https://www.nikkokaohsiung.com/news/announcements/fitnessclub-announcement/" in hotel_nikko_kaohsiung["source_urls"]
     assert hotel_nikko_kaohsiung["service_charge_percent"] is None
     assert hotel_nikko_kaohsiung["service_charge_source_type"] == "pending"
     assert hotel_nikko_kaohsiung["service_charge_source_url"] == (
