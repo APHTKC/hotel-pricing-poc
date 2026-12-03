@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "version": "v2026.12.03",
-  "build": "9e080d1",
-  "deployment_run": "46933710151",
-  "published_at": "2026-12-02T17:57:18.637119+00:00",
-  "data_updated_at": "2026-12-02T17:55:18.349642Z"
+  "version": "v2026.12.04",
+  "build": "532722c",
+  "deployment_run": "47208246900",
+  "published_at": "2026-12-03T21:55:37.183225+00:00",
+  "data_updated_at": "2026-12-03T21:53:59.271773Z"
 }
