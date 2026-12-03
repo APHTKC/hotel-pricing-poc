@@ -1362,7 +1362,13 @@
         "check_in": "15:00",
         "check_out": "12:00",
         "source_type": "official",
-        "source_url": "https://taichungic.com/accommodation/king-classic-2/"
+        "source_url": "https://www.ihg.com/intercontinental/hotels/gb/en/taichung/rmqtt/hoteldetail/amenities",
+        "observed_at": "2026-12-03",
+        "notes": {
+          "zh": "辦理入住須年滿 18 歲。IHG 列有 2 間無障礙客房、11 個無障礙車位，停車場至入口為平坦動線。",
+          "en": "The minimum check-in age is 18. IHG lists two accessible rooms, 11 wheelchair-accessible parking spaces, and a level route from parking to the entrance.",
+          "ja": "チェックインの最低年齢は18歳です。IHGはバリアフリー客室2室、車いす対応駐車スペース11台分、駐車場から入口までの平坦な経路を案内しています。"
+        }
       },
       "room_inventory": 206,
       "restaurants": [
@@ -1449,6 +1455,7 @@
         ]
       },
       "source_urls": [
+        "https://www.ihg.com/intercontinental/hotels/gb/en/taichung/rmqtt/hoteldetail/amenities",
         "https://taichungic.com/facilities/",
         "https://taichungic.com/facilities/club-lounge/",
         "https://www.ihg.com/intercontinental/hotels/tw/zh/taichung/rmqtt/hoteldetail",
@@ -3679,9 +3686,14 @@
       "stay_times": {
         "check_in": "15:00",
         "check_out": "12:00",
-        "observed_at": "2026-11-21",
+        "observed_at": "2026-12-03",
         "source_type": "official",
-        "source_url": "https://www.millenniumhotels.com/zh-tw/taichung/millennium-hotel-taichung/"
+        "source_url": "https://www.millenniumhotels.com/en/taichung/millennium-hotel-taichung/",
+        "notes": {
+          "zh": "辦理入住須年滿 18 歲，住宿旅客可免費停車。官網列明延後退房於 17:00 前收半日房費，17:00 後收一日房費。",
+          "en": "The minimum age to register is 18. Parking is complimentary for overnight guests. The hotel lists a half-day charge for late checkout before 17:00 and a full-day charge after 17:00.",
+          "ja": "宿泊登録は18歳以上が対象です。宿泊者は無料で駐車できます。レイトチェックアウト料金は17:00前が半日分、17:00後が1日分と案内されています。"
+        }
       },
       "room_inventory": 243,
       "service_charge_percent": 10,
@@ -3721,6 +3733,7 @@
         ]
       },
       "source_urls": [
+        "https://www.millenniumhotels.com/en/taichung/millennium-hotel-taichung/",
         "https://www.millenniumtaichung.com.tw/room/price.php?index_id=4",
         "https://www.millenniumhotels.com/zh-tw/taichung/millennium-hotel-taichung/",
         "https://www.millenniumhotels.com/en/taichung/millennium-hotel-taichung",

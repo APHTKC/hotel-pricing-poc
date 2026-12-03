@@ -1552,6 +1552,11 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert "5% tax" in millennium_taichung["service_charge_note_en"]
     assert millennium_taichung["stay_times"]["check_in"] == "15:00"
     assert millennium_taichung["stay_times"]["check_out"] == "12:00"
+    stay = millennium_taichung["stay_times"]
+    assert stay["source_url"] in millennium_taichung["source_urls"]
+    assert "minimum age to register is 18" in stay["notes"]["en"]
+    assert "half-day charge" in stay["notes"]["en"]
+    assert all("17:00" in note for note in stay["notes"].values())
     assert len(millennium_taichung["room_snapshot"]["rooms"]) == 9
     assert [room["size_sqm"] for room in millennium_taichung["room_snapshot"]["rooms"]] == [32, 36, 36, 53, 77, 77, 53, 98, 168]
     assert millennium_taichung["facilities"] == {
@@ -2675,12 +2680,13 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     intercontinental_taichung = by_id["intercontinental_taichung"]
     assert intercontinental_taichung["room_inventory"] == 206
     assert "service_charge_percent" not in intercontinental_taichung
-    assert intercontinental_taichung["stay_times"] == {
-        "check_in": "15:00",
-        "check_out": "12:00",
-        "source_type": "official",
-        "source_url": "https://taichungic.com/accommodation/king-classic-2/",
-    }
+    stay = intercontinental_taichung["stay_times"]
+    assert (stay["check_in"], stay["check_out"]) == ("15:00", "12:00")
+    assert stay["source_type"] == "official"
+    assert stay["source_url"] in intercontinental_taichung["source_urls"]
+    assert "check-in age is 18" in stay["notes"]["en"]
+    assert "two accessible rooms" in stay["notes"]["en"]
+    assert "11 wheelchair-accessible parking spaces" in stay["notes"]["en"]
     assert len(intercontinental_taichung["restaurants"]) == 5
     assert intercontinental_taichung["facilities"] == {
         "pool": True,
