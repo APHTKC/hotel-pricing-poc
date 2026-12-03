@@ -1398,7 +1398,14 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert "marriott.com" in courtyard_downtown["stay_times"]["source_url"]
     assert courtyard_downtown["room_snapshot"]["observed_at"] == "2026-11-21"
     assert courtyard_downtown["lounge"]["source_type"] == "official"
-    assert courtyard_downtown["lounge"]["observed_at"] == "2026-11-21"
+    lounge = courtyard_downtown["lounge"]
+    assert lounge["observed_at"] == "2026-12-03"
+    assert lounge["hours"] == "10:30–22:00"
+    assert lounge["source_url"] in courtyard_downtown["source_urls"]
+    for lang in ("zh", "en", "ja"):
+        assert all(term in lounge[f"access_{lang}"] for term in ("12", "17:30", "21:30"))
+    assert courtyard_downtown["facilities_evidence"]["fitness"]["source_url"] in courtyard_downtown["source_urls"]
+    assert "check-in age of 20" in courtyard_downtown["stay_times"]["notes"]["en"]
     assert "06:00" in courtyard_downtown["facility_notes"]["zh"]
     assert "23:00" in courtyard_downtown["facility_notes"]["zh"]
     assert len(courtyard_downtown["room_snapshot"]["rooms"]) == 6
@@ -2562,6 +2569,8 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     le_meridien = by_id["le_meridien_taipei"]
     assert le_meridien["verified_at"] == "2026-11-20"
     assert le_meridien["room_inventory"] == 160
+    assert "check-in age of 20" in le_meridien["stay_times"]["notes"]["en"]
+    assert "accessible parking" in le_meridien["stay_times"]["notes"]["en"]
     assert le_meridien["service_charge_percent"] is None
     assert "住宿服務費維持待核實" in le_meridien["service_charge_note_zh"]
     assert len(le_meridien["restaurants"]) == 4
