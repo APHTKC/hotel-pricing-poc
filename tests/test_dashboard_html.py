@@ -1379,6 +1379,13 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert doubletree["facilities"]["fitness"] is True
     assert "免費自助停車" in doubletree["facility_notes"]["zh"]
     assert any("/hotel-info/" in url for url in doubletree["source_urls"])
+    fitness = doubletree["facilities_evidence"]["fitness"]
+    assert fitness["source_type"] == "official"
+    assert fitness["source_url"] in doubletree["source_urls"]
+    for note in doubletree["facility_notes"].values():
+        assert "07:00" in note and "10:00" in note
+    assert "Cribs are available." in doubletree["facility_notes"]["en"]
+    assert "does not include in-and-out privileges" in doubletree["facility_notes"]["en"]
     assert doubletree["room_snapshot"]["source_type"] == "ota"
     assert {room["size_sqm"] for room in doubletree["room_snapshot"]["rooms"]} == {33, 36, 46, 60}
     courtyard_downtown = by_id["courtyard_taipei_downtown"]

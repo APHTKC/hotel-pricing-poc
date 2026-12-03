@@ -3097,6 +3097,7 @@
         {"name": "La Salle", "type_zh": "大廳酒廊與輕食", "type_en": "Lobby lounge and light dining", "type_ja": "ロビーラウンジ・軽食"}
       ],
       "facilities": {"pool": null, "fitness": true, "spa": null, "sauna": null, "steam_room": null},
+      "facilities_evidence": {"fitness": {"source_type": "official", "source_url": "https://www.hilton.com/en/hotels/tsatpdi-doubletree-taipei-zhongshan/hotel-info/", "observed_at": "2026-12-03"}},
       "lounge": {
         "available": true,
         "name": "La Salle",
@@ -3110,9 +3111,9 @@
         "access_ja": "1階のロビーバー「La Salle」は毎日11:00〜23:00に営業します。ラストオーダーはフードが21:00、ドリンクが22:30です。"
       },
       "facility_notes": {
-        "zh": "官方酒店資訊頁明列健身中心、免費 WiFi、免費自助停車、禮賓服務與客房送餐；機場接駁、代客停車與電動車充電不提供，寵物不可入住。游泳池、SPA、三溫暖與蒸氣室未見明文資料，維持未知。",
-        "en": "The official hotel information page lists a fitness center, free WiFi, complimentary self-parking, concierge service, and room service. Airport shuttles, valet parking, and EV charging are unavailable, and pets are not allowed. Pool, spa, sauna, and steam-room availability remain unknown because the source does not state them explicitly.",
-        "ja": "公式ホテル情報ページには、フィットネスセンター、無料Wi-Fi、無料セルフパーキング、コンシェルジュ、ルームサービスが明記されています。空港送迎、バレーパーキング、EV充電はなく、ペット同伴は不可です。プール、スパ、サウナ、スチームルームは明記がないため不明のままとします。"
+        "zh": "官方酒店資訊頁明列健身中心、免費 WiFi、免費自助停車、禮賓服務與客房送餐；機場接駁、代客停車與電動車充電不提供，寵物不可入住。游泳池、SPA、三溫暖與蒸氣室未見明文資料，維持未知。 2 樓 Alley 麗餐廳早餐時段為 07:00–10:00。飯店提供嬰兒床，免費自助停車不含反覆進出權限。",
+        "en": "The official hotel information page lists a fitness center, free WiFi, complimentary self-parking, concierge service, and room service. Airport shuttles, valet parking, and EV charging are unavailable, and pets are not allowed. Pool, spa, sauna, and steam-room availability remain unknown because the source does not state them explicitly. Alley serves breakfast on the second floor from 07:00 to 10:00. Cribs are available. Complimentary self-parking does not include in-and-out privileges.",
+        "ja": "公式ホテル情報ページには、フィットネスセンター、無料Wi-Fi、無料セルフパーキング、コンシェルジュ、ルームサービスが明記されています。空港送迎、バレーパーキング、EV充電はなく、ペット同伴は不可です。プール、スパ、サウナ、スチームルームは明記がないため不明のままとします。 2階のAlleyでは07:00～10:00に朝食を提供しています。ベビーベッドを利用できます。無料のセルフパーキングには途中の出入庫は含まれません。"
       },
       "room_snapshot": {
         "observed_at": "2026-10-05",
@@ -3132,6 +3133,7 @@
         "https://www.hilton.com.cn/zh-hk/hotels/tsatpdi-doubletree-by-hilton-taipei-zhongshan",
         "https://www.hilton.com/en/hotels/tsatpdi-doubletree-taipei-zhongshan/",
         "https://www.hilton.com/zh-hant/hotels/tsatpdi-doubletree-taipei-zhongshan/hotel-info/",
+        "https://www.hilton.com/en/hotels/tsatpdi-doubletree-taipei-zhongshan/hotel-info/",
         "https://www.hilton.com/en/hotels/tsatpdi-doubletree-taipei-zhongshan/rooms/",
         "https://www.hilton.com/en/hotels/tsatpdi-doubletree-taipei-zhongshan/dining/",
         "https://www.cna.com.tw/news/ahel/201812270337.aspx",
