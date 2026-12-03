@@ -2918,7 +2918,16 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert "combines" in radium_kagaya["room_snapshot"]["count_note_en"]
     grand_view = by_id["grand_view_resort_beitou"]
     assert grand_view["room_inventory"] == 66
-    assert grand_view["service_charge_percent"] == 10
+    assert grand_view["service_charge_percent"] is None
+    assert grand_view["service_charge_source_type"] == "pending"
+    assert grand_view["service_charge_source_url"] in grand_view["source_urls"]
+    assert "extra-person and extra-bed fees" in grand_view["service_charge_note_en"]
+    assert grand_view["facilities_evidence"].keys() == grand_view["facilities"].keys()
+    for evidence in grand_view["facilities_evidence"].values():
+        assert evidence["source_type"] == "official"
+        assert evidence["source_url"] in grand_view["source_urls"]
+    for lang in ("zh", "en", "ja"):
+        assert "21:30" in grand_view["facility_notes"][lang]
     assert grand_view["verified_at"] == "2026-10-14"
     assert any("booking.com/hotel/tw/grand-view-resort-beitou" in url for url in grand_view["source_urls"])
     assert len(grand_view["restaurants"]) == 3

@@ -2060,13 +2060,26 @@
         "source_url": "https://www.gvrb.com.tw/service/613/"
       },
       "room_inventory": 66,
-      "service_charge_percent": 10,
+      "service_charge_percent": null,
+      "service_charge_source_type": "pending",
+      "service_charge_source_url": "https://www.gvrb.com.tw/2026winter-warmth-getaway-package/",
+      "service_charge_note_zh": "官網冬日暖旅專案列明加人、加床費另加 10%，一般住宿房價的服務費比例待核實。",
+      "service_charge_note_en": "The official winter package lists a 10% surcharge on extra-person and extra-bed fees. The service-charge percentage for regular room rates remains unverified.",
+      "service_charge_note_ja": "公式の冬季プランでは、人数追加・エキストラベッド料金に10%が加算されます。通常の客室料金に適用されるサービス料率は確認待ちです。",
       "restaurants": [
         {"name": "雍翠庭", "type_zh": "臺式料理", "type_en": "Taiwanese cuisine", "type_ja": "台湾料理"},
         {"name": "C’est Bon 歐陸餐廳", "type_zh": "現代法式料理", "type_en": "Modern French cuisine", "type_ja": "モダンフレンチ"},
         {"name": "水岸茶屋", "type_zh": "輕食、下午茶與飲品", "type_en": "Light dining, afternoon tea and beverages", "type_ja": "軽食・アフタヌーンティー・ドリンク"}
       ],
       "facilities": {"pool": true, "fitness": true, "spa": true, "sauna": true, "steam_room": true},
+      "facilities_evidence": {
+        "pool": {"source_type": "official", "source_url": "https://www.gvrb.com.tw/service/%E6%88%B6%E5%A4%96%E9%A2%A8%E5%91%82/", "observed_at": "2026-12-03"},
+        "fitness": {"source_type": "official", "source_url": "https://www.gvrb.com.tw/service/613/", "observed_at": "2026-12-03"},
+        "spa": {"source_type": "official", "source_url": "https://www.gvrb.com.tw/spa/", "observed_at": "2026-12-03"},
+        "sauna": {"source_type": "official", "source_url": "https://www.gvrb.com.tw/service/%E9%9C%B2%E5%A4%A9%E9%A2%A8%E5%91%82/", "observed_at": "2026-12-03"},
+        "steam_room": {"source_type": "official", "source_url": "https://www.gvrb.com.tw/service/%E9%9C%B2%E5%A4%A9%E9%A2%A8%E5%91%82/", "observed_at": "2026-12-03"}
+      },
+      "facility_notes": {"zh": "房客可免費使用戶外風呂、泳池及健身房。戶外風呂 07:00–22:00 開放，最後入場 21:30，未滿 12 歲須由成人陪同入水。露天風呂大眾湯限 12 歲以上，設有烤箱和蒸氣室。儷漾 SPA 營業時間為 10:00–22:00。", "en": "Guests have complimentary access to the outdoor baths, pool and gym. The outdoor baths open 07:00–22:00, with last entry at 21:30. Children under 12 need an adult in the water. The public hot spring admits guests aged 12 and over and has a sauna and steam room. LIYANG SPA opens 10:00–22:00.", "ja": "宿泊者は屋外風呂、プール、ジムを無料で利用できます。屋外風呂は07:00～22:00（最終入場21:30）で、12歳未満は大人と一緒に入水してください。露天風呂の大浴場は12歳以上が利用でき、サウナとスチームルームを備えています。儷漾スパは10:00～22:00に営業しています。"},
       "lounge": {"available": false, "name": null, "kind": "none"},
       "room_snapshot": {
         "observed_at": "2026-09-30",
@@ -2091,6 +2104,9 @@
         "https://www.gvrb.com.tw/restaurants/",
         "https://www.gvrb.com.tw/spa/",
         "https://www.gvrb.com.tw/bathrooms/",
+        "https://www.gvrb.com.tw/service/613/",
+        "https://www.gvrb.com.tw/service/%E6%88%B6%E5%A4%96%E9%A2%A8%E5%91%82/",
+        "https://www.gvrb.com.tw/service/%E9%9C%B2%E5%A4%A9%E9%A2%A8%E5%91%82/",
         "https://www.gvrb.com.tw/2026winter-warmth-getaway-package/",
         "https://www.booking.com/hotel/tw/grand-view-resort-beitou.zh-tw.html?checkin=2026-12-16&checkout=2026-12-17&group_adults=2&group_children=0&no_rooms=1&selected_currency=TWD"
       ]
