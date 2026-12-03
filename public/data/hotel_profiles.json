@@ -2276,15 +2276,18 @@
         "check_in": "15:00",
         "check_out": "12:00",
         "source_type": "official",
-        "source_url": "https://www.ihg.com/kimptonhotels/hotels/tw/zh/da-an-hotel-taipei/tpekm/hoteldetail",
-        "observed_at": "2026-11-19"
+        "source_url": "https://www.ihg.com/kimptonhotels/hotels/us/en/da-an-hotel-taipei/tpekm/hoteldetail",
+        "observed_at": "2026-12-03",
+        "notes": {"zh": "辦理入住的最低年齡為 18 歲。登記住客可在合作停車場免費停放 1 輛車 24 小時。", "en": "The minimum check-in age is 18. Registered guests receive 24 hours of complimentary parking for one vehicle at the independently operated car park.", "ja": "チェックインの最低年齢は18歳です。宿泊者は外部事業者が運営する駐車場で、車1台を24時間無料で駐車できます。"}
       },
       "room_inventory": 129,
       "restaurants": [
         {"name": "The Tavernist", "type_zh": "創意現代料理與國際料理", "type_en": "Creative modern and international cuisine", "type_ja": "創作モダン・各国料理"}
       ],
-      "facilities": {"pool": null, "fitness": true, "spa": null, "sauna": null, "steam_room": null},
-      "lounge": {"available": true, "name": "Hotel Living Room", "kind": "lobby_lounge", "source_type": "official", "source_url": "https://www.ihg.com/kimptonhotels/hotels/jp/ja/da-an-hotel-taipei/tpekm/hoteldetail", "observed_at": "2026-11-19"},
+      "facilities": {"pool": false, "fitness": true, "spa": null, "sauna": null, "steam_room": null},
+      "facilities_evidence": {"pool": {"source_type": "official", "source_url": "https://www.ihg.com/kimptonhotels/hotels/us/en/da-an-hotel-taipei/tpekm/hoteldetail", "observed_at": "2026-12-03"}, "fitness": {"source_type": "official", "source_url": "https://www.ihg.com/kimptonhotels/hotels/gb/en/da-an-hotel-taipei/tpekm/hoteldetail/amenities", "observed_at": "2026-12-03"}},
+      "facility_notes": {"zh": "2 樓健身中心 24 小時開放。每房最多可帶 2 隻寵物，寵物備品有限，飯店建議提前通知。", "en": "The second-floor fitness center is open 24 hours. Up to two pets may stay per room. The hotel asks guests to notify it in advance because pet amenities are limited.", "ja": "2階のフィットネスセンターは24時間営業です。ペットは1室につき2匹まで同伴できます。ペット用備品に限りがあるため、ホテルは事前連絡を案内しています。"},
+      "lounge": {"available": true, "name": "Hotel Living Room", "kind": "lobby_lounge", "source_type": "official", "source_url": "https://www.ihg.com/kimptonhotels/hotels/us/en/da-an-hotel-taipei/tpekm/hoteldetail/dining", "observed_at": "2026-12-03", "access_zh": "住客可在大廳客廳享用 Morning Kick Start 的咖啡與輕食，以及 Evening Social Hour 提供的免費酒精飲品。", "access_en": "Guests can enjoy coffee and light bites during Morning Kick Start and complimentary alcoholic drinks during Evening Social Hour in the lobby living room.", "access_ja": "宿泊者はロビーのリビングルームで、朝のMorning Kick Startのコーヒーと軽食、夕方のEvening Social Hourの無料アルコール飲料を楽しめます。"},
       "room_snapshot": {
         "observed_at": "2026-11-19",
         "source_type": "official",
@@ -2296,6 +2299,8 @@
         ]
       },
       "source_urls": [
+        "https://www.ihg.com/kimptonhotels/hotels/gb/en/da-an-hotel-taipei/tpekm/hoteldetail/amenities",
+        "https://www.ihg.com/kimptonhotels/hotels/us/en/da-an-hotel-taipei/tpekm/hoteldetail/dining",
         "https://www.ihg.com/kimptonhotels/hotels/us/en/da-an-hotel-taipei/tpekm/hoteldetail",
         "https://www.ihg.com/kimptonhotels/hotels/us/en/da-an-hotel-taipei/tpekm/hoteldetail/rooms",
         "https://www.ihg.com/kimptonhotels/hotels/us/en/da-an-hotel-taipei/tpekm/hoteldetail/amenities",

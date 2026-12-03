@@ -3000,25 +3000,33 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert max(room["size_sqm"] for room in grand_view["room_snapshot"]["rooms"]) == 116
     kimpton = by_id["kimpton_da_an"]
     assert kimpton["verified_at"] == "2026-11-19"
-    assert kimpton["stay_times"]["observed_at"] == "2026-11-19"
+    assert kimpton["stay_times"]["observed_at"] == "2026-12-03"
+    assert "18" in kimpton["stay_times"]["notes"]["en"]
+    assert "one vehicle" in kimpton["stay_times"]["notes"]["en"]
     assert kimpton["room_inventory"] == 129
     assert "service_charge_percent" not in kimpton
     assert len(kimpton["restaurants"]) == 1
     assert kimpton["facilities"] == {
-        "pool": None,
+        "pool": False,
         "fitness": True,
         "spa": None,
         "sauna": None,
         "steam_room": None,
     }
-    assert kimpton["lounge"] == {
-        "available": True,
-        "name": "Hotel Living Room",
-        "kind": "lobby_lounge",
-        "source_type": "official",
-        "source_url": "https://www.ihg.com/kimptonhotels/hotels/jp/ja/da-an-hotel-taipei/tpekm/hoteldetail",
-        "observed_at": "2026-11-19",
-    }
+    for key in ("pool", "fitness"):
+        evidence = kimpton["facilities_evidence"][key]
+        assert evidence["source_type"] == "official"
+        assert evidence["source_url"] in kimpton["source_urls"]
+    assert "24 hours" in kimpton["facility_notes"]["en"]
+    assert "two pets" in kimpton["facility_notes"]["en"]
+    living_room = kimpton["lounge"]
+    assert living_room["available"]
+    assert living_room["name"] == "Hotel Living Room"
+    assert living_room["kind"] == "lobby_lounge"
+    assert living_room["source_type"] == "official"
+    assert living_room["source_url"].endswith("/hoteldetail/dining")
+    assert living_room["source_url"] in kimpton["source_urls"]
+    assert all("Evening Social Hour" in living_room[f"access_{lang}"] for lang in ("zh", "en", "ja"))
     assert kimpton["room_snapshot"]["source_type"] == "official"
     assert kimpton["room_snapshot"]["observed_at"] == "2026-11-19"
     assert len(kimpton["room_snapshot"]["rooms"]) == 3
