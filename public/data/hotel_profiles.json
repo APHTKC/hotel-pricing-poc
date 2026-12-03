@@ -4614,8 +4614,12 @@
         "source_url": "https://www.thelalu.com.tw/upload/news/2025/2025Flyer%E4%B8%89%E5%A4%A9%E4%BA%8C%E5%A4%9C.pdf"
       },
       "room_inventory": 96,
-      "service_charge_percent": 10,
-      "service_charge_source_type": "official",
+      "service_charge_percent": null,
+      "service_charge_source_type": "pending",
+      "service_charge_source_url": "https://www.thelalu.com.tw/upload/news/2022/2022%E6%B6%B5%E7%A2%A7%E9%A4%8A%E7%94%9F%E4%B9%8B%E6%97%85%E7%A7%8B%E5%AD%A3%E4%B8%89%E5%A4%A9%E4%BA%8C%E5%A4%9C%E5%B0%88%E6%A1%88.pdf#page=1",
+      "service_charge_note_zh": "官方 2022 年秋季養生住房專案另收 10% 服務費。一般住房服務費比例待核實。",
+      "service_charge_note_en": "The official autumn 2022 wellness stay package listed a 10% service charge. The general room service-charge percentage remains unverified.",
+      "service_charge_note_ja": "2022年秋の公式ウェルネス宿泊プランでは、サービス料10%が加算されていました。通常の宿泊サービス料率は確認待ちです。",
       "restaurants": [
         {"name": "東方餐廳 Oriental Brasserie", "type_zh": "西式與國際料理", "type_en": "Western and international cuisine", "type_ja": "洋食・多国籍料理"},
         {"name": "湖光軒 Lakeview Chinese Restaurant", "type_zh": "粵式、上海與台灣料理", "type_en": "Cantonese, Shanghainese and Taiwanese cuisine", "type_ja": "広東・上海・台湾料理"},
@@ -4645,6 +4649,7 @@
         ]
       },
       "source_urls": [
+        "https://www.thelalu.com.tw/upload/news/2022/2022%E6%B6%B5%E7%A2%A7%E9%A4%8A%E7%94%9F%E4%B9%8B%E6%97%85%E7%A7%8B%E5%AD%A3%E4%B8%89%E5%A4%A9%E4%BA%8C%E5%A4%9C%E5%B0%88%E6%A1%88.pdf#page=1",
         "https://www.thelalu.com.tw/zh-tw/Room/roomType",
         "https://www.thelalu.com.tw/zh-tw/News/320",
         "https://www.thelalu.com.tw/upload/news/2025/2025Flyer%E4%B8%89%E5%A4%A9%E4%BA%8C%E5%A4%9C.pdf",
@@ -4666,8 +4671,12 @@
         "source_url": "https://www.hotelroyal.com.tw/zh-tw/chihpen/Rooms"
       },
       "room_inventory": 183,
-      "service_charge_percent": 10,
-      "service_charge_source_type": "official",
+      "service_charge_percent": null,
+      "service_charge_source_type": "pending",
+      "service_charge_source_url": "https://www.hotelroyal.com.tw/zh-tw/chihpen/Promotions/5812",
+      "service_charge_note_zh": "官方 2027 年農曆春節住房專案列明房價另收 10% 服務費。一般住房服務費比例待核實。",
+      "service_charge_note_en": "The official 2027 Lunar New Year stay package lists a 10% service charge. The general room service-charge percentage remains unverified.",
+      "service_charge_note_ja": "2027年の旧正月公式宿泊プランには、サービス料10%が別途加算されます。通常の宿泊サービス料率は確認待ちです。",
       "restaurants": [
         {"name": "那魯灣餐廳 Naruwan Restaurant", "type_zh": "自助餐與台東在地料理", "type_en": "Buffet and Taitung local cuisine", "type_ja": "ビュッフェ・台東郷土料理"},
         {"name": "船歌餐廳 DA DA LA Restaurant", "type_zh": "中式與原住民風味料理", "type_en": "Chinese and Indigenous-inspired cuisine", "type_ja": "中華・原住民風料理"},
@@ -4710,6 +4719,7 @@
         ]
       },
       "source_urls": [
+        "https://www.hotelroyal.com.tw/zh-tw/chihpen/Promotions/5812",
         "https://www.hotelroyal.com.tw/zh-tw/chihpen/about/Intro",
         "https://www.hotelroyal.com.tw/zh-tw/chihpen/Rooms",
         "https://www.hotelroyal.com.tw/en-us/chihpen/rooms",
@@ -4727,6 +4737,10 @@
       "room_inventory": 190,
       "service_charge_percent": 10,
       "service_charge_source_type": "official",
+      "service_charge_source_url": "https://www.muhotels.com/zh-tw/pages/382",
+      "service_charge_note_zh": "寒沐行館日式詠泉居三人房的官網價目列明，房價另加 10% 服務費，再按總價計收 5% 稅金。",
+      "service_charge_note_en": "The official Reserve Japanese-style triple-room tariff lists a 10% service charge, followed by 5% tax on the subtotal.",
+      "service_charge_note_ja": "寒沐行館の和室トリプルの公式料金表には、サービス料10%を加算し、その小計に税5%がかかると記載されています。",
       "stay_times": {
         "check_in": "15:00",
         "check_out": "11:00",
@@ -4762,6 +4776,7 @@
         ]
       },
       "source_urls": [
+        "https://www.muhotels.com/zh-tw/pages/382",
         "https://www.muhotels.com/zh-tw/pages/15",
         "https://www.muhotels.com/zh-tw/pages/16",
         "https://booking.muhotels.com/en/MU-JX/Booking",
@@ -4777,6 +4792,10 @@
       "room_inventory": 198,
       "service_charge_percent": 10,
       "service_charge_source_type": "official",
+      "service_charge_source_url": "https://www.grandcosmos.com.tw/wp-content/uploads/sites/214/2023/03/%E7%80%8F%E8%A6%BD%E9%A3%AF%E5%BA%97%E6%8C%87%E5%8D%97.pdf#page=3",
+      "service_charge_note_zh": "飯店官方指南的房價表列明，所列住房價格另加 10% 服務費。",
+      "service_charge_note_en": "The room tariff in the official hotel guide states that the published rates are subject to a 10% service charge.",
+      "service_charge_note_ja": "公式ホテルガイドの客室料金表には、掲載の宿泊料金にサービス料10%が加算されると記載されています。",
       "restaurants": [
         {"name": "芳泉百匯 Fontaine Cuisine", "type_zh": "國際自助餐", "type_en": "International buffet", "type_ja": "インターナショナルビュッフェ"},
         {"name": "PRIME ONE 牛排館", "type_zh": "牛排與新式料理", "type_en": "Steakhouse and new cuisine", "type_ja": "ステーキ・ニューキュイジーヌ"},
@@ -4817,6 +4836,7 @@
         ]
       },
       "source_urls": [
+        "https://www.grandcosmos.com.tw/wp-content/uploads/sites/214/2023/03/%E7%80%8F%E8%A6%BD%E9%A3%AF%E5%BA%97%E6%8C%87%E5%8D%97.pdf#page=3",
         "https://www.grandcosmos.com.tw/",
         "https://www.grandcosmos.com.tw/news-event/5star_plus/",
         "https://www.grandcosmos.com.tw/en/rooms-castle/",

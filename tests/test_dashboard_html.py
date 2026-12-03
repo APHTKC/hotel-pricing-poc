@@ -1888,8 +1888,10 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert "Silks Lounge" in silks_tainan["lounge"]["name"]
     lalu = by_id["the_lalu_sun_moon_lake"]
     assert lalu["room_inventory"] == 96
-    assert lalu["service_charge_percent"] == 10
-    assert lalu["service_charge_source_type"] == "official"
+    assert lalu["service_charge_percent"] is None
+    assert lalu["service_charge_source_type"] == "pending"
+    assert lalu["service_charge_source_url"] in lalu["source_urls"]
+    assert all("10%" in lalu[f"service_charge_note_{lang}"] for lang in ("zh", "en", "ja"))
     assert lalu["restaurant_count"] == 5
     assert lalu["room_snapshot"]["source_type"] == "ota"
     assert lalu["room_snapshot"]["observed_at"] == "2026-10-06"
@@ -1906,7 +1908,10 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert lalu["lounge"]["available"] is None
     chihpen = by_id["hotel_royal_chihpen"]
     assert chihpen["room_inventory"] == 183
-    assert chihpen["service_charge_percent"] == 10
+    assert chihpen["service_charge_percent"] is None
+    assert chihpen["service_charge_source_type"] == "pending"
+    assert chihpen["service_charge_source_url"] in chihpen["source_urls"]
+    assert all("10%" in chihpen[f"service_charge_note_{lang}"] for lang in ("zh", "en", "ja"))
     assert chihpen["restaurant_count"] == 4
     assert chihpen["stay_times"] == {
         "check_in": "15:00",
@@ -1938,6 +1943,9 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     mu_jiaoxi = by_id["mu_jiaoxi_reserve"]
     assert mu_jiaoxi["room_inventory"] == 190
     assert mu_jiaoxi["service_charge_percent"] == 10
+    assert mu_jiaoxi["service_charge_source_type"] == "official"
+    assert mu_jiaoxi["service_charge_source_url"] in mu_jiaoxi["source_urls"]
+    assert all("10%" in mu_jiaoxi[f"service_charge_note_{lang}"] for lang in ("zh", "en", "ja"))
     assert mu_jiaoxi["restaurant_count"] == 4
     assert mu_jiaoxi["verified_at"] == "2026-11-06"
     assert mu_jiaoxi["stay_times"] == {
@@ -1998,6 +2006,9 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     grand_cosmos = by_id["grand_cosmos_ruisui"]
     assert grand_cosmos["room_inventory"] == 198
     assert grand_cosmos["service_charge_percent"] == 10
+    assert grand_cosmos["service_charge_source_type"] == "official"
+    assert grand_cosmos["service_charge_source_url"] in grand_cosmos["source_urls"]
+    assert all("10%" in grand_cosmos[f"service_charge_note_{lang}"] for lang in ("zh", "en", "ja"))
     assert grand_cosmos["restaurant_count"] == 6
     assert grand_cosmos["stay_times"]["check_in"] == "15:00"
     assert grand_cosmos["stay_times"]["check_out"] == "11:00"
