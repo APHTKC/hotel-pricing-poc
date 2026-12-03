@@ -1935,7 +1935,13 @@
         "check_in": "16:00",
         "check_out": "11:00",
         "source_type": "official",
-        "source_url": "https://www.marriott.com/en-us/hotels/tpehs-sheraton-hsinchu-hotel/overview/"
+        "source_url": "https://www.marriott.com/en-us/hotels/tpehs-sheraton-hsinchu-hotel/overview/",
+        "observed_at": "2026-12-03",
+        "notes": {
+          "zh": "辦理入住須年滿 18 歲。住宿旅客可免費停車，車輛限高 2.0 公尺。萬豪官網列有無障礙車位，以及通往健身中心與館內餐廳的無障礙動線。",
+          "en": "The minimum check-in age is 18. Overnight guests receive complimentary parking, with a vehicle height limit of 2.0 m. Marriott lists accessible parking and accessible routes to the fitness center and on-site restaurants.",
+          "ja": "チェックインの最低年齢は18歳です。宿泊者は無料で駐車でき、車高制限は2.0 mです。マリオットではバリアフリー対応駐車スペースと、フィットネスセンターや館内レストランへのバリアフリー経路を案内しています。"
+        }
       },
       "room_inventory": 770,
       "service_charge_percent": null,
@@ -3980,7 +3986,13 @@
         "check_in": "15:00",
         "check_out": "11:00",
         "source_type": "official",
-        "source_url": "https://www.hotelroyal.com.tw/zh-tw/hsinchu/rooms"
+        "source_url": "https://www.hotelroyal.com.tw/zh-tw/hsinchu/rooms",
+        "observed_at": "2026-12-03",
+        "notes": {
+          "zh": "辦理入住須年滿 18 歲。未滿 18 歲者如訂房，須先取得法定代理人同意，入住時須由年滿 18 歲者陪同並出示身分證件。飯店提供免費停車，車位依現場狀況安排。",
+          "en": "Guests must be at least 18 to register at check-in. Minors who make a reservation need prior consent from a legal guardian and must show identification and be accompanied by an adult aged 18 or older at check-in. Complimentary parking is subject to availability.",
+          "ja": "チェックインの登録は18歳以上が対象です。未成年者が予約する場合は法定代理人の事前同意を得る必要があります。チェックイン時は身分証明書を提示し、18歳以上の成人の同伴が必要です。無料駐車場は空き状況に応じて利用できます。"
+        }
       },
       "room_inventory": 208,
       "service_charge_percent": 10,
@@ -4025,6 +4037,7 @@
         ]
       },
       "source_urls": [
+        "https://www.hotelroyal.com.tw/zh-tw/hsinchu/about/Directions",
         "https://www.hotelroyal.com.tw/zh-tw/hsinchu/about/Intro",
         "https://www.hotelroyal.com.tw/zh-tw/hsinchu/rooms",
         "https://www.hotelroyal.com.tw/ja-jp/hsinchu/Rooms",

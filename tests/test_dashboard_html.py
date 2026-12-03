@@ -1687,6 +1687,10 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert hotel_royal_hsinchu["restaurant_count"] == 6
     assert hotel_royal_hsinchu["stay_times"]["check_in"] == "15:00"
     assert hotel_royal_hsinchu["stay_times"]["check_out"] == "11:00"
+    stay = hotel_royal_hsinchu["stay_times"]
+    assert "legal guardian" in stay["notes"]["en"]
+    assert "subject to availability" in stay["notes"]["en"]
+    assert "https://www.hotelroyal.com.tw/zh-tw/hsinchu/about/Directions" in hotel_royal_hsinchu["source_urls"]
     assert [room["size_sqm"] for room in hotel_royal_hsinchu["room_snapshot"]["rooms"]] == [36, 39, 43, 43, 40, 56]
     assert hotel_royal_hsinchu["facilities"] == {
         "pool": True,
@@ -2890,6 +2894,10 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     sheraton_hsinchu = by_id["sheraton_hsinchu"]
     assert sheraton_hsinchu["room_inventory"] == 770
     assert sheraton_hsinchu["service_charge_percent"] is None
+    stay = sheraton_hsinchu["stay_times"]
+    assert "check-in age is 18" in stay["notes"]["en"]
+    assert "accessible routes to the fitness center" in stay["notes"]["en"]
+    assert all("2.0" in note for note in stay["notes"].values())
     assert sheraton_hsinchu["service_charge_source_type"] == "pending"
     assert sheraton_hsinchu["service_charge_source_url"] == (
         "https://www.sheraton-hsinchu.com/zh-tw/websev?cat=news&id=819"
