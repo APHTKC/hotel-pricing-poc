@@ -1519,6 +1519,11 @@
       },
       "room_inventory": 540,
       "service_charge_percent": 10,
+      "service_charge_source_type": "official",
+      "service_charge_source_url": "https://www.grand-hilai.com/room-detail/superior-room/",
+      "service_charge_note_zh": "官網客房價目載明，住房價格另收 10% 服務費及 5% 營業稅。",
+      "service_charge_note_en": "The official room tariff lists a 10% service charge and 5% business tax on room rates.",
+      "service_charge_note_ja": "公式の客室料金表には、宿泊料金にサービス料10%と営業税5%が加算されると記載されています。",
       "restaurants": [
         {"name": "福園台菜海鮮餐廳", "type_zh": "台菜與海鮮", "type_en": "Taiwanese cuisine and seafood", "type_ja": "台湾料理・海鮮料理"},
         {"name": "翠園粵菜餐廳", "type_zh": "粵菜與港式點心", "type_en": "Cantonese cuisine and dim sum", "type_ja": "広東料理・点心"},
@@ -1822,7 +1827,12 @@
         }
       },
       "room_inventory": 260,
-      "service_charge_percent": 10,
+      "service_charge_percent": null,
+      "service_charge_source_type": "pending",
+      "service_charge_source_url": "https://www.nikkokaohsiung.com/news/room-packages/esteelauder/",
+      "service_charge_note_zh": "2026 年 7 月 2 日至 10 月 31 日的行政客房／套房住房專案另收 10% 服務費及 5% 稅金。一般住房服務費比例待核實。",
+      "service_charge_note_en": "The executive-room and suite package for stays from July 2 to October 31, 2026 listed a 10% service charge and 5% tax. The general room service-charge percentage remains unverified.",
+      "service_charge_note_ja": "2026年7月2日～10月31日宿泊分のエグゼクティブルーム・スイート向けプランでは、サービス料10%と税5%が別途加算されました。通常の宿泊サービス料率は確認待ちです。",
       "restaurants": [
         {"name": "咖啡廳", "type_zh": "大廳酒廊、甜點與輕食", "type_en": "The Lobby Lounge, pastries and light dining", "type_ja": "ロビーラウンジ・ペストリー・軽食"},
         {"name": "SERENA 全日餐廳", "type_zh": "全日餐廳與自助料理", "type_en": "All-day dining and buffet", "type_ja": "オールデイダイニング・ブッフェ"},
@@ -1889,6 +1899,7 @@
         ]
       },
       "source_urls": [
+        "https://www.nikkokaohsiung.com/news/room-packages/esteelauder/",
         "https://www.nikkokaohsiung.com/facilities/swimming-pool/",
         "https://www.nikkokaohsiung.com/facilities/gym/",
         "https://www.nikkokaohsiung.com/terms/",
@@ -1914,7 +1925,12 @@
         "source_url": "https://www.marriott.com/en-us/hotels/tpehs-sheraton-hsinchu-hotel/overview/"
       },
       "room_inventory": 770,
-      "service_charge_percent": 10,
+      "service_charge_percent": null,
+      "service_charge_source_type": "pending",
+      "service_charge_source_url": "https://www.sheraton-hsinchu.com/zh-tw/websev?cat=news&id=819",
+      "service_charge_note_zh": "官網 2027 年 1 至 2 月城市漫遊住房專案列明，2 月 4 至 8 日的加價另收 10% 服務費及 5% 稅金。一般住房服務費比例待核實。",
+      "service_charge_note_en": "The January–February 2027 City Getaway package lists a 10% service charge and 5% tax on the February 4–8 surcharge. The general room service-charge percentage remains unverified.",
+      "service_charge_note_ja": "2027年1～2月の都市漫遊宿泊プランでは、2月4日～8日の追加料金にサービス料10%と税5%が別途加算されます。通常の宿泊サービス料率は確認待ちです。",
       "restaurants": [
         {"name": "Fresh Corner 紛鳥輕食麵包坊", "type_zh": "烘焙坊、甜點與輕食", "type_en": "Deli, bakery and light dining", "type_ja": "デリ・ベーカリー・軽食"},
         {"name": "大廳咖啡吧 Lobby Lounge", "type_zh": "大廳酒廊、精釀啤酒與下午茶", "type_en": "Lobby lounge, craft beer and afternoon tea", "type_ja": "ロビーラウンジ・クラフトビール・アフタヌーンティー"},
@@ -1980,6 +1996,7 @@
         ]
       },
       "source_urls": [
+        "https://www.sheraton-hsinchu.com/zh-tw/websev?cat=news&id=819",
         "https://www.sheraton-hsinchu.com/zh-tw/websev?cat=page&id=19",
         "https://www.sheraton-hsinchu.com/en/websev?cat=page&id=18",
         "https://www.sheraton-hsinchu.com/zh-tw/websev?cat=news&id=371",

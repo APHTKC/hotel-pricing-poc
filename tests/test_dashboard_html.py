@@ -2686,6 +2686,12 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     grand_hilai_kaohsiung = by_id["grand_hilai_kaohsiung"]
     assert grand_hilai_kaohsiung["room_inventory"] == 540
     assert grand_hilai_kaohsiung["service_charge_percent"] == 10
+    assert grand_hilai_kaohsiung["service_charge_source_type"] == "official"
+    assert grand_hilai_kaohsiung["service_charge_source_url"] == (
+        "https://www.grand-hilai.com/room-detail/superior-room/"
+    )
+    assert grand_hilai_kaohsiung["service_charge_source_url"] in grand_hilai_kaohsiung["source_urls"]
+    assert all("10%" in grand_hilai_kaohsiung[f"service_charge_note_{lang}"] for lang in ("zh", "en", "ja"))
     assert len(grand_hilai_kaohsiung["restaurants"]) == 13
     assert grand_hilai_kaohsiung["facilities"] == {
         "pool": True,
@@ -2807,7 +2813,13 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
         assert source == f"https://www.nikkokaohsiung.com/facilities/{page}/"
         assert source in hotel_nikko_kaohsiung["source_urls"]
     assert all("21:30" in note for note in hotel_nikko_kaohsiung["facility_notes"].values())
-    assert hotel_nikko_kaohsiung["service_charge_percent"] == 10
+    assert hotel_nikko_kaohsiung["service_charge_percent"] is None
+    assert hotel_nikko_kaohsiung["service_charge_source_type"] == "pending"
+    assert hotel_nikko_kaohsiung["service_charge_source_url"] == (
+        "https://www.nikkokaohsiung.com/news/room-packages/esteelauder/"
+    )
+    assert hotel_nikko_kaohsiung["service_charge_source_url"] in hotel_nikko_kaohsiung["source_urls"]
+    assert all("10%" in hotel_nikko_kaohsiung[f"service_charge_note_{lang}"] for lang in ("zh", "en", "ja"))
     assert len(hotel_nikko_kaohsiung["restaurants"]) == 5
     assert hotel_nikko_kaohsiung["facilities"] == {
         "pool": True,
@@ -2836,7 +2848,13 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert max(room["size_sqm"] for room in hotel_nikko_kaohsiung["room_snapshot"]["rooms"]) == 126
     sheraton_hsinchu = by_id["sheraton_hsinchu"]
     assert sheraton_hsinchu["room_inventory"] == 770
-    assert sheraton_hsinchu["service_charge_percent"] == 10
+    assert sheraton_hsinchu["service_charge_percent"] is None
+    assert sheraton_hsinchu["service_charge_source_type"] == "pending"
+    assert sheraton_hsinchu["service_charge_source_url"] == (
+        "https://www.sheraton-hsinchu.com/zh-tw/websev?cat=news&id=819"
+    )
+    assert sheraton_hsinchu["service_charge_source_url"] in sheraton_hsinchu["source_urls"]
+    assert all("10%" in sheraton_hsinchu[f"service_charge_note_{lang}"] for lang in ("zh", "en", "ja"))
     assert len(sheraton_hsinchu["restaurants"]) == 7
     assert sheraton_hsinchu["facilities"] == {
         "pool": True,
