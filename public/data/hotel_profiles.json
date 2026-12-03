@@ -1463,7 +1463,12 @@
         "source_url": "https://www.windsortaiwan.com/tw/room/f5f5B24E3Eb94149"
       },
       "room_inventory": 149,
-      "service_charge_percent": 10,
+      "service_charge_percent": null,
+      "service_charge_source_type": "pending",
+      "service_charge_source_url": "https://m.windsortaiwan.com/tw/news/article/de56754611ACEc03",
+      "service_charge_note_zh": "官方 2026 年信用卡住宿優惠明列含 10% 服務費及 5% 稅金。一般客房價目僅列另加 15.5%，一般住宿服務費比例待核實。",
+      "service_charge_note_en": "The official 2026 credit-card stay offers list 10% service charge and 5% tax as included. The general room price list shows a combined 15.5% surcharge. The service-charge share of general room rates remains unverified.",
+      "service_charge_note_ja": "公式の2026年クレジットカード宿泊優待では、サービス料10%と税5%が含まれます。一般の客室定価は合計15.5%の加算表記で、通常料金のサービス料率は確認待ちです。",
       "restaurants": [
         {"name": "Windsor Café", "type_zh": "國際料理與自助餐", "type_en": "International dining and buffet", "type_ja": "各国料理・ビュッフェ"},
         {"name": "Rose Corner Bakery", "type_zh": "咖啡、甜點、烘焙與輕食", "type_en": "Café, desserts, bakery and light dining", "type_ja": "カフェ・デザート・ベーカリー・軽食"},
@@ -1472,6 +1477,8 @@
         {"name": "Hidden Eight", "type_zh": "餐酒料理與酒吧", "type_en": "Cuisine and bar", "type_ja": "ダイニング・バー"}
       ],
       "facilities": {"pool": true, "fitness": true, "spa": true, "sauna": true, "steam_room": true},
+      "facilities_evidence": {"pool": {"source_type": "official", "source_url": "https://en.windsortaiwan.com/en/leisure", "observed_at": "2026-12-03"}, "fitness": {"source_type": "official", "source_url": "https://en.windsortaiwan.com/en/leisure", "observed_at": "2026-12-03"}, "sauna": {"source_type": "official", "source_url": "https://en.windsortaiwan.com/en/leisure", "observed_at": "2026-12-03"}, "steam_room": {"source_type": "official", "source_url": "https://en.windsortaiwan.com/en/leisure", "observed_at": "2026-12-03"}},
+      "facility_notes": {"zh": "ALFA 健身房與室內溫水泳池通常為 06:00–23:00，烤箱及蒸氣室為 07:00–22:40。未滿 16 歲不得使用健身房及三溫暖。官網公告泳池於 2026 年 11 月 30 日至 12 月 4 日維護，12 月 5 日恢復開放。", "en": "The ALFA gym and indoor heated pool normally open 06:00–23:00. The dry sauna and steam room open 07:00–22:40. Guests under 16 cannot use the gym or sauna area. The hotel lists pool maintenance from November 30 through December 4, 2026, and reopening on December 5.", "ja": "ALFAのジムと屋内温水プールの通常営業時間は06:00～23:00、ドライサウナとスチームルームは07:00～22:40です。16歳未満はジムとサウナエリアを利用できません。プールは2026年11月30日～12月4日が点検期間で、12月5日に営業再開予定です。"},
       "lounge": {"available": false, "name": null, "kind": "none"},
       "room_snapshot": {
         "observed_at": "2026-09-30",
@@ -1494,7 +1501,11 @@
         "https://www.windsortaiwan.com/tw",
         "https://www.windsortaiwan.com/tw/room",
         "https://www.windsortaiwan.com/tw/food",
-        "https://www.windsortaiwan.com/tw/alfa-card"
+        "https://www.windsortaiwan.com/tw/alfa-card",
+        "https://en.windsortaiwan.com/index.php/en",
+        "https://en.windsortaiwan.com/en/leisure",
+        "https://m.windsortaiwan.com/tw/news/article/de56754611ACEc03",
+        "https://cn.windsortaiwan.com/en/room"
       ]
     },
     {

@@ -2610,7 +2610,16 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     }
     windsor = by_id["windsor_taichung"]
     assert windsor["room_inventory"] == 149
-    assert windsor["service_charge_percent"] == 10
+    assert windsor["service_charge_percent"] is None
+    assert windsor["service_charge_source_type"] == "pending"
+    assert windsor["service_charge_source_url"] in windsor["source_urls"]
+    assert "credit-card stay offers" in windsor["service_charge_note_en"]
+    assert set(windsor["facilities_evidence"]) == {"pool", "fitness", "sauna", "steam_room"}
+    for facility in windsor["facilities_evidence"].values():
+        assert facility["source_type"] == "official"
+        assert facility["source_url"] in windsor["source_urls"]
+    for lang in ("zh", "en", "ja"):
+        assert all(time in windsor["facility_notes"][lang] for time in ("06:00", "23:00", "22:40"))
     assert len(windsor["restaurants"]) == 5
     assert windsor["facilities"] == {
         "pool": True,
