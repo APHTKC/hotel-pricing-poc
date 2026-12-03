@@ -3043,7 +3043,14 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert humble_house["service_charge_percent"] == 10
     assert humble_house["service_charge_source_type"] == "official"
     assert humble_house["service_charge_source_url"] == "https://www.humblehousehotels.com/en/websev?cat=page&id=7"
-    assert len(humble_house["restaurants"]) == 1
+    assert {venue["name"] for venue in humble_house["restaurants"]} == {"LA FARFALLA", "THE TERRACE"}
+    for key in ("fitness", "spa"):
+        evidence = humble_house["facilities_evidence"][key]
+        assert evidence["source_type"] == "official"
+        assert evidence["source_url"] in humble_house["source_urls"]
+    assert "aged 16 and older" in humble_house["facility_notes"]["en"]
+    for note in humble_house["facility_notes"].values():
+        assert "10:00" in note and "19:00" in note
     assert humble_house["facilities"] == {
         "pool": True,
         "fitness": True,

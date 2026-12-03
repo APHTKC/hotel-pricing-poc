@@ -2331,14 +2331,15 @@
       "service_charge_note_en": "The official room tariffs add a 10% service charge, then apply a 5% government tax to the room rate plus service charge.",
       "service_charge_note_ja": "公式の客室料金にはサービス料10%が加算され、客室料金とサービス料の合計に政府税5%がかかります。",
       "restaurants": [
-        {"name": "LA FARFALLA", "type_zh": "義大利料理", "type_en": "Italian cuisine", "type_ja": "イタリア料理"}
+        {"name": "LA FARFALLA", "type_zh": "義大利料理", "type_en": "Italian cuisine", "type_ja": "イタリア料理"},
+        {"name": "THE TERRACE", "type_zh": "大廳酒吧", "type_en": "Lobby bar", "type_ja": "ロビーバー"}
       ],
       "facilities": {"pool": true, "fitness": true, "spa": true, "sauna": null, "steam_room": null},
-      "facilities_evidence": {"pool": {"source_type": "official", "source_url": "https://www.humblehousehotels.com/en/websev?cat=page&id=17", "observed_at": "2026-12-01"}},
+      "facilities_evidence": {"pool": {"source_type": "official", "source_url": "https://www.humblehousehotels.com/en/websev?cat=page&id=17", "observed_at": "2026-12-01"}, "fitness": {"source_type": "official", "source_url": "https://www.humblehousehotels.com/zh-tw/websev?cat=page&id=16", "observed_at": "2026-12-03"}, "spa": {"source_type": "official", "source_url": "https://www.humblehousehotels.com/zh-tw/websev?cat=page&id=15", "observed_at": "2026-12-03"}},
       "facility_notes": {
-        "zh": "現行 Hilton 官方飯店資訊頁明確列出室外游泳池與健身中心，官方圖片集另有標示為 Spa 的休憩空間。現行官方資訊未明文說明三溫暖、蒸氣室或行政／貴賓酒廊，因此這些欄位維持待核實，不以官網未列出推定為沒有。 飯店公告 7 樓戶外泳池於 2026-11-01 至 2027-03-31 暫停開放以進行冬季維護。一般開放季為 4 至 10 月，開放時間 06:00–22:00，12:00–13:30 清潔暫停。",
-        "en": "The current official Hilton hotel-information page explicitly lists an outdoor pool and fitness center, while the official gallery labels a spa seating area. Current official information does not explicitly address a sauna, steam room, or executive/VIP lounge, so those fields remain pending rather than being inferred as unavailable. The hotel announced that the seventh-floor outdoor pool is closed for winter maintenance from 2026-11-01 through 2027-03-31. Regular pool hours from April through October are 06:00–22:00, with a cleaning break from 12:00 to 13:30.",
-        "ja": "現行のヒルトン公式ホテル情報ページには屋外プールとフィットネスセンターが明記され、公式ギャラリーにはスパの休憩スペースも掲載されています。サウナ、スチームルーム、エグゼクティブ／VIPラウンジについては現行の公式情報に明記がないため、未提供とは推定せず確認待ちとします。 ホテルの案内によると、7階の屋外プールは冬季メンテナンスのため2026-11-01から2027-03-31まで休業します。通常は4月〜10月の06:00〜22:00に営業し、12:00〜13:30は清掃のため利用できません。"
+        "zh": "現行 Hilton 官方飯店資訊頁明確列出室外游泳池與健身中心，官方圖片集另有標示為 Spa 的休憩空間。現行官方資訊未明文說明三溫暖、蒸氣室或行政／貴賓酒廊，因此這些欄位維持待核實，不以官網未列出推定為沒有。 飯店公告 7 樓戶外泳池於 2026-11-01 至 2027-03-31 暫停開放以進行冬季維護。一般開放季為 4 至 10 月，開放時間 06:00–22:00，12:00–13:30 清潔暫停。 8 樓健身房全天 24 小時開放，限年滿 16 歲的住客。使用前須至 7 樓健身中心登記，22:00 後改洽 6 樓櫃台。7 樓 EB SPA 週一休館，週二至週六 10:00–22:00、週日 10:00–19:00。",
+        "en": "The current official Hilton hotel-information page explicitly lists an outdoor pool and fitness center, while the official gallery labels a spa seating area. Current official information does not explicitly address a sauna, steam room, or executive/VIP lounge, so those fields remain pending rather than being inferred as unavailable. The hotel announced that the seventh-floor outdoor pool is closed for winter maintenance from 2026-11-01 through 2027-03-31. Regular pool hours from April through October are 06:00–22:00, with a cleaning break from 12:00 to 13:30. The eighth-floor gym is open 24 hours to hotel guests aged 16 and older. Register at the seventh-floor fitness desk before use or at the sixth-floor front desk after 22:00. EB SPA on the seventh floor is closed on Mondays and opens 10:00–22:00 Tuesday through Saturday and 10:00–19:00 Sunday.",
+        "ja": "現行のヒルトン公式ホテル情報ページには屋外プールとフィットネスセンターが明記され、公式ギャラリーにはスパの休憩スペースも掲載されています。サウナ、スチームルーム、エグゼクティブ／VIPラウンジについては現行の公式情報に明記がないため、未提供とは推定せず確認待ちとします。 ホテルの案内によると、7階の屋外プールは冬季メンテナンスのため2026-11-01から2027-03-31まで休業します。通常は4月〜10月の06:00〜22:00に営業し、12:00〜13:30は清掃のため利用できません。 8階のジムは16歳以上の宿泊者が24時間利用できます。利用前に7階のフィットネス受付で登録し、22:00以降は6階のフロントへお申し出ください。7階のEB SPAは月曜休業、火曜～土曜は10:00～22:00、日曜は10:00～19:00です。"
       },
       "lounge": {"available": null, "name": null, "kind": "unknown"},
       "room_snapshot": {
@@ -2359,6 +2360,9 @@
         ]
       },
       "source_urls": [
+        "https://www.humblehousehotels.com/zh-tw/websev?cat=page&id=16",
+        "https://www.humblehousehotels.com/zh-tw/websev?cat=page&id=15",
+        "https://www.humblehousehotels.com/zh-tw/websev?cat=restaurant&id=5&sc=01a2774e71555b9aa93f30d2100bf0a3",
         "https://www.humblehousehotels.com/zh-tw/websev",
         "https://www.hilton.com/en/hotels/tsaqqqq-humble-house-taipei/",
         "https://www.hilton.com/en/hotels/tsaqqqq-humble-house-taipei/hotel-info/",
