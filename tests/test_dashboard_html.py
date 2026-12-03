@@ -1520,7 +1520,6 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert "24 hours" in gaia["facility_notes"]["en"]
     assert gaia["lounge"]["available"] is None
     assert not any("HotelBusiness/95" in url for url in howard["source_urls"])
-    assert "p.restaurant_count??p.restaurants.length" in html
     le_meridien_taichung = by_id["le_meridien_taichung"]
     assert le_meridien_taichung["verified_at"] == "2026-11-20"
     assert le_meridien_taichung["room_inventory"] == 228
@@ -4307,6 +4306,41 @@ def test_lin_health_club_hours_and_age_requirements_have_official_evidence():
     assert "aged 16 and older and 12 and older, respectively" in profile["facility_notes"]["en"]
     assert profile["facilities"]["spa"] is None
 
+
+
+def test_hotel_dining_shows_temporary_closures_and_counts_available_venues():
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("Node.js is required for the dining status regression")
+    html = Path("public/hotels.html").read_text(encoding="utf-8")
+    start = html.index("function diningVenueCount(profile)")
+    helpers = html[start:html.index("function hotelFacts(h)", start)]
+    assert "restaurants:diningVenueCount(p)" in html
+    assert "${restaurants??T[lang].unknown}" in html
+    assert "${diningStatus(r)}</li>" in html
+    checks = r"""
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const locale = {zh:'zh-TW', en:'en-US', ja:'ja-JP'};
+const esc = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;');
+let lang = 'en';
+const data = JSON.parse(fs.readFileSync('public/data/hotel_profiles.json', 'utf8'));
+const hotel = data.profiles.find(profile => profile.hotel_id === 'w_taipei');
+const yen = hotel.restaurants.find(restaurant => restaurant.name === 'YEN Chinese Restaurant');
+assert.equal(diningVenueCount(hotel), 3);
+assert.equal(diningVenueCount(null), null);
+assert.equal(diningVenueCount({restaurant_count: 0, restaurants: [{}]}), 0);
+assert.equal(diningVenueCount({restaurants: [{}]}), 1);
+assert.equal(diningStatus({}), '');
+assert.match(diningStatus(yen), /Temporarily closed.*Expected reopening June 2027/);
+assert.match(diningStatus(yen), /https:\/\/www\.marriott\.com\/.*\/dining\//);
+assert.doesNotMatch(diningStatus({...yen, expected_reopening:'2027-13', status_source_url:'javascript:alert(1)'}), /reopening|<a/);
+lang = 'zh';
+assert.match(diningStatus(yen), /暫停營業.*預計重新開幕 2027年6月/);
+lang = 'ja';
+assert.match(diningStatus(yen), /一時休業.*再開予定 2027年6月/);
+"""
+    subprocess.run([node], input=helpers + checks, encoding="utf-8", check=True)
 
 
 def test_hotel_room_table_uses_published_room_ids():
