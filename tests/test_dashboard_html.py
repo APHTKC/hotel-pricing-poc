@@ -1645,6 +1645,14 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert "26th floor" in tai_urban["lounge"]["access_en"]
     assert "18:00" in tai_urban["lounge"]["access_en"]
     assert tai_urban["facilities_evidence"]["pool"]["source_url"].endswith("/facility-detail/infinity_pool/")
+    for facility, suffix in (("fitness", "/en/facility-detail/23_gym/"), ("spa", "/facility/swisspa/")):
+        evidence = tai_urban["facilities_evidence"][facility]
+        assert evidence["source_type"] == "official"
+        assert evidence["source_url"].endswith(suffix)
+        assert evidence["source_url"] in tai_urban["source_urls"]
+    for note in tai_urban["facility_notes"].values():
+        assert "21:30" in note and "19:30" in note
+    assert "Children under 14 may not use the fitness equipment" in tai_urban["facility_notes"]["en"]
     assert all("21:00" in note for note in tai_urban["facility_notes"].values())
     hotel_royal_hsinchu = by_id["hotel_royal_hsinchu"]
     assert hotel_royal_hsinchu["room_inventory"] == 208

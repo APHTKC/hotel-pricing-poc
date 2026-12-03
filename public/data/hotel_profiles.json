@@ -3929,7 +3929,7 @@
       ],
       "restaurant_count": 6,
       "facilities": {"pool": true, "fitness": true, "spa": true, "sauna": null, "steam_room": null},
-      "facilities_evidence": {"pool": {"source_type": "official", "source_url": "https://www.taiurbanresort.com.tw/facility-detail/infinity_pool/", "observed_at": "2026-11-30"}},
+      "facilities_evidence": {"pool": {"source_type": "official", "source_url": "https://www.taiurbanresort.com.tw/facility-detail/infinity_pool/", "observed_at": "2026-11-30"}, "fitness": {"source_type": "official", "source_url": "https://www.taiurbanresort.com.tw/en/facility-detail/23_gym/", "observed_at": "2026-12-03"}, "spa": {"source_type": "official", "source_url": "https://www.taiurbanresort.com.tw/facility/swisspa/", "observed_at": "2026-12-03"}},
       "lounge": {
         "available": true,
         "name": "Executive Lounge",
@@ -3942,9 +3942,9 @@
         "access_ja": "エグゼクティブルーム宿泊者専用です。26階の朝の食事は7:00〜14:30、25階のアフタヌーンティーは15:00〜17:00、カクテルは18:00〜22:00です。"
       },
       "facility_notes": {
-        "zh": "官方資料可核實 208 間客房、高空無邊際泳池、健身俱樂部、SPA 芳療室及行政酒廊；三溫暖與蒸氣室維持待核實。官方關於頁以六間主題餐廳及兩間高空酒吧概述餐飲規模，目前官網另列咖啡、茶軒、合作餐廳等多個場域，因此比較表的餐廳數維持官方概述的 6，詳細清單則保留現行官網列名。房型面積由官網坪數按 1 坪＝3.305785㎡換算並四捨五入。住房專案僅載明價格含稅及服務費，未拆出住宿服務費比例，故不填百分比。 24 樓無邊際泳池每日 07:00–21:00 開放，適用對象為住客及俱樂部會員。",
-        "en": "Official sources verify 208 rooms, a sky infinity pool, fitness club, spa treatment rooms, and an Executive Lounge; sauna and steam room remain pending verification. The official overview describes six themed restaurants and two rooftop bars, while the current website separately lists cafés, tea lounges, partner restaurants, and other venues. The comparison count therefore remains six and the detailed list preserves current official listings. Room sizes are converted from official ping figures at 1 ping = 3.305785 sqm and rounded. Accommodation offers state that tax and service charges are included but do not disclose the lodging service-charge percentage, so no percentage is recorded. The 24th-floor infinity pool is open daily from 07:00 to 21:00 for hotel guests and club members.",
-        "ja": "公式資料で客室208室、高層インフィニティプール、フィットネスクラブ、SPAトリートメントルーム、エグゼクティブラウンジを確認済みです。サウナとスチームルームは確認待ちです。公式概要はテーマレストラン6店とルーフトップバー2店とし、現行サイトではカフェ、茶館、提携レストラン等を別途掲載しています。そのため比較表のレストラン数は6を維持し、詳細欄には現行の公式掲載店を記録しています。客室面積は公式の坪数を1坪＝3.305785㎡で換算し四捨五入しました。宿泊プランは税・サービス料込みとのみ記載され、宿泊サービス料率の内訳がないため、料率は記録していません。 24階のインフィニティプールは毎日7:00〜21:00に営業し、宿泊者とクラブ会員が利用できます。"
+        "zh": "官方資料可核實 208 間客房、高空無邊際泳池、健身俱樂部、SPA 芳療室及行政酒廊；三溫暖與蒸氣室維持待核實。官方關於頁以六間主題餐廳及兩間高空酒吧概述餐飲規模，目前官網另列咖啡、茶軒、合作餐廳等多個場域，因此比較表的餐廳數維持官方概述的 6，詳細清單則保留現行官網列名。房型面積由官網坪數按 1 坪＝3.305785㎡換算並四捨五入。住房專案僅載明價格含稅及服務費，未拆出住宿服務費比例，故不填百分比。 24 樓無邊際泳池每日 07:00–21:00 開放，適用對象為住客及俱樂部會員。 23 樓拳灣健身房開放 07:00–22:00，最後入場 21:30。未滿 14 歲不得使用健身器材，使用八角籠場地及租借拳套須有家長陪同。22 樓承億 SPA 服務時間為 10:00–21:00，最晚預約時間為 19:30，須提前一天預約。",
+        "en": "Official sources verify 208 rooms, a sky infinity pool, fitness club, spa treatment rooms, and an Executive Lounge; sauna and steam room remain pending verification. The official overview describes six themed restaurants and two rooftop bars, while the current website separately lists cafés, tea lounges, partner restaurants, and other venues. The comparison count therefore remains six and the detailed list preserves current official listings. Room sizes are converted from official ping figures at 1 ping = 3.305785 sqm and rounded. Accommodation offers state that tax and service charges are included but do not disclose the lodging service-charge percentage, so no percentage is recorded. The 24th-floor infinity pool is open daily from 07:00 to 21:00 for hotel guests and club members. The 23rd-floor PUNCH OUT GYM is open 07:00–22:00, with last entry at 21:30. Children under 14 may not use the fitness equipment and need a parent with them to use the boxing cage or rent gloves. The 22nd-floor spa is open 10:00–21:00, with the latest booking time at 19:30. Book at least one day in advance.",
+        "ja": "公式資料で客室208室、高層インフィニティプール、フィットネスクラブ、SPAトリートメントルーム、エグゼクティブラウンジを確認済みです。サウナとスチームルームは確認待ちです。公式概要はテーマレストラン6店とルーフトップバー2店とし、現行サイトではカフェ、茶館、提携レストラン等を別途掲載しています。そのため比較表のレストラン数は6を維持し、詳細欄には現行の公式掲載店を記録しています。客室面積は公式の坪数を1坪＝3.305785㎡で換算し四捨五入しました。宿泊プランは税・サービス料込みとのみ記載され、宿泊サービス料率の内訳がないため、料率は記録していません。 24階のインフィニティプールは毎日7:00〜21:00に営業し、宿泊者とクラブ会員が利用できます。 23階のPUNCH OUT GYMは07:00～22:00、最終入場は21:30です。14歳未満はトレーニング器具を使用できず、八角ケージの利用やグローブのレンタルには保護者の同伴が必要です。22階のスパは10:00～21:00、最終予約時間は19:30です。前日までに予約してください。"
       },
       "room_snapshot": {
         "observed_at": "2026-11-21",
@@ -3987,6 +3987,8 @@
         "https://www.taiurbanresort.com.tw/room/TAI_Rooms/",
         "https://www.taiurbanresort.com.tw/facility/",
         "https://www.taiurbanresort.com.tw/facility-detail/infinity_pool/",
+        "https://www.taiurbanresort.com.tw/en/facility-detail/23_gym/",
+        "https://www.taiurbanresort.com.tw/facility/swisspa/",
         "https://www.taiurbanresort.com.tw/facility/15/",
         "https://www.taiurbanresort.com.tw/news-detail/202611/",
         "https://www.taiurbanresort.com.tw/news-detail/2026longstay/"
