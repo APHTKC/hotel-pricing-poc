@@ -3814,9 +3814,14 @@
       "stay_times": {
         "check_in": "15:00",
         "check_out": "12:00",
-        "observed_at": "2026-11-17",
+        "observed_at": "2026-12-03",
         "source_type": "official",
-        "source_url": "https://www.marriott.com/ja/hotels/khhlc-the-amnis-a-luxury-collection-hotel-kaohsiung/overview/"
+        "source_url": "https://www.marriott.com/en-us/hotels/khhlc-the-amnis-a-luxury-collection-hotel-kaohsiung/overview/",
+        "notes": {
+          "zh": "飯店僅接待年滿 10 歲的旅客。住客可免費自助停車或使用代客泊車，車輛限高 2.1 公尺。萬豪官網列有無障礙停車位，以及通往泳池、健身中心和館內餐廳的無障礙動線。",
+          "en": "The hotel welcomes guests aged 10 and older. Self-parking and valet parking are complimentary for guests, with a vehicle height limit of 2.1 m. Marriott lists accessible parking and accessible routes to the pool, fitness center, and on-site restaurants.",
+          "ja": "宿泊は10歳以上の方が対象です。宿泊者はセルフパーキングとバレーパーキングを無料で利用でき、車高制限は2.1 mです。マリオットはバリアフリー対応駐車スペースのほか、プール、フィットネスセンター、館内レストランへのバリアフリー経路を案内しています。"
+        }
       },
       "room_inventory": 147,
       "restaurants": [
@@ -3882,6 +3887,7 @@
         ]
       },
       "source_urls": [
+        "https://www.marriott.com/en-us/hotels/khhlc-the-amnis-a-luxury-collection-hotel-kaohsiung/overview/",
         "https://www.theamnistlc.com/zh-tw/news/3/8/11",
         "https://www.theamnistlc.com/zh-tw/news/3/7/12",
         "https://www.theamnistlc.com/zh-tw/news/3/10/9",

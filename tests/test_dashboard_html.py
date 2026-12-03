@@ -1595,8 +1595,13 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert the_amnis["restaurant_count"] == 4
     assert the_amnis["stay_times"]["check_in"] == "15:00"
     assert the_amnis["stay_times"]["check_out"] == "12:00"
-    assert the_amnis["stay_times"]["observed_at"] == "2026-11-17"
-    assert "/ja/" in the_amnis["stay_times"]["source_url"]
+    stay = the_amnis["stay_times"]
+    assert stay["observed_at"] == "2026-12-03"
+    assert stay["source_url"] in the_amnis["source_urls"]
+    assert "aged 10 and older" in stay["notes"]["en"]
+    assert "valet parking are complimentary" in stay["notes"]["en"]
+    assert "accessible parking" in stay["notes"]["en"]
+    assert all("2.1" in note for note in stay["notes"].values())
     assert the_amnis["room_snapshot"]["observed_at"] == "2026-11-17"
     assert len(the_amnis["room_snapshot"]["rooms"]) == 13
     assert min(room["size_sqm"] for room in the_amnis["room_snapshot"]["rooms"]) == 59
