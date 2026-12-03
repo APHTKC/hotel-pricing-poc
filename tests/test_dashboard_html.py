@@ -2307,7 +2307,9 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
         "https://www.hyatt.com/grand-hyatt/en-US/taigh-grand-hyatt-taipei/faqs"
     )
     assert hyatt_stay["source_url"] in hyatt_profile["source_urls"]
-    assert hyatt_stay["observed_at"] == "2026-12-01"
+    assert hyatt_stay["observed_at"] == "2026-12-03"
+    assert "18 or older" in hyatt_stay["notes"]["en"]
+    assert "roll-in showers" in hyatt_stay["notes"]["en"]
     assert "空房情況" in hyatt_stay["notes"]["zh"]
     assert "when checking in" in hyatt_stay["notes"]["en"]
     assert "繁忙期" in hyatt_stay["notes"]["ja"]
@@ -3268,6 +3270,9 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
         assert all(time in social[f"access_{lang}"] for time in ("10:00", "22:30", "17:00", "19:00"))
     renaissance = by_id["renaissance_taipei_shihlin"]
     assert renaissance["room_inventory"] == 104
+    assert renaissance["stay_times"]["observed_at"] == "2026-12-03"
+    assert "check-in age is 18" in renaissance["stay_times"]["notes"]["en"]
+    assert "accessible route to the rooftop pool" in renaissance["stay_times"]["notes"]["en"]
     assert "service_charge_percent" not in renaissance
     assert renaissance["service_charge_source_type"] == "pending"
     assert renaissance["service_charge_source_url"] == "https://hotel.gobooking.com.tw/zh-TW/RENSL/Packages/Details/b527811c-fd34-42dd-b3c9-9780994928c6"

@@ -583,11 +583,11 @@
         "check_out": "12:00",
         "source_type": "official",
         "source_url": "https://www.hyatt.com/grand-hyatt/en-US/taigh-grand-hyatt-taipei/faqs",
-        "observed_at": "2026-12-01",
+        "observed_at": "2026-12-03",
         "notes": {
-          "zh": "可提出提前入住需求，飯店依空房情況安排。延後退房可於辦理入住時提出，旺季可能無法提供。櫃檯 24 小時服務。",
-          "en": "Early check-in is subject to room availability. Request late checkout when checking in. It may be unavailable during peak periods. The front desk is open 24 hours.",
-          "ja": "アーリーチェックインは空室状況によりご案内します。レイトチェックアウトはチェックイン時にお申し出ください。繁忙期にはご利用いただけない場合があります。フロントは24時間対応しています。"
+          "zh": "可提出提前入住需求，飯店依空房情況安排。延後退房可於辦理入住時提出，旺季可能無法提供。櫃檯 24 小時服務。 辦理入住須年滿 18 歲，未成年人須由成人陪同。無障礙客房設有可供輪椅進入的淋浴間，館內提供無障礙車位。",
+          "en": "Early check-in is subject to room availability. Request late checkout when checking in. It may be unavailable during peak periods. The front desk is open 24 hours. Guests must be 18 or older to check in, and minors must be accompanied by an adult. Accessible rooms have roll-in showers, and accessible parking is available on site.",
+          "ja": "アーリーチェックインは空室状況によりご案内します。レイトチェックアウトはチェックイン時にお申し出ください。繁忙期にはご利用いただけない場合があります。フロントは24時間対応しています。 チェックインは18歳以上で、未成年者には成人の同伴が必要です。バリアフリー客室には車いすで入れるシャワーがあり、館内にはバリアフリー対応駐車スペースがあります。"
         }
       },
       "room_inventory": 850,
@@ -2152,7 +2152,13 @@
         "check_in": "16:00",
         "check_out": "11:00",
         "source_type": "official",
-        "source_url": "https://www.marriott.com/en-us/hotels/tpesh-renaissance-taipei-shihlin-hotel/overview/"
+        "source_url": "https://www.marriott.com/en-us/hotels/tpesh-renaissance-taipei-shihlin-hotel/overview/",
+        "observed_at": "2026-12-03",
+        "notes": {
+          "zh": "辦理入住須年滿 18 歲。萬豪官網列有無障礙停車位及通往頂樓泳池的無障礙動線，並載明歡迎服務性動物，無須支付費用或出示文件。",
+          "en": "The minimum check-in age is 18. Marriott lists accessible on-site parking and an accessible route to the rooftop pool. Service animals are welcome without a fee or documentation.",
+          "ja": "チェックインの最低年齢は18歳です。マリオットはバリアフリー対応駐車スペースと屋上プールへのバリアフリー経路を案内しています。介助動物の同伴に追加料金や書類の提示は不要です。"
+        }
       },
       "room_inventory": 104,
       "service_charge_source_type": "pending",
