@@ -3924,6 +3924,12 @@ def test_hotel_map_includes_upcoming_properties_without_rate_history():
         assert source in hotel["source_urls"]
         assert point["coordinate_source_url"] == source
         assert (point["latitude"], point["longitude"]) == coordinates
+    caption_id = "caption_by_hyatt_tainan_city_center"
+    assert points[caption_id]["accuracy"] == "announced_area_approximation"
+    assert "possible location" in projects[caption_id]["project_highlights_en"][0]
+    house = projects["hyatt_house_kaohsiung_chengqing_lake"]
+    assert "2032 as the district" in house["project_highlights_en"][0]
+    assert "2032" not in house["expected_opening_en"]
     assert "./data/upcoming_hotels.json" in map_html
     assert "./data/upcoming_hotel_locations.json" in map_html
     assert "opening_status==='upcoming'" in map_html

@@ -534,18 +534,20 @@
       "expected_opening_ja": "開業日未定（ハイアット開発案件）",
       "planned_rooms": null,
       "project_highlights_zh": [
-        "凱悅開發地圖列為籌備中，標示位置在澄清湖周邊的大埤路與忠誠路一帶。",
+        "凱悅開發地圖列為籌備中，約在澄清湖周邊的大埤路與忠誠路一帶。高雄市政府於 2026 年 10 月公布周邊運動休閒專區都更簽約。中央社報導的 2032 年為園區完工目標，飯店開幕日期仍待凱悅公布。",
         "客房數、房型與面積、餐飲、設施、貴賓廳、入住退房時間及服務費待核實。"
       ],
       "project_highlights_en": [
-        "Hyatt’s development map lists the property in its pipeline near Dapi Road and Zhongcheng Road by Chengqing Lake.",
+        "Hyatt’s pipeline map places the property near Dapi Road and Zhongcheng Road by Chengqing Lake. Kaohsiung City announced a nearby sports and leisure redevelopment agreement in October 2026. CNA reported 2032 as the district’s completion target. Hyatt has yet to announce the hotel’s opening date.",
         "Room inventory, room types and sizes, dining, facilities, lounge access, check-in and checkout times, and service charges are pending verification."
       ],
       "project_highlights_ja": [
-        "ハイアットの開発マップで開業準備中とされ、澄清湖近くの大埤路と忠誠路周辺に位置します。",
+        "ハイアットの開発マップでは澄清湖近くの大埤路と忠誠路周辺に位置します。高雄市は2026年10月に周辺のスポーツ・レジャー地区の再開発契約を発表し、中央社は地区全体の完成目標を2032年と報じました。ホテルの開業日はハイアットの発表待ちです。",
         "客室数、客室タイプ・面積、飲食・館内施設、ラウンジ、チェックイン・チェックアウト時刻、サービス料は確認待ちです。"
       ],
       "source_urls": [
+        "https://www.kcg.gov.tw/CityNews_Detail1.aspx?n=3A379BB94CA5F12D&ss=E508F383D25447FF",
+        "https://www.cna.com.tw/news/aloc/202610210231.aspx",
         "https://www.hyatt.com/development/explore-hotels/map",
         "https://www.hyatt.com/development/explore-hotels/"
       ]
@@ -555,7 +557,7 @@
       "name": "Caption by Hyatt Tainan City Center",
       "name_zh": "台南凱悅嘉薈酒店",
       "city": "Tainan",
-      "address_zh": "台南市環河段 2547 地號",
+      "address_zh": "台南市中西區府前路停 18 基地（可能位置）",
       "country": "TW",
       "opening_status": "upcoming",
       "expected_opening_zh": "日期待公布（凱悅列為籌備中）",
@@ -563,18 +565,20 @@
       "expected_opening_ja": "開業日未定（ハイアット開発案件）",
       "planned_rooms": null,
       "project_highlights_zh": [
-        "凱悅開發地圖列為籌備中，標示基地為台南市環河段 2547 地號。",
+        "凱悅開發地圖列為籌備中。2026 年 5 月《自由時報》報導可能位於中西區府前路「停 18」基地，市府文件確認該基地為環河段 2547 地號。飯店確切地址待品牌確認，地圖為約略位置。",
         "客房數、房型與面積、餐飲、設施、貴賓廳、入住退房時間及服務費待核實。"
       ],
       "project_highlights_en": [
-        "Hyatt’s development map lists the property in its pipeline at lot 2547, Huan He Section, Tainan.",
+        "Hyatt lists the hotel in its pipeline. In May 2026, Liberty Times reported the Fuqian Road Parking Lot 18 site in West Central District as a possible location. City documents identify that site as Huanhe Section lot 2547. The map shows an approximate location pending confirmation of the hotel address.",
         "Room inventory, room types and sizes, dining, facilities, lounge access, check-in and checkout times, and service charges are pending verification."
       ],
       "project_highlights_ja": [
-        "ハイアットの開発マップで開業準備中とされ、計画地は台南市環河段2547地番です。",
+        "ハイアットは開業準備中として掲載しています。2026年5月の自由時報は、中西区府前路の「停18」を候補地と報じました。市の資料では同用地は環河段2547地番です。ホテルの正式住所は確認待ちで、地図はおおよその位置を示します。",
         "客室数、客室タイプ・面積、飲食・館内施設、ラウンジ、チェックイン・チェックアウト時刻、サービス料は確認待ちです。"
       ],
       "source_urls": [
+        "https://news.ltn.com.tw/news/life/breakingnews/5446008",
+        "https://www.tntb.gov.tw/_document/upimgs/public/75-2.114-%E8%87%BA%E5%8D%97%E5%B8%82%E4%B8%AD%E8%A5%BF%E5%8D%80%E5%BA%9C%E5%89%8D%E8%B7%AF%E5%81%9C18%E5%81%9C%E8%BB%8A%E5%A0%B4%E6%B0%91%E9%96%93%E5%8F%83%E8%88%87%E6%96%B0%E5%BB%BA%E7%87%9F%E9%81%8B%E7%A7%BB%E8%BD%89%E6%A1%88.pdf#page=2",
         "https://www.hyatt.com/development/explore-hotels/map",
         "https://www.hyatt.com/development/explore-hotels/"
       ]

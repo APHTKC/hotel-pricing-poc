@@ -17,7 +17,7 @@
     {"hotel_id":"capella_kenting","latitude":21.9970,"longitude":120.7150,"accuracy":"announced_area_approximation"},
     {"hotel_id":"hyatt_regency_kaohsiung","latitude":22.6273,"longitude":120.3014,"accuracy":"city_center"},
     {"hotel_id":"hyatt_house_kaohsiung_chengqing_lake","latitude":22.658529,"longitude":120.363972,"accuracy":"announced_intersection","coordinate_source_url":"https://www.hyatt.com/development/explore-hotels/map"},
-    {"hotel_id":"caption_by_hyatt_tainan_city_center","latitude":22.991784,"longitude":120.188795,"accuracy":"project_site","coordinate_source_url":"https://www.hyatt.com/development/explore-hotels/map"},
+    {"hotel_id":"caption_by_hyatt_tainan_city_center","latitude":22.991784,"longitude":120.188795,"accuracy":"announced_area_approximation","coordinate_source_url":"https://www.hyatt.com/development/explore-hotels/map"},
     {"hotel_id":"signia_hilton_tainan","latitude":22.9879,"longitude":120.19793,"accuracy":"project_site","coordinate_source_url":"https://mapcarta.com/32112000"}
   ]
 }
