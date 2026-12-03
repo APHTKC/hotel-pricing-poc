@@ -3170,6 +3170,20 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
         assert all(time in lounge[f"access_{lang}"] for time in ("15:00", "23:00", "01:00"))
     assert "at least two days in advance" in episode["facility_notes"]["en"]
     assert "https://www.hyatt.com/jdv-by-hyatt/en-US/tpejd-jdv-episode-daan-taipei/policies" in episode["source_urls"]
+    hsinchu_episode = by_id["episode_hsinchu"]
+    fitness = hsinchu_episode["facilities_evidence"]["fitness"]
+    assert fitness["source_type"] == "official"
+    assert fitness["source_url"].endswith("/hsujd-episode-hsinchu")
+    assert fitness["source_url"] in hsinchu_episode["source_urls"]
+    assert "24 hours" in hsinchu_episode["facility_notes"]["en"]
+    social = hsinchu_episode["lounge"]
+    assert social["kind"] == "guest_living_room"
+    assert social["hours"] == "10:00–22:30"
+    assert social["source_type"] == "official"
+    assert social["source_url"].endswith("/hsujd-episode-hsinchu/dining")
+    assert social["source_url"] in hsinchu_episode["source_urls"]
+    for lang in ("zh", "en", "ja"):
+        assert all(time in social[f"access_{lang}"] for time in ("10:00", "22:30", "17:00", "19:00"))
     renaissance = by_id["renaissance_taipei_shihlin"]
     assert renaissance["room_inventory"] == 104
     assert "service_charge_percent" not in renaissance

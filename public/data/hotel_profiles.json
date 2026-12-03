@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30",
+  "updated_at": "2026-12-03",
   "profiles": [
     {
       "hotel_id": "intercontinental_taipei",
@@ -4389,7 +4389,9 @@
         {"name": "SOCIAL", "type_zh": "住客共享酒廊與歡樂時光", "type_en": "Guest social lounge and happy hour", "type_ja": "宿泊者向けソーシャルラウンジ・ハッピーアワー"}
       ],
       "facilities": {"pool": null, "fitness": true, "spa": null, "sauna": null, "steam_room": null},
-      "lounge": {"available": true, "name": "SOCIAL", "kind": "guest_living_room"},
+      "facilities_evidence": {"fitness": {"source_type": "official", "source_url": "https://www.hyatt.com/jdv-by-hyatt/en-US/hsujd-episode-hsinchu", "observed_at": "2026-12-03"}},
+      "facility_notes": {"zh": "健身中心全天 24 小時開放，設有心肺與重量訓練器材。官網列明從無障礙入口可通往健身中心與餐廳，並提供可停放無障礙廂型車的自助車位。", "en": "The fitness center is open 24 hours and has cardio and weight-training equipment. Hyatt lists accessible routes from the public entrance to the fitness center and restaurants, along with van-accessible self-parking.", "ja": "フィットネスセンターは24時間営業で、有酸素運動器具と筋力トレーニング器具を備えています。公式サイトには、バリアフリー入口からフィットネスセンターとレストランへの経路、および車いす対応バン用の駐車スペースが案内されています。"},
+      "lounge": {"available": true, "name": "SOCIAL", "kind": "guest_living_room", "hours": "10:00–22:30", "source_type": "official", "source_url": "https://www.hyatt.com/jdv-by-hyatt/en-US/hsujd-episode-hsinchu/dining", "observed_at": "2026-12-03", "access_zh": "住客可使用，無須菁英會員資格。開放時間 10:00–22:30，每日 17:00–19:00 為歡樂時光。", "access_en": "Available to hotel guests without elite status. Open 10:00–22:30, with happy hour daily from 17:00 to 19:00.", "access_ja": "宿泊者は上級会員資格なしで利用できます。営業時間は10:00～22:30、ハッピーアワーは毎日17:00～19:00です。"},
       "room_snapshot": {
         "observed_at": "2026-10-01",
         "source_type": "official",
