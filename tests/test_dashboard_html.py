@@ -1364,6 +1364,11 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert faq in mitsui["source_urls"]
     assert any("/taipei-zhongxiao/tw/room/" in url for url in mitsui["source_urls"])
     assert any("mgh-mitsui-garden-taipei-zhongxiao" in url for url in mitsui["source_urls"])
+    assert "3 間無障礙客房" in mitsui["facility_notes"]["zh"]
+    assert "three accessible rooms" in mitsui["facility_notes"]["en"]
+    assert "reserve them by phone" in mitsui["facility_notes"]["en"]
+    assert "3室" in mitsui["facility_notes"]["ja"]
+    assert "https://www.gardenhotels.co.jp/taipei-zhongxiao/eng/faq/" in mitsui["source_urls"]
 
 
     doubletree = by_id["doubletree_taipei_zhongshan"]

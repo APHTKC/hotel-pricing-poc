@@ -41,4 +41,6 @@
 | 飯店與來源 | `mitsui_garden_taipei_zhongxiao`，官網 SynXis（`chain=26262`、`hotel=31000`） |
 | 最後一次 adapter 結果 | 2026-11-27 12:43（台北時間），`failed`，尚無成功紀錄。現有冷卻截至 2026-12-04 12:43:06（台北時間）。 |
 | 官方維護公告 | `source_type=official`。[飯店日文官網公告](https://www.gardenhotels.co.jp/taipei-zhongxiao/?adid=let)列出 2026-11-27 與 2026-11-17 兩則通知。前者公告 12/1 09:00 至 12/2 09:00 暫停線上訂房作業，後者公告 12/5 18:00–20:40 暫停官網新訂、變更與取消。兩時段均為台北時間。 |
+| 官網訂房路徑 | [集團訂房選單](https://www.gardenhotels.co.jp/eng/other/clause-tw/)中，台北忠孝館仍連到 SynXis；日本館使用的 Reservation.jp 未列出台北忠孝館。僅檢查選單，未開啟或重試查價引擎。 |
+| 取消條件證據 | [台北忠孝館英文 FAQ](https://www.gardenhotels.co.jp/taipei-zhongxiao/eng/faq/)列有直接訂房的概括取消費；[住宿條款](https://www.gardenhotels.co.jp/eng/other/clause-tw/)另連結取消政策修訂公告。兩頁均未提供本次可對應到具體房價方案的精確取消截止時間，也無可對應的住宿日期、入住人數、房型、含餐、稅費或即時總價。保留待驗證。 |
 | 後續判讀 | 11/27 的 adapter 失敗早於兩段維護，現有冷卻原因維持原判定。12/5 維護時段避開官網查價。官網列出的電話與電子郵件屬人工預訂管道，尚未確認另外的公開查價流程。本次只核對公告，無新房價或商品欄位可登錄。 |

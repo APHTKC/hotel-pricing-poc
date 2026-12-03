@@ -3132,9 +3132,9 @@
         "access_ja": "2階のラウンジは宿泊者専用です。コーヒー、お茶、飲料水、製氷機、電源、Wi-Fiを利用できます。"
       },
       "facility_notes": {
-        "zh": "17 樓大浴場供住客免費使用。開放時間為 06:00–10:00、15:00–24:00，每日 18:30–19:00 暫停入浴消毒。",
-        "en": "The 17th-floor public bath is complimentary for hotel guests. It is open 06:00–10:00 and 15:00–24:00, with a daily cleaning closure from 18:30 to 19:00.",
-        "ja": "17階の大浴場は宿泊者が無料で利用できます。利用時間は06:00～10:00、15:00～24:00で、毎日18:30～19:00は消毒のため利用できません。"
+        "zh": "17 樓大浴場供住客免費使用。開放時間為 06:00–10:00、15:00–24:00，每日 18:30–19:00 暫停入浴消毒。 飯店設有 3 間無障礙客房，請致電飯店預訂。",
+        "en": "The 17th-floor public bath is complimentary for hotel guests. It is open 06:00–10:00 and 15:00–24:00, with a daily cleaning closure from 18:30 to 19:00. The hotel lists three accessible rooms and asks guests to reserve them by phone.",
+        "ja": "17階の大浴場は宿泊者が無料で利用できます。利用時間は06:00～10:00、15:00～24:00で、毎日18:30～19:00は消毒のため利用できません。 バリアフリー対応の客室は3室あります。予約はホテルへ電話でお問い合わせください。"
       },
       "room_snapshot": {
         "observed_at": "2026-11-19",
