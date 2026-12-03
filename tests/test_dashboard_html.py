@@ -3126,7 +3126,24 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     }
     assert "24-hour fitness center" in resonance["facility_notes"]["en"]
     assert "rather than being inferred as unavailable" in resonance["facility_notes"]["en"]
-    assert resonance["room_snapshot"]["source_type"] == "ota"
+    snapshot = resonance["room_snapshot"]
+    registry = "https://media.taiwan.net.tw/en-us/portal/travel/details/hotel_a15010000h_028176"
+    assert snapshot["source_type"] == "government_registry"
+    assert snapshot["source_url"] == registry
+    assert snapshot["observed_at"] == "2026-12-03"
+    assert registry in resonance["source_urls"]
+    assert {room["name_en"]: room["size_sqm"] for room in snapshot["rooms"]} == {
+        "King Guest Room": 30,
+        "Twin Guest Room": 30,
+        "Accessible King Room": 30,
+        "King Corner Room": 34,
+        "Twin Corner Room": 34,
+        "King Deluxe Room": 40,
+        "King Premium Room": 45,
+        "King Times Suite": 52,
+    }
+    assert "government_registry:T[lang].registrySnapshot" in html
+    assert "交通部觀光署資料" in html
     assert len(resonance["room_snapshot"]["rooms"]) == 8
     assert {room["size_sqm"] for room in resonance["room_snapshot"]["rooms"]} == {30, 34, 40, 45, 52}
     renaissance = by_id["renaissance_taipei_shihlin"]

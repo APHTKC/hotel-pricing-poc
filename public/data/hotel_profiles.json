@@ -2618,9 +2618,9 @@
         "ja": "現行のヒルトン公式ホテルページには館内のBEING Spaと24時間営業のフィットネスセンターが明記され、公式ホテル情報ページにもフィットネスセンターが掲載されています。プール、サウナ、スチームルーム、エグゼクティブ／VIPラウンジについては現行の公式情報に明記がないため、未提供とは推定せず確認待ちとします。"
       },
       "room_snapshot": {
-        "observed_at": "2026-10-01",
-        "source_type": "ota",
-        "source_url": "https://www.agoda.com/hotel-resonance-taipei-tapestry-collection-by-hilton/hotel/taipei-tw.html",
+        "observed_at": "2026-12-03",
+        "source_type": "government_registry",
+        "source_url": "https://media.taiwan.net.tw/en-us/portal/travel/details/hotel_a15010000h_028176",
         "rooms": [
           {"name_zh": "精選客房（一大床）", "name_en": "King Guest Room", "name_ja": "King Guest Room", "size_sqm": 30, "aliases": [{"label": "特大雙人床客房", "language": "zh-TW", "source_type": "ota", "source_platform": "booking_com", "room_type_code": "booking:688012101", "label_match": false, "source_url": "https://www.booking.com/hotel/tw/resonance.zh-tw.html?checkin=2026-12-11&checkout=2026-12-12&group_adults=2&group_children=0&no_rooms=1&selected_currency=TWD", "observed_at": "2026-10-13"}]},
           {"name_zh": "精選客房（兩小床）", "name_en": "Twin Guest Room", "name_ja": "Twin Guest Room", "size_sqm": 30},
@@ -2639,6 +2639,7 @@
         "https://www.hilton.com/zh-hant/hotels/tsaupup-hotel-resonance-taipei/hotel-info/",
         "https://www.hilton.com/ja/hotels/tsaupup-hotel-resonance-taipei/hotel-info/",
         "https://www.taiwanstay.net.tw/TSA/web_page/TSA020200.jsp?hohi_id=28176&lang2=tw",
+        "https://media.taiwan.net.tw/en-us/portal/travel/details/hotel_a15010000h_028176",
         "https://www.agoda.com/hotel-resonance-taipei-tapestry-collection-by-hilton/hotel/taipei-tw.html",
         "https://www.booking.com/hotel/tw/resonance.html"
       ]
