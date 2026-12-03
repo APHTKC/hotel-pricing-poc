@@ -3372,11 +3372,17 @@ def test_hotel_profile_page_lists_upcoming_luxury_hotels_separately():
     assert voco["district"] == "Shilin"
     assert voco["planned_rooms"] is None
     assert "2027 年試營運" in voco["expected_opening_zh"]
+    assert voco["source_urls"][0] == (
+        "https://www.ihgplc.com/en/news-and-media/news-releases/2026/"
+        "ihg-hotels-and-resorts-expands-in-the-taiwan-market-with-new-hotel-signings-and-enhances-digital-member-services"
+    )
     assert "https://www.shihlin.com.tw/download/2025/20251222rsc.pdf#page=14" in voco["source_urls"]
     for lang in ("zh", "en", "ja"):
         highlights = voco[f"project_highlights_{lang}"]
         assert "2027" in highlights[0]
         assert "12" in highlights[1]
+        sister_brand = "智選假日酒店" if lang == "zh" else "Holiday Inn Express Taipei Shihlin"
+        assert any(sister_brand in note for note in highlights)
     hualuxe = by_id["hualuxe_taipei"]
     assert hualuxe["name_zh"] == "台北福容華邑酒店"
     assert hualuxe["district"] == "Datong"
