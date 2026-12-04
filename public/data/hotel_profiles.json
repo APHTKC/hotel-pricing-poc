@@ -1848,7 +1848,7 @@
     },
     {
       "hotel_id": "hotel_nikko_kaohsiung",
-      "verified_at": "2026-10-29",
+      "verified_at": "2026-12-04",
       "stay_times": {
         "check_in": "15:00",
         "check_out": "12:00",
@@ -1894,9 +1894,9 @@
         }
       },
       "facility_notes": {
-        "zh": "7 樓設有 20 公尺半戶外泳池、健身房與三溫暖，均開放 06:30–22:00，最晚 21:30 入場。三溫暖為大眾裸湯區，館方禁止使用電子裝置。蒸氣室與 SPA 療程待核實。 2027 年 1 月 4 日至 8 日年度保養期間，健身房照常開放，三溫暖於 1 月 7 日 12:00 恢復開放，泳池於 1 月 8 日 15:00 恢復開放。",
-        "en": "The seventh floor has a 20-meter semi-outdoor pool, fitness center, and sauna area. All three open 06:30–22:00, with last entry at 21:30. The communal sauna baths are clothing-free, and the hotel prohibits electronic devices in the area. Steam room and spa treatment availability remain unverified. The gym will remain open during maintenance from January 4 to 8, 2027. The sauna reopens January 7 at 12:00, and the pool reopens January 8 at 15:00.",
-        "ja": "7階に全長20メートルの半屋外プール、フィットネスジム、サウナがあります。いずれも06:30～22:00、最終入場は21:30です。サウナの共用浴場は裸で利用し、電子機器の使用は禁止されています。スチームルームとスパ施術は確認待ちです。 2027年1月4日から8日までの年次点検期間中もジムは通常どおり利用できます。サウナは1月7日12:00、プールは1月8日15:00から利用を再開します。"
+        "zh": "7 樓設有 20 公尺半戶外泳池、健身房與三溫暖，均開放 06:30–22:00，最晚 21:30 入場。泳池最深 1.25 公尺。未滿 3 歲不得入池；未滿 12 歲或身高未滿 150 公分須由成人全程陪同。三溫暖為大眾裸湯區，禁止使用電子裝置，未完成如廁訓練的幼兒不得入池。蒸氣室與 SPA 療程待核實。 2027 年 1 月 4 日至 8 日年度保養期間，健身房照常開放，三溫暖於 1 月 7 日 12:00 恢復開放，泳池於 1 月 8 日 15:00 恢復開放。天空酒吧 RB22 於 2026/12/15–12/20 因私人包場暫停對外營業。",
+        "en": "The seventh floor has a 20-meter semi-outdoor pool, fitness center, and sauna area. All three open 06:30–22:00, with last entry at 21:30. The pool is up to 1.25 meters deep. Children under 3 cannot enter the pool, and children under 12 or shorter than 150 cm must be accompanied by an adult throughout. The communal sauna baths are clothing-free, prohibit electronic devices, and do not admit children who are not toilet trained. Steam room and spa treatment availability remain unverified. The gym will remain open during maintenance from January 4 to 8, 2027. The sauna reopens January 7 at 12:00, and the pool reopens January 8 at 15:00. Rooftop Bar 22 is closed to the public for a private event December 15–20, 2026.",
+        "ja": "7階に全長20メートルの半屋外プール、フィットネスジム、サウナがあります。いずれも06:30～22:00、最終入場は21:30です。プールの最大水深は1.25メートルです。3歳未満は入水できず、12歳未満または身長150 cm未満のお子様は大人の同伴が必要です。サウナの共用浴場は裸で利用し、電子機器の使用は禁止です。おむつの取れていないお子様は共用浴場に入れません。スチームルームとスパ施術は確認待ちです。 2027年1月4日から8日までの年次点検期間中もジムは通常どおり利用できます。サウナは1月7日12:00、プールは1月8日15:00から利用を再開します。ルーフトップバー22は2026年12月15日～20日の貸切期間中、一般営業を休止します。"
       },
       "lounge": {
         "available": true,
@@ -1934,6 +1934,7 @@
         ]
       },
       "source_urls": [
+        "https://www.nikkokaohsiung.com/news/?page=1",
         "https://www.nikkokaohsiung.com/news/announcements/fitnessclub-announcement/",
         "https://www.nikkokaohsiung.com/news/room-packages/esteelauder/",
         "https://www.nikkokaohsiung.com/facilities/swimming-pool/",

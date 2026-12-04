@@ -2913,6 +2913,9 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert "gym will remain open" in maintenance["en"]
     assert "sauna reopens January 7 at 12:00" in maintenance["en"]
     assert "pool reopens January 8 at 15:00" in maintenance["en"]
+    assert "2026/12/15–12/20" in maintenance["zh"]
+    assert all("1.25" in note and "150" in note for note in maintenance.values())
+    assert "https://www.nikkokaohsiung.com/news/?page=1" in hotel_nikko_kaohsiung["source_urls"]
     assert "https://www.nikkokaohsiung.com/news/announcements/fitnessclub-announcement/" in hotel_nikko_kaohsiung["source_urls"]
     assert hotel_nikko_kaohsiung["service_charge_percent"] is None
     assert hotel_nikko_kaohsiung["service_charge_source_type"] == "pending"
