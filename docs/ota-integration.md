@@ -34,7 +34,10 @@ add additional hotels in small batches.
 
 Demand API availability distinguishes the display price (`price.book`) from
 the payable price (`price.total`). Mandatory charges in `extra_charges.excluded`
-are outside the display price and may already be included in the payable total.
+are outside the display price. Calculated mandatory charges are included in
+`price.total`. When an excluded charge has mode `incalculable`, the API can
+still return a numerical `price.total`. This product is skipped because the
+full payable price is incomplete.
 For a public snapshot, an add-on tax label is evidence about the adjacent rate
 card and amount. Keep the historical quote's tax basis unknown unless retained
 evidence identifies that same product and explains which amount was captured.
@@ -48,6 +51,16 @@ complete comparison key and a still-valid query timestamp. Use the as-sold
 stay dates and occupancy for the OTA search and evaluate the returned products
 with the existing exact comparison key and 24-hour window. Keep provider
 credentials, property mappings and cooldown checks as prerequisites.
+
+A 2026-12-04 offline check used the latest official query timestamp
+(`2026-12-04T11:21:22.975951Z`) as its reference. Of 590 future-stay official
+quotes with a complete key across 11 hotels, 410 quotes at five hotels were
+less than 24 hours old. Okura Prestige Taipei had 106 eligible quotes. Its
+2026-12-11 to 2026-12-12 Executive King offer for one room and two adults was
+TWD 16,215 including tax, room-only, with a conditional cancellation deadline
+of 2026-12-08. This is an example of the input for a one-property pilot. Select
+a fresh stay from the successful official run when the partner property
+mapping is available.
 
 ### Find a property ID without scanning the full catalog
 

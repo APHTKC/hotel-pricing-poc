@@ -120,6 +120,43 @@ def test_booking_com_availability_parser_preserves_price_and_policies():
     assert row.source_property_id == "123456"
 
 
+def test_booking_com_parser_requires_a_complete_payable_total():
+    calculated_charge = {"mode": "percentage", "total_amount": 550}
+    incalculable_charge = {"mode": "incalculable", "total_amount": None}
+    products = [
+        {
+            "id": product_id,
+            "room": 55,
+            "price": {
+                "book": 11000,
+                "total": 11550,
+                "extra_charges": {
+                    "excluded": excluded_charges,
+                    "conditional": [incalculable_charge],
+                },
+            },
+        }
+        for product_id, excluded_charges in (
+            ("complete", [calculated_charge]),
+            ("incomplete", [calculated_charge, incalculable_charge]),
+        )
+    ]
+
+    rows = parse_availability(
+        {"data": {"currency": "TWD", "products": products}},
+        _hotel(),
+        "123456",
+        date(2026, 10, 2),
+        date(2026, 10, 3),
+        2,
+        datetime(2026, 9, 21, tzinfo=timezone.utc),
+    )
+
+    assert [row.rate_plan_code for row in rows] == ["complete"]
+    assert rows[0].total_price == Decimal("11550")
+    assert rows[0].tax_inclusion == "included"
+
+
 def test_booking_com_room_size_requires_and_normalizes_explicit_units():
     assert _room_size_sqm({"value": 55, "unit": "SQM"}) == Decimal("55")
     assert _room_size_sqm({"value": 538, "unit": "sqft"}) == Decimal("49.98")

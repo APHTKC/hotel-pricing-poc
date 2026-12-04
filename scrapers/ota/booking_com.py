@@ -110,6 +110,11 @@ def parse_availability(
         total = _decimal(price.get("total"))
         if total is None:
             continue
+        excluded_charges = (price.get("extra_charges") or {}).get("excluded") or []
+        # Calculated charges outside the display price are included in price.total.
+        # An incalculable charge leaves the payable total incomplete.
+        if any(charge.get("mode") == "incalculable" for charge in excluded_charges):
+            continue
         room = product.get("room")
         if isinstance(room, dict):
             room_code = str(room.get("id") or "") or None
