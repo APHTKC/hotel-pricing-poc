@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03",
+  "updated_at": "2026-12-04",
   "profiles": [
     {
       "hotel_id": "intercontinental_taipei",
@@ -1098,18 +1098,24 @@
         {"name": "Mark's Teppanyaki", "type_zh": "創意鐵板燒", "type_en": "Creative teppanyaki", "type_ja": "創作鉄板焼"}
       ],
       "facilities": {"pool": true, "fitness": true, "spa": true, "sauna": true, "steam_room": null},
+      "facilities_evidence": {
+        "pool": {"source_type": "official", "source_url": "https://www.taipeimarriott.com.tw/websev?cat=page&id=36", "observed_at": "2026-12-04"},
+        "fitness": {"source_type": "official", "source_url": "https://www.taipeimarriott.com.tw/websev?cat=page&id=34", "observed_at": "2026-12-04"},
+        "spa": {"source_type": "official", "source_url": "https://www.taipeimarriott.com.tw/websev?cat=page&id=66", "observed_at": "2026-12-04"},
+        "sauna": {"source_type": "official", "source_url": "https://www.taipeimarriott.com.tw/websev?cat=page&id=34", "observed_at": "2026-12-04"}
+      },
       "facility_notes": {
-        "zh": "2026-11-21 依萬豪官網重新核實：19 樓設有 24 小時健身中心、SKY19 SPA、三溫暖與淋浴設施；飯店另設戶外高空泳池。官方頁面未明列蒸氣室，因此維持待核實。 戶外泳池於 2027 年 1 月 5 日至 17 日因年度保養暫停開放。",
-        "en": "Reverified on 2026-11-21 against Marriott's official pages: Level 19 has a 24-hour fitness center, SKY19 SPA, saunas, and showers; the hotel also has an outdoor rooftop pool. The official pages do not explicitly list a steam room, so it remains unverified. The outdoor pool will close for annual maintenance January 5–17, 2027.",
-        "ja": "2026-11-21にマリオット公式ページで再確認しました。19階には24時間営業のフィットネス、SKY19 SPA、サウナ、シャワーがあり、ホテルには屋外ルーフトッププールもあります。公式ページにスチームルームの明記はないため、未確認のままです。 屋外プールは2027年1月5日から17日まで年次点検のため休業します。"
+        "zh": "19 樓戶外泳池每日 06:00–22:00，池長 25 公尺。未滿 12 歲或身高未滿 130 公分的兒童，須由年滿 20 歲者陪同。健身中心 24 小時開放；桑拿及更衣室為 06:00–22:00，未滿 16 歲不可進入健身中心或使用桑拿。19 樓另有 SKY19 SPA，蒸氣室維持待核實。戶外泳池於 2027 年 1 月 5 日至 17 日因年度保養暫停開放，健身中心與 SPA 照常營業。",
+        "en": "The 25-meter outdoor pool on Level 19 opens 06:00–22:00 daily. Children under 12 or shorter than 130 cm need a companion aged 20 or older. The fitness center opens 24 hours. The sauna and locker rooms open 06:00–22:00. Guests under 16 cannot enter the fitness center or use the sauna. SKY19 SPA is also on Level 19. A steam room remains unverified. The pool closes for maintenance January 5–17, 2027. The fitness center and spa stay open.",
+        "ja": "19階の全長25メートルの屋外プールは毎日06:00〜22:00です。12歳未満または身長130cm未満のお子様は20歳以上の同伴が必要です。ジムは24時間営業で、サウナと更衣室は06:00〜22:00です。16歳未満はジムに入場できず、サウナも利用できません。19階にはSKY19 SPAがあり、スチームルームは未確認です。プールは2027年1月5日〜17日に休業し、ジムとスパは通常営業します。"
       },
       "lounge": {
         "available": true,
         "name": "Executive Lounge",
         "kind": "executive_club",
-        "access_zh": "預訂含行政貴賓廳禮遇的客房或套房住客可使用；萬豪旅享家白金卡、鈦金卡與大使會員住宿期間可免費使用，並可攜一位同行賓客。 飯店官網列明尊榮客房含酒廊使用權，歡樂時光為 17:30–19:30。",
-        "access_en": "Guests booking a room or suite with Executive Lounge access may use the lounge. Marriott Bonvoy Platinum, Titanium, and Ambassador Elite members receive complimentary access during their stay, plus one guest. The hotel's Privilege Room page confirms lounge access and happy hour from 17:30 to 19:30.",
-        "access_ja": "エグゼクティブラウンジ利用特典付き客室・スイートの宿泊者が利用できます。Marriott Bonvoyのプラチナ、チタン、アンバサダーエリート会員は滞在中、同伴者1名とともに無料で利用できます。 ホテルのプリビレッジルーム案内にはラウンジ利用特典と、17:30〜19:30のハッピーアワーが明記されています。",
+        "access_zh": "預訂含行政貴賓廳禮遇的客房或套房住客可使用；萬豪旅享家白金卡、鈦金卡與大使會員住宿期間可免費使用，並可攜一位同行賓客。 飯店官網列明尊榮客房含酒廊使用權，歡樂時光為 17:30–19:30。 尊榮貴賓廳位於 19 樓，每日 07:00–22:00 開放。",
+        "access_en": "Guests booking a room or suite with Executive Lounge access may use the lounge. Marriott Bonvoy Platinum, Titanium, and Ambassador Elite members receive complimentary access during their stay, plus one guest. The hotel's Privilege Room page confirms lounge access and happy hour from 17:30 to 19:30. The lounge is on Level 19 and opens daily 07:00–22:00.",
+        "access_ja": "エグゼクティブラウンジ利用特典付き客室・スイートの宿泊者が利用できます。Marriott Bonvoyのプラチナ、チタン、アンバサダーエリート会員は滞在中、同伴者1名とともに無料で利用できます。 ホテルのプリビレッジルーム案内にはラウンジ利用特典と、17:30〜19:30のハッピーアワーが明記されています。 ラウンジは19階にあり、毎日07:00〜22:00に営業します。",
         "benefits_zh": "早餐、全日茶點、晚間飲品與小點。",
         "benefits_en": "Breakfast, all-day refreshments, evening drinks, and hors d'oeuvres.",
         "benefits_ja": "朝食、終日の軽食、イブニングドリンク、オードブル。",
@@ -1118,8 +1124,8 @@
         "observed_at": "2026-11-21",
         "service_schedule_evidence": {
           "source_type": "official",
-          "source_url": "https://www.taipeimarriott.com.tw/websev?cat=page&id=14",
-          "observed_at": "2026-12-01"
+          "source_url": "https://www.taipeimarriott.com.tw/websev?cat=page&id=37",
+          "observed_at": "2026-12-04"
         }
       },
       "room_snapshot": {
@@ -1137,6 +1143,11 @@
         ]
       },
       "source_urls": [
+        "https://www.taipeimarriott.com.tw/websev?cat=page&id=34",
+        "https://www.taipeimarriott.com.tw/websev?cat=page&id=36",
+        "https://www.taipeimarriott.com.tw/websev?cat=page&id=37",
+        "https://www.taipeimarriott.com.tw/websev?cat=page&id=66",
+        "https://www.taipeimarriott.com.tw/websev?cat=news&id=1093",
         "https://www.taipeimarriott.com.tw/websev?cat=page&id=14",
         "https://www.taiwanstay.net.tw/TSA/web_page/TSA020200.jsp?hohi_id=12199&lang2=cn",
         "https://www.taipeimarriott.com.tw/websev?cat=page&subcat=44",

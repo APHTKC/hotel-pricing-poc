@@ -2560,9 +2560,18 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert schedule["source_type"] == "official"
     assert schedule["source_url"] in marriott["source_urls"]
     assert all("17:30" in marriott["lounge"][f"access_{lang}"] for lang in ("zh", "en", "ja"))
+    assert schedule["source_url"].endswith("cat=page&id=37")
+    assert all("07:00" in marriott["lounge"][f"access_{lang}"] for lang in ("zh", "en", "ja"))
+    for field, source_id in {"pool": 36, "fitness": 34, "spa": 66, "sauna": 34}.items():
+        evidence = marriott["facilities_evidence"][field]
+        assert evidence["source_type"] == "official"
+        assert evidence["source_url"].endswith(f"cat=page&id={source_id}")
+        assert evidence["source_url"] in marriott["source_urls"]
+    assert "steam_room" not in marriott["facilities_evidence"]
+    assert all("130" in note for note in marriott["facility_notes"].values())
     assert marriott["service_charge_percent"] == 10
     assert marriott["service_charge_source_type"] == "official"
-    assert marriott["service_charge_source_url"] == schedule["source_url"]
+    assert marriott["service_charge_source_url"].endswith("cat=page&id=14")
     assert "Privilege Room" in marriott["service_charge_note_en"]
     snapshot = by_id["taipei_marriott"]["room_snapshot"]
     assert snapshot["observed_at"] == "2026-11-21"
