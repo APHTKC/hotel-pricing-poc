@@ -118,8 +118,8 @@ class ShangriLaScraper(CapellaScraper):
         page = await self._page()
         try:
             await page.goto(source_url, wait_until="domcontentloaded", timeout=self.timeout_ms)
-            await page.locator(".js-room-item").first.wait_for()
-            await page.locator(".room-price-item").first.wait_for()
+            # A hidden rate card can precede the displayed booking results.
+            await page.locator(".js-room-item .room-price-item:visible").first.wait_for()
             return await self._collect_rates(
                 page, hotel, check_in, check_out, adults, queried_at, source_url,
             )

@@ -1,5 +1,8 @@
+import asyncio
 from datetime import date
 from decimal import Decimal
+from types import SimpleNamespace
+from unittest.mock import AsyncMock, Mock
 
 import pytest
 
@@ -48,3 +51,20 @@ def test_shangrila_infers_unlabelled_cloud_prices_by_taiwan_rate_scale():
     assert resolve_display_currency("12,960", Decimal("12960")) == "TWD"
     with pytest.raises(ValueError):
         resolve_display_currency("0", Decimal("0"))
+
+
+def test_shangrila_waits_for_first_visible_rate_in_a_room(monkeypatch):
+    scraper = ShangriLaScraper()
+    visible_rates = Mock(first=Mock(wait_for=AsyncMock()))
+    page = Mock(goto=AsyncMock(), close=AsyncMock(), locator=Mock(return_value=visible_rates))
+    collect = AsyncMock(return_value=[])
+    monkeypatch.setattr(scraper, "_page", AsyncMock(return_value=page))
+    monkeypatch.setattr(scraper, "_collect_rates", collect)
+
+    hotel = SimpleNamespace(id="shangrila_taipei")
+    assert asyncio.run(scraper.fetch_rates(hotel, date(2026, 12, 10), date(2026, 12, 11))) == []
+
+    page.locator.assert_called_once_with(".js-room-item .room-price-item:visible")
+    visible_rates.first.wait_for.assert_awaited_once()
+    collect.assert_awaited_once()
+    page.close.assert_awaited_once()
