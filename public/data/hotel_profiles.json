@@ -4510,12 +4510,18 @@
     },
     {
       "hotel_id": "caesar_park_banqiao",
-      "verified_at": "2026-10-06",
+      "verified_at": "2026-12-04",
       "stay_times": {
         "check_in": "15:00",
         "check_out": "12:00",
         "source_type": "official",
-        "source_url": "https://banqiao.caesarpark.com.tw/en/room/"
+        "source_url": "https://banqiao.caesarpark.com.tw/en/faq/999/",
+        "observed_at": "2026-12-04",
+        "notes": {
+          "zh": "辦理入住時每房每晚收取 NT$2,000 押金，可用現金或信用卡預授權。若無額外消費，現金於退房時退還，信用卡預授權解除時間依發卡銀行作業。",
+          "en": "A deposit of NT$2,000 per room per night is required at check-in and can be paid in cash or held by credit-card preauthorization. If there are no additional charges, cash is returned at checkout. The issuing bank determines when a credit-card hold is released.",
+          "ja": "チェックイン時に1室1泊につきNT$2,000の保証金が必要です。現金またはクレジットカードの事前承認でお支払いください。追加利用がなければ現金はチェックアウト時に返金され、カードの利用枠の解除時期は発行会社によります。"
+        }
       },
       "room_inventory": 400,
       "restaurants": [
@@ -4526,11 +4532,34 @@
       ],
       "restaurant_count": 4,
       "facilities": {"pool": true, "fitness": true, "spa": null, "sauna": null, "steam_room": null},
-      "lounge": {"available": true, "name": "Prestige Lounge 菁英閣", "kind": "executive_club"},
+      "facilities_evidence": {
+        "pool": {
+          "source_type": "official",
+          "source_url": "https://banqiao.caesarpark.com.tw/fac-detail/rooftop-swimming-pool/",
+          "observed_at": "2026-12-04"
+        },
+        "fitness": {
+          "source_type": "official",
+          "source_url": "https://banqiao.caesarpark.com.tw/fac-detail/gym/",
+          "observed_at": "2026-12-04"
+        }
+      },
+      "lounge": {
+        "available": true,
+        "name": "薈萃樓行政酒廊 / Prestige Lounge",
+        "kind": "executive_club",
+        "hours": "10:00–21:30",
+        "source_type": "official",
+        "source_url": "https://banqiao.caesarpark.com.tw/fac-detail/prestige-lounge/",
+        "observed_at": "2026-12-04",
+        "access_zh": "27 樓，薈萃樓層及套房住客可免費使用。提供自助點心與飲品，官網目前未提供專人服務。",
+        "access_en": "The 27th-floor lounge offers complimentary access to Prestige Floor and suite guests, with self-serve snacks and drinks. The hotel currently lists no dedicated staff service.",
+        "access_ja": "27階にあり、プレステージフロアとスイートの宿泊者は無料で利用できます。軽食と飲み物はセルフサービスで、現在は専任スタッフによるサービスはありません。"
+      },
       "facility_notes": {
-        "zh": "官方資料可核實 400 間客房、32 樓戶外泳池、健身房、菁英閣及目前官網列出的四個餐飲／多功能空間；SPA、三溫暖與蒸氣室維持待核實。官方簡介同時出現三處餐飲場所與四種餐飲概念的文字，本比較頁依目前首頁實際列名的四處空間呈現。住宿服務費未取得官方明確拆項，維持待核實。",
-        "en": "Official sources verify 400 rooms, a 32nd-floor outdoor pool, gym, Prestige Lounge, and four dining or multipurpose venues currently named on the hotel website; spa, sauna, and steam room remain pending verification. The official introduction contains both a three-venue reference and a four-concept reference, so this comparison uses the four venues currently named on the homepage. No official lodging service-charge breakdown was found, so it remains pending.",
-        "ja": "公式資料で客室400室、32階の屋外プール、ジム、Prestige Lounge、および公式サイトに現在掲載されている飲食・多目的施設4か所を確認済みです。SPA、サウナ、スチームルームは確認待ちです。公式紹介には飲食施設3か所と4コンセプトの両方の記載があるため、本比較では現在トップページに名称が掲載されている4施設を採用しています。宿泊サービス料の公式な内訳は確認できず、未確認のままです。"
+        "zh": "官方資料可核實 400 間客房、32 樓戶外泳池、健身房、薈萃樓行政酒廊及目前官網列出的四個餐飲／多功能空間；SPA、三溫暖與蒸氣室維持待核實。官方簡介同時出現三處餐飲場所與四種餐飲概念的文字，本比較頁依目前首頁實際列名的四處空間呈現。32 樓常溫泳池每日 07:00–21:00，12:00–13:00 清潔停用，僅限住宿期間使用；2027/01/18–01/28 年度保養暫停開放。健身房 06:00–22:00。住宿服務費比例待核實。",
+        "en": "Official sources verify 400 rooms, a 32nd-floor outdoor pool, gym, Prestige Lounge, and four dining or multipurpose venues currently named on the hotel website; spa, sauna, and steam room remain pending verification. The official introduction contains both a three-venue reference and a four-concept reference, so this comparison uses the four venues currently named on the homepage. The unheated rooftop pool is open to registered guests during their stay, 07:00–21:00 with a cleaning break from 12:00 to 13:00. It will close for annual maintenance January 18–28, 2027. The gym is open 06:00–22:00. The lodging service charge remains unverified.",
+        "ja": "公式資料で客室400室、32階の屋外プール、ジム、Prestige Lounge、および公式サイトに現在掲載されている飲食・多目的施設4か所を確認済みです。SPA、サウナ、スチームルームは確認待ちです。公式紹介には飲食施設3か所と4コンセプトの両方の記載があるため、本比較では現在トップページに名称が掲載されている4施設を採用しています。屋上の常温プールは宿泊期間中に利用でき、07:00～21:00営業（12:00～13:00は清掃のため休止）です。2027年1月18日～28日は年次点検のため休業します。ジムは06:00～22:00営業です。宿泊サービス料は確認待ちです。"
       },
       "room_snapshot": {
         "observed_at": "2026-10-06",
@@ -4553,7 +4582,11 @@
         "https://banqiao.caesarpark.com.tw/en/about/1/",
         "https://banqiao.caesarpark.com.tw/en/room/",
         "https://banqiao.caesarpark.com.tw/en/room-detail/deluxe-room/",
-        "https://banqiao.caesarpark.com.tw/en/fac/"
+        "https://banqiao.caesarpark.com.tw/en/fac/",
+        "https://banqiao.caesarpark.com.tw/en/faq/999/",
+        "https://banqiao.caesarpark.com.tw/fac-detail/rooftop-swimming-pool/",
+        "https://banqiao.caesarpark.com.tw/fac-detail/gym/",
+        "https://banqiao.caesarpark.com.tw/fac-detail/prestige-lounge/"
       ]
     },
     {

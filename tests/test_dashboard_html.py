@@ -1803,6 +1803,10 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     }
     assert caesar_banqiao["lounge"]["available"] is True
     assert "Prestige Lounge" in caesar_banqiao["lounge"]["name"]
+    assert caesar_banqiao["lounge"]["hours"] == "10:00–21:30"
+    assert "2027/01/18–01/28" in caesar_banqiao["facility_notes"]["zh"]
+    assert "NT$2,000" in caesar_banqiao["stay_times"]["notes"]["en"]
+    assert caesar_banqiao.get("service_charge_percent") is None
     fleur = by_id["fleur_de_chine"]
     assert fleur["room_inventory"] == 207
     assert fleur["service_charge_percent"] == 10
