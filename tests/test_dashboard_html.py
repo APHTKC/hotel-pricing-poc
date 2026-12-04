@@ -1723,6 +1723,10 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
         "steam_room": None,
     }
     assert hotel_royal_hsinchu["lounge"]["available"] is None
+    assert "https://www.hotelroyal.com.tw/zh-tw/hsinchu/meeting/Venue" in hotel_royal_hsinchu["source_urls"]
+    assert "6 樓貴賓廳列在宴會場地" in hotel_royal_hsinchu["facility_notes"]["zh"]
+    assert "banquet venues" in hotel_royal_hsinchu["facility_notes"]["en"]
+    assert "宴会場" in hotel_royal_hsinchu["facility_notes"]["ja"]
     sauna = hotel_royal_hsinchu["facilities_evidence"]["sauna"]
     assert sauna["source_type"] == "official"
     assert sauna["source_url"] == "https://www.hotelroyal.com.tw/zh-tw/hsinchu/Facility/1339"
