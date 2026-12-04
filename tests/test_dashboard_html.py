@@ -4107,8 +4107,10 @@ def test_home_a4_briefing_export_is_print_only_and_localized():
     script = Path("public/assets/js/print-report.js").read_text(encoding="utf-8")
 
     assert 'import "./print-report.js"' in charts
-    assert "@page{size:A4 landscape" in shell
-    assert "body>*:not(#a4BriefingPrint)" in shell
+    assert "@page a4Briefing{size:A4 landscape" in shell
+    assert "body.a4-briefing-print>*:not(#a4BriefingPrint)" in shell
+    assert "page:a4Briefing" in shell
+    assert 'window.addEventListener("beforeprint",buildBriefing)' not in script
     assert "匯出 A4 簡報 PDF" in script
     assert "Export A4 Briefing PDF" in script
     assert "A4 PDFを出力" in script
@@ -4148,7 +4150,9 @@ def test_home_a4_briefing_export_is_print_only_and_localized():
     assert "全履歴ウェアハウスのスナップショットです。" in script
     assert 'cloneForPrint(document.querySelector("#weeklyDigest:not([hidden])")' in script
     assert "historyHint" in script
-    assert "function buildHistoryFilterSummary(labels)" in script
+    assert "function buildFilterSummary(labels,isHistory)" in script
+    assert 'document.getElementById("historyMonth")?.value' in script
+    assert 'selectedOptionText("plan",labels.all)' in script
     assert 'selectedOptionText("city",labels.all)' in script
     assert 'selectedOptionText("metricMode",labels.all)' in script
     assert "目前報表篩選範圍" in script
