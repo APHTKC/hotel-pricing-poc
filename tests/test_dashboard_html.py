@@ -1775,6 +1775,9 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert set(hilton_sinban["facilities_evidence"]) == {"pool", "fitness"}
     assert all(item["source_url"] in hilton_sinban["source_urls"] for item in hilton_sinban["facilities_evidence"].values())
     assert "half price" in hilton_sinban["stay_times"]["notes"]["en"]
+    assert "NT$413 under that voucher" in hilton_sinban["stay_times"]["notes"]["en"]
+    assert "https://www.caesarpark.com.tw/bookingshopping-detail/2026ITFday/" in hilton_sinban["source_urls"]
+    assert "on-site EV charging" in hilton_sinban["facility_notes"]["en"]
     assert hilton_sinban["stay_times"]["source_url"] in hilton_sinban["source_urls"]
     presidential = hilton_sinban["room_snapshot"]["rooms"][-1]
     assert presidential["size_sqm_min"] == 146

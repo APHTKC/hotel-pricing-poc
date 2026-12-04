@@ -4206,7 +4206,7 @@
     },
     {
       "hotel_id": "hilton_taipei_sinban",
-      "verified_at": "2026-10-06",
+      "verified_at": "2026-12-04",
       "stay_times": {
         "check_in": "15:00",
         "check_out": "12:00",
@@ -4214,9 +4214,9 @@
         "source_url": "https://www.hilton.com/en/hotels/tsatchi-hilton-taipei-sinban/",
         "observed_at": "2026-12-02",
         "notes": {
-          "zh": "未滿 12 歲的兒童與父母同床可免費住宿。自助早餐 5 歲以下免費，6 至 11 歲半價。",
-          "en": "Children under 12 stay free when sharing a bed with a parent. The breakfast buffet is complimentary for children age 5 or younger and half price for ages 6–11.",
-          "ja": "12歳未満のお子様は、保護者と添い寝する場合は宿泊無料です。朝食ビュッフェは5歳以下が無料、6～11歳が半額です。"
+          "zh": "未滿 12 歲的兒童與父母同床可免費住宿。自助早餐 5 歲以下免費，6 至 11 歲半價。凱撒飯店連鎖的 2026–2027 旅展住宿券另列明：希爾頓客房最多入住 2 位成人與 1 位 0–11 歲孩童，孩童使用現有床鋪；6–11 歲加購早餐每位 NT$413。",
+          "en": "Children under 12 stay free when sharing a bed with a parent. The breakfast buffet is complimentary for children age 5 or younger and half price for ages 6–11. Caesar Park’s 2026–2027 travel fair lodging voucher lists a limit of two adults and one child aged 0–11 using existing bedding in a Hilton Guest Room. Breakfast for children aged 6–11 costs NT$413 under that voucher.",
+          "ja": "12歳未満のお子様は、保護者と添い寝する場合は宿泊無料です。朝食ビュッフェは5歳以下が無料、6～11歳が半額です。シーザーパークの2026～2027年旅行博宿泊券では、ヒルトンゲストルームは大人2名と既存のベッドを使う0～11歳の子ども1名まで利用できます。この宿泊券での6～11歳の朝食追加料金は1名NT$413です。"
         }
       },
       "room_inventory": 399,
@@ -4251,9 +4251,9 @@
         "access_ja": "ホテル資料によると、エグゼクティブルームの宿泊者は27階のエグゼクティブラウンジを利用できます。朝食、カクテル、軽食、テラス、会議室サービスが案内されています。現在の営業時間は確認待ちです。"
       },
       "facility_notes": {
-        "zh": "Hilton 官方頁可核實 399 間客房、頂樓戶外無邊際泳池、健身中心、行政酒廊及三處餐飲空間；SPA、三溫暖與蒸氣室維持待核實。Hilton 官網目前未在可讀頁面公開各房型面積，因此房型尺寸採 2026-10-06 Expedia／Agoda 公開頁面快照。兩家 OTA 對總統套房標示 146㎡ 與約 185㎡，故以範圍呈現，不推定單一數字。住宿服務費未取得官方明確拆項，維持待核實。",
-        "en": "Hilton's official pages verify 399 rooms, a rooftop outdoor infinity pool, fitness center, Executive Lounge, and three dining venues; spa, sauna, and steam room remain pending verification. Hilton's readable public pages do not currently publish room sizes, so the room-size catalog uses Expedia and Agoda public snapshots dated 2026-10-06. The two OTAs list 146 sqm and approximately 185 sqm for the Presidential Suite, so a range is retained rather than choosing one figure. No official lodging service-charge breakdown was found, so it remains pending.",
-        "ja": "Hilton公式ページで客室399室、屋上屋外インフィニティプール、フィットネスセンター、エグゼクティブラウンジ、飲食施設3か所を確認済みです。SPA、サウナ、スチームルームは確認待ちです。Hiltonの公開ページでは客室面積が確認できないため、客室サイズは2026-10-06時点のExpedia／Agoda公開情報を採用しました。プレジデンシャルスイートは両OTAで146㎡と約185㎡の差があるため、単一値を推測せず範囲で記録しています。宿泊サービス料の公式な内訳は確認できず、未確認のままです。"
+        "zh": "Hilton 官方頁可核實 399 間客房、頂樓戶外無邊際泳池、健身中心、行政酒廊及三處餐飲空間；SPA、三溫暖與蒸氣室維持待核實。Hilton 官網目前未在可讀頁面公開各房型面積，因此房型尺寸採 2026-10-06 Expedia／Agoda 公開頁面快照。兩家 OTA 對總統套房標示 146㎡ 與約 185㎡，故以範圍呈現，不推定單一數字。官網列有免費室內自助停車、電動車充電，車輛可自由進出。住宿服務費比例待核實。",
+        "en": "Hilton's official pages verify 399 rooms, a rooftop outdoor infinity pool, fitness center, Executive Lounge, and three dining venues; spa, sauna, and steam room remain pending verification. Hilton's readable public pages do not currently publish room sizes, so the room-size catalog uses Expedia and Agoda public snapshots dated 2026-10-06. The two OTAs list 146 sqm and approximately 185 sqm for the Presidential Suite, so a range is retained rather than choosing one figure. Hilton lists complimentary covered self-parking, on-site EV charging, and in-and-out parking privileges. The lodging service-charge percentage remains unverified.",
+        "ja": "Hilton公式ページで客室399室、屋上屋外インフィニティプール、フィットネスセンター、エグゼクティブラウンジ、飲食施設3か所を確認済みです。SPA、サウナ、スチームルームは確認待ちです。Hiltonの公開ページでは客室面積が確認できないため、客室サイズは2026-10-06時点のExpedia／Agoda公開情報を採用しました。プレジデンシャルスイートは両OTAで146㎡と約185㎡の差があるため、単一値を推測せず範囲で記録しています。ヒルトン公式サイトでは、無料の屋内セルフパーキングとEV充電設備が案内され、駐車中の出入庫が可能です。宿泊サービス料率は確認待ちです。"
       },
       "room_snapshot": {
         "observed_at": "2026-10-06",
@@ -4279,6 +4279,7 @@
         "https://www.conf.tw/site/userdata/1666/file/%E9%A3%AF%E5%BA%97%E8%A8%AD%E6%96%BD.pdf#page=1",
         "https://www.hilton.com/en/hotels/tsatchi-hilton-taipei-sinban/",
         "https://www.hilton.com/en/hotels/tsatchi-hilton-taipei-sinban/hotel-info/",
+        "https://www.caesarpark.com.tw/bookingshopping-detail/2026ITFday/",
         "https://www.hilton.com/en/hotels/tsatchi-hilton-taipei-sinban/dining/",
         "https://www.hilton.com/en/hotels/tsatchi-hilton-taipei-sinban/events/",
         "https://www.expedia.com.tw/Taipei-Hotels-Hilton-Taipei-Sinban.h25178172.Hotel-Information",
