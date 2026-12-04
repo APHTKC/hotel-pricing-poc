@@ -2843,6 +2843,10 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert kaohsiung_club["source_type"] == "official"
     assert kaohsiung_club["source_url"] == "https://ickaohsiung.com/facilities/club/"
     assert kaohsiung_club["source_url"] in intercontinental_kaohsiung["source_urls"]
+    assert "two garments per stay" in kaohsiung_club["access_en"]
+    assert "Guests who book suites directly also receive" in kaohsiung_club["access_en"]
+    assert "three accessible rooms" in intercontinental_kaohsiung["stay_times"]["notes"]["en"]
+    assert "https://ickaohsiung.com/about/content/" in intercontinental_kaohsiung["source_urls"]
     assert all("17:30" in kaohsiung_club[f"access_{lang}"] for lang in ("zh", "en", "ja"))
     assert "Royal Ambassadors" in kaohsiung_club["access_en"]
     assert intercontinental_kaohsiung["room_snapshot"]["source_type"] == "official"

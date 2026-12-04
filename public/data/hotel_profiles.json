@@ -1656,17 +1656,17 @@
     },
     {
       "hotel_id": "intercontinental_kaohsiung",
-      "verified_at": "2026-10-29",
+      "verified_at": "2026-12-04",
       "stay_times": {
         "check_in": "15:00",
         "check_out": "12:00",
         "source_type": "official",
         "source_url": "https://www.ihg.com/intercontinental/hotels/tw/zh/kaohsiung-city/khhkt/hoteldetail/amenities",
-        "observed_at": "2026-12-02",
+        "observed_at": "2026-12-04",
         "notes": {
-          "zh": "辦理入住的最低年齡為 18 歲。",
-          "en": "The minimum check-in age is 18.",
-          "ja": "チェックインの最低年齢は18歳です。"
+          "zh": "辦理入住的最低年齡為 18 歲。IHG 列有 3 間無障礙客房。飯店官網列有視覺警示及電梯點字設施，並載明僅接受服務性動物入住。",
+          "en": "The minimum check-in age is 18. IHG lists three accessible rooms. The hotel lists visual alerts and braille in elevators, and accepts service animals only.",
+          "ja": "チェックインの最低年齢は18歳です。IHGはバリアフリー対応客室を3室案内しています。ホテル公式サイトは視覚警報とエレベーターの点字案内を記載し、介助動物のみ同伴可能としています。"
         }
       },
       "room_inventory": 253,
@@ -1714,9 +1714,9 @@
         "source_type": "official",
         "source_url": "https://ickaohsiung.com/facilities/club/",
         "observed_at": "2026-11-30",
-        "access_zh": "5 樓俱樂部開放 06:00–22:00，適用直接預訂套房的住客、洲際皇家大使及持有年度酒廊使用權的 IHG 優悅會會員。早餐 06:30–10:30、下午茶 14:30–16:30、歡樂時光 17:30–19:30。",
-        "access_en": "The fifth-floor club is open 06:00–22:00 to guests who book suites directly, InterContinental Royal Ambassadors, and IHG One Rewards members with annual lounge access. Breakfast is 06:30–10:30, afternoon tea 14:30–16:30, and happy hour 17:30–19:30.",
-        "access_ja": "5階のクラブは6:00〜22:00に営業します。スイートを直接予約した宿泊者、インターコンチネンタル ロイヤルアンバサダー、年間ラウンジ利用資格を持つIHG One Rewards会員が対象です。朝食は6:30〜10:30、アフタヌーンティーは14:30〜16:30、ハッピーアワーは17:30〜19:30です。"
+        "access_zh": "5 樓俱樂部開放 06:00–22:00，適用直接預訂套房的住客、洲際皇家大使及持有年度酒廊使用權的 IHG 優悅會會員。早餐 06:30–10:30、下午茶 14:30–16:30、歡樂時光 17:30–19:30。符合資格的賓客可在俱樂部辦理入住及退房，俱樂部餐飲不另外收費。每次入住免費熨燙 2 件衣物僅限直訂套房賓客。",
+        "access_en": "The fifth-floor club is open 06:00–22:00 to guests who book suites directly, InterContinental Royal Ambassadors, and IHG One Rewards members with annual lounge access. Breakfast is 06:30–10:30, afternoon tea 14:30–16:30, and happy hour 17:30–19:30. Eligible guests can check in and out at the club. Club food and beverages are included. Guests who book suites directly also receive complimentary pressing of two garments per stay.",
+        "access_ja": "5階のクラブは6:00〜22:00に営業します。スイートを直接予約した宿泊者、インターコンチネンタル ロイヤルアンバサダー、年間ラウンジ利用資格を持つIHG One Rewards会員が対象です。朝食は6:30〜10:30、アフタヌーンティーは14:30〜16:30、ハッピーアワーは17:30〜19:30です。対象の宿泊者はクラブでチェックイン・チェックアウトができ、クラブ内の飲食に追加料金はかかりません。スイートを直接予約した宿泊者は1滞在につき衣類2点のプレスサービスを無料で利用できます。"
       },
       "room_snapshot": {
         "observed_at": "2026-09-30",
@@ -1732,6 +1732,7 @@
       },
       "source_urls": [
         "https://ickaohsiung.com/facilities/club/",
+        "https://ickaohsiung.com/about/content/",
         "https://www.ihg.com/intercontinental/hotels/tw/zh/kaohsiung-city/khhkt/hoteldetail",
         "https://www.ihg.com/intercontinental/hotels/tw/zh/kaohsiung-city/khhkt/hoteldetail/rooms",
         "https://www.ihg.com/intercontinental/hotels/gb/en/kaohsiung-city/khhkt/hoteldetail/dining",
