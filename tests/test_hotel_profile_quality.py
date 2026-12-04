@@ -306,9 +306,9 @@ def test_committed_profile_quality_has_complete_sourced_stay_times():
     assert tai_urban["lounge"]["source_type"] == "official"
     assert tai_urban["room_snapshot"]["observed_at"] == "2026-11-21"
     assert report["profile_coverage"]["monthly_review_current"] == {
-        "count": 49,
+        "count": 50,
         "total": 72,
-        "percent": 68.06,
+        "percent": 69.44,
     }
     assert report["profile_coverage"]["all_rooms_have_area"] == {
         "count": 72,

@@ -3245,6 +3245,9 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert courtyard_taipei["facilities_evidence"]["spa"]["source_url"] == "https://courtyardtaipei.com.tw/floor"
     assert "10:00–22:00" in courtyard_taipei["facility_notes"]["en"]
     assert "18" in courtyard_taipei["stay_times"]["notes"]["en"]
+    assert "legal guardians" in courtyard_taipei["stay_times"]["notes"]["en"]
+    assert "https://www.courtyardtaipei.com.tw/newsPage/151" in courtyard_taipei["source_urls"]
+    assert all("13:00" in courtyard_taipei["lounge"][f"access_{lang}"] for lang in ("zh", "en", "ja"))
     assert courtyard_taipei["service_charge_observed_at"] == "2026-10-14"
     assert courtyard_taipei["service_charge_source_url"].startswith(
         "https://www.booking.com/hotel/tw/courtyard-by-marriott-taipei"
