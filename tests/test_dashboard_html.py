@@ -3053,7 +3053,8 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
         assert evidence["source_url"] in grand_view["source_urls"]
     for lang in ("zh", "en", "ja"):
         assert "21:30" in grand_view["facility_notes"][lang]
-    assert grand_view["verified_at"] == "2026-10-14"
+        assert all(time in grand_view["facility_notes"][lang] for time in ("22:30", "11:00", "15:00"))
+    assert grand_view["verified_at"] == "2026-12-04"
     assert any("booking.com/hotel/tw/grand-view-resort-beitou" in url for url in grand_view["source_urls"])
     assert len(grand_view["restaurants"]) == 3
     assert grand_view["facilities"] == {

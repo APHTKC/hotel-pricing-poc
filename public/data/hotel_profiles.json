@@ -2122,7 +2122,7 @@
     },
     {
       "hotel_id": "grand_view_resort_beitou",
-      "verified_at": "2026-10-14",
+      "verified_at": "2026-12-04",
       "stay_times": {
         "check_in": "15:00",
         "check_out": "11:00",
@@ -2149,7 +2149,7 @@
         "sauna": {"source_type": "official", "source_url": "https://www.gvrb.com.tw/service/%E9%9C%B2%E5%A4%A9%E9%A2%A8%E5%91%82/", "observed_at": "2026-12-03"},
         "steam_room": {"source_type": "official", "source_url": "https://www.gvrb.com.tw/service/%E9%9C%B2%E5%A4%A9%E9%A2%A8%E5%91%82/", "observed_at": "2026-12-03"}
       },
-      "facility_notes": {"zh": "房客可免費使用戶外風呂、泳池及健身房。戶外風呂 07:00–22:00 開放，最後入場 21:30，未滿 12 歲須由成人陪同入水。露天風呂大眾湯限 12 歲以上，設有烤箱和蒸氣室。儷漾 SPA 營業時間為 10:00–22:00。", "en": "Guests have complimentary access to the outdoor baths, pool and gym. The outdoor baths open 07:00–22:00, with last entry at 21:30. Children under 12 need an adult in the water. The public hot spring admits guests aged 12 and over and has a sauna and steam room. LIYANG SPA opens 10:00–22:00.", "ja": "宿泊者は屋外風呂、プール、ジムを無料で利用できます。屋外風呂は07:00～22:00（最終入場21:30）で、12歳未満は大人と一緒に入水してください。露天風呂の大浴場は12歳以上が利用でき、サウナとスチームルームを備えています。儷漾スパは10:00～22:00に営業しています。"},
+      "facility_notes": {"zh": "房客可免費使用戶外風呂、泳池及健身房。戶外風呂 07:00–22:00 開放，最後入場 21:30，未滿 12 歲須由成人陪同入水。戶外風呂每週一 07:00–15:00 保養，遇連續假期調整為 11:00–15:00。露天風呂大眾湯另為 07:00–23:00，最後入場 22:30，限 12 歲以上，設有烤箱和蒸氣室。儷漾 SPA 營業時間為 10:00–22:00。", "en": "Guests have complimentary access to the outdoor baths, pool and gym. The outdoor baths open 07:00–22:00, with last entry at 21:30. Children under 12 need an adult in the water. The outdoor baths close for maintenance Mondays 07:00–15:00, or 11:00–15:00 when Monday falls in a long holiday. The public hot spring opens 07:00–23:00, with last entry at 22:30. It admits guests aged 12 and over and has a sauna and steam room. LIYANG SPA opens 10:00–22:00.", "ja": "宿泊者は屋外風呂、プール、ジムを無料で利用できます。屋外風呂は07:00～22:00（最終入場21:30）で、12歳未満は大人と一緒に入水してください。屋外風呂は毎週月曜07:00～15:00に点検のため休止し、連休中の月曜は11:00～15:00に変更されます。露天風呂の大浴場は07:00～23:00（最終入場22:30）で、12歳以上が利用できます。サウナとスチームルームを備えています。儷漾スパは10:00～22:00に営業しています。"},
       "lounge": {"available": false, "name": null, "kind": "none"},
       "room_snapshot": {
         "observed_at": "2026-09-30",
