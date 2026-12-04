@@ -89,6 +89,12 @@ response in the web retrieval tool. No HTTP status or product fields were
 available to verify. The check stopped there. Retry only when the public
 booking flow changes or a supported partner feed is available.
 
+On 2026-12-04, one [Capella Taipei public Booking.com check](https://www.booking.com/hotel/tw/capella-taipei.zh-tw.html?checkin=2026-12-11&checkout=2026-12-12&group_adults=2&no_rooms=1&group_children=0&selected_currency=TWD)
+for 2026-12-11 to 2026-12-12 (one room, two adults, TWD) returned a robot
+verification prompt. The check stopped at that prompt. No dated room offer,
+tax-inclusive total, breakfast or cancellation metadata was captured. Do not
+retry the same flow until the access condition changes.
+
 The first verified browser pilot was Capella Taipei for 2026-11-06 to
 2026-11-07 (one room, two adults), observed on 2026-10-08. Booking.com publicly
 showed two complete products without login: a 48 sqm breakfast-inclusive,

@@ -1149,7 +1149,9 @@ def test_ota_controls_stay_hidden_until_real_ota_rates_exist():
 
     assert 'id="otaComparisonSection"' in home
     assert "document.querySelector('#otaComparisonSection').hidden=!visible" in home
-    assert "hasOtaData(latestRows)?`<p class=\"ota-status\"" in home
+    assert "latestOtaQuotesBySource(latestRows)" in home
+    assert "collectionByHotel.get(h.id)?.last_success_at" in home
+    assert "OTA 最近查價（台北時間）" in home
 
 
 def test_home_chart_identifies_hotels_when_hovering_lines_and_points():
@@ -3808,6 +3810,36 @@ def test_market_kpis_equal_weight_each_hotel():
     assert "average(hotelStats.map(h=>h.average).filter(Number.isFinite))" in history
     assert "median(hotelStats.map(h=>h.median).filter(Number.isFinite))" in history
     assert "市場指標先按飯店計算再等權彙整" in history
+
+
+def test_home_ota_freshness_is_calculated_per_provider():
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("Node.js is required to execute the dashboard JavaScript")
+    html = Path("public/index.html").read_text(encoding="utf-8")
+    function = html.split("function latestOtaQuotesBySource(", 1)[1].split(
+        "function renderCoverage()", 1
+    )[0]
+    checks = """
+const assert = require('node:assert/strict');
+const sourceOf = row => row.source_platform || 'official';
+const row = (source_platform, queried_at) => ({source_platform, queried_at});
+assert.deepEqual(latestOtaQuotesBySource([
+    row('booking_com', '2026-10-14T20:02:50Z'),
+    row('expedia_group', '2026-10-18T12:55:37Z'),
+    row('booking_com', '2026-10-08T01:00:00Z'),
+    row('expedia_group', null),
+    row('official', '2026-12-03T21:53:59Z'),
+]), [
+    ['booking_com', Date.parse('2026-10-14T20:02:50Z')],
+    ['expedia_group', Date.parse('2026-10-18T12:55:37Z')],
+]);
+assert.deepEqual(latestOtaQuotesBySource([row('booking_com', 'invalid')]), []);
+"""
+    subprocess.run(
+        [node], input="function latestOtaQuotesBySource(" + function + checks,
+        encoding="utf-8", check=True,
+    )
 
 
 def test_home_has_official_vs_ota_rate_gap_comparison():
