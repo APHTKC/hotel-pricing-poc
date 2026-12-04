@@ -3563,9 +3563,10 @@ def test_hotel_profile_page_lists_upcoming_luxury_hotels_separately():
     assert "2027 年 2 月 15 日" in centric["expected_opening_zh"]
     for language in ("zh", "en", "ja"):
         highlights = centric[f"project_highlights_{language}"]
-        assert len(highlights) == 14
-        assert "120" in highlights[9] and "30" in highlights[9]
-        assert "EV" in highlights[10] or language == "zh"
+        assert len(highlights) == 15
+        assert "81" in highlights[9]
+        assert "120" in highlights[10] and "30" in highlights[10]
+        assert "EV" in highlights[11] or language == "zh"
         assert "16" in highlights[5]
         assert "18" in highlights[6]
         assert "24" in highlights[7]
@@ -3588,6 +3589,7 @@ def test_hotel_profile_page_lists_upcoming_luxury_hotels_separately():
     assert "https://www.hyatt.com/hyatt-centric/en-US/tsact-hyatt-centric-east-taipei/policies" in centric["source_urls"]
     assert "https://www.hyatt.com/hyatt-centric/en-US/tsact-hyatt-centric-east-taipei/faqs" in centric["source_urls"]
     assert any(url.endswith("tsact-hyatt-centric-east-taipei/rooms") for url in centric["source_urls"])
+    assert "https://www.hyatt.com/hyatt-centric/en-US/tsact-hyatt-centric-east-taipei/hotel-info" in centric["source_urls"]
     signia = by_id["signia_hilton_tainan"]
     assert signia["name_zh"] == "台南希爾頓世家酒店"
     assert signia["opening_status"] == "upcoming"
