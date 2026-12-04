@@ -2019,30 +2019,7 @@
       }
     }
   ],
-  "actionable_latest_strict_metadata_gap_hotels": [
-    {
-      "hotel_id": "eslite_hotel",
-      "source_platform": "official",
-      "rows": 157,
-      "latest_queried_at": "2026-12-03 21:49:43.68157",
-      "missing_fields": {
-        "tax_inclusion": 157,
-        "breakfast_included": 11
-      }
-    },
-    {
-      "hotel_id": "taipei_garden_hotel",
-      "source_platform": "official",
-      "rows": 6,
-      "latest_queried_at": "2026-12-03 21:53:28.383215",
-      "missing_fields": {
-        "breakfast_included": 6,
-        "cancellation_class": 6,
-        "cancellation_deadline": 6,
-        "tax_inclusion": 6
-      }
-    }
-  ],
+  "actionable_latest_strict_metadata_gap_hotels": [],
   "reviewed_strict_metadata_gaps": [
     {
       "hotel_id": "grand_hilai_kaohsiung",
@@ -2740,6 +2717,22 @@
       "review_note": "Booking.com 日期快照頁無法由既有讀取工具存取；最新 2 筆已有早餐、精確取消期限與房型面積，但只保存單一總價，沒有價前、服務費、稅額拆項或含稅／未稅標籤，tax_inclusion 維持 unknown，不得跨用官網或其他 OTA 推定。來源流程或精確缺欄組合變更前不重試。"
     },
     {
+      "hotel_id": "eslite_hotel",
+      "source_platform": "official",
+      "rows": 157,
+      "latest_queried_at": "2026-12-03 21:49:43.68157",
+      "missing_fields": {
+        "tax_inclusion": 157,
+        "breakfast_included": 11
+      },
+      "review_status": "blocked_source_unavailable",
+      "reviewed_at": "2026-12-04",
+      "review_evidence_urls": [
+        "https://book-directonline.com/properties/EsliteHotel?locale=zh-TW&items%5B0%5D%5Badults%5D=2&items%5B0%5D%5Bchildren%5D=0&items%5B0%5D%5Binfants%5D=0&currency=TWD&checkInDate=2027-01-03&checkOutDate=2027-01-04"
+      ],
+      "review_note": "2026-12-04 台北時間最新官方批次有 157 筆。查價事實表全數只保存單一總價，未提供含稅標籤、稅額或服務費，另 11 筆未明示早餐。最新缺欄集合不含取消類別與截止；保留歷史四欄簽章。單次開啟 2027-01-03 的 DirectOnline 原始來源，檢索工具回報無法存取，未能確認 HTTP 狀態碼或新增商品證據。來源流程或缺欄組合未變前不重試。"
+    },
+    {
       "hotel_id": "hoshinoya_guguan",
       "source_platform": "official",
       "rows": 97,
@@ -2773,6 +2766,24 @@
       "review_note": "官方 EC Hotel 結果頁無法由既有讀取工具存取；最新 15 筆均無商品層級取消文字，不能推定取消類別或精確期限。方案名稱已安全辨識明確的一泊一食、無早餐與「含2早」商品，剩餘 6 筆泛稱方案早餐仍維持 unknown。來源流程或精確缺欄組合變更前不重試。"
     },
     {
+      "hotel_id": "taipei_garden_hotel",
+      "source_platform": "official",
+      "rows": 6,
+      "latest_queried_at": "2026-12-03 21:53:28.383215",
+      "missing_fields": {
+        "breakfast_included": 6,
+        "cancellation_class": 6,
+        "cancellation_deadline": 6,
+        "tax_inclusion": 6
+      },
+      "review_status": "blocked_source_unavailable",
+      "reviewed_at": "2026-12-04",
+      "review_evidence_urls": [
+        "https://redirect.fastbooking.com/DIRECTORY/preresa.phtml?style=DIRECT&Hotelnames=ASIATWHTLTGarden&rate=light-luxury&FirstRoomName=Deluxe-Suite&FSTBKNGTrackLink=quotation&FirstDate=261205%3B1%3B2%3B0%3B0&CurrencyLabel=TWD&accessCode="
+      ],
+      "review_note": "2026-12-04 台北時間最新官方 FastBooking 批次有 6 筆，涵蓋 Best Available Rate 與 light luxury，均未保存早餐、取消類別、精確截止或稅費標籤。房型面積已具備，故以四欄單獨登錄，保留歷史五欄簽章。既有 FastBooking 查價頁曾回傳 403，未再次連線；本次按權威 JSONL 核實，不以房價、方案名稱或其他商品推定缺欄。"
+    },
+    {
       "hotel_id": "okura_prestige_taipei",
       "source_platform": "official",
       "rows": 4,
@@ -2788,8 +2799,8 @@
       "review_note": "11/29 批次的 7 筆官網觀測只缺早餐標示：5 筆 WINTER2026（Warm Winter Retreat）、2 筆 SPECIAL DAY OFF RO（Special day offer）。飯店的暖冬公告只列折扣與贈酒，未明示早餐。Special day offer 的留存資料也沒有商品層級早餐證據。兩者均維持 unknown，來源流程或精確缺欄集合變更前不重試。"
     }
   ],
-  "strict_metadata_review_registry_entries": 50,
-  "strict_metadata_matched_review_entries": 50,
+  "strict_metadata_review_registry_entries": 52,
+  "strict_metadata_matched_review_entries": 52,
   "strict_metadata_stale_review_entries": [],
   "structured_cancellation_schedules": [
     {
