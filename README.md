@@ -1,8 +1,11 @@
 # 台灣飯店房價查詢平台
 
-以公開訂房資訊建立的高端飯店房價觀察平台。目前 Catalog 收錄 **78 家**飯店，
-其中 **31 家**進入每日自動追蹤清單；每天查詢未來 `+1/+7/+14/+30/+60/+90`
-天的一晚房價，並透過 GitHub Actions 更新 GitHub Pages。
+以公開訂房資訊建立的高端飯店房價觀察平台。標準查價範圍為未來
+`+1/+7/+14/+30/+60/+90` 天的一晚房價，部分來源依設定採低頻節奏，
+並透過 GitHub Actions 更新 GitHub Pages。以 2026-12-04 台北時間 19:24 的發布為準，
+Catalog 收錄 **80 家**飯店，**39 個**官網來源已啟用，分析倉庫共 **186,325 筆**
+房價觀測。最新筆數與來源狀態見[倉庫品質](https://aphtkc.github.io/hotel-pricing-poc/data/warehouse_quality.json)
+及[來源健康度](https://aphtkc.github.io/hotel-pricing-poc/data/adapter_health.json)。
 
 公開網站：<https://aphtkc.github.io/hotel-pricing-poc/>
 
@@ -27,9 +30,9 @@ public/data/latest_details/<hotel>.json  按飯店分片，展開／選取／匯
 public/data/history_summary.json         輕量預聚合歷史趨勢與每週市場摘要
 public/data/rates/index.json             可用月份與飯店明細索引
 public/data/rates/YYYY-MM/HOTEL_ID.json  選定月份與單一飯店後才載入
-public/data/hotels.json                  78 家飯店 Catalog 與設施／房型快照
+public/data/hotels.json                  飯店 Catalog 與設施／房型快照
 public/data/room_type_dimension.json      有來源證據的正規化房型維度、名稱數與面積規格數
-public/data/hotel_locations.json         78 家飯店的快取座標、城市、台北行政區及追蹤狀態
+public/data/hotel_locations.json         飯店的快取座標、城市、台北行政區及追蹤狀態
 ```
 
 `index.html` 首屏只下載 summary 與 heatmap，完整 details 採按需載入。`history.html`
@@ -147,7 +150,7 @@ GROUP BY hotel_id;
 
 ```text
 app/                    FastAPI、資料模型與 API
-config/                 78 家 Catalog、31 家每日追蹤與 OTA 對照設定
+config/                 飯店 Catalog、查價頻率與 OTA 對照設定
 scrapers/               官網 adapter 與 OTA provider
 jobs/                   官網／OTA 每日工作
 services/               市場指標、去重、同商品比價、健康度、FX／CPI

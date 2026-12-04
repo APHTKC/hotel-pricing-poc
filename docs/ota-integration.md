@@ -30,6 +30,25 @@ Booking.com partner access is required before live use. After access is
 approved, map one pilot hotel first, validate all six lead dates, and only then
 add additional hotels in small batches.
 
+### Price basis and the next parity pilot
+
+Demand API availability distinguishes the display price (`price.book`) from
+the payable price (`price.total`). Mandatory charges in `extra_charges.excluded`
+are outside the display price and may already be included in the payable total.
+For a public snapshot, an add-on tax label is evidence about the adjacent rate
+card and amount. Keep the historical quote's tax basis unknown unless retained
+evidence identifies that same product and explains which amount was captured.
+Do not apply a property-wide or market-wide percentage. See the
+[Booking.com charge calculation guide](https://developers.booking.com/demand/docs/accommodations/charge-calculation).
+
+The scheduled Booking.com step already follows official collection, but builds
+its dates from configured lead days. A parity pilot can instead select one
+approved property and stay from the successful official batch, using a
+complete comparison key and a still-valid query timestamp. Use the as-sold
+stay dates and occupancy for the OTA search and evaluate the returned products
+with the existing exact comparison key and 24-hour window. Keep provider
+credentials, property mappings and cooldown checks as prerequisites.
+
 ### Find a property ID without scanning the full catalog
 
 After the two credentials are present, resolve exactly one hotel at a time:

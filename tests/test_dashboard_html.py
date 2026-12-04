@@ -4177,6 +4177,35 @@ def test_home_a4_briefing_export_is_print_only_and_localized():
     assert "#a4BriefingPrint .price-heatmap-table{width:100%!important;min-width:0!important" in shell
 
 
+def test_home_future_price_charts_use_taipei_stay_date():
+    html = Path("public/index.html").read_text(encoding="utf-8")
+    helper = html.split("function upcomingStayRows(", 1)[1].split("function render(){", 1)[0]
+    assert "renderInteractiveChart(upcomingRows)" in html
+    assert "renderHeatmap(upcomingRows)" in html
+    assert "updateLatestExportScope(rows)" in html
+
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("Node.js is required to execute the dashboard JavaScript")
+
+    checks = """
+const assert = require('node:assert/strict');
+const rows = [
+  {check_in: '2026-12-03', source_platform: 'expedia_group'},
+  {check_in: '2026-12-04', source_platform: 'official'},
+  {check_in: '2026-12-05', source_platform: 'expedia_group'},
+  {check_in: 'unknown'}
+];
+assert.deepEqual(upcomingStayRows(rows, new Date('2026-12-03T15:59:59Z')), rows.slice(0, 3));
+assert.deepEqual(upcomingStayRows(rows, new Date('2026-12-03T16:00:00Z')), rows.slice(1, 3));
+assert.equal(rows.length, 4);
+"""
+    subprocess.run(
+        [node], input="function upcomingStayRows(" + helper + checks,
+        encoding="utf-8", check=True,
+    )
+
+
 def test_home_price_heatmap_is_interactive_and_mobile_scrollable():
     html = Path("public/index.html").read_text(encoding="utf-8")
     charts = Path("public/assets/js/charts.js").read_text(encoding="utf-8")

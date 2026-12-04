@@ -214,12 +214,21 @@ function renderSourceComparison(){
 }
 function renderPriceExplanation(rows){const suiteCount=rows.filter(r=>Number(r.room_size_sqm)>=80).length,share=rows.length?suiteCount/rows.length:0,selectedHotel=document.querySelector('#hotel').value;let text=T[lang].priceNoteBody;if(suiteCount)text+=' '+T[lang].priceNoteSuite.replace('{count}',suiteCount.toLocaleString(locale[lang])).replace('{share}',new Intl.NumberFormat(locale[lang],{style:'percent',maximumFractionDigits:0}).format(share));if(selectedHotel==='capella_taipei')text+=' '+T[lang].priceNoteCapella;document.querySelector('#priceExplanation').textContent=text}
 function renderRoomCatalog(rows){const grouped=new Map();rows.forEach(r=>{const size=Number(r.room_size_sqm),hasSize=Number.isFinite(size)&&size>0,value=Number(r.nightly_adr_twd??r.total_twd??r.total_price);if(!Number.isFinite(value))return;const roomKey=r.room_type_code||r.room_type_name||'',key=`${r.hotel_id}|${roomKey}|${hasSize?size:''}`,item=grouped.get(key)||{hotel_id:r.hotel_id,hotel_name:r.hotel_name,room:roomName(r),size:hasSize?size:null,values:[]};item.values.push(value);grouped.set(key,item)});const items=[...grouped.values()].sort((a,b)=>hotelName(a.hotel_id,a.hotel_name).localeCompare(hotelName(b.hotel_id,b.hotel_name),locale[lang])||(a.size??Infinity)-(b.size??Infinity)||a.room.localeCompare(b.room,locale[lang]));document.querySelector('#roomCatalog').innerHTML=items.length?items.map(item=>`<tr><td><strong>${esc(hotelName(item.hotel_id,item.hotel_name))}</strong></td><td>${esc(item.room)}</td><td class="num room-size-cell">${item.size==null?'—':`${esc(item.size)}㎡`}</td><td class="num room-range">${money(Math.min(...item.values))}</td><td class="num room-range">${money(median(item.values))}</td><td class="num room-range">${money(Math.max(...item.values))}</td><td class="num">${item.values.length.toLocaleString(locale[lang])}</td></tr>`).join(''):`<tr><td colspan="7" class="empty">${T[lang].noData}</td></tr>`}
+function upcomingStayRows(rows, now=new Date()){
+  const parts=new Intl.DateTimeFormat('en',{
+    timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'
+  }).formatToParts(now);
+  const {year,month,day}=Object.fromEntries(parts.map(({type,value})=>[type,value]));
+  const today=year+'-'+month+'-'+day;
+  return rows.filter(({check_in})=>/^\d{4}-\d{2}-\d{2}$/.test(check_in)&&check_in>=today);
+}
 function render(){
   const rows=filteredRows();
   updateLatestExportScope(rows);
   const coreRows=filteredRows({ignoreSize:true}).filter(r=>{const size=Number(r.room_size_sqm);return size>=45&&size<60});
-  renderInteractiveChart(rows);
-  renderHeatmap(rows);
+  const upcomingRows=upcomingStayRows(rows);
+  renderInteractiveChart(upcomingRows);
+  renderHeatmap(upcomingRows);
   renderSourceComparison();
   renderPriceExplanation(rows);
   renderRoomCatalog(rows);
