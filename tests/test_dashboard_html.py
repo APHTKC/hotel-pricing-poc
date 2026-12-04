@@ -3854,6 +3854,46 @@ assert.deepEqual(latestOtaQuotesBySource([row('booking_com', 'invalid')]), []);
     )
 
 
+def test_history_renders_verified_parity_archive_without_loading_monthly_rates():
+    html = Path("public/history.html").read_text(encoding="utf-8")
+    assert 'id="historicalParity"' in html
+    assert "summary.rate_parity||[]" in html
+    assert "if(event.target.open)loadHistoricalParity()" in html
+    render = html.split("function historicalParityRow(", 1)[1].split(
+        "function renderHistoricalParity()", 1
+    )[0]
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("Node.js is required to execute the dashboard JavaScript")
+    checks = """
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const lang = 'en', locale = {en:'en-US'};
+const T = {en:{parityBreakfast:'Breakfast included',parityRoomOnly:'Room only'}};
+const data = JSON.parse(fs.readFileSync('public/data/latest_summary.json','utf8'));
+const dimension = JSON.parse(fs.readFileSync('public/data/room_type_dimension.json','utf8'));
+const rooms = new Map(dimension.room_types.map(room=>[room.stable_room_type_id,room]));
+const hotelName = (id, label) => label;
+const sourceName = id => id;
+const money = n => 'USD ' + (n * 0.03).toFixed(2);
+const esc = s => String(s).replaceAll('<','&lt;');
+const pair = data.rate_parity[0];
+const html = historicalParityRow(pair, rooms, new Map([[pair.hotel_id,'<Hotel>']]));
+for(const value of [pair.check_in,pair.check_out,pair.occupancy,pair.size_band,pair.ota_source]){
+  assert.ok(html.includes(value));
+}
+assert.ok(html.includes(rooms.get(pair.stable_room_type_id).name_en));
+assert.ok(html.includes('&lt;Hotel>'));
+assert.ok(html.includes(money(pair.official_median_twd)));
+assert.ok(html.includes(money(pair.ota_median_twd)));
+assert.ok(html.includes(new Date(pair.official_queried_at).toLocaleString('en-US',{timeZone:'Asia/Taipei',year:'numeric',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})));
+"""
+    subprocess.run(
+        [node], input="function historicalParityRow(" + render + checks,
+        encoding="utf-8", check=True,
+    )
+
+
 def test_home_has_official_vs_ota_rate_gap_comparison():
     html = Path("public/index.html").read_text(encoding="utf-8")
 
