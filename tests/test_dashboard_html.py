@@ -1344,6 +1344,14 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert mitsui["service_charge_source_type"] == "pending"
     assert mitsui["service_charge_source_url"] == "https://www.gardenhotels.co.jp/taipei-zhongxiao/eng/faq/"
     assert mitsui["service_charge_source_url"] in mitsui["source_urls"]
+    assert "https://www.gardenhotels.co.jp/tw/other/clause-tw/" in mitsui["source_urls"]
+    assert "six months" in mitsui["stay_times"]["notes"]["en"]
+    assert "statutory taxes" in mitsui["service_charge_note_en"]
+    capella = by_id["capella_taipei"]
+    assert capella.get("service_charge_percent") is None
+    assert capella["service_charge_source_type"] == "pending"
+    assert capella["service_charge_source_url"] in capella["source_urls"]
+    assert "Wellness guide" in capella["service_charge_note_en"] and "10%" in capella["service_charge_note_en"]
     assert {key: value for key, value in mitsui["lounge"].items() if not key.startswith("access_")} == {
         "available": True,
         "name": "Guest Lounge",

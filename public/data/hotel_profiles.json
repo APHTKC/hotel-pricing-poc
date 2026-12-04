@@ -139,7 +139,13 @@
           "restaurant_url": "https://guide.michelin.com/tw/en/taipei-region/taipei/restaurant/mizue"
         }
       ],
+      "service_charge_source_type": "pending",
+      "service_charge_source_url": "https://capellahotels.com/assets/docs/taipei/CPTPE_Capella_Wellness_Web_Menu.pdf#page=33",
+      "service_charge_note_zh": "Capella Wellness 指南列療程價格已含稅、另加 10% 服務費。此條款適用於 Wellness 菜單，住宿服務費率仍待核實。",
+      "service_charge_note_en": "The Capella Wellness guide lists its prices as tax-inclusive with a 10% service charge added. The lodging service-charge percentage remains unverified.",
+      "service_charge_note_ja": "Capella Wellnessの案内では、ウェルネスメニューは税込で、サービス料10%が別途加算されます。宿泊サービス料率は確認待ちです。",
       "source_urls": [
+        "https://capellahotels.com/assets/docs/taipei/CPTPE_Capella_Wellness_Web_Menu.pdf#page=33",
         "https://capellahotels.com/en/capella-taipei",
         "https://capellahotels.com/zh-tc/capella-taipei",
         "https://capellahotels.com/en/capella-taipei/culture",
@@ -3103,17 +3109,17 @@
         "source_url": "https://www.gardenhotels.co.jp/taipei-zhongxiao/tw/faq/",
         "observed_at": "2026-12-02",
         "notes": {
-          "zh": "提早入住依房況而定。預約提早入住會按房間定價收費，飯店會提前保留一整天的客房。延遲退房依當日訂房狀況安排，費用依房型而異。",
-          "en": "Early check-in depends on availability. To guarantee early access, the hotel holds the room for an extra day at the full room rate. Late checkout depends on availability and incurs a fee that varies by room type.",
-          "ja": "早めのチェックインは空室状況によります。事前確約の場合、客室を前日から確保するため、客室の正規料金がかかります。レイトチェックアウトも空室状況により、追加料金は客室タイプごとに異なります。"
+          "zh": "提早入住依房況而定。預約提早入住會按房間定價收費，飯店會提前保留一整天的客房。延遲退房依當日訂房狀況安排，費用依房型而異。 可於入住前 6 個月起透過官網或電話訂房。",
+          "en": "Early check-in depends on availability. To guarantee early access, the hotel holds the room for an extra day at the full room rate. Late checkout depends on availability and incurs a fee that varies by room type. Online and telephone reservations open six months before arrival.",
+          "ja": "早めのチェックインは空室状況によります。事前確約の場合、客室を前日から確保するため、客室の正規料金がかかります。レイトチェックアウトも空室状況により、追加料金は客室タイプごとに異なります。 宿泊日の6か月前から公式サイトまたは電話で予約できます。"
         }
       },
       "room_inventory": 297,
       "service_charge_source_type": "pending",
       "service_charge_source_url": "https://www.gardenhotels.co.jp/taipei-zhongxiao/eng/faq/",
-      "service_charge_note_zh": "飯店 FAQ 說明，每房每晚收取 NT$1,000 的雜費押金。信用卡僅預先授權，現金押金於退房時退回。住宿服務費比例待核實。",
-      "service_charge_note_en": "The hotel FAQ lists an incidental deposit of NT$1,000 per room per night. The hotel places a hold on credit cards and returns cash deposits at checkout. The lodging service-charge percentage remains unverified.",
-      "service_charge_note_ja": "ホテルのFAQによると、付随費用のため1室1泊につき1,000台湾ドルの預り金が必要です。クレジットカードは利用枠の仮確保のみで、現金の預り金はチェックアウト時に返金されます。宿泊サービス料率は確認待ちです。",
+      "service_charge_note_zh": "飯店 FAQ 說明，每房每晚收取 NT$1,000 的雜費押金。信用卡僅預先授權，現金押金於退房時退回。 飯店住宿契約列出基本房費、額外餐飲及設施費用與法定稅金，未列一般住宿服務費率。",
+      "service_charge_note_en": "The hotel FAQ lists an incidental deposit of NT$1,000 per room per night. The hotel places a hold on credit cards and returns cash deposits at checkout. The lodging terms list the base room rate, optional dining and facility charges, and statutory taxes. The general lodging service-charge percentage remains unverified.",
+      "service_charge_note_ja": "ホテルのFAQによると、付随費用のため1室1泊につき1,000台湾ドルの預り金が必要です。クレジットカードは利用枠の仮確保のみで、現金の預り金はチェックアウト時に返金されます。 宿泊約款は基本宿泊料、追加の飲食・施設利用料、法定の税を区分しています。一般の宿泊サービス料率は確認待ちです。",
       "restaurants": [
         {"name": "JAPOLI pizza pasta cafe", "type_zh": "義大利料理、早餐與酒吧", "type_en": "Italian dining, breakfast and bar", "type_ja": "イタリア料理・朝食・バー"}
       ],
@@ -3175,6 +3181,7 @@
         ]
       },
       "source_urls": [
+        "https://www.gardenhotels.co.jp/tw/other/clause-tw/",
         "https://www.gardenhotels.co.jp/taipei-zhongxiao/tw/faq/",
         "https://www.gardenhotels.co.jp/taipei-zhongxiao/eng/faq/",
         "https://www.gardenhotels.co.jp/taipei-zhongxiao/eng/",
