@@ -3816,10 +3816,36 @@ def test_home_has_official_vs_ota_rate_gap_comparison():
     assert 'id="sourceComparison"' in html
     assert 'data-i18n="sourceCompare">官網與 OTA 價差' in html
     assert "function renderSourceComparison()" in html
-    assert "sourceOf(r)==='official'" in html
-    assert "comparison_group_id||r.comparison_key" in html
+    assert "const source=sourceOf(row)" in html
+    assert "comparison_group_id||row.comparison_key" in html
     assert "條件完全一致" in html
     assert "renderSourceComparison();" in html
+
+
+def test_home_rate_parity_uses_only_pairs_in_the_same_query_window():
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("Node.js is required to execute the dashboard JavaScript")
+    html = Path("public/index.html").read_text(encoding="utf-8")
+    pair_function = html.split("function latestComparisonPair(", 1)[1].split(
+        "function renderSourceComparison()", 1
+    )[0]
+    checks = """
+const assert = require('node:assert/strict');
+const hour = 60 * 60 * 1000;
+const median = values => (Math.min(...values) + Math.max(...values)) / 2;
+const official = new Map([[0, [800, 1200]], [100 * hour, [2000]]]);
+const ota = new Map([[24 * hour, [900]], [130 * hour, [300]]]);
+assert.deepEqual(latestComparisonPair(official, ota),
+    {officialTime: 0, otaTime: 24 * hour, official: 1000, ota: 900});
+assert.equal(latestComparisonPair(official, new Map([[25 * hour, [900]]])), null);
+assert.equal(latestComparisonPair(new Map(), ota), null);
+assert.equal(latestComparisonPair(official, new Map([[99 * hour, [1900]]])).official, 2000);
+"""
+    subprocess.run(
+        [node], input="function latestComparisonPair(" + pair_function + checks,
+        encoding="utf-8", check=True,
+    )
 
 
 def test_home_shows_sanitized_adapter_health_summary():

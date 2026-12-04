@@ -82,6 +82,13 @@ Canonical Comparison Key, the newest OTA batch is paired only with the closest
 official observation collected within 24 hours; older official observations
 are rejected rather than mixed into a misleading median.
 
+On 2026-12-04, one check of the existing [Hotels.com Mitsui Garden Taipei
+Zhongxiao offer](https://tw.hotels.com/ho1678565888/he-yuan-san-jing-hua-yuan-fan-dian-tai-bei-zhong-xiao-tai-bei-tai-wan/?chkin=2027-01-11&chkout=2027-01-12&rm1=a2&top_cur=TWD)
+for 2027-01-11 to 2027-01-12 (one room, two adults) returned no accessible
+response in the web retrieval tool. No HTTP status or product fields were
+available to verify. The check stopped there. Retry only when the public
+booking flow changes or a supported partner feed is available.
+
 The first verified browser pilot was Capella Taipei for 2026-11-06 to
 2026-11-07 (one room, two adults), observed on 2026-10-08. Booking.com publicly
 showed two complete products without login: a 48 sqm breakfast-inclusive,
