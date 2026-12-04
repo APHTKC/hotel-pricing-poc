@@ -1498,9 +1498,13 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     )
     assert "仍營運中" in caesar_taipei["facility_notes"]["zh"]
     miramar = by_id["miramar_garden_taipei"]
+    assert miramar["lounge"]["source_type"] == "official"
+    assert miramar["lounge"]["access_source_url"] in miramar["source_urls"]
+    assert all("18:00" in miramar["lounge"][key] for key in ("access_zh", "access_en", "access_ja"))
+    assert miramar["facilities_evidence"]["steam_room"]["source_url"] == miramar["lounge"]["source_url"]
     assert miramar["room_inventory"] == 203
     assert miramar["service_charge_percent"] == 10
-    assert miramar["verified_at"] == "2026-10-14"
+    assert miramar["verified_at"] == "2026-12-04"
     assert any("booking.com/hotel/tw/miramar-garden" in url for url in miramar["source_urls"])
     assert miramar["stay_times"]["check_in"] == "15:00"
     assert miramar["stay_times"]["check_out"] == "11:00"

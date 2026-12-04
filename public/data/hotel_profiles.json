@@ -3549,7 +3549,7 @@
     },
     {
       "hotel_id": "miramar_garden_taipei",
-      "verified_at": "2026-10-14",
+      "verified_at": "2026-12-04",
       "stay_times": {
         "check_in": "15:00",
         "check_out": "11:00",
@@ -3564,11 +3564,28 @@
         {"name": "青焰炭火熟成牛排", "type_zh": "牛排與自助餐", "type_en": "Steakhouse and buffet", "type_ja": "ステーキ・ビュッフェ"}
       ],
       "facilities": {"pool": true, "fitness": true, "spa": null, "sauna": true, "steam_room": true},
-      "lounge": {"available": true, "name": "金字塔交誼廳 / Pyramid Lounge", "kind": "executive_club"},
+      "facilities_evidence": {
+        "pool": {"source_type": "official", "source_url": "https://www.miramargarden.com.tw/zh-tw/%E5%8F%B0%E5%8C%97%E7%BE%8E%E9%BA%97%E4%BF%A1/Facility", "observed_at": "2026-12-04"},
+        "fitness": {"source_type": "official", "source_url": "https://www.miramargarden.com.tw/zh-tw/%E5%8F%B0%E5%8C%97%E7%BE%8E%E9%BA%97%E4%BF%A1/Facility", "observed_at": "2026-12-04"},
+        "sauna": {"source_type": "official", "source_url": "https://www.miramargarden.com.tw/zh-tw/%E5%8F%B0%E5%8C%97%E7%BE%8E%E9%BA%97%E4%BF%A1/Facility", "observed_at": "2026-12-04"},
+        "steam_room": {"source_type": "official", "source_url": "https://www.miramargarden.com.tw/zh-tw/%E5%8F%B0%E5%8C%97%E7%BE%8E%E9%BA%97%E4%BF%A1/Facility", "observed_at": "2026-12-04"}
+      },
+      "lounge": {
+        "available": true,
+        "name": "金字塔交誼廳 / Pyramid Lounge",
+        "kind": "executive_club",
+        "source_type": "official",
+        "source_url": "https://www.miramargarden.com.tw/zh-tw/%E5%8F%B0%E5%8C%97%E7%BE%8E%E9%BA%97%E4%BF%A1/Facility",
+        "observed_at": "2026-12-04",
+        "access_source_url": "https://www.miramargarden.com.tw/zh-tw/%E5%8F%B0%E5%8C%97%E7%BE%8E%E9%BA%97%E4%BF%A1/Room/%E6%B3%A2%E5%A3%AB%E5%A5%97%E6%88%BF",
+        "access_zh": "8 樓交誼廳開放 08:00–21:00；商務樓層、精薈客房及套房旅客可使用，Happy Hour 為 18:00–20:00。波士套房官網將免費茶點、Happy Hour 與每日一小時會議室列為全額付費入住禮遇；會議室須預約。",
+        "access_en": "The eighth-floor lounge is open 08:00–21:00 for business-floor, Executive Room and suite guests. Happy hour runs 18:00–20:00. The Boss Suite page lists complimentary refreshments, happy hour and one hour of meeting-room use per day for guests paying the full room rate. Meeting-room reservations are required.",
+        "access_ja": "8階のラウンジは08:00～21:00営業で、ビジネスフロア、エグゼクティブルーム、スイートの宿泊者が利用できます。ハッピーアワーは18:00～20:00です。ボススイートの公式ページでは、正規料金で宿泊する場合に無料の飲み物・軽食、ハッピーアワー、1日1時間の会議室利用が案内されています。会議室は要予約です。"
+      },
       "facility_notes": {
-        "zh": "官方設施頁可核實戶外溫水泳池、健身房，以及含蒸氣室、烤箱與冷熱水按摩浴池的男女獨立桑拿區；金字塔交誼廳供商務樓層、精薈客房及套房旅客使用。SPA 療程目前維持待核實。",
-        "en": "The official facilities page verifies an outdoor heated pool, fitness center, and separate men's and women's sauna areas with steam rooms, dry saunas, and hot/cold whirlpools. Pyramid Lounge is available to business-floor, Executive Room, and suite guests. Spa treatments remain pending verification.",
-        "ja": "公式施設ページで屋外温水プール、フィットネスセンター、スチームルーム・ドライサウナ・冷温ジャグジーを備えた男女別サウナを確認済みです。Pyramid Lounge はビジネスフロア、Executive Room、スイートの宿泊者が利用できます。SPAトリートメントは確認待ちです。"
+        "zh": "官方設施頁可核實戶外溫水泳池、健身房，以及含蒸氣室、烤箱與冷熱水按摩浴池的男女獨立桑拿區；金字塔交誼廳供商務樓層、精薈客房及套房旅客使用。健身房開放 06:00–22:00、泳池 06:00–21:00、桑拿 07:00–22:00（最晚 21:30 入場）；健身房及桑拿限年滿 16 歲。每月第一個星期一保養停用。SPA 療程待核實。",
+        "en": "The official facilities page verifies an outdoor heated pool, fitness center, and separate men's and women's sauna areas with steam rooms, dry saunas, and hot/cold whirlpools. Pyramid Lounge is available to business-floor, Executive Room, and suite guests. The gym is open 06:00–22:00, the pool 06:00–21:00, and the sauna 07:00–22:00 with last entry at 21:30. The gym and sauna are for ages 16 and over. Facilities close on the first Monday of each month for maintenance. Spa treatments remain unverified.",
+        "ja": "公式施設ページで屋外温水プール、フィットネスセンター、スチームルーム・ドライサウナ・冷温ジャグジーを備えた男女別サウナを確認済みです。Pyramid Lounge はビジネスフロア、Executive Room、スイートの宿泊者が利用できます。ジムは06:00～22:00、プールは06:00～21:00、サウナは07:00～22:00（最終入場21:30）です。ジムとサウナは16歳以上が利用できます。毎月第1月曜日は点検のため休止します。スパ施術は確認待ちです。"
       },
       "room_snapshot": {
         "observed_at": "2026-10-05",
@@ -3592,6 +3609,7 @@
         "https://www.miramargarden.com.tw/zh-tw/%E5%8F%B0%E5%8C%97%E7%BE%8E%E9%BA%97%E4%BF%A1/Room",
         "https://www.miramargarden.com.tw/en/Miramar%2BGarden%2BTaipei/Room",
         "https://www.miramargarden.com.tw/zh-tw/%E5%8F%B0%E5%8C%97%E7%BE%8E%E9%BA%97%E4%BF%A1/Facility",
+        "https://www.miramargarden.com.tw/zh-tw/%E5%8F%B0%E5%8C%97%E7%BE%8E%E9%BA%97%E4%BF%A1/Room/%E6%B3%A2%E5%A3%AB%E5%A5%97%E6%88%BF",
         "https://www.miramargarden.com.tw/zh-tw/%E5%8F%B0%E5%8C%97%E7%BE%8E%E9%BA%97%E4%BF%A1/Restaurant",
         "https://www.booking.com/hotel/tw/miramar-garden.zh-tw.html?checkin=2026-12-16&checkout=2026-12-17&group_adults=2&group_children=0&no_rooms=1&selected_currency=TWD"
       ]
