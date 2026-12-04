@@ -1,8 +1,13 @@
 import ast
 from collections import Counter, defaultdict
+from io import BytesIO
 import json
 from pathlib import Path
 import re
+import shutil
+import subprocess
+from xml.etree import ElementTree
+from zipfile import ZipFile
 
 import pytest
 
@@ -28,7 +33,7 @@ def duplicate_values(values):
 
 def page_csv_columns(path):
     html = path.read_text(encoding="utf-8")
-    match = re.search(r"const columns=(\[[^\]]+\]),csv=", html)
+    match = re.search(r"const rateExportColumns=(\[[^\]]+\]);", html)
     assert match, f"Could not find the CSV columns array in {path}"
     return ast.literal_eval(match.group(1))
 
@@ -206,3 +211,41 @@ def test_search_examples_exist_in_each_tax_description_locale(export_schema):
     assert "僅有總價" in descriptions["zh"]
     assert "total price" in descriptions["en"]
     assert "総額" in descriptions["ja"]
+
+
+def test_excel_export_preserves_numbers_identifiers_and_formula_like_text():
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("Node.js is required to generate the browser workbook")
+    script = """
+import {readFileSync} from 'node:fs';
+const source = readFileSync('public/assets/js/xlsx.js').toString('base64');
+const {rateWorkbook, XLSX_MIME} = await import('data:text/javascript;base64,' + source);
+const columns = ['hotel_name_display','total_price','source_property_id','breakfast_included','tax'];
+const rows = [{hotel_name_display:'=1+2 台北 & <旅館>',total_price:'29700.50',
+    source_property_id:'00012',breakfast_included:false,tax:null}];
+const output = rateWorkbook(columns, rows);
+if (output.type !== XLSX_MIME) throw new Error('Unexpected workbook MIME');
+process.stdout.write(new Uint8Array(await output.arrayBuffer()));
+"""
+    workbook = subprocess.check_output(
+        [node, "--input-type=module", "-"], input=script.encode("utf-8"),
+    )
+    ns = {"s": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
+    with ZipFile(BytesIO(workbook)) as archive:
+        assert archive.testzip() is None
+        assert set(archive.namelist()) == {
+            "[Content_Types].xml", "_rels/.rels", "xl/workbook.xml",
+            "xl/_rels/workbook.xml.rels", "xl/worksheets/sheet1.xml",
+        }
+        sheet = ElementTree.fromstring(archive.read("xl/worksheets/sheet1.xml"))
+    assert sheet.find("s:autoFilter", ns).get("ref") == "A1:E2"
+    cells = {cell.get("r"): cell for cell in sheet.findall(".//s:c", ns)}
+    assert cells["A2"].get("t") == "inlineStr"
+    assert cells["A2"].findtext("s:is/s:t", namespaces=ns) == "=1+2 台北 & <旅館>"
+    assert cells["A2"].find("s:f", ns) is None
+    assert float(cells["B2"].findtext("s:v", namespaces=ns)) == 29700.5
+    assert cells["C2"].findtext("s:is/s:t", namespaces=ns) == "00012"
+    assert cells["D2"].get("t") == "b"
+    assert cells["D2"].findtext("s:v", namespaces=ns) == "0"
+    assert "E2" not in cells

@@ -60,7 +60,7 @@ def test_history_has_visible_export_tools():
     assert "function updateHistoryExportAvailability()" in html
     assert "function setHistoryExportBusy(busy)" in html
     assert "async function withHistoryExport(callback)" in html
-    assert html.count('disabled aria-describedby="exportScopeStatus"') == 2
+    assert html.count('disabled aria-describedby="exportScopeStatus"') == 3
     assert "button.setAttribute('aria-busy','true')" in html
     assert "button.removeAttribute('aria-busy')" in html
     assert "if(!rows.length)" in html
@@ -135,7 +135,7 @@ def test_csv_exports_share_a_spreadsheet_safe_serializer():
 
     for html in (index, history):
         assert "import { csvTable } from './assets/js/csv.js';" in html
-        assert "csvTable(columns,rows)" in html
+        assert "csvTable(rateExportColumns,rows)" in html
         assert "'\\ufeff'" in html
         assert "text/csv;charset=utf-8" in html
 
@@ -151,10 +151,10 @@ def test_csv_exports_share_a_spreadsheet_safe_serializer():
 def test_latest_exports_prevent_duplicates_and_skip_empty_files():
     html = Path("public/index.html").read_text(encoding="utf-8")
 
-    assert html.count('aria-describedby="exportScopeStatus notice"') == 2
+    assert html.count('aria-describedby="exportScopeStatus notice"') == 3
     assert 'id="notice" role="status" aria-live="polite"' in html
     assert "function latestExportButtons()" in html
-    assert "return['exportJson','exportExcel']" in html
+    assert "return['exportJson','exportExcel','exportCsv']" in html
     assert "function setLatestExportBusy(busy)" in html
     assert "button.setAttribute('aria-busy','true')" in html
     assert "button.removeAttribute('aria-busy')" in html
@@ -190,7 +190,7 @@ def test_latest_page_shows_a_live_trilingual_export_scope():
     html = Path("public/index.html").read_text(encoding="utf-8")
 
     assert 'id="exportScopeStatus" role="status" aria-live="polite"' in html
-    assert html.count('aria-describedby="exportScopeStatus notice"') == 2
+    assert html.count('aria-describedby="exportScopeStatus notice"') == 3
     assert "function updateLatestExportScope(rows,state=" in html
     assert "updateLatestExportScope(rows)" in html
     assert "updateLatestExportScope(filteredRows(),state==='loading'?'loading':detailsLoaded?'ready':'deferred')" in html
@@ -423,7 +423,7 @@ def test_machine_readable_schema_matches_ordered_csv_columns_and_field_contracts
     schema = json.loads(Path("public/export-schema.json").read_text(encoding="utf-8"))
 
     def columns_from(html):
-        match = re.search(r"const columns=(\[[^\]]+\]),csv=", html)
+        match = re.search(r"const rateExportColumns=(\[[^\]]+\]);", html)
         assert match
         return ast.literal_eval(match.group(1))
 

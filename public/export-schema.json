@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "formats": ["JSON", "CSV (UTF-8 BOM)"],
+  "formats": ["JSON", "CSV (UTF-8 BOM)", "Excel (.xlsx)"],
   "authoritative_source": "JSONL",
   "analytics_mirror": "Parquet (rebuildable)",
   "scopes": [
@@ -30,7 +30,8 @@
     "boolean": "JSON true/false and CSV true/false remain machine-readable.",
     "numbers": "Finite numbers omit display formatting and currency symbols.",
     "display_fields": "display_* values use the selected display currency; normalized TWD fields do not.",
-    "csv_formula_safety": "Text beginning with =, +, -, or @ receives a leading apostrophe."
+    "csv_formula_safety": "Text beginning with =, +, -, or @ receives a leading apostrophe.",
+    "xlsx": "Uses the corresponding CSV column order. Numeric rate fields and booleans become typed cells. Missing values are blank. Text and identifiers are inline strings, including formula-like text."
   },
   "strict_parity_rule": "hotel_id, dates, occupancy, room, breakfast, cancellation, tax treatment, and query time within 24 hours must all be comparable",
   "csv_columns": {
