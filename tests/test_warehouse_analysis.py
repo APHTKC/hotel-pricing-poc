@@ -109,7 +109,18 @@ def test_repository_metadata_reviews_preserve_known_source_blockers():
             }
         ),
     ) in missing_sets
-    assert statuses["hoshinoya_guguan"] == "blocked_source_unavailable"
+    assert (
+        "hoshinoya_guguan",
+        "official",
+        frozenset({"cancellation_deadline", "tax_inclusion"}),
+        "blocked_source_unavailable",
+    ) in signature_statuses
+    assert (
+        "hoshinoya_guguan",
+        "official",
+        frozenset({"breakfast_included", "cancellation_deadline", "tax_inclusion"}),
+        "blocked_no_explicit_label",
+    ) in signature_statuses
     assert statuses["grand_hilai_taipei"] == "blocked_source_unavailable"
     assert statuses["hotel_nikko_kaohsiung"] == "blocked_source_unavailable"
     assert statuses["silks_place_yilan"] == "blocked_source_unavailable"
@@ -136,7 +147,18 @@ def test_repository_metadata_reviews_preserve_known_source_blockers():
     assert statuses["mo_taipei"] == "blocked_source_unavailable"
     assert statuses["miramar_garden_taipei"] == "blocked_source_unavailable"
     assert statuses["le_meridien_taipei"] == "blocked_source_unavailable"
-    assert statuses["royal_nikko_taipei"] == "blocked_source_unavailable"
+    assert (
+        "royal_nikko_taipei",
+        "official",
+        frozenset({"breakfast_included", "cancellation_class", "cancellation_deadline"}),
+        "blocked_source_unavailable",
+    ) in signature_statuses
+    assert (
+        "royal_nikko_taipei",
+        "official",
+        frozenset({"breakfast_included", "cancellation_class", "cancellation_deadline", "tax_inclusion"}),
+        "blocked_no_explicit_label",
+    ) in signature_statuses
     assert (
         "eslite_hotel",
         "official",

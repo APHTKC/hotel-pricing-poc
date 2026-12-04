@@ -420,29 +420,7 @@
       }
     }
   ],
-  "actionable_strict_metadata_gaps": [
-    {
-      "hotel_id": "hoshinoya_guguan",
-      "source_platform": "official",
-      "rows": 5596,
-      "missing_fields": {
-        "tax_inclusion": 5596,
-        "cancellation_deadline": 3690,
-        "breakfast_included": 12
-      }
-    },
-    {
-      "hotel_id": "royal_nikko_taipei",
-      "source_platform": "official",
-      "rows": 2574,
-      "missing_fields": {
-        "cancellation_class": 2574,
-        "cancellation_deadline": 2574,
-        "tax_inclusion": 1869,
-        "breakfast_included": 1636
-      }
-    }
-  ],
+  "actionable_strict_metadata_gaps": [],
   "latest_strict_metadata_gap_hotels": [
     {
       "hotel_id": "grand_hilai_kaohsiung",
@@ -693,8 +671,8 @@
   ],
   "actionable_latest_strict_metadata_gaps": [],
   "strict_metadata_review_coverage": {
-    "registry_entries": 52,
-    "matched_entries": 52,
+    "registry_entries": 54,
+    "matched_entries": 54,
     "stale_entries": 0
   },
   "reviewed_strict_metadata_gaps": [
@@ -796,6 +774,23 @@
       "review_note": "官方 SynXis 結果頁無法由既有讀取工具存取；安全解析 five (5)／seven (7) days 後，最新仍有 71 筆未提供商品層級早餐標示，其中 30 筆僅述抵達前 72 小時，缺少可建立精確時間點的抵達時間。來源流程或精確缺欄組合變更前不重試。"
     },
     {
+      "hotel_id": "hoshinoya_guguan",
+      "source_platform": "official",
+      "rows": 5596,
+      "missing_fields": {
+        "tax_inclusion": 5596,
+        "cancellation_deadline": 3690,
+        "breakfast_included": 12
+      },
+      "review_status": "blocked_no_explicit_label",
+      "reviewed_at": "2026-12-04",
+      "review_evidence_urls": [
+        "https://hoshinoresorts.com/CH/hotels/0000000503/rooms/0000000005?checkIn=2026%2F09%2F22&stay=1&a=2&b=0&c=0&d=0",
+        "https://hoshinoresorts.com/CH/hotels/0000000503/rooms/0000000005?checkIn=2026%2F09%2F25&stay=1&a=2&b=0&c=0&d=0"
+      ],
+      "review_note": "以權威 JSONL 核實歷史缺欄。2026-09-16 至 09-24（台北時間）12 筆早餐未知皆為方案 0000000096，名稱只明示附午餐；早餐不能據此推定。歷史缺欄組共 5,596 筆無稅費標示，其中 3,690 筆無精確取消期限。歷史網址為原始觀測來源，未重試已受阻的流程，也未改寫原始房價或最新批次審查。"
+    },
+    {
       "hotel_id": "shangrila_taipei",
       "source_platform": "official",
       "rows": 5523,
@@ -889,6 +884,24 @@
         "https://tw.hotels.com/ho454031/lan-cheng-jing-ying-jiu-dian-yi-lan-shi-tai-wan/"
       ],
       "review_note": "官方 Direct Booking 結果頁無法由既有讀取工具存取；最新 39 筆皆無商品層級稅費與單一精確面積，既有可稽核房型資料部分僅有 36–43、39–43、42–43、43–46㎡範圍，不得壓成單值；其中 13 筆取消欄僅為一般收費通知，不能推定類別或期限。來源流程或精確缺欄組合變更前不重試。"
+    },
+    {
+      "hotel_id": "royal_nikko_taipei",
+      "source_platform": "official",
+      "rows": 2574,
+      "missing_fields": {
+        "cancellation_class": 2574,
+        "cancellation_deadline": 2574,
+        "tax_inclusion": 1869,
+        "breakfast_included": 1636
+      },
+      "review_status": "blocked_no_explicit_label",
+      "reviewed_at": "2026-12-04",
+      "review_evidence_urls": [
+        "https://tlathena.ec-hotel.net/webhotel-v4/0839/index?_rand=jvzmaydcfm",
+        "https://tlathena.ec-hotel.net/webhotel-v4/0839/index?_rand=uorudve9x7"
+      ],
+      "review_note": "以權威 JSONL 核實歷史缺欄。2026-09-15 至 10-08（台北時間）共 1,869 筆舊報價缺含稅標示，涵蓋高鐵聯票、生日住宿與住宿券等不同方案，不可由新方案條款回推。歷史缺欄組的 2,574 筆均無可核實的商品取消類別或精確期限；泛稱方案的早餐維持未知。歷史網址為原始觀測來源，未重試既有 EC-Hotel 流程，也未改寫原始房價或最新批次審查。"
     },
     {
       "hotel_id": "okura_prestige_taipei",
