@@ -2714,6 +2714,9 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
         assert facility["source_url"] in windsor["source_urls"]
     for lang in ("zh", "en", "ja"):
         assert all(time in windsor["facility_notes"][lang] for time in ("06:00", "23:00", "22:40"))
+    assert "原定 12 月 7 日的全區例行保養移至 11 月 30 日" in windsor["facility_notes"]["zh"]
+    assert "Only the pool is closed December 1–4" in windsor["facility_notes"]["en"]
+    assert "https://www.neu.org.tw/article/6/9" in windsor["source_urls"]
     assert len(windsor["restaurants"]) == 5
     assert windsor["facilities"] == {
         "pool": True,

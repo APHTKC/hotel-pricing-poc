@@ -1490,7 +1490,7 @@
     },
     {
       "hotel_id": "windsor_taichung",
-      "verified_at": "2026-10-29",
+      "verified_at": "2026-12-04",
       "stay_times": {
         "check_in": "16:00",
         "check_out": "11:00",
@@ -1513,7 +1513,7 @@
       ],
       "facilities": {"pool": true, "fitness": true, "spa": true, "sauna": true, "steam_room": true},
       "facilities_evidence": {"pool": {"source_type": "official", "source_url": "https://en.windsortaiwan.com/en/leisure", "observed_at": "2026-12-03"}, "fitness": {"source_type": "official", "source_url": "https://en.windsortaiwan.com/en/leisure", "observed_at": "2026-12-03"}, "sauna": {"source_type": "official", "source_url": "https://en.windsortaiwan.com/en/leisure", "observed_at": "2026-12-03"}, "steam_room": {"source_type": "official", "source_url": "https://en.windsortaiwan.com/en/leisure", "observed_at": "2026-12-03"}},
-      "facility_notes": {"zh": "ALFA 健身房與室內溫水泳池通常為 06:00–23:00，烤箱及蒸氣室為 07:00–22:40。未滿 16 歲不得使用健身房及三溫暖。官網公告泳池於 2026 年 11 月 30 日至 12 月 4 日維護，12 月 5 日恢復開放。", "en": "The ALFA gym and indoor heated pool normally open 06:00–23:00. The dry sauna and steam room open 07:00–22:40. Guests under 16 cannot use the gym or sauna area. The hotel lists pool maintenance from November 30 through December 4, 2026, and reopening on December 5.", "ja": "ALFAのジムと屋内温水プールの通常営業時間は06:00～23:00、ドライサウナとスチームルームは07:00～22:40です。16歳未満はジムとサウナエリアを利用できません。プールは2026年11月30日～12月4日が点検期間で、12月5日に営業再開予定です。"},
+      "facility_notes": {"zh": "ALFA 健身房與室內溫水泳池通常為 06:00–23:00，烤箱及蒸氣室為 07:00–22:40。未滿 16 歲不得使用健身房及三溫暖。ALFA 通常於每月第一個週一全日保養，其餘週一三溫暖 06:00–12:00 暫停清潔。2026 年原定 12 月 7 日的全區例行保養移至 11 月 30 日，當日全區休館；12 月 1 日至 4 日僅泳池暫停開放，泳池預定 12 月 5 日恢復。", "en": "The ALFA gym and indoor heated pool normally open 06:00–23:00. The dry sauna and steam room open 07:00–22:40. Guests under 16 cannot use the gym or sauna area. ALFA typically closes all day on the first Monday of each month. On other Mondays the sauna area closes 06:00–12:00 for cleaning. The December 7, 2026 full-club maintenance was moved to November 30. Only the pool is closed December 1–4, with reopening scheduled for December 5.", "ja": "ALFAのジムと屋内温水プールの通常営業時間は06:00～23:00、ドライサウナとスチームルームは07:00～22:40です。16歳未満はジムとサウナエリアを利用できません。ALFAは通常、毎月第1月曜日が終日点検日で、それ以外の月曜日はサウナエリアが06:00～12:00に清掃のため休止します。2026年12月7日のクラブ全体の点検は11月30日に変更されました。12月1日～4日はプールのみ休止し、12月5日に再開予定です。"},
       "lounge": {"available": false, "name": null, "kind": "none"},
       "room_snapshot": {
         "observed_at": "2026-09-30",
@@ -1539,6 +1539,8 @@
         "https://www.windsortaiwan.com/tw/alfa-card",
         "https://en.windsortaiwan.com/index.php/en",
         "https://en.windsortaiwan.com/en/leisure",
+        "https://www.neu.org.tw/article/6/9",
+        "https://www.wingontravel.com/hotel/detail?Ages=&CheckInDate=2026-11-20&CheckOutDate=2026-11-21&HotelID=890668&Person=1&from=list",
         "https://m.windsortaiwan.com/tw/news/article/de56754611ACEc03",
         "https://cn.windsortaiwan.com/en/room"
       ]
