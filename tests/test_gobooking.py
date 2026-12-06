@@ -11,6 +11,7 @@ from scrapers.adapters.gobooking import (
     PROPERTIES,
     goto_when_content_ready,
     parse_room_size,
+    resolve_room_size,
     split_tax_inclusive_total,
 )
 
@@ -21,6 +22,15 @@ def test_parse_room_size():
     assert parse_room_size("房間大小：6.5坪 / 21平方米") == Decimal("21")
     assert parse_room_size("房型介紹：8坪") == Decimal("26.45")
     assert parse_room_size("unknown") is None
+
+
+def test_united_deluxe_quad_uses_verified_area_only_for_exact_room():
+    room_id = "5cda07e8-6f26-400c-bae1-ca835c27c962"
+    assert resolve_room_size("united_hotel_taipei", room_id, "豪華四人房", "") == Decimal("53")
+    assert resolve_room_size("united_hotel_taipei", room_id, "豪華四人房", "52平方米") == Decimal("52")
+    assert resolve_room_size("united_hotel_taipei", room_id, "豪華客房", "") is None
+    assert resolve_room_size("united_hotel_taipei", "other", "豪華四人房", "") is None
+    assert resolve_room_size("other", room_id, "豪華四人房", "") is None
 
 
 def test_split_tax_inclusive_total():

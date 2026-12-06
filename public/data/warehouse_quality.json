@@ -7,8 +7,8 @@
     "max": "2026-12-06 03:37:03.051898"
   },
   "quality": {
-    "known_room_size_rows": 187811,
-    "known_room_size_ratio": 0.983541,
+    "known_room_size_rows": 187813,
+    "known_room_size_ratio": 0.983551,
     "known_tax_rows": 88824,
     "known_tax_ratio": 0.465159,
     "known_cancellation_policy_rows": 106395,
@@ -19,17 +19,17 @@
     "known_cancellation_deadline_ratio": 0.437854,
     "known_cancellation_schedule_rows": 3860,
     "known_cancellation_schedule_ratio": 0.020214,
-    "strict_metadata_ready_rows": 47629,
-    "strict_metadata_ready_ratio": 0.249427,
+    "strict_metadata_ready_rows": 47631,
+    "strict_metadata_ready_ratio": 0.249437,
     "latest_rows": 3650,
-    "latest_strict_metadata_ready_rows": 1102,
-    "latest_strict_metadata_ready_ratio": 0.301918,
+    "latest_strict_metadata_ready_rows": 1104,
+    "latest_strict_metadata_ready_ratio": 0.302466,
     "strict_metadata_missing_fields": {
       "cancellation_deadline": 107344,
       "tax_inclusion": 102130,
       "cancellation_class": 100794,
       "breakfast_included": 58262,
-      "room_size": 3143
+      "room_size": 3141
     },
     "nightly_adr_rows": 190954,
     "nightly_adr_ratio": 1.0
@@ -69,20 +69,20 @@
       "source_platform": "official",
       "rows": 190218,
       "hotels": 32,
-      "known_room_size_rows": 187075,
+      "known_room_size_rows": 187077,
       "known_tax_rows": 88446,
       "known_cancellation_policy_rows": 105659,
       "known_cancellation_class_rows": 89424,
       "known_cancellation_deadline_rows": 82874,
       "known_cancellation_schedule_rows": 3860,
-      "strict_metadata_ready_rows": 47251,
-      "strict_metadata_ready_ratio": 0.248404,
+      "strict_metadata_ready_rows": 47253,
+      "strict_metadata_ready_ratio": 0.248415,
       "strict_metadata_missing_fields": {
         "cancellation_deadline": 107344,
         "tax_inclusion": 101772,
         "cancellation_class": 100794,
         "breakfast_included": 58262,
-        "room_size": 3143
+        "room_size": 3141
       }
     }
   ],
@@ -420,16 +420,7 @@
       }
     }
   ],
-  "actionable_strict_metadata_gaps": [
-    {
-      "hotel_id": "united_hotel_taipei",
-      "source_platform": "official",
-      "rows": 2,
-      "missing_fields": {
-        "room_size": 2
-      }
-    }
-  ],
+  "actionable_strict_metadata_gaps": [],
   "latest_strict_metadata_gap_hotels": [
     {
       "hotel_id": "grand_hilai_kaohsiung",
@@ -680,17 +671,7 @@
       }
     }
   ],
-  "actionable_latest_strict_metadata_gaps": [
-    {
-      "hotel_id": "united_hotel_taipei",
-      "source_platform": "official",
-      "rows": 2,
-      "latest_queried_at": "2026-12-06 03:34:11.126149",
-      "missing_fields": {
-        "room_size": 2
-      }
-    }
-  ],
+  "actionable_latest_strict_metadata_gaps": [],
   "strict_metadata_review_coverage": {
     "registry_entries": 54,
     "matched_entries": 52,

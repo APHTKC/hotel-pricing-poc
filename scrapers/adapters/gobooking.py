@@ -166,6 +166,22 @@ def parse_room_size(text: str) -> Decimal | None:
     return None
 
 
+# The hotel's room page verifies the Deluxe Quad Room area for this Gobooking ID.
+# https://www.unitedhotel.com.tw/room/page/10
+OFFICIAL_ROOM_SIZES = {
+    ("united_hotel_taipei", "5cda07e8-6f26-400c-bae1-ca835c27c962", "豪華四人房"): Decimal("53"),
+}
+
+
+def resolve_room_size(
+    hotel_id: str, room_code: str | None, room_name: str, text: str
+) -> Decimal | None:
+    booked_room_size = parse_room_size(text)
+    if booked_room_size is not None:
+        return booked_room_size
+    return OFFICIAL_ROOM_SIZES.get((hotel_id, room_code, room_name))
+
+
 def split_tax_inclusive_total(total: Decimal) -> tuple[Decimal, Decimal, Decimal]:
     """Split Gobooking's displayed total into base, 10% service and 5% tax.
 
@@ -256,8 +272,8 @@ class GobookingScraper(CapellaScraper):
             if not await button.count():
                 continue
             room_name = (await room.locator(".card-title").first.inner_text()).strip()
-            room_size = parse_room_size(await room.inner_text())
             room_code = await button.first.get_attribute("data-packageroomid")
+            room_size = resolve_room_size(hotel.id, room_code, room_name, await room.inner_text())
             room_details.append((room_code, room_name, room_size))
 
         arrival = check_in.isoformat()
