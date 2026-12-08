@@ -2993,10 +2993,21 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert "under 12" in nikko_club["access_en"]
     assert hotel_nikko_kaohsiung["room_snapshot"]["source_type"] == "official"
     assert len(hotel_nikko_kaohsiung["room_snapshot"]["rooms"]) == 16
+    snapshot = hotel_nikko_kaohsiung["room_snapshot"]
+    rooms = {room["name_en"]: room for room in snapshot["rooms"]}
+    assert all(room["name_en"] != room["name_ja"] for room in rooms.values())
+    assert rooms["Classic Accessible Room"]["name_ja"] == "クラシックアクセシブルルーム"
+    assert rooms["Premier Corner Twin Suite"]["name_ja"] == "プレミアコーナーツインスイート"
+    assert snapshot["name_evidence"]["source_type"] == "official"
+    assert set(snapshot["name_evidence"]["source_urls"]) <= set(hotel_nikko_kaohsiung["source_urls"])
+    assert nikko_stay["extra_bed_evidence"]["source_url"].endswith("/room/classic-room/")
+    assert all("1,000" in note for note in nikko_stay["notes"].values())
+    assert rooms["Classic Accessible Room"]["stable_room_type_id"] == "rt_f145ee9ff5c21daa"
+    assert rooms["Premier Corner Twin Suite"]["stable_room_type_id"] == "rt_9ee405ccb605679a"
     assert {room["name_en"] for room in hotel_nikko_kaohsiung["room_snapshot"]["rooms"]} >= {
         "Classic King Room",
         "Nikko Club King Room",
-        "Grand Corner Twin Suite",
+        "Premier Corner Twin Suite",
     }
     assert min(room["size_sqm"] for room in hotel_nikko_kaohsiung["room_snapshot"]["rooms"]) == 36
     assert max(room["size_sqm"] for room in hotel_nikko_kaohsiung["room_snapshot"]["rooms"]) == 126
