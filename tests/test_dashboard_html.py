@@ -1437,6 +1437,13 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     landis = by_id["the_landis_taipei"]
     assert landis["room_inventory"] == 219
     assert landis["service_charge_percent"] == 10
+    stay = landis["stay_times"]
+    assert stay["extra_bed_evidence"]["source_url"].endswith("/room-detail/executive-suite")
+    assert stay["extra_bed_evidence"]["source_url"] in landis["source_urls"]
+    assert landis["service_charge_source_url"] in landis["source_urls"]
+    for lang in ("zh", "en", "ja"):
+        assert all(term in stay["notes"][lang] for term in ("1,300", "1,600", "15.5%"))
+        assert "5.5%" in landis[f"service_charge_note_{lang}"]
     assert landis["stay_times"]["check_in"] == "15:00"
     assert landis["stay_times"]["check_out"] == "11:00"
     assert [room["size_sqm"] for room in landis["room_snapshot"]["rooms"]] == [26, 43, 53, 56]

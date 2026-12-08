@@ -3396,15 +3396,23 @@
         "check_in": "15:00",
         "check_out": "11:00",
         "source_type": "official",
-        "source_url": "https://taipei.landishotelsresorts.com/room-detail/deluxe-room"
+        "source_url": "https://taipei.landishotelsresorts.com/room-detail/deluxe-room",
+        "observed_at": "2026-12-09",
+        "extra_bed_evidence": {"source_type": "official", "source_url": "https://taipei.landishotelsresorts.com/room-detail/executive-suite", "observed_at": "2026-12-09"},
+        "notes": {
+          "zh": "依官網訂房須知，可加床房型每人每晚加床費為新台幣 1,300 元，含早餐為 1,600 元，兩者均另加 15.5% 稅金與服務費。嬰兒床與嬰兒澡盆數量有限，請先預約。",
+          "en": "The hotel's booking notice lists extra beds in eligible rooms at NT$1,300 per person per night, or NT$1,600 with breakfast, plus 15.5% in taxes and service charges. Baby cribs and baby bathtubs are limited and should be reserved in advance.",
+          "ja": "公式予約案内によると、対象客室のエキストラベッドは1名1泊NT$1,300、朝食付きはNT$1,600です。いずれも税・サービス料として15.5%が別途加算されます。ベビーベッドとベビーバスは数に限りがあるため、事前にご予約ください。"
+        }
       },
       "room_inventory": 219,
       "service_charge_percent": 10,
       "service_charge_source_type": "official",
       "service_charge_source_url": "https://taipei.landishotelsresorts.com/en/room-detail/deluxe-room",
-      "service_charge_note_zh": "官網房價另加 10% 服務費及 5% 營業稅。",
-      "service_charge_note_en": "Official room prices are subject to a 10% service charge and 5% sales tax.",
-      "service_charge_note_ja": "公式客室料金には10%のサービス料と5%の営業税が加算されます。",
+      "service_charge_observed_at": "2026-12-09",
+      "service_charge_note_zh": "飯店目前的豪華客房英文頁與行政套房中文頁，均將表列定價附加費列為 10% 服務費及 5.5% 稅額。實際含稅總價以所選訂房方案顯示為準。",
+      "service_charge_note_en": "The current English Deluxe Room page and Chinese Executive Suite page list a 10% service charge and 5.5% tax on the published room rates. Check the selected offer for its tax-inclusive total.",
+      "service_charge_note_ja": "現在の英語版デラックスルームと中国語版エグゼクティブスイートの公式ページでは、掲載料金にサービス料10%と税5.5%が加算されると案内されています。税込総額は予約するプランでご確認ください。",
       "restaurants": [
         {"name": "La Brasserie and Le Rendez-Vous", "type_zh": "法式全日餐廳與酒吧", "type_en": "French all-day dining and bar", "type_ja": "フレンチ・オールデイダイニング＆バー"},
         {"name": "Tien Hsiang Lo", "type_zh": "杭州料理", "type_en": "Hangzhou cuisine", "type_ja": "杭州料理"},
@@ -3456,6 +3464,8 @@
         }
       ],
       "source_urls": [
+        "https://taipei.landishotelsresorts.com/en/room-detail/deluxe-room",
+        "https://taipei.landishotelsresorts.com/room-detail/executive-suite",
         "https://taipei.landishotelsresorts.com/en/",
         "https://taipei.landishotelsresorts.com/en/room",
         "https://taipei.landishotelsresorts.com/en/dining",

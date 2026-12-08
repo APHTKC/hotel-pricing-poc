@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "hotel_id": "the_landis_taipei",
+  "source_type": "official",
+  "official_referrer_url": "https://taipei.landishotelsresorts.com/",
+  "source_url": "https://www.secure-hotel-booking.com/The-Landis-Taipei-Hotel/J6K5/zh-TW?hotelId=32041%22+target%3D",
+  "observed_at": "2026-12-09",
+  "status": "alternative_booking_shell_without_verified_product",
+  "probe_count": 1,
+  "observation": {
+    "redirect_target": "https://www.secure-hotel-booking.com/d-edge/The-Landis-Taipei-Hotel/J6K5/zh-TW/search",
+    "result": "The homepage booking link now points to a property-specific D-EDGE flow. The readable destination only returned a JavaScript-required shell. The origin HTTP status was not exposed.",
+    "verified_quote_rows": 0
+  },
+  "unverified_for_strict_parity": [
+    "stay_dates",
+    "occupancy",
+    "stable_room_type",
+    "breakfast",
+    "cancellation_category",
+    "cancellation_deadline",
+    "tax_inclusion",
+    "rate_total",
+    "queried_at"
+  ],
+  "decision": "Keep the booking adapter disabled and do not retry the D-EDGE shell until a material public flow change or a supported product endpoint is confirmed."
+}
