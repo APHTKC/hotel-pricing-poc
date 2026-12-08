@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "hotel_id": "hotel_proverbs_taipei",
+  "source_type": "official",
+  "source_url": "https://be.synxis.com/?Hotel=71720&Chain=5154&config=Proverb_2_SBE&theme=Proverb_2_SBE&locale=zh-TW&arrive=2027-01-13&depart=2027-01-14&adult=2&child=0&rooms=1&currency=TWD",
+  "official_referrer_url": "https://www.hotel-proverbs.com/",
+  "observed_at": "2026-12-09",
+  "status": "alternative_booking_unavailable_to_reader",
+  "probe_count": 1,
+  "existing_adapter": "marriott",
+  "observation": {
+    "booking_engine": "SynXis",
+    "property_code": "71720",
+    "chain_code": "5154",
+    "result": "The public homepage linked directly to a property-specific SynXis engine. A single browser-tool request for January 13–14, 2027 for two adults returned an inaccessible-page error. The origin HTTP status and response body were not available.",
+    "verified_quote_rows": 0
+  },
+  "unverified_for_strict_parity": [
+    "returned_stay_dates",
+    "returned_occupancy",
+    "stable_room_type",
+    "breakfast",
+    "cancellation_category",
+    "cancellation_deadline",
+    "tax_inclusion",
+    "rate_total",
+    "queried_at"
+  ],
+  "decision": "Keep the adapter disabled. Reassess only after a material public booking-flow change or supported product access. Do not infer inventory or an origin HTTP status from the browser-tool error."
+}
