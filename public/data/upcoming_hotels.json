@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04",
+  "updated_at": "2026-12-08",
   "hotels": [
     {
       "id": "hyatt_centric_east_taipei",
@@ -140,26 +140,36 @@
       "expected_opening_zh": "IHG 預計 2027 年第 2 季開幕，確切日期待公布",
       "expected_opening_en": "IHG expects a second-quarter 2027 opening. Exact date pending.",
       "expected_opening_ja": "IHGは2027年第2四半期の開業を予定。日付は未発表。",
-      "planned_rooms": 120,
+      "planned_rooms": null,
       "project_highlights_zh": [
-        "IHG 的飯店頁列預計 2027 年第 2 季開幕，規劃 120 間客房。士紙先前將五號倉庫旅館案的試營運目標列為 2027 年。",
+        "IHG 預計 2027 年第 2 季開幕。飯店介紹列 120 間客房，設施頁則列 122 間，其中 2 間為無障礙客房。客房總數待品牌確認。",
         "開發案鄰近捷運士林站 2 號出口，規劃地上 12 層、地下 3 層。地圖以士林站標示約略位置。",
-        "IHG 的飯店頁列 2 樓設全日餐廳與頂樓酒吧。餐飲名稱、完整房型與面積、其他設施、行政貴賓廳、入住退房時間及住宿服務費仍待核實。",
-        "IHG 正式公告，台北士林 voco 與台北士林智選假日酒店屬同一雙品牌開發案。台北士林 voco 將是北台灣首間 voco。"
+        "IHG 的飯店介紹規劃 2 樓全日餐廳與頂樓酒吧，但同頁 FAQ 顯示無館內餐廳。餐飲營運與店名待核實。",
+        "IHG 正式公告，台北士林 voco 與台北士林智選假日酒店屬同一雙品牌開發案。台北士林 voco 將是北台灣首間 voco。",
+        "IHG 設施頁列入住 15:00、退房 12:00，單獨辦理入住須年滿 18 歲，並提供館內停車。延後退房可申請。",
+        "官網客房頁列房內保險箱、無線網路及可依需求提供的嬰兒床。正式房型名稱、面積、行政貴賓廳及住宿服務費待核實。"
       ],
       "project_highlights_en": [
-        "IHG’s hotel listing shows a planned opening in the second quarter of 2027 and 120 guest rooms. The developer previously targeted a 2027 soft opening for the Warehouse No. 5 hotel project.",
+        "IHG expects to open in the second quarter of 2027. Its hotel overview lists 120 rooms, while its amenities page lists 122, including two accessible rooms. The final room count is pending.",
         "The project is near Exit 2 of Shilin MRT station and is planned with 12 floors above ground and three below. The map uses the station as an approximate location.",
-        "IHG lists all-day dining on the second floor and a rooftop bar. Venue names, detailed room categories and sizes, other facilities, an executive lounge, check-in and checkout times, and accommodation service charges remain unverified.",
-        "IHG confirmed that voco Taipei Shihlin and Holiday Inn Express Taipei Shihlin are part of one dual-brand development. It will be voco’s first hotel in northern Taiwan."
+        "IHG’s overview describes second-floor all-day dining and a rooftop bar, while the FAQ on the same page says there is no on-site restaurant. Dining operations and venue names are pending confirmation.",
+        "IHG confirmed that voco Taipei Shihlin and Holiday Inn Express Taipei Shihlin are part of one dual-brand development. It will be voco’s first hotel in northern Taiwan.",
+        "IHG lists check-in at 15:00, checkout at 12:00, a minimum age of 18 for independent check-in, and on-site parking. Late checkout is available on request.",
+        "The rooms page lists an in-room safe, Wi-Fi, and cribs on request. Official room names and sizes, executive lounge information, and the lodging service charge are pending confirmation."
       ],
       "project_highlights_ja": [
-        "IHGのホテル案内には2027年第2四半期の開業予定と全120室が掲載されています。開発事業者は以前、5号倉庫のホテル計画で2027年のプレオープンを予定していました。",
+        "IHGは2027年第2四半期の開業を予定しています。ホテル概要では120室、施設案内ではバリアフリー対応の2室を含む122室と案内しており、総客室数は確認待ちです。",
         "計画地はMRT士林駅2番出口の近くで、地上12階、地下3階を予定しています。地図は士林駅を目安に表示しています。",
-        "IHGは2階のオールデイダイニングとルーフトップバーを案内しています。店名、詳しい客室タイプと面積、その他の施設、エグゼクティブラウンジ、チェックイン・チェックアウト時刻、宿泊サービス料は確認待ちです。",
-        "IHGは、voco Taipei ShihlinとHoliday Inn Express Taipei Shihlinが同じデュアルブランド開発計画であると発表しました。台湾北部では初のvocoとなります。"
+        "IHGのホテル概要には2階のオールデイダイニングとルーフトップバーの計画がありますが、同じページのFAQでは館内レストランはないと案内しています。営業の有無と店名は確認待ちです。",
+        "IHGは、voco Taipei ShihlinとHoliday Inn Express Taipei Shihlinが同じデュアルブランド開発計画であると発表しました。台湾北部では初のvocoとなります。",
+        "IHGの施設案内では、チェックインは15:00、チェックアウトは12:00です。単独でのチェックインは18歳以上で、敷地内駐車場があります。レイトチェックアウトはリクエストできます。",
+        "客室案内にはセーフティボックス、Wi-Fi、リクエスト制のベビーベッドが掲載されています。正式な客室名と面積、エグゼクティブラウンジ、宿泊サービス料は確認待ちです。"
       ],
       "source_urls": [
+        "https://www.ihg.com/voco/hotels/tw/zh/taipei-city/tpets/hoteldetail",
+        "https://www.ihg.com/voco/hotels/us/en/taipei-city/tpets/hoteldetail",
+        "https://www.ihg.com/voco/hotels/tw/zh/taipei-city/tpets/hoteldetail/amenities",
+        "https://www.ihg.com/voco/hotels/us/en/taipei-city/tpets/hoteldetail/rooms",
         "https://www.ihg.com/voco/hotels/pt/pt/taipei-city/tpets/hoteldetail",
         "https://www.ihgplc.com/en/news-and-media/news-releases/2026/ihg-hotels-and-resorts-expands-in-the-taiwan-market-with-new-hotel-signings-and-enhances-digital-member-services",
         "https://www.shihlin.com.tw/download/2025/20251222rsc.pdf#page=14",
