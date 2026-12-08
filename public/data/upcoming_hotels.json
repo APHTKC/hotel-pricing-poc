@@ -179,6 +179,51 @@
       ]
     },
     {
+      "id": "holiday_inn_express_taipei_shihlin",
+      "name": "Holiday Inn Express Taipei Shihlin",
+      "name_zh": "台北士林智選假日酒店",
+      "city": "Taipei",
+      "district": "Shilin",
+      "address_zh": "台北市士林區福德路 18 號",
+      "country": "TW",
+      "opening_status": "upcoming",
+      "expected_opening_zh": "IHG 預計 2027 年第 3 季開幕，確切日期待公布",
+      "expected_opening_en": "IHG expects a third-quarter 2027 opening. Exact date pending.",
+      "expected_opening_ja": "IHGは2027年第3四半期の開業を予定。日付は未発表。",
+      "planned_rooms": 71,
+      "planned_facilities": [
+        "Self-service laundry"
+      ],
+      "project_highlights_zh": [
+        "IHG 預計 2027 年第 3 季開幕，設施頁列 71 間客房。IHG 將飯店列為與台北士林 voco 同一雙品牌開發計畫。",
+        "官網地址為台北市士林區福德路 18 號。地圖以捷運士林站標示約略位置。",
+        "官網列入住 14:00、退房 12:00，單獨辦理入住須年滿 18 歲。",
+        "設施頁列有自助洗衣與無障礙車位。官網 FAQ 目前列無泳池、館內餐廳或免費市區接駁。",
+        "正式房型名稱與面積、早餐服務、行政貴賓廳及住宿服務費待核實。"
+      ],
+      "project_highlights_en": [
+        "IHG expects a third-quarter 2027 opening and lists 71 guest rooms on the amenities page. It identifies the hotel and voco Taipei Shihlin as a dual-brand development.",
+        "The official address is 18 Fude Road, Shilin District, Taipei. The map uses Shilin MRT station as an approximate location.",
+        "IHG lists check-in at 14:00, checkout at 12:00, and a minimum age of 18 for independent check-in.",
+        "IHG lists self-service laundry and accessible parking spaces. Its FAQ currently lists no pool, on-site restaurant, or complimentary local shuttle.",
+        "Official room names and sizes, breakfast service, executive lounge information, and the lodging service charge are pending confirmation."
+      ],
+      "project_highlights_ja": [
+        "IHGは2027年第3四半期の開業を予定しており、施設案内では71室を掲載しています。voco Taipei Shihlinと同じデュアルブランド開発計画です。",
+        "公式住所は台北市士林区福徳路18号です。地図はMRT士林駅を目安に表示しています。",
+        "公式サイトではチェックイン14:00、チェックアウト12:00。単独でのチェックインは18歳以上です。",
+        "セルフサービスのランドリーとバリアフリー対応の駐車区画があります。公式FAQでは、プール、館内レストラン、無料の近隣シャトルサービスはないと案内しています。",
+        "正式な客室名と面積、朝食サービス、エグゼクティブラウンジ、宿泊サービス料は確認待ちです。"
+      ],
+      "source_urls": [
+        "https://www.ihg.com/holidayinnexpress/hotels/tw/zh/taipei-city/tpesh/hoteldetail",
+        "https://www.ihg.com/holidayinnexpress/hotels/us/en/taipei-city/tpesh/hoteldetail",
+        "https://www.ihg.com/holidayinnexpress/hotels/tw/zh/taipei-city/tpesh/hoteldetail/amenities",
+        "https://www.ihg.com/holidayinnexpress/hotels/tw/zh/taipei-city/tpesh/hoteldetail/directions",
+        "https://www.ihgplc.com/en/news-and-media/news-releases/2026/ihg-hotels-and-resorts-expands-in-the-taiwan-market-with-new-hotel-signings-and-enhances-digital-member-services"
+      ]
+    },
+    {
       "id": "portrait_taipei",
       "name": "PORTRAIT Hotel",
       "name_zh": "PORTRAIT 鉑萃酒店",

@@ -3591,6 +3591,15 @@ def test_hotel_profile_page_lists_upcoming_luxury_hotels_separately():
     assert f"{voco_base}/amenities" in voco["source_urls"]
     assert "FAQ" in voco["project_highlights_en"][2]
     assert "Dining operations and venue names are pending confirmation" in voco["project_highlights_en"][2]
+    shilin_express = by_id["holiday_inn_express_taipei_shihlin"]
+    assert shilin_express["address_zh"] == "台北市士林區福德路 18 號"
+    assert shilin_express["planned_rooms"] == 71
+    assert "Self-service laundry" in shilin_express["planned_facilities"]
+    assert "third-quarter 2027" in shilin_express["expected_opening_en"]
+    assert any(url.endswith("/tpesh/hoteldetail/amenities") for url in shilin_express["source_urls"])
+    for lang in ("zh", "en", "ja"):
+        highlights = " ".join(shilin_express[f"project_highlights_{lang}"])
+        assert all(term in highlights for term in ("71", "14:00", "12:00"))
     hualuxe = by_id["hualuxe_taipei"]
     assert hualuxe["name_zh"] == "台北福容華邑酒店"
     assert hualuxe["district"] == "Datong"
@@ -4118,6 +4127,9 @@ def test_hotel_map_includes_upcoming_properties_without_rate_history():
     assert signia_point["coordinate_source_url"] == "https://mapcarta.com/32112000"
     assert points["portrait_taipei"]["accuracy"] == "nearby_landmark_approximation"
     assert points["voco_taipei_shihlin"]["accuracy"] == "nearby_station_approximation"
+    shilin_express = points["holiday_inn_express_taipei_shihlin"]
+    assert shilin_express["accuracy"] == "nearby_station_approximation"
+    assert shilin_express["coordinate_source_url"] == points["voco_taipei_shihlin"]["coordinate_source_url"]
     assert points["hualuxe_taipei"]["accuracy"] == "nearby_station_approximation"
     assert "約略位置" in projects["hualuxe_taipei"]["project_highlights_zh"][0]
     source = "https://www.hyatt.com/development/explore-hotels/map"
