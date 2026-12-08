@@ -2700,6 +2700,16 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert "observedMatch.name=roomLabel(room)" in html
     hoshinoya = by_id["hoshinoya_guguan"]
     assert hoshinoya["room_inventory"] == 49
+    inventory = hoshinoya["room_inventory_evidence"]
+    assert inventory["source_type"] == "official"
+    assert inventory["source_url"].endswith("/12/2026/224374/")
+    assert inventory["source_url"] in hoshinoya["source_urls"]
+    assert all("49" in text for text in hoshinoya["facility_notes"].values())
+    transport = hoshinoya["stay_times"]["transport_evidence"]
+    assert transport["source_url"].endswith("/access/")
+    assert transport["source_url"] in hoshinoya["source_urls"]
+    assert all("15–20" in text or "15〜20" in text for text in hoshinoya["stay_times"]["notes"].values())
+    assert "occupancy limit" in hoshinoya["stay_times"]["notes"]["en"]
     assert hoshinoya["service_charge_percent"] == 10
     assert len(hoshinoya["restaurants"]) == 2
     assert hoshinoya["facilities"] == {

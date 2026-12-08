@@ -1320,9 +1320,17 @@
         "check_in": "15:00",
         "check_out": "12:00",
         "source_type": "official",
-        "source_url": "https://hoshinoresorts.com/zh_tw/hotels/hoshinoyaguguan/"
+        "source_url": "https://hoshinoresorts.com/zh_tw/hotels/hoshinoyaguguan/",
+        "observed_at": "2026-12-08",
+        "transport_evidence": {"source_type": "official", "source_url": "https://hoshinoresorts.com/zh_tw/hotels/hoshinoyaguguan/access/", "observed_at": "2026-12-08"},
+        "notes": {
+          "zh": "未滿 12 歲的兒童可與成人同床，每房仍須遵守入住人數上限。飯店提供自高鐵臺中站及桃園、松山、臺中機場出發的付費接駁，請於入住前 7 天預約。搭公車至谷關站後，須自行步行約 15–20 分鐘，沿途有斜坡、階梯及吊橋。",
+          "en": "Children under 12 may share an adult’s bed within the room occupancy limit. Paid transfers from Taichung HSR Station and Taoyuan, Taipei Songshan, and Taichung airports require a reservation seven days before check-in. From Guguan bus stop, the 15–20 minute walk to the resort includes slopes, stairs, and a suspension bridge.",
+          "ja": "12歳未満のお子さまは、大人と添い寝できます。客室の定員を超える宿泊はできません。台湾高速鉄道の台中駅、桃園・台北松山・台中の各空港からの有料送迎は、チェックインの7日前までにご予約ください。谷関バス停からは徒歩約15〜20分で、途中に坂道、階段、吊り橋があります。"
+        }
       },
       "room_inventory": 49,
+      "room_inventory_evidence": {"source_type": "official", "source_url": "https://hoshinoresorts.com/ch/news/12/2026/224374/", "observed_at": "2026-12-08"},
       "service_charge_percent": 10,
       "restaurants": [
         {"name": "Dining", "type_zh": "季節會席、早餐與午餐", "type_en": "Seasonal kaiseki, breakfast and lunch", "type_ja": "季節会席・朝食・昼食"},
@@ -1347,9 +1355,9 @@
         }
       },
       "facility_notes": {
-        "zh": "官網介紹戶外泳池、SPA 療程及男女分開的室內與露天溫泉浴場。飯店公告另明列桑拿室。健身房、蒸氣室與桑拿的常態營業時段仍待核實。",
-        "en": "The resort lists an outdoor pool, spa treatments, and indoor and open-air hot spring baths separated by gender. A resort notice also identifies a sauna. Fitness center and steam room availability and regular sauna hours remain unverified.",
-        "ja": "公式サイトには屋外プール、スパ施術、男女別の内湯と露天風呂が案内されています。ホテルのお知らせにはサウナも記載されています。ジム、スチームルーム、サウナの通常営業時間は確認待ちです。"
+        "zh": "官網介紹戶外泳池、SPA 療程及男女分開的室內與露天溫泉浴場。飯店公告另明列桑拿室。健身房、蒸氣室與桑拿的常態營業時段仍待核實。 全館 49 間客房均設有半露天溫泉浴池。",
+        "en": "The resort lists an outdoor pool, spa treatments, and indoor and open-air hot spring baths separated by gender. A resort notice also identifies a sauna. Fitness center and steam room availability and regular sauna hours remain unverified. All 49 guest rooms have a semi-open-air hot spring bath.",
+        "ja": "公式サイトには屋外プール、スパ施術、男女別の内湯と露天風呂が案内されています。ホテルのお知らせにはサウナも記載されています。ジム、スチームルーム、サウナの通常営業時間は確認待ちです。 全49室に半露天の温泉風呂があります。"
       },
       "lounge": {
         "available": true,
@@ -1375,6 +1383,8 @@
         ]
       },
       "source_urls": [
+        "https://hoshinoresorts.com/zh_tw/hotels/hoshinoyaguguan/access/",
+        "https://hoshinoresorts.com/ch/news/12/2026/224374/",
         "https://hoshinoresorts.com/zh_tw/hotels/hoshinoyaguguan/sp/maintenance/",
         "https://hoshinoresorts.com/en/news/05/2020/28799/",
         "https://hoshinoresorts.com/zh_tw/hotels/hoshinoyaguguan/",
