@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "hotel_id": "millennium_taichung",
+  "source_type": "official",
+  "source_url": "https://apq.hihotel.asia/zhtw.v3.65.166.260.MILNTC/page",
+  "official_referrer_url": "https://www.millenniumtaichung.com.tw/news/ins.php?index_id=1180",
+  "observed_at": "2026-12-09",
+  "status": "alternative_booking_landing_without_product_metadata",
+  "probe_count": 1,
+  "existing_adapter": "millennium",
+  "observation": {
+    "booking_engine": "Boki.Pro",
+    "property_code": "MILNTC",
+    "result": "The official property site links to a Boki.Pro booking page distinct from the configured Millennium group site. One public retrieval showed the hotel identity and guest notices but no dated room products or live totals.",
+    "advertised_offer": {
+      "stay_start": "2027-02-04",
+      "stay_end": "2027-02-09",
+      "room_label": "精緻客房",
+      "currency": "TWD",
+      "breakfast_servings": 2,
+      "starting_nightly_rates": [
+        {
+          "stay_dates": [
+            "2027-02-04",
+            "2027-02-09"
+          ],
+          "amount": 6600
+        },
+        {
+          "stay_start": "2027-02-05",
+          "stay_end": "2027-02-08",
+          "amount": 8200
+        }
+      ],
+      "free_cancellation_days_before_arrival": 3,
+      "source_limit": "The announcement publishes starting prices and a day-based cancellation rule. It gives no exact cutoff time, explicit tax basis, or confirmed live total for a selected occupancy."
+    },
+    "verified_quote_rows": 0
+  },
+  "unverified_for_strict_parity": [
+    "returned_stay_dates",
+    "returned_occupancy",
+    "stable_room_type",
+    "breakfast",
+    "cancellation_category",
+    "cancellation_deadline",
+    "tax_inclusion",
+    "rate_total",
+    "queried_at"
+  ],
+  "decision": "Retain the official offer as evidence and the booking entry as a candidate. Reassess after the public flow exposes a dated product. Daily tracking, rate facts and strict comparisons require a verified product."
+}
