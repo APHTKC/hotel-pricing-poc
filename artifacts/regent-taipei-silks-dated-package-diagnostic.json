@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "hotel_id": "regent_taipei",
+  "source_type": "official",
+  "source_url": "https://member.silkshotelgroup.com/RT/Package/Search?arrivalDate=2027-3-11&roomNight=1&roomTypes=RT-DK",
+  "official_referrer_url": "https://www.regenttaiwan.com/news/faq",
+  "observed_at": "2026-12-09",
+  "status": "dated_package_route_unavailable_to_reader",
+  "probe_count": 1,
+  "existing_adapter": "ihg",
+  "observation": {
+    "prior_group_landing_url": "https://member.silkshotelgroup.com/en/RT",
+    "prior_landing_observed_at": "2026-12-03",
+    "requested_arrival": "2027-03-11",
+    "requested_nights": 1,
+    "requested_room_code": "RT-DK",
+    "index_evidence": "The indexed group package page displays a Deluxe Room description and directs guests to the booking page for the final price. Its URL includes a date, night count, and room code, which the previously checked group landing page did not expose.",
+    "live_result": "One retrieval of the dated route returned a reader accessibility error. No origin HTTP status, live response body, or occupancy confirmation was available.",
+    "verified_quote_rows": 0
+  },
+  "unverified_for_strict_parity": [
+    "returned_stay_dates",
+    "returned_occupancy",
+    "stable_room_type",
+    "breakfast",
+    "cancellation_category",
+    "cancellation_deadline",
+    "tax_inclusion",
+    "rate_total",
+    "queried_at"
+  ],
+  "decision": "Keep the group package route as a candidate and leave daily tracking unchanged. Reassess only when the public flow materially changes or live product access is independently supported. The indexed description and URL parameters do not establish live availability or a comparable price."
+}
