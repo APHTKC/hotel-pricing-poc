@@ -306,9 +306,9 @@ def test_committed_profile_quality_has_complete_sourced_stay_times():
     assert tai_urban["lounge"]["source_type"] == "official"
     assert tai_urban["room_snapshot"]["observed_at"] == "2026-11-21"
     assert report["profile_coverage"]["monthly_review_current"] == {
-        "count": 56,
+        "count": 49,
         "total": 72,
-        "percent": 77.78,
+        "percent": 68.06,
     }
     assert report["profile_coverage"]["all_rooms_have_area"] == {
         "count": 72,
@@ -332,3 +332,21 @@ def test_committed_profile_quality_has_complete_sourced_stay_times():
         "total": 72,
         "percent": 100.0,
     }
+
+
+def test_sheraton_hsinchu_lounge_eligibility_and_light_bar_status_are_sourced():
+    payload = json.loads(
+        Path("public/data/hotel_profiles.json").read_text(encoding="utf-8")
+    )
+    profile = next(item for item in payload["profiles"] if item["hotel_id"] == "sheraton_hsinchu")
+    lounge = profile["lounge"]
+    assert lounge["access_source_url"] in profile["source_urls"]
+    assert lounge["access_observed_at"] == "2026-12-08"
+    assert "可攜一位同行旅客" in lounge["access_zh"]
+    assert "one guest" in lounge["access_en"]
+    assert "同伴者1名" in lounge["access_ja"]
+    light_bar = next(venue for venue in profile["restaurants"] if venue["name"] == "光吧 Light Bar")
+    assert light_bar["status"] == "temporarily_closed"
+    assert light_bar["source_type"] == "official"
+    assert light_bar["source_url"] in profile["source_urls"]
+    assert "expected_reopening" not in light_bar
