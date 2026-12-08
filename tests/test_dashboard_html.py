@@ -1883,7 +1883,13 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
         "sauna": True,
         "steam_room": True,
     }
-    assert silks_yilan["lounge"]["available"] is None
+    silks_yilan_lounge = silks_yilan["lounge"]
+    assert silks_yilan_lounge["available"] is True
+    assert silks_yilan_lounge["name"] == "趣七樓"
+    assert silks_yilan_lounge["kind"] == "guest_living_room"
+    assert silks_yilan_lounge["source_url"] in silks_yilan["source_urls"]
+    assert "Executive lounge access remains unverified" in silks_yilan_lounge["access_en"]
+    assert "if(lounge.kind==='guest_living_room')return T[lang].guestSpaceShort;" in html
     crowne_tainan = by_id["crowne_plaza_tainan"]
     assert crowne_tainan["room_inventory"] == 231
     assert "service_charge_percent" not in crowne_tainan

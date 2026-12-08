@@ -4375,7 +4375,17 @@
       ],
       "restaurant_count": 2,
       "facilities": {"pool": true, "fitness": true, "spa": null, "sauna": true, "steam_room": true},
-      "lounge": {"available": null, "name": null, "kind": null},
+      "lounge": {
+        "available": true,
+        "name": "趣七樓",
+        "kind": "guest_living_room",
+        "source_type": "official",
+        "source_url": "https://www.silksplace-yilan.com.tw/n/download/lefoon_calendar.pdf?121909=#page=1",
+        "observed_at": "2026-12-08",
+        "access_zh": "飯店休閒設施指南列為 7 樓的房客閱讀及休憩空間，設有成人與兒童讀物。依指南，入住當日 15:00 後可進入客房樓層使用，退房後不開放。行政酒廊仍待核實。",
+        "access_en": "The hotel recreation guide describes this seventh-floor reading and relaxation space for staying guests, with books for adults and children. The guide allows access to guest-floor facilities after 15:00 on arrival day and throughout the stay until checkout. Executive lounge access remains unverified.",
+        "access_ja": "公式レジャーガイドに掲載された7階の宿泊者向け読書・休憩スペースです。大人向けの本と児童書があります。客室階の施設は到着日の15:00以降からチェックアウトまで利用できます。エグゼクティブラウンジの有無は確認待ちです。"
+      },
       "facility_notes": {
         "zh": "官方休閒設施資料可核實半室內調溫泳池、戶外兒童泳池、健康活水區、健身房、烤箱、蒸氣室與冷熱水池；SPA 與行政／貴賓酒廊維持待核實。193 間客房為 2026-10-06 OTA 公開資料快照。房型名稱取自目前可穩定取得的官方訂房頁，面積則採同日 Hotels.com／Expedia 公開頁面；不同 OTA 數字不一致處以範圍呈現。住宿服務費沒有取得官方明確拆項，維持待核實。",
         "en": "Official recreation materials verify semi-indoor temperature-controlled and outdoor children's pools, hydrotherapy facilities, a gym, sauna, steam room, and hot/cold pools; spa and an executive/VIP lounge remain pending verification. The 193-room inventory is an OTA public-data snapshot dated 2026-10-06. Room names come from the currently accessible official booking page, while sizes use same-day Hotels.com and Expedia public pages; conflicting OTA values are retained as ranges. No official lodging service-charge breakdown was found, so it remains pending.",
@@ -4400,6 +4410,7 @@
         ]
       },
       "source_urls": [
+        "https://www.silksplace-yilan.com.tw/n/download/lefoon_calendar.pdf?121909=#page=1",
         "https://www.silksplace-yilan.com.tw/n/download/lefoon_calendar.pdf",
         "https://book-directonline.com/properties/silksplaceyilanhoteldirect",
         "https://tw.hotels.com/ho454031/lan-cheng-jing-ying-jiu-dian-yi-lan-shi-tai-wan/",
