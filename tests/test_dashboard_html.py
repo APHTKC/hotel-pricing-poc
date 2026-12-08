@@ -1470,6 +1470,14 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert taipei_garden["room_snapshot"]["observed_at"] == "2026-11-16"
     assert taipei_garden["facilities"]["fitness"] is True
     assert taipei_garden["facilities"]["spa"] is True
+    assert taipei_garden["facilities"]["steam_room"] is None
+    spa = taipei_garden["facilities_evidence"]["spa"]
+    assert spa["source_type"] == "official"
+    assert spa["source_url"] == "https://www.taipeigarden.com.tw/garden-spa/"
+    assert spa["source_url"] in taipei_garden["source_urls"]
+    assert "private treatment rooms" in taipei_garden["facility_notes"]["en"]
+    assert "one-hour slots" in taipei_garden["facility_notes"]["en"]
+    assert all("07:00" in note for note in taipei_garden["facility_notes"].values())
     assert taipei_garden["facilities"]["pool"] is None
     assert taipei_garden["lounge"] == {
         "available": None,

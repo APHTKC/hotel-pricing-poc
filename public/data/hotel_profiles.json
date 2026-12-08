@@ -3570,11 +3570,15 @@
         {"name": "Hanabby Bakery", "type_zh": "烘焙坊", "type_en": "Bakery", "type_ja": "ベーカリー"}
       ],
       "facilities": {"pool": null, "fitness": true, "spa": true, "sauna": null, "steam_room": null},
+      "facilities_evidence": {
+        "fitness": {"source_type": "official", "source_url": "https://www.taipeigarden.com.tw/en/facilities/facilities/", "observed_at": "2026-12-09"},
+        "spa": {"source_type": "official", "source_url": "https://www.taipeigarden.com.tw/garden-spa/", "observed_at": "2026-12-09"}
+      },
       "lounge": {"available": null, "name": null, "kind": "unknown"},
       "facility_notes": {
-        "zh": "2026-11-16 複核現行官網：飯店設施頁明確列出 16 樓健身中心（06:00–22:00），Garden SPA 官方頁列有臉部與身體療程（10:00–22:00）。泳池、三溫暖、蒸氣室及行政酒廊未見現行官網明文，因此維持待核實，不推定為未提供。指定住宿專案的 Happy Hour 一般於 15:00–17:00 在饗聚廚房供應，專案公告至 2027-06-30，節日場地與時段以飯店公告為準。宴會頁所列貴賓廳屬宴會場地。",
-        "en": "Current official pages rechecked on 2026-11-16 explicitly list a 16th-floor fitness center (06:00–22:00) and Garden SPA facial and body treatments (10:00–22:00). The current official site does not explicitly address a pool, sauna, steam room, or executive lounge, so those fields remain pending rather than being inferred as unavailable. Select lodging packages include Happy Hour at To-Gather Kitchen, normally 15:00–17:00, through June 30, 2027. Holiday venues and hours follow the hotel’s notices. The VIP Room in the banquet listing is an event venue.",
-        "ja": "2026-11-16に現行公式サイトを再確認しました。16階のフィットネスセンター（06:00～22:00）と、Garden SPAのフェイシャル・ボディトリートメント（10:00～22:00）が明記されています。プール、サウナ、スチームルーム、エグゼクティブラウンジは現行公式情報に明記がないため、未提供とは推定せず確認待ちとします。対象宿泊プランのハッピーアワーは2027年6月30日まで、通常15:00～17:00に饗聚廚房で提供されます。祝日の会場・時間はホテルの案内をご確認ください。宴会案内に掲載されているVIPルームは宴会会場です。"
+        "zh": "16 樓健身中心開放 06:00–22:00，靜心室開放 10:00–22:00，可預約一小時時段。2 樓閱覽室開放 07:00–22:00。花園 SPA 提供臉部與身體療程（10:00–22:00），獨立療程室內設有香氛蒸浴。泳池、三溫暖、共用蒸氣室及行政酒廊仍待核實。指定住房專案的 Happy Hour 通常於 15:00–17:00 在饗聚廚房供應，專案公告至 2027-06-30，節日時段與場地以飯店公告為準。宴會頁所列貴賓廳屬宴會場地。",
+        "en": "The Level 16 fitness center opens 06:00–22:00. The meditation room on the same floor opens 10:00–22:00 and can be reserved in one-hour slots. The Level 2 reading room opens 07:00–22:00. Garden SPA offers facial and body treatments from 10:00 to 22:00, with aromatherapy steam bathing in private treatment rooms. A pool, sauna, shared steam room, and executive lounge remain unverified. Select lodging packages include Happy Hour at To-Gather Kitchen, normally 15:00–17:00, through June 30, 2027. Holiday venues and hours follow hotel notices. The VIP Room listed under banquets is an event venue.",
+        "ja": "16階のフィットネスセンターは06:00〜22:00です。同じ階の瞑想室は10:00〜22:00で、1時間単位で予約できます。2階の読書室は07:00〜22:00です。Garden SPAは10:00〜22:00にフェイシャルとボディトリートメントを提供し、個室にはアロマスチーム浴を備えています。プール、サウナ、共用スチームルーム、エグゼクティブラウンジは確認待ちです。対象宿泊プランのハッピーアワーは2027年6月30日まで、通常15:00〜17:00に饗聚廚房で提供されます。祝日の会場・時間はホテルの案内をご確認ください。宴会案内のVIPルームは宴会場です。"
       },
       "room_snapshot": {
         "observed_at": "2026-11-16",
@@ -3591,6 +3595,7 @@
         ]
       },
       "source_urls": [
+        "https://www.taipeigarden.com.tw/garden-spa/",
         "https://www.taipeigarden.com.tw/",
         "https://www.taipeigarden.com.tw/en/rooms/",
         "https://www.taipeigarden.com.tw/ja/%E5%BF%AB%E9%81%A9%E3%81%AA%E5%AE%A2%E5%AE%A4/",
