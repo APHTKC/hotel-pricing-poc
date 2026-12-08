@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "hotel_id": "fleur_de_chine",
+  "source_type": "official",
+  "source_url": "https://booking.ihotelier.com/istay/istay.jsp?hotelid=99279&languageid=12",
+  "official_referrer_url": "https://www.fleurdechinehotel.com/p/fdc-tw/pages/ciaoclub",
+  "observed_at": "2026-12-09",
+  "status": "alternative_booking_shell_without_verified_product",
+  "probe_count": 1,
+  "existing_adapter": "gobooking",
+  "observation": {
+    "redirect_target": "https://bookings.travelclick.com/99279?hotelid=99279&languageid=12",
+    "result": "The hotel's general booking link redirected to the property's TravelClick booking page. The readable response exposed only a browser-compatibility message and no booking results or product metadata. The origin HTTP status was not exposed.",
+    "verified_quote_rows": 0
+  },
+  "unverified_for_strict_parity": [
+    "stay_dates",
+    "occupancy",
+    "stable_room_type",
+    "breakfast",
+    "cancellation_category",
+    "cancellation_deadline",
+    "tax_inclusion",
+    "rate_total",
+    "queried_at"
+  ],
+  "decision": "Keep the existing GoBooking route. Leave iHotelier unconfigured and suspend further iHotelier probes until the public flow materially changes or the operator supplies a supported product endpoint. No inventory conclusion follows from the shell."
+}

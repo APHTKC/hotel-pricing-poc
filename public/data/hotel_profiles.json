@@ -4569,7 +4569,20 @@
       ],
       "restaurant_count": 6,
       "facilities": {"pool": true, "fitness": true, "spa": true, "sauna": true, "steam_room": null},
-      "lounge": {"available": true, "name": "Ciao Club", "kind": "executive_club"},
+      "lounge": {
+        "available": true,
+        "name": "雲水行政酒廊 Ciao Club",
+        "kind": "executive_club",
+        "source_type": "official",
+        "source_url": "https://www.fleurdechinehotel.com/p/fdc-tw/pages/ciaoclub",
+        "observed_at": "2026-12-09",
+        "access_zh": "3 樓雲水行政酒廊限 10 歲以上貴賓。官網直訂指定一泊二食專案並入住尊榮湖景房型以上者，可自入住日 15:00 使用至退房日 13:00，入場請出示專屬黃色房卡。其他專案依各自條款。",
+        "access_en": "The third-floor lounge is open to eligible guests aged 10 or older. Guests who book a qualifying two-meal package directly and stay in a Premier Lake View room or higher can use it from 15:00 on arrival day through 13:00 on checkout day. Present the dedicated yellow room key. Other packages have their own terms.",
+        "access_ja": "3階のラウンジは10歳以上が対象です。公式サイトで対象の1泊2食プランを直接予約し、プレミアレイクビュー以上の客室に宿泊する場合、到着日の15:00からチェックアウト日の13:00まで利用できます。入場時に専用の黄色いルームキーをご提示ください。その他のプランは個別条件をご確認ください。",
+        "benefits_zh": "週一至週六供應早餐 08:00–12:00 及輕食午餐 12:00–14:00。週日香檳早午餐 10:30–14:00。每日下午茶 16:00–17:30、單點晚餐 17:30–20:00、宵夜 20:30–23:00。",
+        "benefits_en": "Monday through Saturday, breakfast runs 08:00–12:00 and light lunch 12:00–14:00. Sunday Champagne brunch is 10:30–14:00. Daily afternoon tea runs 16:00–17:30, dinner 17:30–20:00, and late-night snacks 20:30–23:00.",
+        "benefits_ja": "月曜〜土曜は朝食08:00〜12:00、軽食ランチ12:00〜14:00。日曜はシャンパンブランチ10:30〜14:00。アフタヌーンティー16:00〜17:30、夕食17:30〜20:00、夜食20:30〜23:00は毎日提供します。"
+      },
       "facility_notes": {
         "zh": "官方資料可核實 207 間客房、18 種房型、六處餐飲空間、溫泉水世界與泳池、健身房、VALMONT SPA、三溫暖及 Ciao 貴賓酒廊；蒸氣室維持待核實。尊榮日式與洋式套房在官方房型總表標示 87㎡，個別頁面則標示 86㎡，故保留 86–87㎡範圍。住宿服務費 10% 取自 2026-10-06 前後持續取得的官方訂房頁公開價目拆項觀測，不以 0% 代替缺值。",
         "en": "Official sources verify 207 rooms, 18 room types, six dining venues, Water World and pools, a gym, VALMONT SPA, sauna, and Ciao VIP Lounge; the steam room remains pending verification. The official room table lists the Premier Japanese and Western Suites at 87 sqm, while their detail pages list 86 sqm, so an 86–87 sqm range is retained. The 10% lodging service charge is an observed breakdown from official booking-page rates continuously collected around 2026-10-06 rather than an assumed default.",
@@ -4601,6 +4614,8 @@
         ]
       },
       "source_urls": [
+        "https://www.fleurdechinehotel.com/p/fdc-tw/pages/ciaoclub",
+        "https://www.fleurdechinehotel.com/fdc_en/pages/26/37/204",
         "https://www.fleurdechinehotel.com/fdc_en/pages/23",
         "https://fleurdechinehotel.com/fdc-tw/rooms/33/34",
         "https://www.fleurdechinehotel.com/sc/fdc-en/pages/facilities-1f",

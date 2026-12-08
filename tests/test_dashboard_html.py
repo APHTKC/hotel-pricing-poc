@@ -1862,7 +1862,13 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
         "steam_room": None,
     }
     assert fleur["lounge"]["available"] is True
-    assert fleur["lounge"]["name"] == "Ciao Club"
+    lounge = fleur["lounge"]
+    assert lounge["name"] == "雲水行政酒廊 Ciao Club"
+    assert lounge["source_type"] == "official"
+    assert lounge["source_url"] in fleur["source_urls"]
+    for lang in ("zh", "en", "ja"):
+        assert all(term in lounge[f"access_{lang}"] for term in ("10", "15:00", "13:00"))
+        assert all(term in lounge[f"benefits_{lang}"] for term in ("10:30", "14:00", "23:00"))
     shangrila_tainan = by_id["shangrila_tainan"]
     assert shangrila_tainan["room_inventory"] == 331
     assert shangrila_tainan["service_charge_percent"] is None
