@@ -350,3 +350,20 @@ def test_sheraton_hsinchu_lounge_eligibility_and_light_bar_status_are_sourced():
     assert light_bar["source_type"] == "official"
     assert light_bar["source_url"] in profile["source_urls"]
     assert "expected_reopening" not in light_bar
+
+
+def test_gracery_taipei_stay_and_parking_terms_have_official_sources():
+    payload = json.loads(
+        Path("public/data/hotel_profiles.json").read_text(encoding="utf-8")
+    )
+    profile = next(
+        item for item in payload["profiles"] if item["hotel_id"] == "hotel_gracery_taipei"
+    )
+    assert profile["stay_times"]["source_url"] == "https://tw.gracery.com/taipei/faq/"
+    assert "https://tw.gracery.com/taipei/access/" in profile["source_urls"]
+    assert profile.get("service_charge_percent") is None
+    for language in ("zh", "en", "ja"):
+        policy = profile["stay_times"]["notes"][language]
+        parking = profile["facility_notes"][language]
+        assert "80%" in policy and "100%" in policy
+        assert "175" in parking and "350" in parking and "QR" in parking

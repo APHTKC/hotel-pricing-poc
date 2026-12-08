@@ -2886,11 +2886,11 @@
         "check_out": "12:00",
         "source_type": "official",
         "source_url": "https://tw.gracery.com/taipei/faq/",
-        "observed_at": "2026-12-02",
+        "observed_at": "2026-12-08",
         "notes": {
-          "zh": "可向櫃檯詢問自 13:00 起提前入住，每房每小時新台幣 600 元（未稅）。延後退房需事先聯繫櫃檯，每小時新台幣 600 元（未稅），視住宿方案最晚至 15:00。兩項服務均視空房情況而定。 辦理入住須出示附照片的有效證件。未滿 6 歲兒童與成人同床免費，每房最多 2 名，含餐方案的兒童餐點需另計。年滿 6 歲依成人條件及價格入住。",
-          "en": "Ask the front desk about early check-in from 13:00 at NT$600 per room per hour before tax. Request late checkout in advance at NT$600 per hour before tax, up to 15:00 depending on the rate plan. Both are subject to availability. A valid photo ID is required at check-in. Up to two children under 6 per room may share an adult’s bed at no extra charge. Meal plans exclude their meals. Children aged 6 and older stay under the same terms and rates as adults.",
-          "ja": "アーリーチェックインは13:00から、1室1時間につき600台湾ドル（税別）で、フロントにご相談ください。レイトチェックアウトは事前にフロントへご連絡ください。1時間につき600台湾ドル（税別）で、宿泊プランにより最長15:00まで延長できます。いずれも空室状況によります。 チェックイン時には有効な顔写真付き身分証明書をご提示ください。6歳未満のお子様は1室につき2名まで、大人と添い寝する場合は無料です。食事付きプランのお子様の食事は別料金です。6歳以上は大人と同条件・同料金です。"
+          "zh": "可向櫃檯詢問自 13:00 起提前入住，每房每小時新台幣 600 元（未稅）。延後退房需事先聯繫櫃檯，每小時新台幣 600 元（未稅），視住宿方案最晚至 15:00。兩項服務均視空房情況而定。 辦理入住須出示附照片的有效證件。未滿 6 歲兒童與成人同床免費，每房最多 2 名，含餐方案的兒童餐點需另計。年滿 6 歲依成人條件及價格入住。官網 FAQ 說明，最晚可於入住前一天免費變更或取消，入住當日取消收取首晚房費的 80%，未通知且未入住收取首晚房費的 100%。實際條件請以所訂方案或通路為準。",
+          "en": "Ask the front desk about early check-in from 13:00 at NT$600 per room per hour before tax. Request late checkout in advance at NT$600 per hour before tax, up to 15:00 depending on the rate plan. Both are subject to availability. A valid photo ID is required at check-in. Up to two children under 6 per room may share an adult’s bed at no extra charge. Meal plans exclude their meals. Children aged 6 and older stay under the same terms and rates as adults. The hotel FAQ describes free changes or cancellations through the day before arrival, a charge of 80% of the first night for same-day cancellation, and 100% of the first night for an unannounced no-show. Check the terms for your rate or booking channel.",
+          "ja": "アーリーチェックインは13:00から、1室1時間につき600台湾ドル（税別）で、フロントにご相談ください。レイトチェックアウトは事前にフロントへご連絡ください。1時間につき600台湾ドル（税別）で、宿泊プランにより最長15:00まで延長できます。いずれも空室状況によります。 チェックイン時には有効な顔写真付き身分証明書をご提示ください。6歳未満のお子様は1室につき2名まで、大人と添い寝する場合は無料です。食事付きプランのお子様の食事は別料金です。6歳以上は大人と同条件・同料金です。 公式FAQでは、チェックイン前日までの変更・キャンセルは無料、当日のキャンセルは初泊料金の80%、無連絡の不泊は初泊料金の100%と案内しています。予約したプランや予約経路の条件をご確認ください。"
         }
       },
       "room_inventory": 248,
@@ -2901,9 +2901,9 @@
       "facilities_evidence": {"pool": {"source_type": "official", "source_url": "https://tw.gracery.com/taipei/faq/", "observed_at": "2026-11-30"}, "fitness": {"source_type": "official", "source_url": "https://tw.gracery.com/taipei/faq/", "observed_at": "2026-11-30"}},
       "lounge": {"available": null, "name": null, "kind": "unknown"},
       "facility_notes": {
-        "zh": "官網常見問題明載館內沒有游泳池與健身俱樂部。官網亦列有 3 樓投幣式洗衣機與製冰機。SPA、三溫暖、蒸氣室及行政酒廊仍待核實。",
-        "en": "The official FAQ confirms that the hotel has no pool or fitness club. The official FAQ also lists coin laundry and an ice machine on the third floor. The spa, sauna, steam room, and executive lounge remain unverified.",
-        "ja": "公式FAQによると、館内にプールとフィットネスクラブはありません。3階にはコインランドリーと製氷機があります。スパ、サウナ、スチームルーム、エグゼクティブラウンジは未確認です。"
+        "zh": "官網常見問題明載館內沒有游泳池與健身俱樂部。官網亦列有 3 樓投幣式洗衣機與製冰機。SPA、三溫暖、蒸氣室及行政酒廊仍待核實。住宿旅客可使用合作地下停車場優惠，每次進出重新計費，官網列單日上限新台幣 175 元、一晚兩天上限新台幣 350 元。離場前請至 3 樓櫃檯領取折扣 QR 碼。",
+        "en": "The official FAQ confirms that the hotel has no pool or fitness club. The official FAQ also lists coin laundry and an ice machine on the third floor. The spa, sauna, steam room, and executive lounge remain unverified. Overnight guests can use the hotel's affiliated underground garage at a discount. The hotel lists caps of NT$175 for one day and NT$350 for one night and two days. The rate is recalculated for each parking visit. Get the discount QR code at the third-floor front desk before driving out.",
+        "ja": "公式FAQによると、館内にプールとフィットネスクラブはありません。3階にはコインランドリーと製氷機があります。スパ、サウナ、スチームルーム、エグゼクティブラウンジは未確認です。 宿泊者は提携地下駐車場の割引を利用できます。公式サイトの上限は1日175台湾ドル、1泊2日350台湾ドルで、入出庫のたびに再計算されます。出庫前に3階のフロントで割引QRコードをお受け取りください。"
       },
       "room_snapshot": {
         "observed_at": "2026-11-17",
@@ -2938,6 +2938,7 @@
         "https://tw.gracery.com/taipei/facilities/",
         "https://en.gracery.com/taipei/restaurant/",
         "https://en.gracery.com/taipei/faq/",
+        "https://tw.gracery.com/taipei/access/",
         "https://www.booking.com/hotel/tw/ge-la-si-li-tai-bei-fan-dian.html"
       ]
     },
