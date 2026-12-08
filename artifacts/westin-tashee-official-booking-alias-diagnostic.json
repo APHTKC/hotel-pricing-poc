@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "property_name_zh": "桃園大溪笠復威斯汀度假酒店",
+  "property_name_en": "The Westin Tashee Resort, Taoyuan",
+  "property_code": "TPETW",
+  "hotel_id": null,
+  "source_type": "official",
+  "source_url": "https://www.westintashee.com/",
+  "official_referrer_url": "https://www.lifutashee.com.tw/deals/2027-chinese-new-year/",
+  "observed_at": "2026-12-09",
+  "status": "property_booking_alias_redirects_to_marriott",
+  "probe_count": 1,
+  "observation": {
+    "registered_candidate": false,
+    "redirect_destination": "https://www.marriott.com/en-us/hotels/tpetw-the-westin-tashee-resort-taoyuan/overview/?EM=DNM_WESTINTASHEE.COM",
+    "result": "A single retrieval of the property booking alias reached the Marriott hotel overview. It displayed a generic availability form and no selected-date offer. No further rate request was submitted.",
+    "advertised_offer": {
+      "stay_start": "2027-02-04",
+      "stay_end": "2027-02-10",
+      "minimum_advance_booking_days": 3,
+      "currency": "TWD",
+      "advertised_starting_price": 11800,
+      "tax_and_service_charge_basis": "additional",
+      "advertised_meal_options": [
+        "one meal",
+        "two meals"
+      ]
+    },
+    "verified_quote_rows": 0
+  },
+  "unverified_for_strict_parity": [
+    "returned_stay_dates",
+    "returned_occupancy",
+    "stable_room_type",
+    "breakfast",
+    "cancellation_category",
+    "cancellation_deadline",
+    "tax_inclusion_for_selected_quote",
+    "rate_total",
+    "queried_at"
+  ],
+  "decision": "Keep this evidence outside the rate fact table and daily tracking. The property URL is an alias for the Marriott booking flow. Reassess when a distinct public booking route or verified product becomes available."
+}
