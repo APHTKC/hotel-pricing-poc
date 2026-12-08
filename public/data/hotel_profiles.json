@@ -2094,12 +2094,22 @@
         "check_in": "15:00",
         "check_out": "11:00",
         "source_type": "official",
-        "source_url": "https://www.kagaya.com.tw/rooms/"
+        "source_url": "https://www.kagaya.com.tw/rooms/",
+        "transport_evidence": {"source_type": "official", "source_url": "https://www.kagaya.com.tw/traffic/", "observed_at": "2026-12-08"},
+        "notes": {
+          "zh": "飯店提供免費接駁，於捷運北投站 1 號出口右側上車。須於前一日預約，每班最多 8 位。館內提供機械式停車塔與代客停車，11:00–12:00 為取車尖峰。",
+          "en": "The complimentary shuttle picks up to the right of Exit 1 at Beitou MRT Station. Reserve by the day before. Each trip seats up to eight passengers. The hotel offers mechanical tower parking and valet service. Peak vehicle pickup is 11:00–12:00.",
+          "ja": "無料送迎車はMRT北投駅1番出口の右側から発車します。前日までに予約が必要で、各便の定員は8名です。ホテルには機械式立体駐車場とバレーパーキングがあり、11:00〜12:00は出庫が混み合います。"
+        }
       },
       "room_inventory": 90,
       "service_charge_percent": 10,
       "service_charge_source_type": "official",
       "service_charge_source_url": "https://www.kagaya.com.tw/rooms/special-suites/",
+      "service_charge_package_evidence": {"source_type": "official", "source_url": "https://www.kagaya.com.tw/news/%E8%BE%B2%E6%9B%86%E6%98%A5%E7%AF%80%E5%B0%88%E6%A1%88/", "observed_at": "2026-12-08"},
+      "service_charge_note_zh": "特別室套房的官網定價另加 10%。2027 年 2 月 4 日至 10 日的農曆春節住房專案也明列，一泊一食、一泊二食與加人費用均另加 10% 服務費。",
+      "service_charge_note_en": "The hotel adds 10% to the published Grand Special Suite rate. For the Lunar New Year package for stays February 4–10, 2027, it also specifies a 10% service charge on both meal plans and extra-guest fees.",
+      "service_charge_note_ja": "スペシャルスイートの公式定価には10%が加算されます。2027年2月4日〜10日の旧正月宿泊プランでは、1泊1食・1泊2食の両プランと追加人数料金にサービス料10%が加算されます。",
       "restaurants": [
         {"name": "天翔廳 TENSHOU Restaurant", "type_zh": "早餐自助餐與日本會席料理", "type_en": "Breakfast buffet and Japanese kaiseki cuisine", "type_ja": "朝食ビュッフェ・日本会席料理"},
         {"name": "日和廳 HIYORI Lounge", "type_zh": "咖啡、甜點與輕食", "type_en": "Cafe, desserts and light dining", "type_ja": "カフェ・デザート・軽食"},
@@ -2133,6 +2143,8 @@
         ]
       },
       "source_urls": [
+        "https://www.kagaya.com.tw/traffic/",
+        "https://www.kagaya.com.tw/news/%E8%BE%B2%E6%9B%86%E6%98%A5%E7%AF%80%E5%B0%88%E6%A1%88/",
         "https://www.kagaya.com.tw/news/%E5%A4%A7%E7%9C%BE%E6%B9%AF%E8%92%B8%E6%B0%A3%E5%AE%A4%E7%83%A4%E7%AE%B1%E6%97%A5%E6%9C%9F%E5%85%AC%E5%91%8A/",
         "https://www.kagaya.com.tw/rooms/",
         "https://www.kagaya.com.tw/en/rooms/",

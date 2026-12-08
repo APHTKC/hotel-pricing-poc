@@ -3060,6 +3060,16 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     radium_kagaya = by_id["radium_kagaya_taipei"]
     assert radium_kagaya["verified_at"] == "2026-10-21"
     assert radium_kagaya["room_inventory"] == 90
+    shuttle = radium_kagaya["stay_times"]["transport_evidence"]
+    assert shuttle["source_type"] == "official"
+    assert shuttle["source_url"].endswith("/traffic/")
+    assert shuttle["source_url"] in radium_kagaya["source_urls"]
+    assert "捷運北投站 1 號出口" in radium_kagaya["stay_times"]["notes"]["zh"]
+    assert "the day before" in radium_kagaya["stay_times"]["notes"]["en"]
+    holiday = radium_kagaya["service_charge_package_evidence"]
+    assert holiday["source_type"] == "official"
+    assert holiday["source_url"] in radium_kagaya["source_urls"]
+    assert all("10%" in radium_kagaya[f"service_charge_note_{lang}"] for lang in ("zh", "en", "ja"))
     assert radium_kagaya["service_charge_percent"] == 10
     assert radium_kagaya["service_charge_source_type"] == "official"
     assert radium_kagaya["service_charge_source_url"].endswith("/rooms/special-suites/")
