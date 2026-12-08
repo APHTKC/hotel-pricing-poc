@@ -16,42 +16,42 @@
     },
     {
       "month": "2026-12",
-      "sha256": "25ccc4160d4e7f0abd540c37e58423a3e96ad2d3cbe4827664ad9ace22397af2"
+      "sha256": "5536d00dd87f0908ae3bdf9d178d9d178d02a1fa2e9ebe6937337c802f43f2f0"
     }
   ],
-  "rows": 193364,
-  "natural_keys": 193364,
+  "rows": 195706,
+  "natural_keys": 195706,
   "hotels": 62,
   "queried_at": {
     "min": "2026-09-04 02:48:48.293979",
-    "max": "2026-12-07 03:54:00.087726"
+    "max": "2026-12-08 08:05:24.604134"
   },
   "quality": {
-    "known_room_size_rows": 190180,
-    "known_room_size_ratio": 0.983534,
-    "known_tax_rows": 89721,
-    "known_tax_ratio": 0.464001,
-    "known_cancellation_policy_rows": 107525,
-    "known_cancellation_policy_ratio": 0.556076,
-    "known_cancellation_class_rows": 91059,
-    "known_cancellation_class_ratio": 0.47092,
-    "known_cancellation_deadline_rows": 84446,
-    "known_cancellation_deadline_ratio": 0.43672,
-    "known_cancellation_schedule_rows": 3900,
-    "known_cancellation_schedule_ratio": 0.020169,
-    "strict_metadata_ready_rows": 48113,
-    "strict_metadata_ready_ratio": 0.248821,
-    "latest_rows": 3692,
-    "latest_strict_metadata_ready_rows": 1140,
-    "latest_strict_metadata_ready_ratio": 0.308776,
+    "known_room_size_rows": 192479,
+    "known_room_size_ratio": 0.983511,
+    "known_tax_rows": 90546,
+    "known_tax_ratio": 0.462663,
+    "known_cancellation_policy_rows": 108589,
+    "known_cancellation_policy_ratio": 0.554858,
+    "known_cancellation_class_rows": 91896,
+    "known_cancellation_class_ratio": 0.469561,
+    "known_cancellation_deadline_rows": 85222,
+    "known_cancellation_deadline_ratio": 0.435459,
+    "known_cancellation_schedule_rows": 3940,
+    "known_cancellation_schedule_ratio": 0.020132,
+    "strict_metadata_ready_rows": 48551,
+    "strict_metadata_ready_ratio": 0.248081,
+    "latest_rows": 3624,
+    "latest_strict_metadata_ready_rows": 1096,
+    "latest_strict_metadata_ready_ratio": 0.302428,
     "strict_metadata_missing_fields": {
-      "cancellation_deadline": 108918,
-      "tax_inclusion": 103643,
-      "cancellation_class": 102305,
-      "breakfast_included": 59062,
-      "room_size": 3184
+      "cancellation_deadline": 110484,
+      "tax_inclusion": 105160,
+      "cancellation_class": 103810,
+      "breakfast_included": 59848,
+      "room_size": 3227
     },
-    "nightly_adr_rows": 193364,
+    "nightly_adr_rows": 195706,
     "nightly_adr_ratio": 1.0
   },
   "sources": [
@@ -87,52 +87,52 @@
     },
     {
       "source_platform": "official",
-      "rows": 192628,
+      "rows": 194970,
       "hotels": 32,
-      "known_room_size_rows": 189444,
-      "known_tax_rows": 89343,
-      "known_cancellation_policy_rows": 106789,
-      "known_cancellation_class_rows": 90323,
-      "known_cancellation_deadline_rows": 83710,
-      "known_cancellation_schedule_rows": 3900,
-      "strict_metadata_ready_rows": 47735,
-      "strict_metadata_ready_ratio": 0.247809,
+      "known_room_size_rows": 191743,
+      "known_tax_rows": 90168,
+      "known_cancellation_policy_rows": 107853,
+      "known_cancellation_class_rows": 91160,
+      "known_cancellation_deadline_rows": 84486,
+      "known_cancellation_schedule_rows": 3940,
+      "strict_metadata_ready_rows": 48173,
+      "strict_metadata_ready_ratio": 0.247079,
       "strict_metadata_missing_fields": {
-        "cancellation_deadline": 108918,
-        "tax_inclusion": 103285,
-        "cancellation_class": 102305,
-        "breakfast_included": 59062,
-        "room_size": 3184
+        "cancellation_deadline": 110484,
+        "tax_inclusion": 104802,
+        "cancellation_class": 103810,
+        "breakfast_included": 59848,
+        "room_size": 3227
       }
     }
   ],
   "hotels_by_unknown_room_size": [
     {
       "hotel_id": "silks_place_yilan",
-      "rows": 2762,
+      "rows": 2799,
       "known_room_size_rows": null,
       "known_tax_rows": 0,
-      "unknown_room_size_rows": 2762
+      "unknown_room_size_rows": 2799
     },
     {
       "hotel_id": "solaria_nishitetsu_taipei",
-      "rows": 6209,
-      "known_room_size_rows": 5822,
-      "known_tax_rows": 6209,
-      "unknown_room_size_rows": 387
+      "rows": 6305,
+      "known_room_size_rows": 5912,
+      "known_tax_rows": 6305,
+      "unknown_room_size_rows": 393
     },
     {
       "hotel_id": "taipei_garden_hotel",
-      "rows": 279,
-      "known_room_size_rows": 244,
+      "rows": 285,
+      "known_room_size_rows": 250,
       "known_tax_rows": 9,
       "unknown_room_size_rows": 35
     },
     {
       "hotel_id": "capella_taipei",
-      "rows": 9003,
-      "known_room_size_rows": 9003,
-      "known_tax_rows": 9003,
+      "rows": 9088,
+      "known_room_size_rows": 9088,
+      "known_tax_rows": 9088,
       "unknown_room_size_rows": 0
     },
     {
@@ -165,8 +165,8 @@
     },
     {
       "hotel_id": "eslite_hotel",
-      "rows": 10436,
-      "known_room_size_rows": 10436,
+      "rows": 10622,
+      "known_room_size_rows": 10622,
       "known_tax_rows": 5,
       "unknown_room_size_rows": 0
     },
@@ -179,23 +179,23 @@
     },
     {
       "hotel_id": "grand_hilai_kaohsiung",
-      "rows": 64138,
-      "known_room_size_rows": 64138,
+      "rows": 65122,
+      "known_room_size_rows": 65122,
       "known_tax_rows": 4,
       "unknown_room_size_rows": 0
     },
     {
       "hotel_id": "grand_hilai_taipei",
-      "rows": 5109,
-      "known_room_size_rows": 5109,
+      "rows": 5181,
+      "known_room_size_rows": 5181,
       "known_tax_rows": 4,
       "unknown_room_size_rows": 0
     },
     {
       "hotel_id": "grand_hotel_taipei",
-      "rows": 7096,
-      "known_room_size_rows": 7096,
-      "known_tax_rows": 7096,
+      "rows": 7258,
+      "known_room_size_rows": 7258,
+      "known_tax_rows": 7258,
       "unknown_room_size_rows": 0
     },
     {
@@ -221,8 +221,8 @@
     },
     {
       "hotel_id": "hoshinoya_guguan",
-      "rows": 5882,
-      "known_room_size_rows": 5882,
+      "rows": 5926,
+      "known_room_size_rows": 5926,
       "known_tax_rows": 0,
       "unknown_room_size_rows": 0
     },
@@ -242,9 +242,9 @@
     },
     {
       "hotel_id": "hotel_nikko_kaohsiung",
-      "rows": 4999,
-      "known_room_size_rows": 4999,
-      "known_tax_rows": 4999,
+      "rows": 5042,
+      "known_room_size_rows": 5042,
+      "known_tax_rows": 5042,
       "unknown_room_size_rows": 0
     },
     {
@@ -368,23 +368,23 @@
     },
     {
       "hotel_id": "mo_taipei",
-      "rows": 14562,
-      "known_room_size_rows": 14562,
-      "known_tax_rows": 14555,
+      "rows": 14714,
+      "known_room_size_rows": 14714,
+      "known_tax_rows": 14707,
       "unknown_room_size_rows": 0
     },
     {
       "hotel_id": "okura_prestige_taipei",
-      "rows": 6634,
-      "known_room_size_rows": 6634,
-      "known_tax_rows": 6626,
+      "rows": 6781,
+      "known_room_size_rows": 6781,
+      "known_tax_rows": 6773,
       "unknown_room_size_rows": 0
     },
     {
       "hotel_id": "palais_de_chine",
-      "rows": 2299,
-      "known_room_size_rows": 2299,
-      "known_tax_rows": 2290,
+      "rows": 2329,
+      "known_room_size_rows": 2329,
+      "known_tax_rows": 2320,
       "unknown_room_size_rows": 0
     },
     {
@@ -501,8 +501,8 @@
     },
     {
       "hotel_id": "the_gaia_taipei",
-      "rows": 7209,
-      "known_room_size_rows": 7209,
+      "rows": 7397,
+      "known_room_size_rows": 7397,
       "known_tax_rows": 4,
       "unknown_room_size_rows": 0
     },
@@ -536,44 +536,44 @@
     },
     {
       "hotel_id": "windsor_taichung",
-      "rows": 10361,
-      "known_room_size_rows": 10361,
-      "known_tax_rows": 10361,
+      "rows": 10471,
+      "known_room_size_rows": 10471,
+      "known_tax_rows": 10471,
       "unknown_room_size_rows": 0
     }
   ],
   "hotels_by_unknown_tax": [
     {
       "hotel_id": "grand_hilai_kaohsiung",
-      "rows": 64138,
-      "known_room_size_rows": 64138,
+      "rows": 65122,
+      "known_room_size_rows": 65122,
       "known_tax_rows": 4,
       "unknown_room_size_rows": 0,
-      "unknown_tax_rows": 64134
+      "unknown_tax_rows": 65118
     },
     {
       "hotel_id": "eslite_hotel",
-      "rows": 10436,
-      "known_room_size_rows": 10436,
+      "rows": 10622,
+      "known_room_size_rows": 10622,
       "known_tax_rows": 5,
       "unknown_room_size_rows": 0,
-      "unknown_tax_rows": 10431
+      "unknown_tax_rows": 10617
     },
     {
       "hotel_id": "the_gaia_taipei",
-      "rows": 7209,
-      "known_room_size_rows": 7209,
+      "rows": 7397,
+      "known_room_size_rows": 7397,
       "known_tax_rows": 4,
       "unknown_room_size_rows": 0,
-      "unknown_tax_rows": 7205
+      "unknown_tax_rows": 7393
     },
     {
       "hotel_id": "hoshinoya_guguan",
-      "rows": 5882,
-      "known_room_size_rows": 5882,
+      "rows": 5926,
+      "known_room_size_rows": 5926,
       "known_tax_rows": 0,
       "unknown_room_size_rows": 0,
-      "unknown_tax_rows": 5882
+      "unknown_tax_rows": 5926
     },
     {
       "hotel_id": "grand_mayfull_taipei",
@@ -585,19 +585,19 @@
     },
     {
       "hotel_id": "grand_hilai_taipei",
-      "rows": 5109,
-      "known_room_size_rows": 5109,
+      "rows": 5181,
+      "known_room_size_rows": 5181,
       "known_tax_rows": 4,
       "unknown_room_size_rows": 0,
-      "unknown_tax_rows": 5105
+      "unknown_tax_rows": 5177
     },
     {
       "hotel_id": "silks_place_yilan",
-      "rows": 2762,
+      "rows": 2799,
       "known_room_size_rows": null,
       "known_tax_rows": 0,
-      "unknown_room_size_rows": 2762,
-      "unknown_tax_rows": 2762
+      "unknown_room_size_rows": 2799,
+      "unknown_tax_rows": 2799
     },
     {
       "hotel_id": "royal_nikko_taipei",
@@ -609,11 +609,11 @@
     },
     {
       "hotel_id": "taipei_garden_hotel",
-      "rows": 279,
-      "known_room_size_rows": 244,
+      "rows": 285,
+      "known_room_size_rows": 250,
       "known_tax_rows": 9,
       "unknown_room_size_rows": 35,
-      "unknown_tax_rows": 270
+      "unknown_tax_rows": 276
     },
     {
       "hotel_id": "k_hotel_taipei_changan",
@@ -737,9 +737,9 @@
     },
     {
       "hotel_id": "palais_de_chine",
-      "rows": 2299,
-      "known_room_size_rows": 2299,
-      "known_tax_rows": 2290,
+      "rows": 2329,
+      "known_room_size_rows": 2329,
+      "known_tax_rows": 2320,
       "unknown_room_size_rows": 0,
       "unknown_tax_rows": 9
     },
@@ -761,9 +761,9 @@
     },
     {
       "hotel_id": "okura_prestige_taipei",
-      "rows": 6634,
-      "known_room_size_rows": 6634,
-      "known_tax_rows": 6626,
+      "rows": 6781,
+      "known_room_size_rows": 6781,
+      "known_tax_rows": 6773,
       "unknown_room_size_rows": 0,
       "unknown_tax_rows": 8
     },
@@ -777,9 +777,9 @@
     },
     {
       "hotel_id": "mo_taipei",
-      "rows": 14562,
-      "known_room_size_rows": 14562,
-      "known_tax_rows": 14555,
+      "rows": 14714,
+      "known_room_size_rows": 14714,
+      "known_tax_rows": 14707,
       "unknown_room_size_rows": 0,
       "unknown_tax_rows": 7
     },
@@ -833,9 +833,9 @@
     },
     {
       "hotel_id": "capella_taipei",
-      "rows": 9003,
-      "known_room_size_rows": 9003,
-      "known_tax_rows": 9003,
+      "rows": 9088,
+      "known_room_size_rows": 9088,
+      "known_tax_rows": 9088,
       "unknown_room_size_rows": 0,
       "unknown_tax_rows": 0
     },
@@ -857,9 +857,9 @@
     },
     {
       "hotel_id": "grand_hotel_taipei",
-      "rows": 7096,
-      "known_room_size_rows": 7096,
-      "known_tax_rows": 7096,
+      "rows": 7258,
+      "known_room_size_rows": 7258,
+      "known_tax_rows": 7258,
       "unknown_room_size_rows": 0,
       "unknown_tax_rows": 0
     },
@@ -873,9 +873,9 @@
     },
     {
       "hotel_id": "hotel_nikko_kaohsiung",
-      "rows": 4999,
-      "known_room_size_rows": 4999,
-      "known_tax_rows": 4999,
+      "rows": 5042,
+      "known_room_size_rows": 5042,
+      "known_tax_rows": 5042,
       "unknown_room_size_rows": 0,
       "unknown_tax_rows": 0
     },
@@ -945,10 +945,10 @@
     },
     {
       "hotel_id": "solaria_nishitetsu_taipei",
-      "rows": 6209,
-      "known_room_size_rows": 5822,
-      "known_tax_rows": 6209,
-      "unknown_room_size_rows": 387,
+      "rows": 6305,
+      "known_room_size_rows": 5912,
+      "known_tax_rows": 6305,
+      "unknown_room_size_rows": 393,
       "unknown_tax_rows": 0
     },
     {
@@ -1033,9 +1033,9 @@
     },
     {
       "hotel_id": "windsor_taichung",
-      "rows": 10361,
-      "known_room_size_rows": 10361,
-      "known_tax_rows": 10361,
+      "rows": 10471,
+      "known_room_size_rows": 10471,
+      "known_tax_rows": 10471,
       "unknown_room_size_rows": 0,
       "unknown_tax_rows": 0
     }
@@ -1045,7 +1045,13 @@
       "hotel_id": "windsor_taichung",
       "source_platform": "official",
       "cancellation_policy": "Cancellation policy is available on the official booking page",
-      "rows": 10356
+      "rows": 10466
+    },
+    {
+      "hotel_id": "the_gaia_taipei",
+      "source_platform": "official",
+      "cancellation_policy": "將收取取消費用",
+      "rows": 2275
     },
     {
       "hotel_id": "grand_mayfull_taipei",
@@ -1054,22 +1060,16 @@
       "rows": 2231
     },
     {
-      "hotel_id": "the_gaia_taipei",
-      "source_platform": "official",
-      "cancellation_policy": "將收取取消費用",
-      "rows": 2195
-    },
-    {
       "hotel_id": "silks_place_yilan",
       "source_platform": "official",
       "cancellation_policy": "將收取取消費用",
-      "rows": 876
+      "rows": 894
     },
     {
       "hotel_id": "eslite_hotel",
       "source_platform": "official",
       "cancellation_policy": "將收取取消費用",
-      "rows": 808
+      "rows": 827
     }
   ],
   "cancellation_blockers": [
@@ -1077,7 +1077,13 @@
       "reason": "generic_placeholder",
       "hotel_id": "windsor_taichung",
       "source_platform": "official",
-      "rows": 10356
+      "rows": 10466
+    },
+    {
+      "reason": "generic_fee_notice",
+      "hotel_id": "the_gaia_taipei",
+      "source_platform": "official",
+      "rows": 2275
     },
     {
       "reason": "generic_fee_notice",
@@ -1087,92 +1093,86 @@
     },
     {
       "reason": "generic_fee_notice",
-      "hotel_id": "the_gaia_taipei",
-      "source_platform": "official",
-      "rows": 2195
-    },
-    {
-      "reason": "generic_fee_notice",
       "hotel_id": "silks_place_yilan",
       "source_platform": "official",
-      "rows": 876
+      "rows": 894
     },
     {
       "reason": "generic_fee_notice",
       "hotel_id": "eslite_hotel",
       "source_platform": "official",
-      "rows": 808
+      "rows": 827
     }
   ],
   "strict_metadata_gap_hotels": [
     {
       "hotel_id": "grand_hilai_kaohsiung",
       "source_platform": "official",
-      "rows": 64134,
+      "rows": 65118,
       "missing_fields": {
-        "cancellation_class": 64134,
-        "cancellation_deadline": 64134,
-        "tax_inclusion": 64134,
-        "breakfast_included": 31848
+        "cancellation_class": 65118,
+        "cancellation_deadline": 65118,
+        "tax_inclusion": 65118,
+        "breakfast_included": 32382
       }
     },
     {
       "hotel_id": "eslite_hotel",
       "source_platform": "official",
-      "rows": 10431,
+      "rows": 10617,
       "missing_fields": {
-        "tax_inclusion": 10431,
-        "cancellation_class": 808,
-        "cancellation_deadline": 808,
-        "breakfast_included": 550
+        "tax_inclusion": 10617,
+        "cancellation_class": 827,
+        "cancellation_deadline": 827,
+        "breakfast_included": 559
       }
     },
     {
       "hotel_id": "windsor_taichung",
       "source_platform": "official",
-      "rows": 10356,
+      "rows": 10466,
       "missing_fields": {
-        "cancellation_class": 10356,
-        "cancellation_deadline": 10356,
-        "breakfast_included": 1141
+        "cancellation_class": 10466,
+        "cancellation_deadline": 10466,
+        "breakfast_included": 1144
       }
     },
     {
       "hotel_id": "the_gaia_taipei",
       "source_platform": "official",
-      "rows": 7205,
+      "rows": 7393,
       "missing_fields": {
-        "tax_inclusion": 7205,
-        "cancellation_class": 2195,
-        "cancellation_deadline": 2195
+        "tax_inclusion": 7393,
+        "cancellation_class": 2275,
+        "cancellation_deadline": 2275
       }
     },
     {
       "hotel_id": "grand_hotel_taipei",
       "source_platform": "official",
-      "rows": 7092,
+      "rows": 7254,
       "missing_fields": {
-        "breakfast_included": 7092,
-        "cancellation_class": 7092,
-        "cancellation_deadline": 7092
+        "breakfast_included": 7254,
+        "cancellation_class": 7254,
+        "cancellation_deadline": 7254
       }
     },
     {
       "hotel_id": "mo_taipei",
       "source_platform": "official",
-      "rows": 6629,
+      "rows": 6679,
       "missing_fields": {
-        "breakfast_included": 6587,
-        "cancellation_deadline": 2713
+        "breakfast_included": 6637,
+        "cancellation_deadline": 2734
       }
     },
     {
       "hotel_id": "hoshinoya_guguan",
       "source_platform": "official",
-      "rows": 5882,
+      "rows": 5926,
       "missing_fields": {
-        "tax_inclusion": 5882,
-        "cancellation_deadline": 3900,
+        "tax_inclusion": 5926,
+        "cancellation_deadline": 3940,
         "breakfast_included": 12
       }
     },
@@ -1197,21 +1197,21 @@
     {
       "hotel_id": "grand_hilai_taipei",
       "source_platform": "official",
-      "rows": 5100,
+      "rows": 5172,
       "missing_fields": {
-        "cancellation_class": 5100,
-        "cancellation_deadline": 5100,
-        "tax_inclusion": 5100
+        "cancellation_class": 5172,
+        "cancellation_deadline": 5172,
+        "tax_inclusion": 5172
       }
     },
     {
       "hotel_id": "hotel_nikko_kaohsiung",
       "source_platform": "official",
-      "rows": 4999,
+      "rows": 5042,
       "missing_fields": {
-        "cancellation_class": 4999,
-        "cancellation_deadline": 4999,
-        "breakfast_included": 58
+        "cancellation_class": 5042,
+        "cancellation_deadline": 5042,
+        "breakfast_included": 75
       }
     },
     {
@@ -1225,12 +1225,12 @@
     {
       "hotel_id": "silks_place_yilan",
       "source_platform": "official",
-      "rows": 2762,
+      "rows": 2799,
       "missing_fields": {
-        "room_size": 2762,
-        "tax_inclusion": 2762,
-        "cancellation_class": 941,
-        "cancellation_deadline": 941
+        "room_size": 2799,
+        "tax_inclusion": 2799,
+        "cancellation_class": 959,
+        "cancellation_deadline": 959
       }
     },
     {
@@ -1247,39 +1247,39 @@
     {
       "hotel_id": "okura_prestige_taipei",
       "source_platform": "official",
-      "rows": 1182,
+      "rows": 1187,
       "missing_fields": {
         "cancellation_class": 836,
         "cancellation_deadline": 836,
-        "breakfast_included": 379
+        "breakfast_included": 384
       }
     },
     {
       "hotel_id": "solaria_nishitetsu_taipei",
       "source_platform": "official",
-      "rows": 387,
+      "rows": 393,
       "missing_fields": {
-        "room_size": 387
+        "room_size": 393
       }
     },
     {
       "hotel_id": "capella_taipei",
       "source_platform": "official",
-      "rows": 333,
+      "rows": 344,
       "missing_fields": {
-        "cancellation_class": 333,
-        "cancellation_deadline": 333
+        "cancellation_class": 344,
+        "cancellation_deadline": 344
       }
     },
     {
       "hotel_id": "taipei_garden_hotel",
       "source_platform": "official",
-      "rows": 270,
+      "rows": 276,
       "missing_fields": {
-        "breakfast_included": 270,
-        "cancellation_class": 270,
-        "cancellation_deadline": 270,
-        "tax_inclusion": 270,
+        "breakfast_included": 276,
+        "cancellation_class": 276,
+        "cancellation_deadline": 276,
+        "tax_inclusion": 276,
         "room_size": 35
       }
     },
@@ -1540,7 +1540,7 @@
       "hotel_id": "grand_hilai_kaohsiung",
       "source_platform": "official",
       "rows": 984,
-      "latest_queried_at": "2026-12-07 03:46:10.680311",
+      "latest_queried_at": "2026-12-08 07:57:13.602757",
       "missing_fields": {
         "cancellation_class": 984,
         "cancellation_deadline": 984,
@@ -1549,48 +1549,37 @@
       }
     },
     {
+      "hotel_id": "the_gaia_taipei",
+      "source_platform": "official",
+      "rows": 188,
+      "latest_queried_at": "2026-12-08 07:52:06.093083",
+      "missing_fields": {
+        "tax_inclusion": 188,
+        "cancellation_class": 80,
+        "cancellation_deadline": 80
+      }
+    },
+    {
       "hotel_id": "eslite_hotel",
       "source_platform": "official",
-      "rows": 217,
-      "latest_queried_at": "2026-12-07 03:50:23.274927",
+      "rows": 186,
+      "latest_queried_at": "2026-12-08 08:01:09.776626",
       "missing_fields": {
-        "tax_inclusion": 217,
+        "tax_inclusion": 186,
         "cancellation_class": 19,
         "cancellation_deadline": 19,
-        "breakfast_included": 11
+        "breakfast_included": 9
       }
     },
     {
       "hotel_id": "grand_hotel_taipei",
       "source_platform": "official",
       "rows": 162,
-      "latest_queried_at": "2026-12-07 03:54:00.087726",
+      "latest_queried_at": "2026-12-08 08:05:24.604134",
       "missing_fields": {
         "breakfast_included": 162,
         "cancellation_class": 162,
         "cancellation_deadline": 162
-      }
-    },
-    {
-      "hotel_id": "the_gaia_taipei",
-      "source_platform": "official",
-      "rows": 155,
-      "latest_queried_at": "2026-12-07 03:41:00.917415",
-      "missing_fields": {
-        "tax_inclusion": 155,
-        "cancellation_class": 65,
-        "cancellation_deadline": 65
-      }
-    },
-    {
-      "hotel_id": "windsor_taichung",
-      "source_platform": "official",
-      "rows": 129,
-      "latest_queried_at": "2026-12-07 03:50:57.621861",
-      "missing_fields": {
-        "cancellation_class": 129,
-        "cancellation_deadline": 129,
-        "breakfast_included": 4
       }
     },
     {
@@ -1602,6 +1591,17 @@
         "tax_inclusion": 127,
         "cancellation_class": 41,
         "cancellation_deadline": 41
+      }
+    },
+    {
+      "hotel_id": "windsor_taichung",
+      "source_platform": "official",
+      "rows": 110,
+      "latest_queried_at": "2026-12-08 08:01:44.052805",
+      "missing_fields": {
+        "cancellation_class": 110,
+        "cancellation_deadline": 110,
+        "breakfast_included": 3
       }
     },
     {
@@ -1617,7 +1617,7 @@
       "hotel_id": "grand_hilai_taipei",
       "source_platform": "official",
       "rows": 72,
-      "latest_queried_at": "2026-12-07 03:40:30.338838",
+      "latest_queried_at": "2026-12-08 07:51:34.289484",
       "missing_fields": {
         "cancellation_class": 72,
         "cancellation_deadline": 72,
@@ -1634,44 +1634,44 @@
       }
     },
     {
-      "hotel_id": "hotel_nikko_kaohsiung",
-      "source_platform": "official",
-      "rows": 56,
-      "latest_queried_at": "2026-12-07 03:43:48.749638",
-      "missing_fields": {
-        "cancellation_class": 56,
-        "cancellation_deadline": 56,
-        "breakfast_included": 21
-      }
-    },
-    {
       "hotel_id": "mo_taipei",
       "source_platform": "official",
-      "rows": 54,
-      "latest_queried_at": "2026-12-07 03:39:21.892196",
+      "rows": 50,
+      "latest_queried_at": "2026-12-08 07:48:48.40439",
       "missing_fields": {
-        "breakfast_included": 54,
-        "cancellation_deadline": 23
+        "breakfast_included": 50,
+        "cancellation_deadline": 21
       }
     },
     {
       "hotel_id": "hoshinoya_guguan",
       "source_platform": "official",
       "rows": 44,
-      "latest_queried_at": "2026-12-07 03:41:47.379382",
+      "latest_queried_at": "2026-12-08 07:52:55.906584",
       "missing_fields": {
         "tax_inclusion": 44,
         "cancellation_deadline": 40
       }
     },
     {
+      "hotel_id": "hotel_nikko_kaohsiung",
+      "source_platform": "official",
+      "rows": 43,
+      "latest_queried_at": "2026-12-08 07:54:53.241343",
+      "missing_fields": {
+        "cancellation_class": 43,
+        "cancellation_deadline": 43,
+        "breakfast_included": 17
+      }
+    },
+    {
       "hotel_id": "silks_place_yilan",
       "source_platform": "official",
-      "rows": 35,
-      "latest_queried_at": "2026-12-07 03:51:18.311556",
+      "rows": 37,
+      "latest_queried_at": "2026-12-08 08:02:05.841574",
       "missing_fields": {
-        "room_size": 35,
-        "tax_inclusion": 35,
+        "room_size": 37,
+        "tax_inclusion": 37,
         "cancellation_class": 18,
         "cancellation_deadline": 18
       }
@@ -1794,6 +1794,16 @@
       }
     },
     {
+      "hotel_id": "capella_taipei",
+      "source_platform": "official",
+      "rows": 11,
+      "latest_queried_at": "2026-12-08 07:46:15.906804",
+      "missing_fields": {
+        "cancellation_class": 11,
+        "cancellation_deadline": 11
+      }
+    },
+    {
       "hotel_id": "kimpton_da_an",
       "source_platform": "booking_com",
       "rows": 11,
@@ -1857,15 +1867,6 @@
       }
     },
     {
-      "hotel_id": "okura_prestige_taipei",
-      "source_platform": "official",
-      "rows": 8,
-      "latest_queried_at": "2026-12-07 03:37:37.791393",
-      "missing_fields": {
-        "breakfast_included": 8
-      }
-    },
-    {
       "hotel_id": "royal_nikko_taipei",
       "source_platform": "official",
       "rows": 8,
@@ -1916,7 +1917,7 @@
       "hotel_id": "solaria_nishitetsu_taipei",
       "source_platform": "official",
       "rows": 6,
-      "latest_queried_at": "2026-12-07 03:48:18.095169",
+      "latest_queried_at": "2026-12-08 08:00:34.471585",
       "missing_fields": {
         "room_size": 6
       }
@@ -1925,13 +1926,12 @@
       "hotel_id": "taipei_garden_hotel",
       "source_platform": "official",
       "rows": 6,
-      "latest_queried_at": "2026-12-07 03:53:25.053879",
+      "latest_queried_at": "2026-12-08 08:04:52.762519",
       "missing_fields": {
         "breakfast_included": 6,
         "cancellation_class": 6,
         "cancellation_deadline": 6,
-        "tax_inclusion": 6,
-        "room_size": 2
+        "tax_inclusion": 6
       }
     },
     {
@@ -1941,6 +1941,15 @@
       "latest_queried_at": "2026-10-12 01:27:00",
       "missing_fields": {
         "tax_inclusion": 5
+      }
+    },
+    {
+      "hotel_id": "okura_prestige_taipei",
+      "source_platform": "official",
+      "rows": 5,
+      "latest_queried_at": "2026-12-08 07:47:10.151299",
+      "missing_fields": {
+        "breakfast_included": 5
       }
     },
     {
@@ -2005,12 +2014,12 @@
     {
       "hotel_id": "grand_hilai_kaohsiung",
       "source_platform": "official",
-      "rows": 64134,
+      "rows": 65118,
       "missing_fields": {
-        "cancellation_class": 64134,
-        "cancellation_deadline": 64134,
-        "tax_inclusion": 64134,
-        "breakfast_included": 31848
+        "cancellation_class": 65118,
+        "cancellation_deadline": 65118,
+        "tax_inclusion": 65118,
+        "breakfast_included": 32382
       },
       "review_status": "blocked_source_shell",
       "reviewed_at": "2026-10-24",
@@ -2022,12 +2031,12 @@
     {
       "hotel_id": "eslite_hotel",
       "source_platform": "official",
-      "rows": 10431,
+      "rows": 10617,
       "missing_fields": {
-        "tax_inclusion": 10431,
-        "cancellation_class": 808,
-        "cancellation_deadline": 808,
-        "breakfast_included": 550
+        "tax_inclusion": 10617,
+        "cancellation_class": 827,
+        "cancellation_deadline": 827,
+        "breakfast_included": 559
       },
       "review_status": "blocked_source_unavailable",
       "reviewed_at": "2026-11-05",
@@ -2039,11 +2048,11 @@
     {
       "hotel_id": "windsor_taichung",
       "source_platform": "official",
-      "rows": 10356,
+      "rows": 10466,
       "missing_fields": {
-        "cancellation_class": 10356,
-        "cancellation_deadline": 10356,
-        "breakfast_included": 1141
+        "cancellation_class": 10466,
+        "cancellation_deadline": 10466,
+        "breakfast_included": 1144
       },
       "review_status": "blocked_source_unavailable",
       "reviewed_at": "2026-10-24",
@@ -2055,11 +2064,11 @@
     {
       "hotel_id": "the_gaia_taipei",
       "source_platform": "official",
-      "rows": 7205,
+      "rows": 7393,
       "missing_fields": {
-        "tax_inclusion": 7205,
-        "cancellation_class": 2195,
-        "cancellation_deadline": 2195
+        "tax_inclusion": 7393,
+        "cancellation_class": 2275,
+        "cancellation_deadline": 2275
       },
       "review_status": "blocked_source_unavailable",
       "reviewed_at": "2026-10-24",
@@ -2071,11 +2080,11 @@
     {
       "hotel_id": "grand_hotel_taipei",
       "source_platform": "official",
-      "rows": 7092,
+      "rows": 7254,
       "missing_fields": {
-        "breakfast_included": 7092,
-        "cancellation_class": 7092,
-        "cancellation_deadline": 7092
+        "breakfast_included": 7254,
+        "cancellation_class": 7254,
+        "cancellation_deadline": 7254
       },
       "review_status": "blocked_source_unavailable",
       "reviewed_at": "2026-10-24",
@@ -2087,10 +2096,10 @@
     {
       "hotel_id": "mo_taipei",
       "source_platform": "official",
-      "rows": 6629,
+      "rows": 6679,
       "missing_fields": {
-        "breakfast_included": 6587,
-        "cancellation_deadline": 2713
+        "breakfast_included": 6637,
+        "cancellation_deadline": 2734
       },
       "review_status": "blocked_source_unavailable",
       "reviewed_at": "2026-10-24",
@@ -2102,10 +2111,10 @@
     {
       "hotel_id": "hoshinoya_guguan",
       "source_platform": "official",
-      "rows": 5882,
+      "rows": 5926,
       "missing_fields": {
-        "tax_inclusion": 5882,
-        "cancellation_deadline": 3900,
+        "tax_inclusion": 5926,
+        "cancellation_deadline": 3940,
         "breakfast_included": 12
       },
       "review_status": "blocked_no_explicit_label",
@@ -2149,11 +2158,11 @@
     {
       "hotel_id": "grand_hilai_taipei",
       "source_platform": "official",
-      "rows": 5100,
+      "rows": 5172,
       "missing_fields": {
-        "cancellation_class": 5100,
-        "cancellation_deadline": 5100,
-        "tax_inclusion": 5100
+        "cancellation_class": 5172,
+        "cancellation_deadline": 5172,
+        "tax_inclusion": 5172
       },
       "review_status": "blocked_source_unavailable",
       "reviewed_at": "2026-10-24",
@@ -2165,11 +2174,11 @@
     {
       "hotel_id": "hotel_nikko_kaohsiung",
       "source_platform": "official",
-      "rows": 4999,
+      "rows": 5042,
       "missing_fields": {
-        "cancellation_class": 4999,
-        "cancellation_deadline": 4999,
-        "breakfast_included": 58
+        "cancellation_class": 5042,
+        "cancellation_deadline": 5042,
+        "breakfast_included": 75
       },
       "review_status": "blocked_source_unavailable",
       "reviewed_at": "2026-12-02",
@@ -2196,12 +2205,12 @@
     {
       "hotel_id": "silks_place_yilan",
       "source_platform": "official",
-      "rows": 2762,
+      "rows": 2799,
       "missing_fields": {
-        "room_size": 2762,
-        "tax_inclusion": 2762,
-        "cancellation_class": 941,
-        "cancellation_deadline": 941
+        "room_size": 2799,
+        "tax_inclusion": 2799,
+        "cancellation_class": 959,
+        "cancellation_deadline": 959
       },
       "review_status": "blocked_source_unavailable",
       "reviewed_at": "2026-10-24",
@@ -2232,11 +2241,11 @@
     {
       "hotel_id": "okura_prestige_taipei",
       "source_platform": "official",
-      "rows": 1182,
+      "rows": 1187,
       "missing_fields": {
         "cancellation_class": 836,
         "cancellation_deadline": 836,
-        "breakfast_included": 379
+        "breakfast_included": 384
       },
       "review_status": "blocked_source_unavailable",
       "reviewed_at": "2026-11-21",
@@ -2248,9 +2257,9 @@
     {
       "hotel_id": "solaria_nishitetsu_taipei",
       "source_platform": "official",
-      "rows": 387,
+      "rows": 393,
       "missing_fields": {
-        "room_size": 387
+        "room_size": 393
       },
       "review_status": "blocked_source_unavailable",
       "reviewed_at": "2026-10-26",
@@ -2262,10 +2271,10 @@
     {
       "hotel_id": "capella_taipei",
       "source_platform": "official",
-      "rows": 333,
+      "rows": 344,
       "missing_fields": {
-        "cancellation_class": 333,
-        "cancellation_deadline": 333
+        "cancellation_class": 344,
+        "cancellation_deadline": 344
       },
       "review_status": "blocked_no_explicit_label",
       "reviewed_at": "2026-11-20",
@@ -2277,12 +2286,12 @@
     {
       "hotel_id": "taipei_garden_hotel",
       "source_platform": "official",
-      "rows": 270,
+      "rows": 276,
       "missing_fields": {
-        "breakfast_included": 270,
-        "cancellation_class": 270,
-        "cancellation_deadline": 270,
-        "tax_inclusion": 270,
+        "breakfast_included": 276,
+        "cancellation_class": 276,
+        "cancellation_deadline": 276,
+        "tax_inclusion": 276,
         "room_size": 35
       },
       "review_status": "blocked_source_unavailable",
@@ -2736,7 +2745,7 @@
       "hotel_id": "hoshinoya_guguan",
       "source_platform": "official",
       "rows": 44,
-      "latest_queried_at": "2026-12-07 03:41:47.379382",
+      "latest_queried_at": "2026-12-08 07:52:55.906584",
       "missing_fields": {
         "tax_inclusion": 44,
         "cancellation_deadline": 40
@@ -2747,21 +2756,6 @@
         "https://hoshinoresorts.com/CH/hotels/0000000503/rooms/0000000006"
       ],
       "review_note": "官方訂房結果頁無法由既有讀取工具存取；最新 77 筆未提供商品層級稅費標示，其中 50 筆為 13–4／3–1／當天的分段訂金罰則，沒有單一免費取消期限，不得壓成虛構日期。來源流程或精確缺欄組合變更前不重試。"
-    },
-    {
-      "hotel_id": "okura_prestige_taipei",
-      "source_platform": "official",
-      "rows": 8,
-      "latest_queried_at": "2026-12-07 03:37:37.791393",
-      "missing_fields": {
-        "breakfast_included": 8
-      },
-      "review_status": "blocked_no_explicit_label",
-      "reviewed_at": "2026-11-30",
-      "review_evidence_urls": [
-        "https://www.okurataipei.com.tw/news-detail/459/"
-      ],
-      "review_note": "11/29 批次的 7 筆官網觀測只缺早餐標示：5 筆 WINTER2026（Warm Winter Retreat）、2 筆 SPECIAL DAY OFF RO（Special day offer）。飯店的暖冬公告只列折扣與贈酒，未明示早餐。Special day offer 的留存資料也沒有商品層級早餐證據。兩者均維持 unknown，來源流程或精確缺欄集合變更前不重試。"
     },
     {
       "hotel_id": "royal_nikko_taipei",
@@ -2779,10 +2773,43 @@
         "https://tlathena.ec-hotel.net/webhotel-v4/0839/index?_rand=su4qfc4dm1"
       ],
       "review_note": "官方 EC Hotel 結果頁無法由既有讀取工具存取；最新 15 筆均無商品層級取消文字，不能推定取消類別或精確期限。方案名稱已安全辨識明確的一泊一食、無早餐與「含2早」商品，剩餘 6 筆泛稱方案早餐仍維持 unknown。來源流程或精確缺欄組合變更前不重試。"
+    },
+    {
+      "hotel_id": "taipei_garden_hotel",
+      "source_platform": "official",
+      "rows": 6,
+      "latest_queried_at": "2026-12-08 08:04:52.762519",
+      "missing_fields": {
+        "breakfast_included": 6,
+        "cancellation_class": 6,
+        "cancellation_deadline": 6,
+        "tax_inclusion": 6
+      },
+      "review_status": "blocked_source_unavailable",
+      "reviewed_at": "2026-12-04",
+      "review_evidence_urls": [
+        "https://redirect.fastbooking.com/DIRECTORY/preresa.phtml?style=DIRECT&Hotelnames=ASIATWHTLTGarden&rate=light-luxury&FirstRoomName=Deluxe-Suite&FSTBKNGTrackLink=quotation&FirstDate=261205%3B1%3B2%3B0%3B0&CurrencyLabel=TWD&accessCode="
+      ],
+      "review_note": "2026-12-04 台北時間最新官方 FastBooking 批次有 6 筆，涵蓋 Best Available Rate 與 light luxury，均未保存早餐、取消類別、精確截止或稅費標籤。房型面積已具備，故以四欄單獨登錄，保留歷史五欄簽章。既有 FastBooking 查價頁曾回傳 403，未再次連線；本次按權威 JSONL 核實，不以房價、方案名稱或其他商品推定缺欄。"
+    },
+    {
+      "hotel_id": "okura_prestige_taipei",
+      "source_platform": "official",
+      "rows": 5,
+      "latest_queried_at": "2026-12-08 07:47:10.151299",
+      "missing_fields": {
+        "breakfast_included": 5
+      },
+      "review_status": "blocked_no_explicit_label",
+      "reviewed_at": "2026-11-30",
+      "review_evidence_urls": [
+        "https://www.okurataipei.com.tw/news-detail/459/"
+      ],
+      "review_note": "11/29 批次的 7 筆官網觀測只缺早餐標示：5 筆 WINTER2026（Warm Winter Retreat）、2 筆 SPECIAL DAY OFF RO（Special day offer）。飯店的暖冬公告只列折扣與贈酒，未明示早餐。Special day offer 的留存資料也沒有商品層級早餐證據。兩者均維持 unknown，來源流程或精確缺欄集合變更前不重試。"
     }
   ],
   "strict_metadata_review_registry_entries": 54,
-  "strict_metadata_matched_review_entries": 52,
+  "strict_metadata_matched_review_entries": 53,
   "strict_metadata_stale_review_entries": [
     {
       "hotel_id": "eslite_hotel",
@@ -2797,22 +2824,6 @@
         "https://book-directonline.com/properties/EsliteHotel?locale=zh-TW&items%5B0%5D%5Badults%5D=2&items%5B0%5D%5Bchildren%5D=0&items%5B0%5D%5Binfants%5D=0&currency=TWD&checkInDate=2027-01-03&checkOutDate=2027-01-04"
       ],
       "note": "2026-12-04 台北時間最新官方批次有 157 筆。查價事實表全數只保存單一總價，未提供含稅標籤、稅額或服務費，另 11 筆未明示早餐。最新缺欄集合不含取消類別與截止；保留歷史四欄簽章。單次開啟 2027-01-03 的 DirectOnline 原始來源，檢索工具回報無法存取，未能確認 HTTP 狀態碼或新增商品證據。來源流程或缺欄組合未變前不重試。"
-    },
-    {
-      "hotel_id": "taipei_garden_hotel",
-      "source_platform": "official",
-      "missing_fields": [
-        "breakfast_included",
-        "cancellation_class",
-        "cancellation_deadline",
-        "tax_inclusion"
-      ],
-      "status": "blocked_source_unavailable",
-      "reviewed_at": "2026-12-04",
-      "evidence_urls": [
-        "https://redirect.fastbooking.com/DIRECTORY/preresa.phtml?style=DIRECT&Hotelnames=ASIATWHTLTGarden&rate=light-luxury&FirstRoomName=Deluxe-Suite&FSTBKNGTrackLink=quotation&FirstDate=261205%3B1%3B2%3B0%3B0&CurrencyLabel=TWD&accessCode="
-      ],
-      "note": "2026-12-04 台北時間最新官方 FastBooking 批次有 6 筆，涵蓋 Best Available Rate 與 light luxury，均未保存早餐、取消類別、精確截止或稅費標籤。房型面積已具備，故以四欄單獨登錄，保留歷史五欄簽章。既有 FastBooking 查價頁曾回傳 403，未再次連線；本次按權威 JSONL 核實，不以房價、方案名稱或其他商品推定缺欄。"
     }
   ],
   "structured_cancellation_schedules": [
@@ -2840,7 +2851,7 @@
           "penalty_percent": 100
         }
       ],
-      "rows": 3900
+      "rows": 3940
     }
   ]
 }
