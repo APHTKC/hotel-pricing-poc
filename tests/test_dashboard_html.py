@@ -1560,6 +1560,20 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert le_meridien_taichung["facilities"]["pool"] is True
     assert le_meridien_taichung["facilities"]["fitness"] is True
     assert le_meridien_taichung["facilities"]["sauna"] is True
+    assert le_meridien_taichung["facilities"]["steam_room"] is True
+    assert le_meridien_taichung["facilities"]["spa"] is None
+    steam_evidence = le_meridien_taichung["facilities_evidence"]["steam_room"]
+    assert steam_evidence["source_type"] == "official"
+    assert steam_evidence["source_url"].endswith("/news-detail/420/")
+    assert steam_evidence["source_url"] in le_meridien_taichung["source_urls"]
+    for lang, closure in (("zh", "暫停開放"), ("en", "temporarily closed"), ("ja", "一時休止中")):
+        assert closure in le_meridien_taichung["facility_notes"][lang]
+        access = le_meridien_taichung["lounge"][f"access_{lang}"]
+        assert all(time in access for time in ("14:00", "22:00", "17:30", "19:30"))
+    schedule_evidence = le_meridien_taichung["lounge"]["service_schedule_evidence"]
+    assert schedule_evidence["source_type"] == "official"
+    assert schedule_evidence["source_url"].endswith("/news-detail/138/")
+    assert schedule_evidence["source_url"] in le_meridien_taichung["source_urls"]
     assert le_meridien_taichung["lounge"]["available"] is True
     assert le_meridien_taichung["lounge"]["source_type"] == "official"
     assert le_meridien_taichung["lounge"]["observed_at"] == "2026-11-20"

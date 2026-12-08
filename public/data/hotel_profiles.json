@@ -3702,17 +3702,18 @@
         {"name": "PANO 24", "type_zh": "高空景觀餐廳與下午茶", "type_en": "Skyline restaurant and afternoon tea", "type_ja": "スカイラインレストラン・アフタヌーンティー"},
         {"name": "PANO 24 | BAR", "type_zh": "高空酒吧", "type_en": "Skyline bar", "type_ja": "スカイラインバー"}
       ],
-      "facilities": {"pool": true, "fitness": true, "spa": null, "sauna": true, "steam_room": null},
+      "facilities": {"pool": true, "fitness": true, "spa": null, "sauna": true, "steam_room": true},
       "lounge": {
         "available": true,
         "name": "Le Méridien Club Lounge",
         "kind": "executive_club",
-        "access_zh": "Marriott 官網明列館內 Club Lounge，白金卡以上會員可免費使用；未公布完整供餐時段，因此不推定早餐、下午茶或 Happy Hour 時間。 飯店官網亦明列艾美套房及皇家套房住客可使用行政酒廊。",
-        "access_en": "Marriott lists an on-site Club Lounge with complimentary access for Platinum-level members and above. A complete meal-service schedule is not published, so breakfast, afternoon tea, and Happy Hour times are not inferred. The hotel's room pages also confirm lounge access for guests in Le Méridien and Royal suites.",
-        "access_ja": "Marriott公式サイトでは館内クラブラウンジと、プラチナ会員以上の無料利用が案内されています。食事提供の全時間帯は公表されていないため、朝食、アフタヌーンティー、ハッピーアワーの時間は推定していません。 ホテル公式の客室案内では、ルメリディアンスイートとロイヤルスイートの宿泊者もラウンジを利用できます。",
+        "access_zh": "萬豪旅享家白金卡以上會員可免費使用；艾美套房及皇家套房住客亦可使用。20 樓行政酒廊開放 14:00–22:00，歡樂時光 17:30–19:30，依現場公告為準。",
+        "access_en": "Marriott Bonvoy Platinum Elite members and above receive complimentary access. Guests in Le Méridien and Royal suites also have access. The Executive Lounge on Level 20 opens 14:00–22:00, with happy hour from 17:30 to 19:30, subject to on-site notices.",
+        "access_ja": "Marriott Bonvoyのプラチナエリート以上の会員は無料で利用できます。ルメリディアンスイートとロイヤルスイートの宿泊者も利用できます。20階のエグゼクティブラウンジは14:00〜22:00、ハッピーアワーは17:30〜19:30です。館内の案内が優先されます。",
         "source_type": "official",
         "source_url": "https://www.marriott.com/en-us/hotels/rmqmd-le-meridien-taichung/overview/",
         "observed_at": "2026-11-20",
+        "service_schedule_evidence": {"source_type": "official", "source_url": "https://www.lemeridien-taichung.com.tw/news-detail/138/", "observed_at": "2026-12-08"},
         "suite_access_evidence": {
           "source_type": "official",
           "source_urls": [
@@ -3722,11 +3723,16 @@
           "observed_at": "2026-12-01"
         }
       },
-      "facilities_evidence": {"pool": {"source_type": "official", "source_url": "https://www.lemeridien-taichung.com.tw/news-detail/swimmingpool/", "observed_at": "2026-12-01"}},
+      "facilities_evidence": {
+        "pool": {"source_type": "official", "source_url": "https://www.lemeridien-taichung.com.tw/news-detail/swimmingpool/", "observed_at": "2026-12-01"},
+        "fitness": {"source_type": "official", "source_url": "https://www.lemeridien-taichung.com.tw/news-detail/138/", "observed_at": "2026-12-08"},
+        "sauna": {"source_type": "official", "source_url": "https://www.lemeridien-taichung.com.tw/news-detail/138/", "observed_at": "2026-12-08"},
+        "steam_room": {"source_type": "official", "source_url": "https://www.lemeridien-taichung.com.tw/news-detail/420/", "observed_at": "2026-12-08"}
+      },
       "facility_notes": {
-        "zh": "2026-11-20 依 Marriott 官網重新核實：館內設有戶外高空泳池、健身中心及三溫暖。Marriott 另明列館內 Club Lounge；SPA 與蒸氣室未找到明確官方說明，維持待核實。 24 樓泳池限住客使用，07:00–20:00 開放，12:00–13:30 清潔。請由 23 樓健身房進入。2026 年 12 月 7 日及 21 日例行保養，暫停開放。",
-        "en": "Reverified on 2026-11-20 against Marriott's official website: the property has an outdoor rooftop pool, fitness center, and sauna. Marriott also lists an on-site Club Lounge. No explicit official statement was found for a spa or steam room, so those fields remain pending. The 24th-floor pool is for hotel guests, with access through the 23rd-floor gym. Hours are 07:00–20:00, with cleaning from 12:00 to 13:30. It is closed for scheduled maintenance on Dec. 7 and 21, 2026.",
-        "ja": "2026-11-20にMarriott公式サイトで再確認しました。館内には屋外高層プール、フィットネスセンター、サウナがあり、クラブラウンジも公式に掲載されています。SPAとスチームルームは明確な公式記載がないため、確認待ちです。 24階のプールは宿泊者専用で、23階のジムから入場します。営業時間は7:00〜20:00、清掃時間は12:00〜13:30です。2026年12月7日と21日は定期点検のため休業します。"
+        "zh": "23 樓健身中心 24 小時開放，烤箱與更衣室開放 06:30–22:30，12:00–13:30 清潔。飯店 2026 年 11 月 27 日公告，23 樓男女蒸氣室因維修暫停開放，恢復日期待公告。SPA 待核實。24 樓泳池限住客使用，由 23 樓健身房進入，開放 07:00–20:00，12:00–13:30 清潔。2026 年 12 月 21 日例行保養暫停開放。",
+        "en": "The Level 23 fitness center is open 24 hours. The sauna and locker rooms open 06:30–22:30, with cleaning from 12:00 to 13:30. The hotel announced on November 27, 2026 that the men's and women's steam rooms on Level 23 are temporarily closed for maintenance. The reopening date is pending. Spa availability remains unverified. The Level 24 pool is for hotel guests, with access through the Level 23 fitness center. It opens 07:00–20:00, with cleaning from 12:00 to 13:30. The pool is closed for scheduled maintenance on December 21, 2026.",
+        "ja": "23階のフィットネスセンターは24時間営業です。ドライサウナと更衣室は06:30〜22:30で、12:00〜13:30は清掃時間です。2026年11月27日のホテルの発表によると、23階の男女スチームルームは修繕のため一時休止中です。再開日は未発表です。SPAは確認待ちです。24階のプールは宿泊者専用で、23階のフィットネスセンターから入場します。営業時間は07:00〜20:00、清掃時間は12:00〜13:30です。2026年12月21日は定期点検のため休業します。"
       },
       "room_snapshot": {
         "observed_at": "2026-11-20",
@@ -3746,6 +3752,9 @@
         ]
       },
       "source_urls": [
+        "https://www.lemeridien-taichung.com.tw/news-detail/138/",
+        "https://www.lemeridien-taichung.com.tw/news-detail/420/",
+        "https://www.lemeridien-taichung.com.tw/news-detail/swimmingpool/",
         "https://www.lemeridien-taichung.com.tw/room-detail/Le_Meridien_Suite/",
         "https://www.lemeridien-taichung.com.tw/room-detail/Royal_Suite/",
         "https://www.lemeridien-taichung.com.tw/room/",
