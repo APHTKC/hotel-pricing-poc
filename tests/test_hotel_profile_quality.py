@@ -367,3 +367,17 @@ def test_gracery_taipei_stay_and_parking_terms_have_official_sources():
         parking = profile["facility_notes"][language]
         assert "80%" in policy and "100%" in policy
         assert "175" in parking and "350" in parking and "QR" in parking
+
+
+def test_solaria_contract_evidence_keeps_the_service_charge_percentage_pending():
+    payload = json.loads(Path("public/data/hotel_profiles.json").read_text(encoding="utf-8"))
+    profile = next(
+        item for item in payload["profiles"] if item["hotel_id"] == "solaria_nishitetsu_taipei"
+    )
+    assert profile["service_charge_percent"] is None
+    assert profile["service_charge_source_type"] == "pending"
+    assert profile["service_charge_source_url"].endswith("/tw/accommodation-contract.html")
+    assert profile["service_charge_source_url"] in profile["source_urls"]
+    for language in ("zh", "en", "ja"):
+        assert "12" in profile[f"service_charge_note_{language}"]
+        assert "18" in profile["facility_notes"][language]

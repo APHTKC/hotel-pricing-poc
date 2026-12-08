@@ -1022,6 +1022,12 @@
         }
       },
       "room_inventory": 298,
+      "service_charge_percent": null,
+      "service_charge_source_type": "pending",
+      "service_charge_source_url": "https://solariataipei.mydirectstay.com/tw/accommodation-contract.html",
+      "service_charge_note_zh": "飯店住宿條款第 12 條將房費、服務費及營業稅列為住宿費用項目，未載明住宿服務費率。",
+      "service_charge_note_en": "Article 12 of the hotel’s accommodation contract lists room charges, service charges, and taxes in the accommodation total. It gives no lodging service-charge percentage.",
+      "service_charge_note_ja": "ホテルの宿泊約款第12条では、宿泊料金の内訳として客室料、サービス料、税金を記載しています。宿泊サービス料率は明記されていません。",
       "restaurants": [
         {"name": "7F Restaurant", "type_zh": "日式、西式與中式自助早餐", "type_en": "Japanese, Western and Chinese breakfast buffet", "type_ja": "和洋中朝食ビュッフェ"}
       ],
@@ -1034,9 +1040,9 @@
         }
       },
       "facility_notes": {
-        "zh": "6 樓健身房 24 小時開放，限住客使用。 官網客房頁列有洗衣服務，並可借用嬰兒床（15 公斤以下）、嬰兒浴盆（13 公斤以下）、床欄、輪椅及淋浴椅。用品數量有限，可在訂房時提出需求。精巧大床房無法加設嬰兒床。",
-        "en": "The sixth-floor fitness center is open 24 hours and reserved for hotel guests. The hotel lists laundry service and loan items including cribs (up to 15 kg), baby bathtubs (up to 13 kg), bed rails, wheelchairs and shower chairs. Supplies are limited and can be requested when booking. The Compact Queen cannot accommodate a crib.",
-        "ja": "6階のフィットネスジムは宿泊者専用で、24時間利用できます。 ランドリーサービスのほか、ベビーベッド（15kgまで）、ベビーバス（13kgまで）、ベッドガード、車いす、介護用の風呂いすを用意しています。貸出品には数に限りがあり、予約時に申し出ることができます。コンパクトクイーンにはベビーベッドを設置できません。"
+        "zh": "6 樓健身房 24 小時開放，限住客使用。 官網客房頁列有洗衣服務，並可借用嬰兒床（15 公斤以下）、嬰兒浴盆（13 公斤以下）、床欄、輪椅及淋浴椅。用品數量有限，可在訂房時提出需求。精巧大床房無法加設嬰兒床。飯店使用規則載明，健身房限年滿 18 歲的住客使用。",
+        "en": "The sixth-floor fitness center is open 24 hours and reserved for hotel guests. The hotel lists laundry service and loan items including cribs (up to 15 kg), baby bathtubs (up to 13 kg), bed rails, wheelchairs and shower chairs. Supplies are limited and can be requested when booking. The Compact Queen cannot accommodate a crib. The hotel’s facility rules set a minimum age of 18 for gym access.",
+        "ja": "6階のフィットネスジムは宿泊者専用で、24時間利用できます。 ランドリーサービスのほか、ベビーベッド（15kgまで）、ベビーバス（13kgまで）、ベッドガード、車いす、介護用の風呂いすを用意しています。貸出品には数に限りがあり、予約時に申し出ることができます。コンパクトクイーンにはベビーベッドを設置できません。館内利用規則では、フィットネスジムは18歳以上の宿泊者が利用できます。"
       },
       "lounge": {"available": null, "name": null, "kind": "unknown"},
       "room_snapshot": {
@@ -1062,6 +1068,7 @@
         ]
       },
       "source_urls": [
+        "https://solariataipei.mydirectstay.com/tw/accommodation-contract.html",
         "https://solaria-taipei.nnr-h.com/",
         "https://solaria-taipei.nnr-h.com/stay/premium-room",
         "https://solaria-taipei.nnr-h.com/stay/compact-queen",
@@ -2723,9 +2730,9 @@
           "source_url": "https://www.hilton.com/en/hotels/tsaupup-hotel-resonance-taipei/hotel-info/",
           "observed_at": "2026-12-03",
           "notes": {
-            "zh": "館內自助停車每日新台幣 500 元。官網列有室內停車場，無代客停車、電動車充電或同日自由進出服務。",
-            "en": "On-site self-parking costs NT$500 per day. Hilton lists covered parking and states that valet parking, EV charging, and in-and-out privileges are unavailable.",
-            "ja": "館内のセルフパーキングは1日500台湾ドルです。ヒルトンは屋内駐車場を案内しており、バレーパーキング、EV充電、当日の自由な出入庫には対応していません。"
+            "zh": "館內自助停車每日新台幣 500 元。官網列有室內停車場，無代客停車、電動車充電或同日自由進出服務。停車位無法預約。飯店未提供松山機場或桃園機場接駁。",
+            "en": "On-site self-parking costs NT$500 per day. Hilton lists covered parking and states that valet parking, EV charging, and in-and-out privileges are unavailable. Parking spaces cannot be reserved. The hotel provides no shuttle to Taipei Songshan Airport or Taoyuan International Airport.",
+            "ja": "館内のセルフパーキングは1日500台湾ドルです。ヒルトンは屋内駐車場を案内しており、バレーパーキング、EV充電、当日の自由な出入庫には対応していません。駐車区画は事前予約できません。台北松山空港と台湾桃園国際空港へのシャトルサービスはありません。"
           }
         },
       "room_inventory": 175,
@@ -2759,6 +2766,7 @@
         ]
       },
       "source_urls": [
+        "https://www.hilton.com/en/hotels/tsaupup-hotel-resonance-taipei/hotel-location/",
           "https://www.hilton.com/en/hotels/tsaupup-hotel-resonance-taipei/hotel-info/",
         "https://www.hilton.com/zh-hant/hotels/tsaupup-hotel-resonance-taipei/",
         "https://www.hilton.com/ja/hotels/tsaupup-hotel-resonance-taipei/",
