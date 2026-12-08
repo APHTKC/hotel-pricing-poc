@@ -1762,7 +1762,7 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert hilton_sinban["facilities"] == {
         "pool": True,
         "fitness": True,
-        "spa": None,
+        "spa": True,
         "sauna": None,
         "steam_room": None,
     }
@@ -1772,8 +1772,13 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert lounge["source_url"] in hilton_sinban["source_urls"]
     assert all("27" in lounge[f"access_{lang}"] for lang in ("zh", "en", "ja"))
     assert "hours" not in lounge
-    assert set(hilton_sinban["facilities_evidence"]) == {"pool", "fitness"}
+    assert set(hilton_sinban["facilities_evidence"]) == {"pool", "fitness", "spa"}
     assert all(item["source_url"] in hilton_sinban["source_urls"] for item in hilton_sinban["facilities_evidence"].values())
+    spa_evidence = hilton_sinban["facilities_evidence"]["spa"]
+    assert spa_evidence["source_type"] == "official_operator"
+    assert spa_evidence["source_url"] == "https://www.regalclubspa.com.tw/locations"
+    assert "https://www.caesarpark.com.tw/location-detail/hilton-taipei-sinban/" in hilton_sinban["source_urls"]
+    assert "around 40 sq m" in hilton_sinban["facility_notes"]["en"]
     assert "half price" in hilton_sinban["stay_times"]["notes"]["en"]
     assert "NT$413 under that voucher" in hilton_sinban["stay_times"]["notes"]["en"]
     assert "https://www.caesarpark.com.tw/bookingshopping-detail/2026ITFday/" in hilton_sinban["source_urls"]
