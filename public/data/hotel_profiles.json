@@ -3314,14 +3314,14 @@
         "source_url": "https://www.courtyardtaipeidowntown.com.tw/fac-detail/44__1/",
         "observed_at": "2026-12-03",
         "hours": "10:30–22:00",
-        "access_zh": "14 樓行政酒廊每日 10:30–22:00 開放，限年滿 12 歲的行政樓層住客及符合資格的 Marriott Bonvoy 白金卡以上會員。歡樂時光 17:30–19:30，夜晚點心 19:30–21:30。",
-        "access_en": "The 14th-floor lounge opens daily 10:30–22:00 to executive-floor guests and eligible Marriott Bonvoy Platinum members and above, aged 12 or older. Happy hour is 17:30–19:30, followed by evening snacks from 19:30 to 21:30.",
-        "access_ja": "14階のラウンジは毎日10:30～22:00に営業し、12歳以上のエグゼクティブフロア宿泊者と対象のMarriott Bonvoyプラチナ会員以上が利用できます。ハッピーアワーは17:30～19:30、夜の軽食は19:30～21:30です。"
+        "access_zh": "14 樓行政酒廊每日 10:30–22:00 開放，限年滿 12 歲的行政樓層住客及符合資格的 Marriott Bonvoy 白金卡以上會員。歡樂時光 17:30–19:30，夜晚點心 19:30–21:30。依 2026 年 12 月營運公告，請勿穿著睡衣、浴袍或室內拖鞋，也不可赤腳入場。12 月 12 日 14:00 起，行政酒廊與歡樂時光改至 1 樓 THE Lounge。",
+        "access_en": "The 14th-floor lounge opens daily 10:30–22:00 to executive-floor guests and eligible Marriott Bonvoy Platinum members and above, aged 12 or older. Happy hour is 17:30–19:30, followed by evening snacks from 19:30 to 21:30. The December 2026 notice prohibits pajamas, bathrobes, slippers, and bare feet. On December 12 at 14:00, Executive Lounge service moves to THE Lounge on the first floor, including happy hour.",
+        "access_ja": "14階のラウンジは毎日10:30～22:00に営業し、12歳以上のエグゼクティブフロア宿泊者と対象のMarriott Bonvoyプラチナ会員以上が利用できます。ハッピーアワーは17:30～19:30、夜の軽食は19:30～21:30です。2026年12月の営業案内では、寝間着、バスローブ、室内用スリッパ、裸足での入場はできません。12月12日は14:00から、ハッピーアワーを含むラウンジサービスを1階のTHE Loungeで提供します。"
       },
       "facility_notes": {
-        "zh": "2026-11-21 重新核對官方網站：17 樓健身房每日 06:00–23:00 開放；14 樓行政酒廊供行政樓層房客及符合資格的 Marriott Bonvoy 白金卡以上會員使用。官方頁面目前未明列游泳池、SPA、三溫暖或蒸氣室，相關欄位維持待核實。",
-        "en": "The official hotel websites were rechecked on 2026-11-21. The fitness center on the 17th floor is open daily from 06:00 to 23:00. The Executive Lounge on the 14th floor is available to executive-floor guests and eligible Marriott Bonvoy Platinum members and above. The official pages do not explicitly list a pool, spa, sauna, or steam room, so those fields remain unverified.",
-        "ja": "2026-11-21に公式サイトを再確認しました。17階のフィットネスセンターは毎日06:00～23:00まで営業しています。14階のエグゼクティブラウンジはエグゼクティブフロア宿泊者および対象となるMarriott Bonvoyプラチナ会員以上が利用できます。プール、SPA、サウナ、スチームルームの記載は確認できないため、該当項目は未確認のままです。"
+        "zh": "2026-11-21 重新核對官方網站：17 樓健身房每日 06:00–23:00 開放；14 樓行政酒廊供行政樓層房客及符合資格的 Marriott Bonvoy 白金卡以上會員使用。官方頁面目前未明列游泳池、SPA、三溫暖或蒸氣室，相關欄位維持待核實。飯店公告，2026 年 12 月 12 日 Drift Lounge & Bar 暫停營業一天。1 樓 THE Lounge 於 14:00 起停止一般營業，改提供行政酒廊服務。",
+        "en": "The official hotel websites were rechecked on 2026-11-21. The fitness center on the 17th floor is open daily from 06:00 to 23:00. The Executive Lounge on the 14th floor is available to executive-floor guests and eligible Marriott Bonvoy Platinum members and above. The official pages do not explicitly list a pool, spa, sauna, or steam room, so those fields remain unverified. The hotel lists Drift Lounge & Bar as closed for the day on December 12, 2026. THE Lounge on the first floor closes to the public at 14:00 and serves Executive Lounge guests from that time.",
+        "ja": "2026-11-21に公式サイトを再確認しました。17階のフィットネスセンターは毎日06:00～23:00まで営業しています。14階のエグゼクティブラウンジはエグゼクティブフロア宿泊者および対象となるMarriott Bonvoyプラチナ会員以上が利用できます。プール、SPA、サウナ、スチームルームの記載は確認できないため、該当項目は未確認のままです。ホテルの案内では、2026年12月12日はDrift Lounge & Barが終日休業します。1階のTHE Loungeは14:00から一般営業を休止し、エグゼクティブラウンジのサービスを提供します。"
       },
       "room_snapshot": {
         "observed_at": "2026-11-21",
@@ -3337,6 +3337,7 @@
         ]
       },
       "source_urls": [
+        "https://www.courtyardtaipeidowntown.com.tw/news-detail/HotelNotice/",
         "https://www.courtyardtaipeidowntown.com.tw/fac-detail/44__1/",
         "https://www.courtyardtaipeidowntown.com.tw/",
         "https://www.courtyardtaipeidowntown.com.tw/room/",

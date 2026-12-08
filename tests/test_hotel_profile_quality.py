@@ -381,3 +381,20 @@ def test_solaria_contract_evidence_keeps_the_service_charge_percentage_pending()
     for language in ("zh", "en", "ja"):
         assert "12" in profile[f"service_charge_note_{language}"]
         assert "18" in profile["facility_notes"][language]
+
+
+def test_courtyard_downtown_december_notice_preserves_normal_lounge_hours():
+    payload = json.loads(Path("public/data/hotel_profiles.json").read_text(encoding="utf-8"))
+    profile = next(
+        item for item in payload["profiles"] if item["hotel_id"] == "courtyard_taipei_downtown"
+    )
+    assert (
+        "https://www.courtyardtaipeidowntown.com.tw/news-detail/HotelNotice/"
+        in profile["source_urls"]
+    )
+    assert profile["lounge"]["hours"] == "10:30–22:00"
+    for language in ("zh", "en", "ja"):
+        lounge = profile["lounge"][f"access_{language}"]
+        facilities = profile["facility_notes"][language]
+        assert "14:00" in lounge and "THE Lounge" in lounge
+        assert "Drift Lounge & Bar" in facilities and "14:00" in facilities
