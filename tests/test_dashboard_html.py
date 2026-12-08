@@ -2761,6 +2761,16 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert max(room["size_sqm"] for room in windsor["room_snapshot"]["rooms"]) == 165
     intercontinental_taichung = by_id["intercontinental_taichung"]
     assert intercontinental_taichung["room_inventory"] == 206
+    assert intercontinental_taichung.get("service_charge_percent") is None
+    assert intercontinental_taichung["service_charge_source_type"] == "pending"
+    fee_source = intercontinental_taichung["service_charge_source_url"]
+    assert fee_source.endswith("/promotion/timeless-ride/")
+    assert fee_source in intercontinental_taichung["source_urls"]
+    assert all("15.5%" in intercontinental_taichung[f"service_charge_note_{lang}"] for lang in ("zh", "en", "ja"))
+    club = intercontinental_taichung["lounge"]
+    assert club["eligibility_evidence"]["source_url"] == "https://taichungic.com/facilities/"
+    assert "Royal Ambassadors" in club["access_en"]
+    assert "advance reservation" in club["access_en"]
     assert "service_charge_percent" not in intercontinental_taichung
     stay = intercontinental_taichung["stay_times"]
     assert (stay["check_in"], stay["check_out"]) == ("15:00", "12:00")

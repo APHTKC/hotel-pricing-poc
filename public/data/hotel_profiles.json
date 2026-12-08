@@ -1400,6 +1400,11 @@
         }
       },
       "room_inventory": 206,
+      "service_charge_source_type": "pending",
+      "service_charge_source_url": "https://taichungic.com/promotion/timeless-ride/",
+      "service_charge_note_zh": "飯店於 2025 年 12 月 18 日公布的「騎遇流光」住房專案，平日雙人參考價另加 15.5% 稅金與服務費。飯店未列出這筆費用的拆分比例，一般住房的服務費率仍待核實。",
+      "service_charge_note_en": "The hotel’s December 18, 2025 Timeless Ride Encounters offer lists an additional 15.5% in combined taxes and service charges on the quoted weekday rate for two. The offer omits a breakdown. The service-charge rate for regular stays remains unverified.",
+      "service_charge_note_ja": "ホテルが2025年12月18日に発表した「Timeless Ride Encounters」宿泊プランでは、平日2名利用の参考料金に税・サービス料として合計15.5%が加算されます。内訳は公表されておらず、通常宿泊のサービス料率は確認待ちです。",
       "restaurants": [
         {"name": "沐檸 IL Limone", "type_zh": "義式料理與全日餐飲", "type_en": "Italian cuisine and all-day dining", "type_ja": "イタリア料理・オールデイダイニング"},
         {"name": "葉與藤 Leaves & Vines", "type_zh": "大廳酒廊、下午茶與輕食", "type_en": "Lobby lounge, afternoon tea and light dining", "type_ja": "ロビーラウンジ・アフタヌーンティー・軽食"},
@@ -1415,10 +1420,11 @@
         "hours": "06:30–22:30",
         "source_type": "official",
         "source_url": "https://taichungic.com/facilities/club-lounge/",
-        "observed_at": "2026-11-30",
-        "access_zh": "17 樓俱樂部開放 06:30–22:30。含酒廊禮遇的房客可攜 1 位年滿 16 歲的賓客，每房最多 2 位，使用者皆須年滿 16 歲。早餐 06:30–10:30、下午茶 14:30–16:30、雞尾酒 17:30–19:30。",
-        "access_en": "The 17th-floor club is open 06:30–22:30. Guests with lounge access may bring one guest aged 16 or older, up to two guests per room. All visitors must be at least 16. Breakfast is 06:30–10:30, afternoon tea 14:30–16:30, and cocktails 17:30–19:30.",
-        "access_ja": "17階のクラブは6:30〜22:30に営業します。ラウンジ特典付きの宿泊者は16歳以上の同伴者1名をお連れいただけます。1室2名までで、利用は16歳以上です。朝食は6:30〜10:30、アフタヌーンティーは14:30〜16:30、カクテルは17:30〜19:30です。"
+        "observed_at": "2026-12-08",
+        "access_zh": "17 樓俱樂部開放 06:30–22:30。含酒廊禮遇的房客可攜 1 位年滿 16 歲的賓客，每房最多 2 位，使用者皆須年滿 16 歲。早餐 06:30–10:30、下午茶 14:30–16:30、雞尾酒 17:30–19:30。 飯店設施頁另列直訂套房或行政樓層客房的住客、洲際皇家大使，以及持年度酒廊使用權的 IHG 優悅會會員可享禮遇。符合資格的賓客住宿期間可免費使用 8 人會議室一小時，須提前預約。",
+        "access_en": "The 17th-floor club is open 06:30–22:30. Guests with lounge access may bring one guest aged 16 or older, up to two guests per room. All visitors must be at least 16. Breakfast is 06:30–10:30, afternoon tea 14:30–16:30, and cocktails 17:30–19:30. The hotel also lists eligibility for guests who book a suite or executive-floor room directly, InterContinental Royal Ambassadors, and IHG One Rewards members with Annual Lounge Membership. Eligible guests receive one complimentary hour in the eight-person meeting room per stay with advance reservation.",
+        "access_ja": "17階のクラブは6:30〜22:30に営業します。ラウンジ特典付きの宿泊者は16歳以上の同伴者1名をお連れいただけます。1室2名までで、利用は16歳以上です。朝食は6:30〜10:30、アフタヌーンティーは14:30〜16:30、カクテルは17:30〜19:30です。 ホテルの施設案内では、スイートまたはエグゼクティブフロアの客室を直接予約した宿泊者、インターコンチネンタルのロイヤルアンバサダー、年間ラウンジメンバーシップをお持ちのIHG One Rewards会員も対象です。対象者は滞在中、8名用会議室を1時間無料で利用できます。事前予約が必要です。",
+        "eligibility_evidence": {"source_type": "official", "source_url": "https://taichungic.com/facilities/", "observed_at": "2026-12-08"}
       },
       "facilities_evidence": {
         "pool": {
@@ -1484,6 +1490,7 @@
         ]
       },
       "source_urls": [
+        "https://taichungic.com/promotion/timeless-ride/",
         "https://www.ihg.com/intercontinental/hotels/gb/en/taichung/rmqtt/hoteldetail/amenities",
         "https://taichungic.com/facilities/",
         "https://taichungic.com/facilities/club-lounge/",
