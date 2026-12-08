@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "hotel_id": "intercontinental_kaohsiung",
+  "source_type": "official",
+  "source_url": "https://ickaohsiung.com/promotion/promotion_room/",
+  "observed_at": "2026-12-09",
+  "status": "property_reservation_form_uses_existing_ihg_flow",
+  "probe_count": 0,
+  "existing_adapter": "ihg",
+  "observation": {
+    "property_form": {
+      "method": "GET",
+      "action": "https://www.ihg.com/intercontinental/hotels/tw/zh/find-hotels/hotel/rooms",
+      "visible_inputs": [
+        "arrival",
+        "departure",
+        "adults",
+        "children",
+        "rooms"
+      ]
+    },
+    "public_offer": {
+      "minimum_advance_booking_days": 1,
+      "minimum_nights": 5,
+      "advertised_max_discount_percent": 25
+    },
+    "member_early_booking_offer": {
+      "minimum_advance_booking_days": 5,
+      "advertised_max_discount_percent": 17,
+      "membership_required": true
+    },
+    "verified_quote_rows": 0
+  },
+  "unverified_for_strict_parity": [
+    "returned_stay_dates",
+    "returned_occupancy",
+    "stable_room_type",
+    "breakfast",
+    "cancellation_category",
+    "cancellation_deadline",
+    "tax_inclusion",
+    "rate_total",
+    "queried_at"
+  ],
+  "decision": "Keep the existing IHG tracking state. The property form delegates to the existing IHG rooms flow, so the form was inspected without submitting a rate request. The campaign describes eligibility and discount ceilings only. Reassess after a materially distinct public booking route becomes available."
+}
