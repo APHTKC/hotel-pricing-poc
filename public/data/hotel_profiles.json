@@ -3802,12 +3802,29 @@
         {"name": "Soluna – All Day Dining", "type_zh": "自助餐與全日餐飲", "type_en": "Buffet and all-day dining", "type_ja": "ビュッフェ・オールデイダイニング"},
         {"name": "The Prime – Grill & Lounge", "type_zh": "牛排、海鮮與酒廊", "type_en": "Steak, seafood and lounge", "type_ja": "ステーキ・シーフード・ラウンジ"}
       ],
-      "facilities": {"pool": true, "fitness": true, "spa": null, "sauna": true, "steam_room": null},
-      "lounge": {"available": true, "name": "Executive Lounge", "kind": "executive_club", "source_type": "official", "source_url": "https://www.millenniumhotels.com/en/millennium-hotel-taichung/faq/general-questions/", "observed_at": "2026-11-21"},
+      "facilities": {"pool": true, "fitness": true, "spa": null, "sauna": true, "steam_room": true},
+      "lounge": {
+        "available": true,
+        "name": "Executive Lounge",
+        "kind": "executive_club",
+        "source_type": "official",
+        "source_url": "https://www.millenniumhotels.com/en/millennium-hotel-taichung/faq/general-questions/",
+        "observed_at": "2026-11-21",
+        "hours": "06:30–22:00",
+        "service_schedule_evidence": {"source_type": "official", "source_url": "https://www.millenniumtaichung.com.tw/room/ins.php?index_id=31", "observed_at": "2026-12-08"},
+        "access_zh": "行政俱樂部 06:30–22:00 開放，限行政樓層房客使用。飯店客房頁也明列千禧套房享行政俱樂部禮遇。",
+        "access_en": "The Executive Lounge is open 06:30–22:00 for executive-floor guests. The hotel also specifies lounge privileges for the Millennium Suite.",
+        "access_ja": "エグゼクティブラウンジは06:30〜22:00に営業し、エグゼクティブフロアの宿泊者が利用できます。ミレニアムスイートにもラウンジ特典が付いています。"
+      },
+      "facilities_evidence": {
+        "fitness": {"source_type": "official", "source_url": "https://www.millenniumtaichung.com.tw/fac/ins.php?index_id=13", "observed_at": "2026-12-08"},
+        "sauna": {"source_type": "official", "source_url": "https://www.millenniumtaichung.com.tw/fac/ins.php?index_id=23", "observed_at": "2026-12-08"},
+        "steam_room": {"source_type": "official", "source_url": "https://www.millenniumtaichung.com.tw/fac/ins.php?index_id=23", "observed_at": "2026-12-08"}
+      },
       "facility_notes": {
-        "zh": "Millennium Hotels 官方頁可核實戶外泳池、健身中心、三溫暖及行政酒廊；行政客房與多種套房享有行政酒廊禮遇。SPA 與蒸氣室目前維持待核實。",
-        "en": "Millennium Hotels' official pages verify an outdoor pool, fitness center, sauna, and Executive Lounge. Club rooms and several suite categories include Executive Lounge privileges. Spa and steam room remain pending verification.",
-        "ja": "Millennium Hotels公式ページで屋外プール、フィットネスセンター、サウナ、エグゼクティブラウンジを確認済みです。クラブルームと複数のスイートにはラウンジ特典があります。SPAとスチームルームは確認待ちです。"
+        "zh": "6 樓健身房與男女三溫暖開放時間為 06:00–22:00。兩區各設乾式烤箱、蒸氣室及冷熱水池。三溫暖採裸浴，12 歲以下兒童不得入內。館內另有戶外泳池，SPA 芳療服務仍待核實。",
+        "en": "The sixth-floor gym and the separate men’s and women’s sauna areas are open 06:00–22:00. Each sauna area has a dry sauna, steam room, and hot and cold pools. Bathing is nude, and children aged 12 and under may not enter. The hotel also has an outdoor pool. Spa treatment availability remains unverified.",
+        "ja": "6階のジムと男女別の温浴エリアは06:00〜22:00に営業します。各エリアにドライサウナ、スチームルーム、温水槽と冷水槽があります。入浴時は着衣不可で、12歳以下のお子さまは入場できません。屋外プールもあります。スパトリートメントの提供状況は確認待ちです。"
       },
       "room_snapshot": {
         "observed_at": "2026-11-21",
@@ -3826,6 +3843,9 @@
         ]
       },
       "source_urls": [
+        "https://www.millenniumtaichung.com.tw/room/ins.php?index_id=31",
+        "https://www.millenniumtaichung.com.tw/fac/ins.php?index_id=23",
+        "https://www.millenniumtaichung.com.tw/fac/ins.php?index_id=13",
         "https://www.millenniumhotels.com/en/taichung/millennium-hotel-taichung/",
         "https://www.millenniumtaichung.com.tw/room/price.php?index_id=4",
         "https://www.millenniumhotels.com/zh-tw/taichung/millennium-hotel-taichung/",

@@ -1605,8 +1605,16 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
         "fitness": True,
         "spa": None,
         "sauna": True,
-        "steam_room": None,
+        "steam_room": True,
     }
+    steam = millennium_taichung["facilities_evidence"]["steam_room"]
+    assert steam["source_type"] == "official"
+    assert steam["source_url"].endswith("index_id=23")
+    assert steam["source_url"] in millennium_taichung["source_urls"]
+    assert all("06:00" in note and "12" in note for note in millennium_taichung["facility_notes"].values())
+    lounge = millennium_taichung["lounge"]
+    assert lounge["hours"] == "06:30–22:00"
+    assert lounge["service_schedule_evidence"]["source_url"] in millennium_taichung["source_urls"]
     assert millennium_taichung["lounge"]["available"] is True
     the_lin_taichung = by_id["the_lin_taichung"]
     assert the_lin_taichung["room_inventory"] == 295
