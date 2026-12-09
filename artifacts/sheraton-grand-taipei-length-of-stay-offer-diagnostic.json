@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "hotel_id": "sheraton_grand_taipei",
+  "source_type": "official",
+  "source_url": "https://www.marriott.com/offers/length-of-stay-offer-OFF-151790/TPEST-sheraton-grand-taipei-hotel",
+  "official_referrer_url": "https://www.sheratongrandtaipei.com/?lang=zh-tw",
+  "observed_at": "2026-12-09",
+  "status": "length_of_stay_offer_without_live_product_metadata",
+  "probe_count": 1,
+  "existing_adapter": "marriott",
+  "observation": {
+    "property_code": "TPEST",
+    "offer_code": "OFF-151790",
+    "offer_minimum_nights": 7,
+    "advertised_max_discount_percent": 10,
+    "result": "The property homepage linked to the hotel-specific offer. One read of the Marriott offer returned the discount and seven-night condition without a selected product, bookable total, or selected stay details. No additional rate request was submitted.",
+    "verified_quote_rows": 0
+  },
+  "unverified_for_strict_parity": [
+    "returned_stay_dates",
+    "returned_occupancy",
+    "stable_room_type",
+    "breakfast",
+    "cancellation_category",
+    "cancellation_deadline",
+    "tax_inclusion",
+    "rate_total",
+    "queried_at"
+  ],
+  "decision": "Preserve the official terms as campaign evidence. The seven-night promotion cannot supply a one-night comparable quote. Keep the existing tracking state and reassess after a material public flow change."
+}
