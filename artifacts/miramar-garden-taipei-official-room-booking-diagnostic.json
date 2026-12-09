@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "hotel_id": "miramar_garden_taipei",
+  "source_type": "official",
+  "source_url": "https://www.miramargarden.com.tw/zh-tw/%E5%8F%B0%E5%8C%97%E7%BE%8E%E9%BA%97%E4%BF%A1/Room",
+  "observed_at": "2026-12-09",
+  "status": "room_links_share_legacy_ec_hotel_property",
+  "probe_count": 0,
+  "existing_adapter": "ec_hotel",
+  "observation": {
+    "property_code": "0175",
+    "header_booking_url": "https://rsv.ec-hotel.net/webhotel/0175/",
+    "room_card_booking_url": "https://wrs.ec-hotel.net/wep4webhotel/webhotel/0175/hotel/showProductRoomList.action?select_rmproductTyp=20151224#top",
+    "result": "The header uses the configured EC-Hotel address. The alternative hostname on the room cards still uses the legacy booking engine and the same property number. Both destinations were extracted from the official room page without opening the booking endpoints.",
+    "prior_blocker": "The configured endpoint previously returned HTTP 403.",
+    "room_page_service_charge_percent": 10,
+    "verified_quote_rows": 0
+  },
+  "unverified_for_strict_parity": [
+    "returned_stay_dates",
+    "returned_occupancy",
+    "stable_room_type",
+    "breakfast",
+    "cancellation_category",
+    "cancellation_deadline",
+    "tax_inclusion",
+    "rate_total",
+    "queried_at"
+  ],
+  "decision": "Keep the EC-Hotel adapter disabled. The room page's service-charge statement does not establish the tax basis of any selected room or OTA quote. Reassess only when a materially different official booking flow is available."
+}
