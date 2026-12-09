@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "hotel_id": "grand_view_resort_beitou",
+  "source_type": "official",
+  "source_url": "https://reurl.cc/WAyA0y",
+  "official_referrer_url": "https://www.gvrb.com.tw/2026winter-warmth-getaway-package/",
+  "observed_at": "2026-12-09",
+  "status": "campaign_short_link_without_live_booking_products",
+  "probe_count": 1,
+  "existing_adapter": "grand_view",
+  "observation": {
+    "expected_booking_host": "www.book-secure.com",
+    "result": "A single read of the official campaign's short booking link surfaced book-secure.com in the reader title, consistent with the configured engine. The result exposed an image and input only, with no full destination URL, origin status, or live dated products.",
+    "advertised_offer": {
+      "stay_start": "2026-10-01",
+      "stay_end": "2027-04-30",
+      "nights": 1,
+      "currency": "TWD",
+      "advertised_room_label": "雅緻山景客房",
+      "listed_weekday_price": 12600,
+      "listed_holiday_price": 13860,
+      "breakfast": "Dine-in breakfast according to guest count",
+      "listed_room_tax_basis": null,
+      "cancellation_category": null,
+      "cancellation_deadline": null
+    },
+    "verified_quote_rows": 0
+  },
+  "unverified_for_strict_parity": [
+    "returned_stay_dates",
+    "returned_occupancy",
+    "stable_room_type",
+    "breakfast_for_selected_quote",
+    "cancellation_category",
+    "cancellation_deadline",
+    "tax_inclusion",
+    "rate_total",
+    "queried_at"
+  ],
+  "decision": "Keep the published tariff as campaign evidence. Leave tracking unchanged and reconsider the route only when a live public product becomes available or the booking flow materially changes."
+}
