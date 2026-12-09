@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "hotel_id": null,
+  "property_name_zh": "新竹國賓大飯店",
+  "source_type": "official",
+  "source_url": "https://www.ambassador-hotels.com/tc/hsinchu/offers/website_room_discountpromotion_2027",
+  "observed_at": "2026-12-09",
+  "status": "property_campaign_links_to_unprobed_boki_flow",
+  "probe_count": 1,
+  "observation": {
+    "campaign_booking_url": "https://apq.hihotel.asia/zhtw.v3.2.12.7.U5OGC8/page/?sg=10&p=14391&sd=2027-01-01",
+    "campaign_booking_url_probed": false,
+    "other_discoverable_booking_url": "https://d2c.hotelplatform.com.tw/book_step1.aspx?AgCode=H283Ag770&HCode=H283CT2401",
+    "other_route_result": "The public landing page identified the property and displayed date controls and a login panel with CAPTCHA. The retrieved page contained no selected-date products. No date form, login, CAPTCHA or checkout was submitted.",
+    "advertised_offer": {
+      "stay_start": "2027-01-01",
+      "stay_end": "2027-12-31",
+      "excluded_stay_start": "2027-02-04",
+      "excluded_stay_end": "2027-02-10",
+      "currency": "TWD",
+      "room_label": "豪華客房一大床",
+      "room_only_starting_price": 3400,
+      "with_breakfast_starting_price": 4500,
+      "additional_service_charge_percent": 10,
+      "tax_inclusion": null,
+      "eligible_guest_document": "Taiwan national ID or alien resident certificate"
+    },
+    "verified_quote_rows": 0
+  },
+  "decision": "Keep the advertised amounts as campaign evidence. Use the property-linked Boki package URL as a candidate for a future single check. Do not retry the D2C flow without a material change."
+}
