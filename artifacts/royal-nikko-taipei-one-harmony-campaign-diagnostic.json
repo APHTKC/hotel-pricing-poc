@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "hotel_id": "royal_nikko_taipei",
+  "source_type": "official",
+  "source_url": "https://okura.com/zh-hant/special-offers/time-sale/",
+  "official_referrer_url": "https://www.royal-taipei.com.tw/news-detail/0__159/",
+  "observed_at": "2026-12-09",
+  "status": "group_campaign_landing_without_hotel_quote",
+  "probe_count": 1,
+  "existing_adapter": "royal_nikko",
+  "observation": {
+    "public_booking_window_start": "2026-12-01T11:00:00+08:00",
+    "last_booking_date_taipei": "2026-12-20",
+    "first_check_in": "2026-12-01",
+    "last_check_out": "2027-03-22",
+    "public_eligibility": true,
+    "result": "The hotel links to the group campaign announcement, distinct from the configured EC-Hotel booking path. The retrieved campaign lists advertised starting rates for other hotels but yielded no verified Taipei product or selected-date quote. The hotel's participation is stated on its own page.",
+    "verified_quote_rows": 0
+  },
+  "unverified_for_strict_parity": [
+    "returned_stay_dates",
+    "returned_occupancy",
+    "stable_room_type",
+    "breakfast",
+    "cancellation_category",
+    "cancellation_deadline",
+    "tax_inclusion",
+    "rate_total",
+    "queried_at"
+  ],
+  "decision": "Preserve the campaign dates and eligibility as source evidence. Keep existing tracking and respect the adapter controls. Reassess when a verified property-specific public booking product is available."
+}
