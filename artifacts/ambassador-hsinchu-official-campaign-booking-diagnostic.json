@@ -27,5 +27,25 @@
     },
     "verified_quote_rows": 0
   },
-  "decision": "Keep the advertised amounts as campaign evidence. Use the property-linked Boki package URL as a candidate for a future single check. Do not retry the D2C flow without a material change."
+  "decision": "Keep the advertised amounts as campaign evidence. Use the property-linked Boki package URL as a candidate for a future single check. Do not retry the D2C flow without a material change.",
+  "follow_up": {
+    "observed_at": "2026-12-09",
+    "source_url": "https://apq.hihotel.asia/zhtw.v3.2.12.7.U5OGC8/page/?sg=10&p=14391&sd=2027-01-01",
+    "probe_count": 1,
+    "status": "dated_boki_package_unavailable_to_reader",
+    "observation": "A single retrieval of the property-linked Boki package returned a reader accessibility error. The origin HTTP status and live response body were unavailable.",
+    "verified_quote_rows": 0,
+    "unverified_for_strict_parity": [
+      "returned_stay_dates",
+      "returned_occupancy",
+      "stable_room_type",
+      "breakfast",
+      "cancellation_category",
+      "cancellation_deadline",
+      "tax_inclusion",
+      "rate_total",
+      "queried_at"
+    ],
+    "decision": "Keep the advertised starting prices as campaign evidence and leave tracking unchanged. Recheck the Boki flow only after a material change or independently verified access to a public live product."
+  }
 }
