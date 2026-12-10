@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "hotel_id": "hotel_royal_hsinchu",
+  "source_type": "official",
+  "source_url": "https://www.hotelroyal.com.tw/zh-tw/HSINCHU/Promotions/5051",
+  "observed_at": "2026-12-11",
+  "status": "published_campaign_prices_legacy_engine_cooldown",
+  "existing_adapter": "ec_hotel_v4",
+  "cooldown_until": "2026-12-11T11:14:39.137822+00:00",
+  "booking_engine_requests": 0,
+  "offer": {
+    "sale_local_start": "2026-12-07T09:00:00+08:00",
+    "sale_local_end": "2026-12-13T23:59:00+08:00",
+    "stay_start": "2026-12-07",
+    "stay_end": "2027-04-30",
+    "excluded_stay_dates": [
+      "2026-12-31",
+      "2027-02-05",
+      "2027-02-06",
+      "2027-02-07",
+      "2027-02-08",
+      "2027-02-09"
+    ],
+    "advertised_weekday_prices": [
+      {
+        "room_label": "雅緻客房",
+        "guests": 2,
+        "breakfast_included": false,
+        "advertised_price_twd": 3199
+      },
+      {
+        "room_label": "豪華家庭房",
+        "guests": 4,
+        "breakfast_included": false,
+        "advertised_price_twd": 4399
+      }
+    ],
+    "optional_breakfast_for_two_twd": 899,
+    "linked_package_urls": [
+      "https://tlathena.ec-hotel.net/webhotel-v4/0232/rmProducts/PG24012",
+      "https://tlathena.ec-hotel.net/webhotel-v4/0232/rmProducts/PG22038"
+    ],
+    "verified_quote_rows": 0
+  },
+  "unverified_for_strict_parity": [
+    "availability_and_exact_stay_dates",
+    "stable_room_type_for_quote",
+    "cancellation_category",
+    "cancellation_deadline",
+    "tax_inclusion",
+    "live_rate_total",
+    "queried_at"
+  ],
+  "decision": "Keep the advertised weekday figures as official campaign evidence. Both package links use the existing EC-Hotel property. Maintain the active cooldown and exclude the campaign figures from rate facts until a complete dated product is verified."
+}
