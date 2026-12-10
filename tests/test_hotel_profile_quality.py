@@ -398,3 +398,18 @@ def test_courtyard_downtown_december_notice_preserves_normal_lounge_hours():
         facilities = profile["facility_notes"][language]
         assert "14:00" in lounge and "THE Lounge" in lounge
         assert "Drift Lounge & Bar" in facilities and "14:00" in facilities
+
+
+
+def test_capella_glasshouse_lists_each_official_venue_separately():
+    payload = json.loads(Path("public/data/hotel_profiles.json").read_text(encoding="utf-8"))
+    capella = next(row for row in payload["profiles"] if row["hotel_id"] == "capella_taipei")
+    venues = {row["name"]: row for row in capella["restaurants"]}
+    assert "The Glasshouse" not in venues
+    for venue, floor in (("Tilt", "1 樓"), ("Cooper", "2 樓"), ("Playback", "地下 1 樓")):
+        assert venues[venue]["type_zh"].startswith(floor)
+        assert venues[venue]["type_en"] and venues[venue]["type_ja"]
+        assert venues[venue]["source_type"] == "official"
+        assert venues[venue]["source_url"] == "https://capellahotels.com/zh-tc/capella-taipei/the-glasshouse"
+    assert capella["lounge"]["name"] == "Capella Living Room"
+    assert capella["service_charge_source_type"] == "pending"

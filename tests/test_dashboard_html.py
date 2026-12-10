@@ -2290,7 +2290,7 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert royal_nikko.get("service_charge_percent") is None
     capella = by_id["capella_taipei"]
     assert capella["verified_at"] == "2026-11-20"
-    assert len(capella["restaurants"]) == 5
+    assert len(capella["restaurants"]) == 8
     assert capella["facilities"] == {
         "pool": True,
         "fitness": True,

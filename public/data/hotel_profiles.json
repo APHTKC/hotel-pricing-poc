@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08",
+  "updated_at": "2026-12-10",
   "profiles": [
     {
       "hotel_id": "intercontinental_taipei",
@@ -97,7 +97,10 @@
         {"name": "Rong Ju", "type_zh": "粵菜", "type_en": "Cantonese", "type_ja": "広東料理"},
         {"name": "Ember 28", "type_zh": "炭火牛排與海鮮", "type_en": "Fire-led grill and seafood", "type_ja": "薪火グリル・シーフード"},
         {"name": "Plume", "type_zh": "香檳酒廊與下午茶", "type_en": "Champagne lounge and afternoon tea", "type_ja": "シャンパンラウンジ・アフタヌーンティー"},
-        {"name": "Atelier Plume", "type_zh": "法式甜點與烘焙", "type_en": "French patisserie", "type_ja": "フレンチパティスリー"}
+        {"name": "Atelier Plume", "type_zh": "法式甜點與烘焙", "type_en": "French patisserie", "type_ja": "フレンチパティスリー"},
+        {"name": "Tilt", "type_zh": "1 樓臺灣風土雞尾酒吧", "type_en": "Ground-floor cocktail bar inspired by Taiwan", "type_ja": "1階の台湾の風土をテーマにしたカクテルバー", "source_type": "official", "source_url": "https://capellahotels.com/zh-tc/capella-taipei/the-glasshouse", "observed_at": "2026-12-10"},
+        {"name": "Cooper", "type_zh": "2 樓陳年烈酒與年份香檳酒廊", "type_en": "Second-floor lounge for aged spirits and vintage Champagne", "type_ja": "2階の熟成スピリッツとヴィンテージシャンパンのラウンジ", "source_type": "official", "source_url": "https://capellahotels.com/zh-tc/capella-taipei/the-glasshouse", "observed_at": "2026-12-10"},
+        {"name": "Playback", "type_zh": "地下 1 樓日式調酒、黑膠與現場音樂酒吧", "type_en": "Basement bar with Japanese mixology, vinyl, and live music", "type_ja": "地下1階のジャパニーズミクソロジー、レコード、ライブ演奏を楽しめるバー", "source_type": "official", "source_url": "https://capellahotels.com/zh-tc/capella-taipei/the-glasshouse", "observed_at": "2026-12-10"}
       ],
       "facilities": {"pool": true, "fitness": true, "spa": true, "sauna": true, "steam_room": true},
       "facility_notes": {
@@ -151,6 +154,8 @@
         "https://capellahotels.com/en/capella-taipei/culture",
         "https://capellahotels.com/en/capella-taipei/accommodation",
         "https://capellahotels.com/en/capella-taipei/dining",
+        "https://capellahotels.com/zh-tc/capella-taipei/the-glasshouse",
+        "https://capellahotels.com/en/capella-taipei/the-glasshouse",
         "https://capellahotels.com/en/capella-taipei/wellness",
         "https://capellahotels.com/assets/docs/taipei/CPTPE_Capella_Wellness_Web_Menu.pdf",
         "https://capellahotels.com/assets/docs/taipei/Capella_Taipei_Factsheet_TC.pdf",
