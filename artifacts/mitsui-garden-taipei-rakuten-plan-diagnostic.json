@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "hotel_id": "mitsui_garden_taipei_zhongxiao",
+  "observed_at": "2026-12-11",
+  "status": "official_cooldown_and_ota_product_metadata_incomplete",
+  "official": {
+    "source_type": "official",
+    "source_url": "https://www.gardenhotels.co.jp/taipei-zhongxiao/",
+    "existing_adapter": "synxis",
+    "cooldown_until": "2026-12-11T11:23:00.898586+00:00",
+    "engine_requests": 0,
+    "visible_plan_link_hosts": [
+      "be.synxis.com"
+    ],
+    "maintenance_announcement": {
+      "date": "2026-12-05",
+      "start_local": "18:00",
+      "end_local": "20:40",
+      "timezone": "Asia/Taipei",
+      "scope": "Website reservation creation, changes and cancellations for members and nonmembers."
+    },
+    "observation": "The scheduled outage ended before the December 10 adapter attempt. The announcement does not establish the cause of the current failure."
+  },
+  "ota": {
+    "source_type": "ota",
+    "source_platform": "rakuten_travel",
+    "source_url": "https://hotel.travel.rakuten.co.jp/overseas/grmPlanList.do?f_no=184309",
+    "public_property_id": "184309",
+    "observed_plan": {
+      "minimum_nights": 4,
+      "advertised_period_start": "2026-11-26",
+      "advertised_period_end": "2027-09-30",
+      "breakfast_included": true,
+      "advertised_tax_and_service_charge_included": true
+    },
+    "missing_quote_fields": [
+      "exact_stay_dates",
+      "rate_total_for_exact_stay",
+      "cancellation_category",
+      "cancellation_deadline"
+    ],
+    "observation": "The public list publishes plan periods and room price ranges. The plan directs visitors to the login step for its cancellation policy.",
+    "verified_quote_rows": 0
+  },
+  "decision": "Keep the official cooldown. Do not extend the past maintenance window or apply property cancellation rules to the OTA plan. Keep Rakuten disabled pending complete public product metadata or an approved partner feed."
+}
