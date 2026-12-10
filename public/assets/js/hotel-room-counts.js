@@ -11,6 +11,30 @@
     return room.name_en || room.name_zh || room.name_ja || "";
   }
 
+  const categoryLabels = {
+    zh: ["官方房型大類房數", "房型大類", "下方細分房型以「—」表示官方未公布個別間數。", "官方來源"],
+    en: ["Official room inventory by category", "Room category", "A dash in the room-type table means the hotel has not published an individual count.", "Official source"],
+    ja: ["公式カテゴリー別客室数", "客室カテゴリー", "下の客室タイプ表の「—」は個別の室数が未公表であることを示します。", "公式資料"],
+  };
+
+  function addCategoryInventory(profile, roomTable) {
+    const inventory = profile.room_snapshot.inventory_by_category;
+    if (!inventory?.categories?.length) return;
+
+    const [title, category, note, source] = categoryLabels[lang] || categoryLabels.en;
+    const section = document.createElement("section");
+    section.className = "room-inventory-summary";
+    section.innerHTML = `<p><strong>${title}</strong></p>
+      <div class="room-table"><table aria-label="${title}">
+        <thead><tr><th scope="col">${category}</th><th scope="col" class="num">${labels[lang] || labels.en}</th></tr></thead>
+        <tbody>${inventory.categories.map((room) =>
+          `<tr><th scope="row">${esc(localizedRoomName(room))}</th><td class="num">${room.room_count.toLocaleString(locale[lang])}</td></tr>`
+        ).join("")}</tbody>
+      </table></div>
+      <p class="detail-meta">${note} <a href="${esc(inventory.source_url)}" target="_blank" rel="noopener noreferrer">${source} ↗</a></p>`;
+    roomTable.before(section);
+  }
+
   function addOfficialRoomCounts() {
     const table = document.querySelector("#detail .room-table table");
     const profile = profiles.get(selectedId);
@@ -29,6 +53,7 @@
     header.dataset.officialRoomCount = "";
     header.textContent = labels[lang] || labels.en;
     headerRow.insertBefore(header, headerRow.cells[2] || null);
+    addCategoryInventory(profile, table.closest('.room-table'));
 
     [...table.tBodies[0].rows].forEach((row) => {
       const cell = document.createElement("td");

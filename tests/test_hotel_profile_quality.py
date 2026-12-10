@@ -413,3 +413,21 @@ def test_capella_glasshouse_lists_each_official_venue_separately():
         assert venues[venue]["source_url"] == "https://capellahotels.com/zh-tc/capella-taipei/the-glasshouse"
     assert capella["lounge"]["name"] == "Capella Living Room"
     assert capella["service_charge_source_type"] == "pending"
+
+
+
+def test_capella_official_category_inventory_does_not_allocate_view_subtypes():
+    payload = json.loads(Path("public/data/hotel_profiles.json").read_text(encoding="utf-8"))
+    capella = next(row for row in payload["profiles"] if row["hotel_id"] == "capella_taipei")
+    snapshot = capella["room_snapshot"]
+    groups = snapshot["inventory_by_category"]
+    assert groups["source_type"] == "official"
+    assert groups["source_url"] == snapshot["source_url"]
+    counts = {row["name_en"]: row["room_count"] for row in groups["categories"]}
+    assert counts == {
+        "Superior Rooms": 34, "Deluxe Rooms": 28, "Premier Rooms": 12,
+        "Pool Terrace Rooms": 4, "Deluxe Suites": 4, "Pool Terrace Suites": 2, "Capella Suites": 2,
+    }
+    assert sum(counts.values()) == capella["room_inventory"] == 86
+    exact = {row["name_en"]: row["room_count"] for row in snapshot["rooms"] if "room_count" in row}
+    assert exact == {"Capella Suite": 2}

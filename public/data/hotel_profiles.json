@@ -113,6 +113,20 @@
         "observed_at": "2026-11-20",
         "source_type": "official",
         "source_url": "https://capellahotels.com/assets/docs/taipei/Capella_Taipei_Factsheet_EN.pdf?v11.19=",
+        "inventory_by_category": {
+          "source_type": "official",
+          "source_url": "https://capellahotels.com/assets/docs/taipei/Capella_Taipei_Factsheet_EN.pdf?v11.19=",
+          "observed_at": "2026-12-10",
+          "categories": [
+            {"name_zh": "卓越客房", "name_en": "Superior Rooms", "name_ja": "スーペリアルーム", "room_count": 34},
+            {"name_zh": "豪華客房", "name_en": "Deluxe Rooms", "name_ja": "デラックスルーム", "room_count": 28},
+            {"name_zh": "尊榮客房", "name_en": "Premier Rooms", "name_ja": "プレミアルーム", "room_count": 12},
+            {"name_zh": "泳池露台客房", "name_en": "Pool Terrace Rooms", "name_ja": "プールテラスルーム", "room_count": 4},
+            {"name_zh": "豪華套房", "name_en": "Deluxe Suites", "name_ja": "デラックススイート", "room_count": 4},
+            {"name_zh": "泳池露台套房", "name_en": "Pool Terrace Suites", "name_ja": "プールテラススイート", "room_count": 2},
+            {"name_zh": "嘉佩樂套房", "name_en": "Capella Suites", "name_ja": "カペラスイート", "room_count": 2}
+          ]
+        },
         "count_note_zh": "官方 factsheet 公布 34 間卓越客房、28 間豪華客房、12 間尊榮客房、4 間泳池露台客房、4 間豪華套房、2 間泳池露台套房與 2 間嘉佩樂套房。官網另將多數類別拆成景觀／非景觀名稱，但 factsheet 未提供這些子類別各自房數，因此僅能明確將嘉佩樂套房記為 2 間，其餘不自行拆分。",
         "count_note_en": "The official factsheet lists 34 Superior Rooms, 28 Deluxe Rooms, 12 Premier Rooms, 4 Pool Terrace Rooms, 4 Deluxe Suites, 2 Pool Terrace Suites, and 2 Capella Suites. The website further separates most categories into skyline and non-skyline names, but the factsheet does not allocate counts to those subtypes; only the two Capella Suites can therefore be assigned directly, while all split categories remain unallocated.",
         "count_note_ja": "公式factsheetでは、Superior Room 34室、Deluxe Room 28室、Premier Room 12室、Pool Terrace Room 4室、Deluxe Suite 4室、Pool Terrace Suite 2室、Capella Suite 2室と記載されています。公式サイトでは多くのカテゴリーを眺望あり／なしに分けていますが、その内訳は公表されていないため、Capella Suite 2室のみを直接記録し、その他は推測で分割していません。",
