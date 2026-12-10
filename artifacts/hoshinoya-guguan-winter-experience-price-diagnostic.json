@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "hotel_id": "hoshinoya_guguan",
+  "source_type": "official",
+  "source_url": "https://hoshinoresorts.com/ch/presscenter/09/2026/219958/",
+  "observed_at": "2026-12-11",
+  "status": "priced_experience_requires_separate_room_booking",
+  "existing_adapter": "hoshinoya",
+  "booking_engine_requests": 0,
+  "offer": {
+    "name": "慢悠尋音",
+    "eligible_room_label": "風音",
+    "requires_separate_room_booking": true,
+    "experience_booking_channel": "email",
+    "experience_booking_deadline": {
+      "days_before_arrival": 14,
+      "local_time": "12:00"
+    },
+    "advertised_dates": [
+      "2026-10-14",
+      "2026-10-28",
+      "2026-11-11",
+      "2026-11-25",
+      "2026-12-09",
+      "2026-12-23",
+      "2027-01-06",
+      "2027-01-20"
+    ],
+    "currency": "TWD",
+    "group_prices": [
+      {
+        "guests": 2,
+        "experience_price": 30500
+      },
+      {
+        "guests": 3,
+        "experience_price": 40500
+      }
+    ],
+    "experience_price_includes_tax": true,
+    "experience_price_includes_service_charge": false,
+    "experience_price_includes_lodging": false,
+    "experience_meals": [
+      "breakfast",
+      "dinner"
+    ],
+    "experience_cancellation_charge_percent": 100,
+    "experience_cancellation_window_days": 3,
+    "verified_room_quote_rows": 0
+  },
+  "unverified_room_quote_fields": [
+    "bookable_stay_dates",
+    "selected_room_occupancy",
+    "stable_room_type_id",
+    "room_plan_breakfast",
+    "room_cancellation_category",
+    "room_cancellation_deadline",
+    "room_tax_inclusion",
+    "room_total",
+    "queried_at"
+  ],
+  "decision": "Keep these amounts and rules as evidence for the separately booked experience. Do not assign them to the guestroom, transfer the cancellation or meal conditions to room quotes, or enter the amounts into the rate fact table."
+}
