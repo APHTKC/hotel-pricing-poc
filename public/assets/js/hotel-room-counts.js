@@ -53,7 +53,18 @@
     header.dataset.officialRoomCount = "";
     header.textContent = labels[lang] || labels.en;
     headerRow.insertBefore(header, headerRow.cells[2] || null);
-    addCategoryInventory(profile, table.closest('.room-table'));
+    const roomTable = table.closest(".room-table");
+    addCategoryInventory(profile, roomTable);
+    const snapshot = profile.room_snapshot;
+    const evidence = snapshot.room_count_evidence;
+    const note = snapshot[`count_note_${lang}`] || snapshot.count_note_en;
+    if (evidence?.source_url && note && counts.size) {
+      const caption = document.createElement("p");
+      caption.className = "detail-meta official-room-inventory-note";
+      const source = (categoryLabels[lang] || categoryLabels.en)[3];
+      caption.innerHTML = `${esc(note)} <a href="${esc(evidence.source_url)}" target="_blank" rel="noopener noreferrer">${source} ↗</a>`;
+      roomTable.after(caption);
+    }
 
     [...table.tBodies[0].rows].forEach((row) => {
       const cell = document.createElement("td");

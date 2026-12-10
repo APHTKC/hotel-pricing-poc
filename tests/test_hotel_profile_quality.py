@@ -431,3 +431,19 @@ def test_capella_official_category_inventory_does_not_allocate_view_subtypes():
     assert sum(counts.values()) == capella["room_inventory"] == 86
     exact = {row["name_en"]: row["room_count"] for row in snapshot["rooms"] if "room_count" in row}
     assert exact == {"Capella Suite": 2}
+
+
+
+def test_shangrila_publishes_official_room_counts_without_double_counting_connecting_rooms():
+    payload = json.loads(Path("public/data/hotel_profiles.json").read_text(encoding="utf-8"))
+    profile = next(row for row in payload["profiles"] if row["hotel_id"] == "shangrila_taipei")
+    snapshot = profile["room_snapshot"]
+    counts = {row["name_en"]: row["room_count"] for row in snapshot["rooms"] if "room_count" in row}
+    assert len(counts) == 12 and sum(counts.values()) == profile["room_inventory"] == 420
+    assert counts["Horizon Premier Room"] == 14
+    assert "Two Deluxe Rooms Inter-Connecting" not in counts
+    assert "Plaza Suite with adjoining Superior Twin Room" not in counts
+    assert snapshot["room_count_evidence"]["source_type"] == "official"
+    assert snapshot["room_count_evidence"]["source_url"] in profile["source_urls"]
+    assert all("58" in snapshot[f"count_note_{lang}"] and "60" in snapshot[f"count_note_{lang}"]
+               for lang in ("zh", "en", "ja"))
