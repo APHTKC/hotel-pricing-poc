@@ -86,6 +86,13 @@ async def run_daily_rates(
                 lead_days_to_collect = tuple(
                     day for day in lead_days_to_collect if day in SUPPLEMENTAL_LEAD_DAYS
                 )
+            elif hotel.recheck_lead_days:
+                # Sample one day farther out so tomorrow's regular lead day
+                # revisits the same check-in. Collect regular dates first.
+                comparison_days = (
+                    day + 1 for day in hotel.recheck_lead_days if day in lead_days_to_collect
+                )
+                lead_days_to_collect = tuple(dict.fromkeys((*lead_days_to_collect, *comparison_days)))
             for lead_days in lead_days_to_collect:
                 check_in = hotel_today + timedelta(days=lead_days)
                 request_started = perf_counter()

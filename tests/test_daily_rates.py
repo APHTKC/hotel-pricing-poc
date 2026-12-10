@@ -6,6 +6,7 @@ import yaml
 
 from app.models import Hotel
 from app.settings import Settings
+from config.loader import load_hotels
 from jobs import daily_rates
 
 
@@ -104,6 +105,52 @@ def test_daily_job_checks_all_dates_without_cooling_down_on_empty_availability(m
     assert record["empty_responses"] == 6
     assert record["failures"] == 0
     assert record["cooldown_until"] is None
+
+
+def test_capella_revisits_two_check_in_dates_on_consecutive_days(monkeypatch, tmp_path):
+    class RecordingScraper(EmptyScraper):
+        def __init__(self):
+            super().__init__()
+            self.dates = []
+
+        async def fetch_rates(self, hotel, check_in, check_out, adults=2):
+            self.dates.append(check_in)
+            return await super().fetch_rates(hotel, check_in, check_out, adults)
+
+    capella = next(hotel for hotel in load_hotels(Path("config/hotels.daily.yaml")) if hotel.id == "capella_taipei")
+    assert capella.market_scope == "core"
+    assert capella.collection_frequency == "daily"
+    scraper = RecordingScraper()
+    monkeypatch.setattr(daily_rates, "load_hotels", lambda: [capella])
+    monkeypatch.setattr(daily_rates, "get_scraper", lambda *args: scraper)
+    monkeypatch.setattr(daily_rates, "get_store", lambda settings: MemoryStore())
+    settings = Settings(
+        demo_mode=False,
+        lead_days="1,7,14,30,60,90",
+        adapter_health_path=tmp_path / "health.json",
+        diagnostic_snapshot_dir=tmp_path / "diagnostics",
+    )
+
+    previous = asyncio.run(daily_rates.run_daily_rates(
+        settings, started_at=datetime(2026, 12, 7, 22, 17, tzinfo=UTC)
+    ))
+    previous_dates = scraper.dates.copy()
+    scraper.dates.clear()
+    asyncio.run(daily_rates.run_daily_rates(
+        settings, started_at=datetime(2026, 12, 8, 22, 17, tzinfo=UTC)
+    ))
+
+    assert [failure["lead_days"] for failure in previous.failures] == ["1", "7", "14", "30", "60", "90", "2", "8"]
+    assert sorted(day.isoformat() for day in set(previous_dates) & set(scraper.dates)) == [
+        "2026-12-10", "2026-12-16"
+    ]
+
+    scraper.dates.clear()
+    limited = asyncio.run(daily_rates.run_daily_rates(
+        settings.model_copy(update={"lead_days": "7,8"}),
+        started_at=datetime(2026, 12, 8, 22, 17, tzinfo=UTC),
+    ))
+    assert [failure["lead_days"] for failure in limited.failures] == ["7", "8"]
 
 
 def test_daily_job_assigns_one_run_id_and_schedule_to_all_rows(monkeypatch, tmp_path):
