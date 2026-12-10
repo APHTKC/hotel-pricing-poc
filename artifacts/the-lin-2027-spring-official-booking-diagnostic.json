@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "hotel_id": "the_lin_taichung",
+  "source_type": "official",
+  "source_url": "https://www.thelin.com.tw/items",
+  "observed_at": "2026-12-11",
+  "status": "seasonal_page_challenged_cached_link_host_unchanged",
+  "previous_diagnostic": "artifacts/the-lin-official-homepage-diagnostic.json",
+  "existing_adapter": "ec_hotel_v4",
+  "configured_booking_url": "https://tlathena.ec-hotel.net/webhotel-v4/0321/index",
+  "observation": {
+    "official_page_requests": 1,
+    "official_page_result": "Cloudflare verification page",
+    "indexed_official_campaign_title": "2027春啟羊年 官網限定優惠",
+    "indexed_campaign_link_host": "tlathena.ec-hotel.net",
+    "campaign_link_path_verified": false,
+    "booking_engine_requests": 0,
+    "verified_quote_rows": 0
+  },
+  "missing_canonical_fields": [
+    "stay_dates",
+    "occupancy",
+    "stable_room_type",
+    "breakfast",
+    "cancellation_category",
+    "cancellation_deadline",
+    "tax_inclusion",
+    "rate_total",
+    "queried_at"
+  ],
+  "decision": "Keep the adapter disabled. The seasonal page is a distinct published campaign, but the indexed listing only confirms a link to the existing engine host. The live page presented a challenge, and no booking request was made. Reassess on evidence of a materially different route or complete product metadata."
+}
