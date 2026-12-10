@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "hotel_id": "capella_taipei",
+  "source_type": "official",
+  "source_url": "https://capellahotels.com/zh-tc/capella-taipei/offers/your-new-years-eve",
+  "observed_at": "2026-12-11",
+  "status": "two_night_campaign_without_dated_rate",
+  "existing_adapter": "capella",
+  "booking_engine_requests": 0,
+  "offer": {
+    "name": "迎新嘉夜",
+    "minimum_nights": 2,
+    "breakfast_guests": 2,
+    "full_room_prepayment_required": true,
+    "advertised_free_cancellation_days_before_arrival": 7,
+    "cancellation_time_and_confirmation_terms_unverified": true,
+    "verified_quote_rows": 0
+  },
+  "authoritative_batch": {
+    "path": "data/rates/2026-12/2026-12-10.jsonl",
+    "capella_rows": 101,
+    "check_in_dates": [
+      "2026-12-11",
+      "2026-12-12",
+      "2026-12-17",
+      "2026-12-18",
+      "2027-01-09",
+      "2027-02-08",
+      "2027-03-10"
+    ],
+    "has_december_31_check_in": false
+  },
+  "missing_for_canonical_comparison": [
+    "exact_bookable_stay_dates",
+    "selected_occupancy",
+    "stable_room_type_for_quote",
+    "exact_cancellation_deadline",
+    "tax_inclusion",
+    "bookable_rate_total",
+    "queried_at"
+  ],
+  "decision": "Preserve the campaign terms as official evidence. The latest batch covers seven arrival dates with no December 31 arrival. An absent date in that batch does not establish availability. Confirm the two-night product and its full terms before recording a campaign rate."
+}
