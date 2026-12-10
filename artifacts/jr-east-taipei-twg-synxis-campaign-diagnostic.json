@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "hotel_id": "hotel_metropolitan_premier_taipei",
+  "source_type": "official",
+  "source_url": "https://taipei.metropolitan.tw/stay/plan/twgteateddystay_cn.html",
+  "observed_at": "2026-12-11",
+  "status": "campaign_link_uses_existing_synxis_property",
+  "existing_adapter": "synxis",
+  "cooldown_until": "2026-12-14T03:50:04.520084+00:00",
+  "engine_requests": 0,
+  "observation": {
+    "public_booking_link": "https://reurl.cc/yWG2O2",
+    "short_link_http_status": 200,
+    "short_link_target": "https://be.synxis.com/?Hotel=99659&rate=TWG,TWGB&arrive=2027-01-03",
+    "synxis_hotel_id": "99659",
+    "synxis_rate_codes": [
+      "TWG",
+      "TWGB"
+    ],
+    "advertised_stay_from": "2027-01-03",
+    "advertised_stay_until": "2027-03-29",
+    "advertised_starting_prices_twd": {
+      "without_breakfast": 5500,
+      "with_breakfast": 7100
+    },
+    "advertised_included_service_charge_percent": 10,
+    "advertised_included_tax_percent": 5,
+    "verified_quote_rows": 0
+  },
+  "unverified_for_strict_parity": [
+    "returned_stay_dates",
+    "returned_occupancy",
+    "stable_room_type_for_quote",
+    "breakfast_for_quote",
+    "cancellation_category",
+    "cancellation_deadline",
+    "tax_inclusion_for_quote",
+    "rate_total",
+    "queried_at"
+  ],
+  "decision": "The official offer short link exposes the same configured SynXis property with campaign filters. No booking-engine request or browser redirect was made. Observe the current cooldown. Keep the advertised floors outside the rate fact table until a complete dated product is verified."
+}
