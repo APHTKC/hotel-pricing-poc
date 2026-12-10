@@ -4813,3 +4813,39 @@ assert.doesNotMatch(operating, /Approximate location|Project details|Location so
         encoding="utf-8", capture_output=True, timeout=15,
     )
     assert result.returncode == 0, result.stderr
+
+
+def test_hotel_profile_official_freshness_uses_adapter_history_and_cadence():
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("Node.js is required to execute the dashboard JavaScript")
+    html = Path("public/hotels.html").read_text(encoding="utf-8")
+    helper = html.split("function officialCollectionState(", 1)[1].split(
+        "function renderOfficialCollection(", 1
+    )[0]
+    assert "collectionHealth=new Map((healthData.adapters||[])" in html
+    assert "${renderOfficialCollection(h)}" in html
+    assert "timeZone:'Asia/Taipei'" in html
+    checks = '''
+const assert = require('node:assert/strict');
+const now = Date.parse('2026-12-10T10:00:00Z');
+const active = {enabled:true};
+const success = {last_success_at:'2026-12-09T01:00:00Z',last_status:'empty'};
+assert.deepEqual(officialCollectionState(active, success, now), {
+    lastSuccess: Date.parse(success.last_success_at),
+    cooldown: null, freshness: 'fresh', lastStatus: 'empty',
+});
+const late = {...success,last_success_at:'2026-12-08T10:00:00Z',
+    cooldown_until:'2026-12-11T00:00:00Z',last_status:'failed'};
+const state = officialCollectionState(active, late, now);
+assert.equal(state.freshness, 'stale');
+assert.equal(state.cooldown, Date.parse(late.cooldown_until));
+assert.equal(officialCollectionState({...active,collection_frequency:'weekly'}, late, now).freshness, 'fresh');
+assert.equal(officialCollectionState(active, null, now).freshness, 'unavailable');
+assert.equal(officialCollectionState(active, {last_success_at:'2026-12-11T00:00:00Z'}, now).lastSuccess, null);
+assert.equal(officialCollectionState({enabled:false}, null, now).freshness, 'unscheduled');
+'''
+    subprocess.run(
+        [node], input="function officialCollectionState(" + helper + checks,
+        encoding="utf-8", check=True,
+    )
