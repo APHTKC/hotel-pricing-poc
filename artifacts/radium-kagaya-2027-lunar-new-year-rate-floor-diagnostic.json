@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "hotel_id": "radium_kagaya_taipei",
+  "source_type": "official",
+  "source_url": "https://www.kagaya.com.tw/news/%E8%BE%B2%E6%9B%86%E6%98%A5%E7%AF%80%E5%B0%88%E6%A1%88/",
+  "observed_at": "2026-12-11",
+  "status": "official_lunar_new_year_price_floors_legacy_booking_engine",
+  "existing_adapter": "ec_hotel_v4",
+  "booking_url": "https://tlathena.ec-hotel.net/webhotel-v4/0918/index",
+  "offer_booking_url": "https://tlathena.ec-hotel.net/webhotel-v4/0918/rmProducts/232fit2",
+  "engine_requests": 0,
+  "offer_evidence": {
+    "currency": "TWD",
+    "price_basis": "advertised_starting_price",
+    "service_charge_percent_added": 10,
+    "nights": 1,
+    "room_order": [
+      "溫馨標準",
+      "園景雅緻"
+    ],
+    "price_bands": [
+      {
+        "stay_dates": [
+          "2027-02-05",
+          "2027-02-06",
+          "2027-02-07"
+        ],
+        "one_meal": [
+          22000,
+          25000
+        ],
+        "two_meals": [
+          28800,
+          31800
+        ]
+      },
+      {
+        "stay_dates": [
+          "2027-02-04",
+          "2027-02-08",
+          "2027-02-09",
+          "2027-02-10"
+        ],
+        "one_meal": [
+          16000,
+          18000
+        ],
+        "two_meals": [
+          21600,
+          23600
+        ]
+      }
+    ],
+    "verified_quote_rows": 0
+  },
+  "missing_for_canonical_comparison": [
+    "confirmed_quote_occupancy",
+    "stable_room_type_id_for_quote",
+    "confirmed_breakfast_for_room_product",
+    "tax_inclusion",
+    "cancellation_category",
+    "cancellation_deadline",
+    "live_rate_total",
+    "queried_at"
+  ],
+  "decision": "The seasonal package supplies new dated public rate floors and an explicit surcharge. Its reservation link stays on the previously blocked legacy property path. Preserve the advertised figures as offer evidence and leave the adapter disabled. Reassess after a material booking flow or product metadata change."
+}
