@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "observed_at": "2026-12-10",
+  "authoritative_facts": [
+    "data/rates/2026-12/2026-12-08.jsonl",
+    "data/rates/2026-12/2026-12-09.jsonl"
+  ],
+  "daily_run_id": 48246645656,
+  "daily_run_url": "https://github.com/APHTKC/hotel-pricing-poc/actions/runs/48246645656",
+  "published_quality": {
+    "registry_entries": 54,
+    "matched_entries": 53,
+    "stale_entries": 1
+  },
+  "actionable_latest": 0,
+  "latest_fact_rows": 2360,
+  "prior_fact_rows": 2342,
+  "official_hotel_count": 15,
+  "official_row_deltas": {
+    "capella_taipei": {
+      "previous": 85,
+      "current": 67
+    },
+    "eslite_hotel": {
+      "previous": 186,
+      "current": 200
+    },
+    "hotel_nikko_kaohsiung": {
+      "previous": 43,
+      "current": 40
+    },
+    "mo_taipei": {
+      "previous": 152,
+      "current": 144
+    },
+    "okura_prestige_taipei": {
+      "previous": 147,
+      "current": 151
+    },
+    "palais_de_chine": {
+      "previous": 30,
+      "current": 36
+    },
+    "silks_place_yilan": {
+      "previous": 37,
+      "current": 36
+    },
+    "the_gaia_taipei": {
+      "previous": 188,
+      "current": 202
+    },
+    "windsor_taichung": {
+      "previous": 110,
+      "current": 120
+    }
+  },
+  "core_sources_without_new_official_rows": {
+    "mitsui_garden_taipei_zhongxiao": {
+      "last_success_at": null,
+      "last_status": "failed",
+      "cooldown_until": "2026-12-11T11:23:00.898586+00:00"
+    },
+    "hotel_metropolitan_premier_taipei": {
+      "last_success_at": "2026-11-22T02:31:17.347129+00:00",
+      "last_status": "failed",
+      "cooldown_until": "2026-12-14T03:50:04.520084+00:00"
+    },
+    "royal_nikko_taipei": {
+      "last_success_at": "2026-12-02T17:41:05.576891+00:00",
+      "last_status": "failed",
+      "cooldown_until": "2026-12-16T06:55:25.840226+00:00"
+    }
+  },
+  "unresolved_review": {
+    "hotel_id": "eslite_hotel",
+    "source_platform": "official",
+    "missing_fields": [
+      "breakfast_included",
+      "tax_inclusion"
+    ],
+    "reviewed_at": "2026-12-04",
+    "status": "blocked_source_unavailable"
+  },
+  "decision": "Preserve the last published run. The batch contains new official rows for the same 15 hotels. The Eslite review key is unchanged and was not retried. The listed core sources are still cooling down and were not probed. The next scheduled run was not visible at the time of the check."
+}
