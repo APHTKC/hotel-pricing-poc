@@ -447,3 +447,16 @@ def test_shangrila_publishes_official_room_counts_without_double_counting_connec
     assert snapshot["room_count_evidence"]["source_url"] in profile["source_urls"]
     assert all("58" in snapshot[f"count_note_{lang}"] and "60" in snapshot[f"count_note_{lang}"]
                for lang in ("zh", "en", "ja"))
+
+
+def test_mandarin_oriental_inventory_preserves_official_room_and_suite_totals():
+    payload = json.loads(Path("public/data/hotel_profiles.json").read_text(encoding="utf-8"))
+    profile = next(row for row in payload["profiles"] if row["hotel_id"] == "mo_taipei")
+    snapshot = profile["room_snapshot"]
+    inventory = snapshot["inventory_by_category"]
+    assert inventory["source_type"] == "official"
+    assert inventory["source_url"] == "https://www.mandarinoriental.com/en/taipei/songshan/about"
+    counts = {row["name_en"]: row["room_count"] for row in inventory["categories"]}
+    assert counts == {"Guest Rooms": 256, "Suites": 47}
+    assert sum(counts.values()) == profile["room_inventory"] == 303
+    assert all("room_count" not in row for row in snapshot["rooms"])

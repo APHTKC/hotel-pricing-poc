@@ -223,9 +223,18 @@
         "observed_at": "2026-10-07",
         "source_type": "official",
         "source_url": "https://www.mandarinoriental.com/zh-hk/taipei/songshan/stay",
-        "count_note_zh": "官方新聞資料確認飯店共有 303 間客房與套房，但未公布各房型數量，因此不將總房數推分至個別房型。",
-        "count_note_en": "Official press information confirms 303 rooms and suites in total but does not publish inventory by room type, so the total is not estimated across individual room categories.",
-        "count_note_ja": "公式プレス資料では客室・スイート合計303室と確認できますが、タイプ別室数は公表されていないため、各客室タイプへの推定配分は行っていません。",
+        "inventory_by_category": {
+          "source_type": "official",
+          "source_url": "https://www.mandarinoriental.com/en/taipei/songshan/about",
+          "observed_at": "2026-12-10",
+          "categories": [
+            {"name_zh": "客房", "name_en": "Guest Rooms", "name_ja": "客室", "room_count": 256},
+            {"name_zh": "套房", "name_en": "Suites", "name_ja": "スイート", "room_count": 47}
+          ]
+        },
+        "count_note_zh": "官網列出 256 間客房與 47 間套房，合計 303 間；個別房型的間數仍待官方公布。",
+        "count_note_en": "The hotel website lists 256 guest rooms and 47 suites, for a total of 303. Counts for individual room types remain unpublished.",
+        "count_note_ja": "公式サイトでは客室256室、スイート47室、合計303室と案内しています。個別の客室タイプの室数は未公表です。",
         "rooms": [
           {"name_zh": "豪華客房", "name_en": "Deluxe Room", "name_ja": "Deluxe Room", "size_sqm": 55, "aliases": [{"label": "豪華特大雙人床房", "language": "zh-TW", "source_type": "ota", "source_platform": "booking_com", "source_url": "https://www.booking.com/hotel/tw/mandarin-oriental-taipei.zh-tw.html?checkin=2026-10-19&checkout=2026-10-20&group_adults=2&group_children=0&no_rooms=1", "observed_at": "2026-10-12"}, {"label": "豪華雙床房", "language": "zh-TW", "source_type": "ota", "source_platform": "booking_com", "source_url": "https://www.booking.com/hotel/tw/mandarin-oriental-taipei.zh-tw.html?checkin=2026-10-19&checkout=2026-10-20&group_adults=2&group_children=0&no_rooms=1", "observed_at": "2026-10-12"}]},
           {"name_zh": "文華客房", "name_en": "Mandarin Room", "name_ja": "Mandarin Room", "size_sqm": 70, "aliases": [{"label": "Mandarin 客房－1 張特大雙人床", "language": "zh-TW", "source_type": "ota", "source_platform": "expedia_group", "source_url": "https://tw.hotels.com/ho510024/tai-bei-wen-hua-dong-fang-jiu-dian-tai-bei-tai-wan/?chkin=2026-12-20&chkout=2026-12-21&rm1=a2&top_cur=TWD", "observed_at": "2026-10-18"}]},
