@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "hotel_id": "shangrila_taipei",
+  "source_type": "official",
+  "source_url": "https://www.shangri-la.com/taipei/fareasternplazashangrila/offer-detail/rooms-suites/2027-new-year-101/",
+  "observed_at": "2026-12-11",
+  "status": "view_specific_advertised_floor_without_complete_quote",
+  "existing_adapter": "shangrila",
+  "cooldown_until": "2026-12-15T07:51:05.863862+00:00",
+  "booking_engine_requests": 0,
+  "offer": {
+    "name": "Spectacular 101 New Year Celebration",
+    "advertised_from": "2026-12-30",
+    "advertised_through": "2027-01-02",
+    "advertised_currency": "USD",
+    "advertised_starting_price": 1587,
+    "advertised_nights": 2,
+    "view": "Taipei 101",
+    "breakfast_scope": "Registered adults",
+    "online_non_suite_floors": {
+      "from": 15,
+      "through": 23
+    },
+    "contact_reservations_for_high_floors": {
+      "from": 26,
+      "through": 33
+    },
+    "verified_quote_rows": 0
+  },
+  "unverified_for_strict_parity": [
+    "exact_bookable_stay_dates",
+    "selected_occupancy",
+    "stable_room_type",
+    "cancellation_category",
+    "cancellation_deadline",
+    "tax_inclusion",
+    "bookable_rate_total",
+    "queried_at"
+  ],
+  "decision": "Keep the view-specific price floor as campaign evidence. The online floor range and the contact-only high-floor range are distinct. Preserve the active cooldown and leave both out of strict parity until a complete dated product is verified."
+}
