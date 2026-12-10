@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "hotel_id": "episode_hsinchu",
+  "source_type": "official",
+  "source_url": "https://www.hotelepisode.com/zh/hsinchu",
+  "observed_at": "2026-12-10",
+  "status": "property_url_redirects_to_brand_directory",
+  "probe_count": 1,
+  "existing_adapter": "hyatt",
+  "observation": {
+    "redirect_destination": "https://www.hotelepisode.com/zh",
+    "displayed_property_name_zh": "新竹伊普索凱悅尚選酒店",
+    "displayed_hotel_registration": "新竹市旅館068號",
+    "result": "The property-specific URL reached the brand directory, which lists both Hsinchu and Taipei Da'an and sends the Hsinchu location link to www.hyatt.com. No independent booking form or dated offer appeared. The Hyatt route was not opened or retried.",
+    "verified_quote_rows": 0
+  },
+  "unverified_for_strict_parity": [
+    "returned_stay_dates",
+    "returned_occupancy",
+    "stable_room_type",
+    "breakfast",
+    "cancellation_category",
+    "cancellation_deadline",
+    "tax_inclusion",
+    "rate_total",
+    "queried_at"
+  ],
+  "decision": "Preserve the official redirect evidence. Reassess when a distinct official route with a live public product becomes available."
+}
