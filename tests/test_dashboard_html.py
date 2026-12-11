@@ -3798,6 +3798,11 @@ def test_hotel_profile_page_lists_upcoming_luxury_hotels_separately():
     assert jw_marriott["planned_rooms"] is None
     assert andaz_taichung["planned_rooms"] is None
     assert regency["planned_rooms"] is None
+    assert regency["opening_status"] == "upcoming"
+    assert "https://www.highwealth.com.tw/upload/stakeholder/infor/annual/Highwealth%202025%20Annual%20Report.pdf#page=143" in regency["source_urls"]
+    for language in ("zh", "en", "ja"):
+        assert "2025" in regency[f"project_highlights_{language}"][1]
+        assert "2027" in regency[f"project_highlights_{language}"][1]
     assert kempinski["planned_rooms"] == 312
     assert "2027" in kempinski["expected_opening_zh"]
     assert "https://www.d-one.com.tw/html/progress.html" in kempinski["source_urls"]
