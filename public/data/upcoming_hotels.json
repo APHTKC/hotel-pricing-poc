@@ -424,6 +424,42 @@
       ]
     },
     {
+      "id": "sheraton_new_taipei_xinzhuang",
+      "name": "Sheraton New Taipei Xinzhuang",
+      "name_zh": "新北炎洲喜來登酒店",
+      "city": "New Taipei",
+      "district": "Xinzhuang",
+      "address_zh": "新北市新莊區中央路80號",
+      "country": "TW",
+      "opening_status": "upcoming",
+      "expected_opening_zh": "媒體預估 2027 年，確切日期待公布",
+      "expected_opening_en": "2027 per media reporting; exact date pending",
+      "expected_opening_ja": "報道では2027年、正式な開業日は未発表",
+      "planned_rooms": 146,
+      "planned_restaurants_bars": 2,
+      "project_highlights_zh": [
+        "萬豪官網列有 146 間客房及套房。2026 年 9 月的媒體報導列出標準、雅緻、豪華客房及 6 間行政套房，其餘各房型間數與面積待核實。",
+        "設有 Daily Social 食光餐廳、&More by Sheraton 咖啡酒吧、泳池、健身房、桑拿及兒童遊戲區。部分房型享行政酒廊禮遇。",
+        "官網列入住 15:00、退房 12:00。住宿服務費待核實。"
+      ],
+      "project_highlights_en": [
+        "Marriott lists 146 guestrooms and suites. September 2026 media coverage reported six executive suites. Room sizes and counts for the other categories are pending verification.",
+        "Amenities include Daily Social, &More by Sheraton, a pool, a fitness center, a sauna, and a children’s play area. Select rooms include lounge access.",
+        "Marriott lists check-in at 15:00 and checkout at 12:00. The lodging service charge is pending verification."
+      ],
+      "project_highlights_ja": [
+        "マリオット公式サイトでは全146室。2026年9月の報道ではエグゼクティブスイートは6室。客室面積とその他の客室タイプ別の室数は確認待ち。",
+        "Daily Social、&More by Sheraton、プール、フィットネスセンター、サウナ、キッズエリアを設置予定。一部の客室タイプにはラウンジ利用特典付き。",
+        "公式サイトではチェックイン15:00、チェックアウト12:00。宿泊サービス料は確認待ち。"
+      ],
+      "source_urls": [
+        "https://www.marriott.com/en-us/hotels/tpesx-sheraton-new-taipei-xinzhuang/overview/",
+        "https://www.marriott.com/en-us/hotels/tpesx-sheraton-new-taipei-xinzhuang/rooms/",
+        "https://www.travelerluxe.com/article/desc/260013015",
+        "https://www.vogue.com.tw/article/%E6%96%B0%E5%8C%97%E7%82%8E%E6%B4%B2%E5%96%9C%E4%BE%86%E7%99%BB%E9%85%92%E5%BA%97-%E6%96%B0%E8%8E%8A-sheraton-new-taipei-xinzhuang"
+      ]
+    },
+    {
       "id": "jw_marriott_taichung",
       "name": "JW Marriott Hotel Taichung",
       "name_zh": "台中 JW 萬豪酒店",

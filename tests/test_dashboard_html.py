@@ -3656,6 +3656,16 @@ def test_hotel_profile_page_lists_upcoming_luxury_hotels_separately():
         "hyatt_regency_kaohsiung",
     }
     assert all(hotel["opening_status"] == "upcoming" for hotel in by_id.values())
+    sheraton = by_id["sheraton_new_taipei_xinzhuang"]
+    assert sheraton["city"] == "New Taipei"
+    assert sheraton["district"] == "Xinzhuang"
+    assert sheraton["planned_rooms"] == 146
+    assert sheraton["planned_restaurants_bars"] == 2
+    assert sheraton["source_urls"][0] == "https://www.marriott.com/en-us/hotels/tpesx-sheraton-new-taipei-xinzhuang/overview/"
+    for lang in ("zh", "en", "ja"):
+        assert "2027" in sheraton[f"expected_opening_{lang}"]
+        highlights = " ".join(sheraton[f"project_highlights_{lang}"])
+        assert all(term in highlights for term in ("146", "Daily Social", "15:00", "12:00"))
     portrait = by_id["portrait_taipei"]
     assert portrait["district"] == "Zhongzheng"
     assert portrait["planned_rooms"] == 80
@@ -4236,6 +4246,10 @@ def test_hotel_map_includes_upcoming_properties_without_rate_history():
     assert all(118 <= row["longitude"] <= 123 for row in locations)
     projects = {hotel["id"]: hotel for hotel in upcoming}
     points = {point["hotel_id"]: point for point in locations}
+    sheraton_point = points["sheraton_new_taipei_xinzhuang"]
+    assert (sheraton_point["latitude"], sheraton_point["longitude"]) == (25.05899894, 121.4588415)
+    assert sheraton_point["accuracy"] == "address_point"
+    assert sheraton_point["coordinate_source_url"] == "https://www.google.com/maps/search/?api=1&query=25.05899894%2C121.4588415"
     signia_point = points["signia_hilton_tainan"]
     assert signia_point["accuracy"] == "project_site"
     assert (signia_point["latitude"], signia_point["longitude"]) == (22.9879, 120.19793)
