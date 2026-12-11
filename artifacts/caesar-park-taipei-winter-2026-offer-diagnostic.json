@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "hotel_id": "caesar_park_taipei",
+  "source_type": "official",
+  "source_url": "https://taipei.caesarpark.com.tw/news-detail/2026-THSR-Winter-Promotion/",
+  "checked_at": "2026-12-11",
+  "status": "no_product_rows",
+  "public_offer": {
+    "published_at": "2026-11-02",
+    "stay_from": "2026-12-01",
+    "stay_through": "2027-02-28",
+    "currency": "TWD",
+    "price_kind": "advertised_nightly_from",
+    "room_from_prices": [
+      {
+        "name_zh": "精緻客房",
+        "amount": 3899
+      },
+      {
+        "name_zh": "悠遊客房",
+        "amount": 4499
+      },
+      {
+        "name_zh": "綺幻客房",
+        "amount": 4499
+      },
+      {
+        "name_zh": "精緻四人房",
+        "amount": 5899
+      }
+    ],
+    "breakfast_note": "The base offer excludes breakfast. Stays of at least two consecutive nights receive breakfast once per room under the published conditions."
+  },
+  "booking_probe": {
+    "attempts": 1,
+    "booking_url": "https://apq.hihotel.asia/zhtw.v3.0.0.78.0D6D7D/page/",
+    "engine": "Boki.Pro",
+    "access_scope": "Taiwan local residents",
+    "returned_product_rows": 0,
+    "observed": "The public booking response identified the property and residency restriction. It exposed no date-specific bookable product rows. A distinct non-local booking link was visible and was not followed in this batch.",
+    "unverified_quote_fields": [
+      "check_in",
+      "check_out",
+      "occupancy",
+      "stable_room_type_id",
+      "breakfast_included",
+      "cancellation_class",
+      "cancellation_deadline",
+      "tax_inclusion",
+      "total_price"
+    ]
+  },
+  "decision": {
+    "publishable_as_rate": false,
+    "daily_tracking": false,
+    "retry_condition": "Observe a material change in the same public flow before retrying. Assess the separate non-local flow in a later batch if eligible."
+  }
+}
