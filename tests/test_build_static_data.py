@@ -1825,6 +1825,28 @@ def test_history_and_weekly_market_metrics_exclude_ota_rows():
     assert payload["daily"][0]["observations"] == 1
     assert payload["daily"][0]["median_twd"] == 10000
     assert payload["weekly_digest"]["current_period"]["observations"] == 1
+    for period in ("2026", "2026-09"):
+        assert payload["periods"][period]["hotels"][0]["observations"] == 1
+        assert payload["periods"][period]["lead_curve"][0]["median_twd"] == 10000
+
+
+def test_history_annual_median_uses_observations_across_months():
+    row = {"hotel_id": "hotel-a", "hotel_name": "Hotel A", "city": "Taipei",
+           "district": "Xinyi", "lead_days": 7, "room_size_sqm": 50,
+           "source_platform": "official"}
+    quotes = [
+        {**row, "queried_at": "2026-01-01T01:00:00Z", "total_twd": 6000},
+        {**row, "queried_at": "2026-12-01T01:00:00Z", "total_twd": 10000},
+        {**row, "queried_at": "2026-12-02T01:00:00Z", "total_twd": 14000},
+        {**row, "queried_at": "2027-01-01T01:00:00Z", "total_twd": 18000},
+    ]
+    periods = _history_summary(quotes)["periods"]
+    assert periods["2026"]["hotels"][0]["observations"] == 3
+    assert periods["2026"]["hotels"][0]["median_twd"] == 10000
+    assert periods["2026"]["lead_curve"][0]["median_twd"] == 10000
+    assert periods["2026-01"]["hotels"][0]["median_twd"] == 6000
+    assert periods["2026-12"]["hotels"][0]["median_twd"] == 12000
+    assert periods["2027"]["hotels"][0]["median_twd"] == 18000
 
 
 def test_weekly_digest_uses_equal_weight_hotel_medians_and_previous_week():

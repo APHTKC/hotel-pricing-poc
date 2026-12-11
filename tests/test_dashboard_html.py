@@ -87,7 +87,8 @@ def test_history_has_visible_export_tools():
     assert "detail_scope:scope" in html
     assert "export_schema_version:'1.1'" in html
     assert "export_scopes:historyExportScopes(rows)" in html
-    assert "scope:'selected_month_hotel_filtered_rows'" in html
+    assert "'selected_month_hotel_filtered_rows'" in html
+    assert "'selected_year_hotel_filtered_rows'" in html
     assert "scope:'warehouse_all_history_preaggregated'" in html
     assert "scope:'warehouse_all_history_snapshot'" in html
     assert "所選明細＋資料範圍" in html
@@ -100,9 +101,9 @@ def test_history_has_visible_export_tools():
     assert "warehouse_snapshot:historyWarehouseSnapshot()" in html
     assert "scope:'warehouse_all_history'" in html
     assert "weekly_digest:historySummary?.weekly_digest||null" in html
-    assert "先載入所選月份與飯店明細，再輸出目前篩選結果" in html
-    assert "Load the selected month and hotel details before exporting the filtered result" in html
-    assert "選択した月・ホテルの明細を読み込んでから" in html
+    assert "先載入所選期間與飯店明細，再輸出目前篩選結果" in html
+    assert "Load the selected period and hotel details before exporting the filtered result" in html
+    assert "選択した期間・ホテルの明細を読み込んでから" in html
     assert "loadJson('./data/warehouse_quality.json')" in html
     assert 'id="historyWarehouseQuality"' in html
     assert 'data-quality-scope="warehouse_all_history"' in html
@@ -238,6 +239,7 @@ def test_latest_and_history_link_to_one_trilingual_export_dictionary():
     assert {scope["key"] for scope in schema["scopes"]} == {
         "latest_filtered_rows",
         "selected_month_hotel_details",
+        "selected_year_hotel_details",
         "weekly_digest",
         "warehouse_all_history",
         "filtered_field_dictionary",
@@ -1023,7 +1025,7 @@ def test_latest_and_history_json_exports_reference_machine_readable_schema():
     assert "scopes:['latest_filtered_rows']" in latest
     assert "function historySchemaReference()" in history
     assert "schema_reference:historySchemaReference()" in history
-    assert "scopes:['selected_month_hotel_details','weekly_digest','warehouse_all_history']" in history
+    assert "scopes:[yearSelected()?'selected_year_hotel_details':'selected_month_hotel_details','weekly_digest','warehouse_all_history']" in history
     for html in (latest, history):
         assert "new URL('./export-schema.json',window.location.href).href" in html
         assert "version:'1.1'" in html
@@ -1087,7 +1089,7 @@ def test_city_and_district_limit_the_hotel_selector_options():
     for html in (home, history):
         assert "hotels.some(([id])=>id===hv)?hv:''" in html
     assert "document.querySelector('#district').addEventListener('change',()=>{setOptions(" in home
-    assert "document.querySelector('#district').addEventListener('change',()=>{if(detailMode)resetHistoryDetails();else{setOptions();render()}})" in history
+    assert "document.querySelector('#district').addEventListener('change',resetHistoryDetails)" in history
 
 
 def test_city_and_taipei_district_options_use_geographic_order_and_counts():
@@ -3940,7 +3942,7 @@ def test_history_loads_summary_first_and_month_details_on_demand():
     assert "./data/history_summary.json" in html
     assert "./data/rates/index.json" in html
     assert "indexedHistoryFiles(month,hotelId)" in html
-    assert "Promise.all(paths.map" in html
+    assert "Promise.all(batch.map" in html
     assert "loadJson(`./data/${path}`)" in html
     assert "./data/rates/${month}.json" not in html
     assert "./data/rates.json" not in html
@@ -3971,6 +3973,9 @@ def test_history_selector_includes_regent_from_ota_detail_index():
 const assert = require("node:assert/strict");
 const esc = value => value;
 const historyRateIndex = data.index;
+const lang = "zh";
+const T = {zh:{monthlyPeriods:"單月",annualPeriods:"年度彙整"}};
+function yearSelected(period){return /^\d{4}$/.test(period)}
 const hotel = {value:"regent_taipei"};
 const month = {value:"2026-12", innerHTML:""};
 const document = {querySelector: selector => selector === "#hotel" ? hotel : month};
@@ -3981,7 +3986,9 @@ assert.deepEqual(regent, [{
 }]);
 assert.deepEqual(indexedHistoryFiles("2026-10", hotel.value), ["rates/2026-10/regent_taipei.json"]);
 updateHistoryMonths();
-assert.equal(month.innerHTML, '<option value="2026-10">2026-10</option>');
+assert.ok(month.innerHTML.includes('<option value="2026-10">2026-10</option>'));
+assert.ok(month.innerHTML.includes('<option value="2026">2026</option>'));
+assert.deepEqual(indexedHistoryFiles("2026", hotel.value), ["rates/2026-10/regent_taipei.json"]);
 """
     subprocess.run([node], input=helpers + "\nconst data = " + data + ";\n" + checks,
                    encoding="utf-8", check=True)
@@ -4414,7 +4421,7 @@ def test_home_a4_briefing_export_is_print_only_and_localized():
     assert 'cloneForPrint(document.querySelector("#weeklyDigest:not([hidden])")' in script
     assert "historyHint" in script
     assert "function buildFilterSummary(labels,isHistory)" in script
-    assert 'document.getElementById("historyMonth")?.value' in script
+    assert 'selectedOptionText("historyMonth",labels.all)' in script
     assert 'selectedOptionText("plan",labels.all)' in script
     assert 'selectedOptionText("city",labels.all)' in script
     assert 'selectedOptionText("metricMode",labels.all)' in script

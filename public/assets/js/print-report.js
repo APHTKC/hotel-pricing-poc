@@ -29,8 +29,8 @@ function buildFilterSummary(labels,isHistory){
   ];
   if(isHistory){
     const mode=document.getElementById("historyMode")?.textContent.trim();
-    const month=document.getElementById("size")?.disabled?"":document.getElementById("historyMonth")?.value;
-    fields.push([labels.aggregation,selectedOptionText("metricMode",labels.all)],[labels.historyMode,[mode,month].filter(Boolean).join(" · ")]);
+    const period=selectedOptionText("historyMonth",labels.all);
+    fields.push([labels.aggregation,selectedOptionText("metricMode",labels.all)],[labels.historyMode,[mode,period].filter(Boolean).join(" · ")]);
   }else{
     fields.push([labels.ratePlan,selectedOptionText("plan",labels.all)]);
   }

@@ -936,6 +936,8 @@ def _history_summary(rows: list[dict]) -> dict:
     daily_groups: dict[tuple, list[dict]] = defaultdict(list)
     lead_groups: dict[tuple, list[dict]] = defaultdict(list)
     hotel_groups: dict[tuple, list[dict]] = defaultdict(list)
+    period_hotels: dict[str, dict[tuple, list[dict]]] = defaultdict(lambda: defaultdict(list))
+    period_leads: dict[str, dict[tuple, list[dict]]] = defaultdict(lambda: defaultdict(list))
     for row in rows:
         queried_at = row.get("queried_at")
         total = _number(nightly_adr_twd(row))
@@ -950,6 +952,10 @@ def _history_summary(rows: list[dict]) -> dict:
         lead = row.get("lead_days")
         if lead is not None:
             lead_groups[(*identity, int(lead))].append(row)
+        for period in (queried_date[:4], queried_date[:7]):
+            period_hotels[period][identity].append(row)
+            if lead is not None:
+                period_leads[period][(*identity, int(lead))].append(row)
 
     def stats(group: list[dict]) -> dict:
         values = [_number(nightly_adr_twd(row)) for row in group]
@@ -991,6 +997,20 @@ def _history_summary(rows: list[dict]) -> dict:
             "hotel_id": hotel_id, "hotel_name": hotel_name, "city": city,
             "district": district, "lead_days": lead, **stats(group),
         })
+    identity_fields = ("hotel_id", "hotel_name", "city", "district")
+    periods = {
+        period: {
+            "hotels": [
+                {**dict(zip(identity_fields, identity)), **stats(group)}
+                for identity, group in sorted(groups.items(), key=sort_key)
+            ],
+            "lead_curve": [
+                {**dict(zip((*identity_fields, "lead_days"), identity)), **stats(group)}
+                for identity, group in sorted(period_leads[period].items(), key=sort_key)
+            ],
+        }
+        for period, groups in sorted(period_hotels.items())
+    }
     market_summary = calculate_market_summary(rows)
     return {
         "generated_from": str(SOURCE).replace("\\", "/"),
@@ -1002,6 +1022,7 @@ def _history_summary(rows: list[dict]) -> dict:
         "daily": daily,
         "hotels": hotels,
         "lead_curve": lead_curve,
+        "periods": periods,
     }
 
 
