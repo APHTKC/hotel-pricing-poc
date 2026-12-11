@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10",
+  "updated_at": "2026-12-11",
   "profiles": [
     {
       "hotel_id": "intercontinental_taipei",
@@ -26,7 +26,7 @@
         {"name": "初卉 Thea Lounge", "type_zh": "大廳酒廊、茶飲、甜點與調酒", "type_en": "Lobby lounge with tea, desserts, and cocktails", "type_ja": "ロビーラウンジ・お茶・デザート・カクテル"},
         {"name": "Simple Sips", "type_zh": "美式餐酒與調酒", "type_en": "American bar dining and cocktails", "type_ja": "アメリカンバーダイニング・カクテル"}
       ],
-      "facilities": {"pool": true, "fitness": true, "spa": null, "sauna": null, "steam_room": null},
+      "facilities": {"pool": true, "fitness": true, "spa": null, "sauna": true, "steam_room": null},
       "facilities_evidence": {
         "pool": {
           "source_type": "official",
@@ -37,12 +37,18 @@
           "source_type": "official",
           "source_url": "https://www.ihgplc.com/en/news-and-media/news-releases/2026/ihg-hotels-and-resorts-opens-intercontinental-taipei-expanding-luxury-portfolio-in-greater-china",
           "observed_at": "2026-12-02"
+        },
+        "sauna": {
+          "source_type": "dated_media",
+          "source_url": "https://news.tvbs.com.tw/life/4033089",
+          "observed_at": "2026-12-11",
+          "published_at": "2026-10-08"
         }
       },
       "facility_notes": {
-        "zh": "室內溫水泳池開放 06:00–22:00，開放期間有救生員值勤。官網列有 4 間無障礙客房，辦理入住者須年滿 18 歲。 住客可視車位供應，於入住當日 12:00 至退房時免費停車，期間可進出停車場。飯店提供輪椅，並列有無障礙停車位及入口坡道。",
-        "en": "The heated indoor pool is open 06:00–22:00, with a lifeguard on duty during opening hours. The hotel lists four accessible rooms and a minimum check-in age of 18. Subject to space availability, registered guests can park free of charge from noon on arrival day until checkout, with in-and-out privileges. Wheelchairs, designated accessible parking, and an entrance ramp are available.",
-        "ja": "屋内温水プールの営業時間は6:00〜22:00で、営業時間中は監視員が常駐します。ホテル公式サイトにはバリアフリー対応客室が4室あり、チェックインの最低年齢は18歳と記載されています。 宿泊者は空き状況に応じて、到着日の正午からチェックアウトまで駐車場を無料で利用でき、利用中の入出庫も可能です。車いす、バリアフリー対応の駐車区画、入口のスロープがあります。"
+        "zh": "室內溫水泳池開放 06:00–22:00，開放期間有救生員值勤。官網列有 4 間無障礙客房，辦理入住者須年滿 18 歲。 住客可視車位供應，於入住當日 12:00 至退房時免費停車，期間可進出停車場。飯店提供輪椅，並列有無障礙停車位及入口坡道。TVBS 開幕報導指出，男女沐浴區皆設有桑拿房。",
+        "en": "The heated indoor pool is open 06:00–22:00, with a lifeguard on duty during opening hours. The hotel lists four accessible rooms and a minimum check-in age of 18. Subject to space availability, registered guests can park free of charge from noon on arrival day until checkout, with in-and-out privileges. Wheelchairs, designated accessible parking, and an entrance ramp are available. TVBS opening coverage reported saunas in both bathing areas.",
+        "ja": "屋内温水プールの営業時間は6:00〜22:00で、営業時間中は監視員が常駐します。ホテル公式サイトにはバリアフリー対応客室が4室あり、チェックインの最低年齢は18歳と記載されています。 宿泊者は空き状況に応じて、到着日の正午からチェックアウトまで駐車場を無料で利用でき、利用中の入出庫も可能です。車いす、バリアフリー対応の駐車区画、入口のスロープがあります。TVBSの開業時の報道によると、男女それぞれの浴室エリアにサウナがあります。"
       },
       "lounge": {
         "available": true,
@@ -62,6 +68,15 @@
         "observed_at": "2026-10-13",
         "source_type": "official",
         "source_url": "https://www.ihg.com/intercontinental/hotels/us/en/taipei/tpepi/hoteldetail/rooms",
+        "inventory_by_category": {
+          "source_type": "dated_media",
+          "source_url": "https://www.gq.com.tw/article/intercontinental-taipei",
+          "published_at": "2026-10-08",
+          "observed_at": "2026-12-11",
+          "categories": [
+            {"name_zh": "公寓式套房", "name_en": "Residential-style Suites", "name_ja": "レジデンススタイルのスイート", "room_count": 50}
+          ]
+        },
         "rooms": [
           {"name_zh": "豪華經典房", "name_en": "Classic Room", "name_ja": "Classic 客室", "stable_room_type_id": "rt_e93edc9baa96f581", "aliases_zh": ["經典客房"], "size_sqm": 38, "aliases": [{"label": "經典雙床房", "language": "zh-TW", "source_type": "ota", "source_platform": "booking_com", "source_url": "https://www.booking.com/hotel/tw/intercontinental-hotels-taipei.zh-tw.html?checkin=2026-12-18&checkout=2026-12-19&group_adults=2&group_children=0&no_rooms=1&selected_currency=TWD", "observed_at": "2026-10-13"}]},
           {"name_zh": "開放式套房", "name_en": "Junior Suite", "name_ja": "ジュニア スイートルーム", "stable_room_type_id": "rt_13a24fe5b993938c", "aliases_zh": ["普通套房"], "size_sqm_min": 43, "size_sqm_max": 48, "aliases": [{"label": "小型特大雙人床套房", "language": "zh-TW", "source_type": "ota", "source_platform": "booking_com", "source_url": "https://www.booking.com/hotel/tw/intercontinental-hotels-taipei.zh-tw.html?checkin=2026-12-18&checkout=2026-12-19&group_adults=2&group_children=0&no_rooms=1&selected_currency=TWD", "observed_at": "2026-10-13"}]},
@@ -79,7 +94,9 @@
         "https://www.ihg.com/intercontinental/hotels/tw/zh/taipei/tpepi/hoteldetail",
         "https://www.ihg.com/intercontinental/hotels/us/en/taipei/tpepi/hoteldetail/rooms",
         "https://www.ihg.com/intercontinental/hotels/tw/zh/taipei/tpepi/hoteldetail/amenities",
-        "https://www.ihg.com/intercontinental/hotels/us/en/taipei/tpepi/hoteldetail/dining"
+        "https://www.ihg.com/intercontinental/hotels/us/en/taipei/tpepi/hoteldetail/dining",
+        "https://www.gq.com.tw/article/intercontinental-taipei",
+        "https://news.tvbs.com.tw/life/4033089"
       ]
     },
     {

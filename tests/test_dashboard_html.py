@@ -1278,6 +1278,20 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert "Subject to space availability" in ic_taipei["facility_notes"]["en"]
     assert "車いす" in ic_taipei["facility_notes"]["ja"]
     assert ic_taipei["room_inventory"] == 347
+    inventory = ic_taipei["room_snapshot"]["inventory_by_category"]
+    assert inventory["source_type"] == "dated_media"
+    assert inventory["published_at"] == "2026-10-08"
+    assert inventory["source_url"] == "https://www.gq.com.tw/article/intercontinental-taipei"
+    assert inventory["source_url"] in ic_taipei["source_urls"]
+    assert [(item["name_en"], item["room_count"]) for item in inventory["categories"]] == [
+        ("Residential-style Suites", 50),
+    ]
+    assert all("room_count" not in item for item in ic_taipei["room_snapshot"]["rooms"])
+    assert ic_taipei["facilities"]["sauna"] is True
+    sauna = ic_taipei["facilities_evidence"]["sauna"]
+    assert sauna["source_type"] == "dated_media"
+    assert sauna["source_url"] in ic_taipei["source_urls"]
+    assert ic_taipei["facilities"]["steam_room"] is None
     assert {key: value for key, value in ic_taipei["stay_times"].items() if key != "notes"} == {
         "check_in": "15:00",
         "check_out": "12:00",
