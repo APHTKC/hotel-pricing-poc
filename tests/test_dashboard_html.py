@@ -1112,13 +1112,13 @@ def test_both_dashboards_share_a_persistent_competitor_hotel_set():
         assert 'id="competitorGrid"' in html
         assert "localStorage.getItem('hotel-comp-set')" in html
         assert "localStorage.setItem('hotel-comp-set'" in html
-        assert "if(compSetConfigured)rows=rows.filter(r=>compSetIds.has(r.hotel_id))" in html
         assert "function selectAllCompHotels()" in html
         assert "function clearCompHotels()" in html
         assert "competitor_hotels:activeCompHotelIds()" in html
         assert "競合ホテルセット" in html
 
-    assert history.count("if(compSetConfigured)rows=rows.filter(r=>compSetIds.has(r.hotel_id))") == 1
+    assert "if(compSetConfigured)rows=rows.filter(r=>compSetIds.has(r.hotel_id))" in home
+    assert "if(compSetConfigured&&!hotel)rows=rows.filter(r=>compSetIds.has(r.hotel_id))" in history
 
 
 def test_both_dashboards_repair_empty_or_stale_competitor_sets_on_load():
@@ -1131,7 +1131,8 @@ def test_both_dashboards_repair_empty_or_stale_competitor_sets_on_load():
         assert "some(id=>liveIds.has(id))" in html
 
     assert "repairCompSet(latestRows)" in home
-    assert "repairCompSet(allRows)" in history
+    assert "repairCompSet(summaryRowsCache)" in history
+    assert "repairCompSet(allRows)" not in history
 
 
 def test_ota_controls_stay_hidden_until_real_ota_rates_exist():
@@ -3945,6 +3946,45 @@ def test_history_loads_summary_first_and_month_details_on_demand():
     assert "./data/rates.json" not in html
     assert 'id="historyMonth"' in html
     assert 'id="loadMonth"' in html
+
+
+def test_history_selector_includes_regent_from_ota_detail_index():
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("Node.js is required to execute the dashboard JavaScript")
+    data_root = Path("public/data")
+    summary = json.loads((data_root / "history_summary.json").read_text(encoding="utf-8"))
+    index = json.loads((data_root / "rates/index.json").read_text(encoding="utf-8"))
+    hotels = json.loads((data_root / "hotels.json").read_text(encoding="utf-8"))["hotels"]
+    html = Path("public/history.html").read_text(encoding="utf-8")
+    helpers = html[html.index("function buildHistoryHotelOptions("):html.index("async function loadMonthlyDetails(")]
+    locations = json.loads((data_root / "hotel_locations.json").read_text(encoding="utf-8"))["locations"]
+    october = next(month for month in index["months"] if month["month"] == "2026-10")
+    regent = next(hotel for hotel in october["hotels"] if hotel["hotel_id"] == "regent_taipei")
+    data = json.dumps({
+        "summary": [row for row in summary["daily"] if row["hotel_id"] != "regent_taipei"],
+        "index": {"months": [{"month": "2026-10", "hotels": [regent]}, {"month": "2026-12", "hotels": []}]},
+        "hotels": hotels,
+        "locations": locations,
+    })
+    checks = r"""
+const assert = require("node:assert/strict");
+const esc = value => value;
+const historyRateIndex = data.index;
+const hotel = {value:"regent_taipei"};
+const month = {value:"2026-12", innerHTML:""};
+const document = {querySelector: selector => selector === "#hotel" ? hotel : month};
+const options = buildHistoryHotelOptions(data.summary, data.index, data.hotels, data.locations);
+const regent = options.filter(row => row.hotel_id === "regent_taipei");
+assert.deepEqual(regent, [{
+    hotel_id:"regent_taipei", hotel_name:"Regent Taipei", city:"Taipei", district:"Zhongshan",
+}]);
+assert.deepEqual(indexedHistoryFiles("2026-10", hotel.value), ["rates/2026-10/regent_taipei.json"]);
+updateHistoryMonths();
+assert.equal(month.innerHTML, '<option value="2026-10">2026-10</option>');
+"""
+    subprocess.run([node], input=helpers + "\nconst data = " + data + ";\n" + checks,
+                   encoding="utf-8", check=True)
 
 
 def test_home_loads_lightweight_payloads_before_details():
