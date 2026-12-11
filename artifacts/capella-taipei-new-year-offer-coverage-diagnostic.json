@@ -4,9 +4,9 @@
   "source_type": "official",
   "source_url": "https://capellahotels.com/zh-tc/capella-taipei/offers/your-new-years-eve",
   "observed_at": "2026-12-11",
-  "status": "two_night_campaign_without_dated_rate",
+  "status": "two_night_campaign_probe_returned_empty_shell",
   "existing_adapter": "capella",
-  "booking_engine_requests": 0,
+  "booking_engine_requests": 1,
   "offer": {
     "name": "迎新嘉夜",
     "minimum_nights": 2,
@@ -39,5 +39,20 @@
     "bookable_rate_total",
     "queried_at"
   ],
-  "decision": "Preserve the campaign terms as official evidence. The latest batch covers seven arrival dates with no December 31 arrival. An absent date in that batch does not establish availability. Confirm the two-night product and its full terms before recording a campaign rate."
+  "decision": "The single public two-night lookup returned an empty rendered page. Keep the campaign terms as official evidence and leave holiday inventory and rates unknown. Do not repeat this dated probe while the flow and missing product metadata are unchanged. Keep the existing daily source schedule.",
+  "dated_probe": {
+    "queried_at": "2026-12-11T08:20:22.064251+08:00",
+    "source_url": "https://be.synxis.com/?Hotel=47696&Chain=21430&arrive=2026-12-31&depart=2027-01-02&adult=2&child=0&rooms=1&currency=TWD&locale=zh-TW&level=hotel&productcurrency=TWD",
+    "check_in": "2026-12-31",
+    "check_out": "2027-01-02",
+    "adults": 2,
+    "children": 0,
+    "rooms": 1,
+    "http_status": 200,
+    "visible_room_cards": 0,
+    "visible_rate_cards": 0,
+    "visible_body_text_empty": true,
+    "verified_quote_rows": 0,
+    "retried": false
+  }
 }
