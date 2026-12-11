@@ -1,4 +1,5 @@
 import asyncio
+import json
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -65,6 +66,62 @@ def test_daily_config_keeps_international_and_japanese_chains_in_core_scope():
         "tango_hotel_taipei_fuhsing",
         "tango_hotel_taipei_nanshi",
     }
+
+
+def test_priority_recovers_only_uncovered_taipei_core_hotels(monkeypatch, tmp_path):
+    def hotel(hotel_id, **updates):
+        fields = {
+            "id": hotel_id, "name": hotel_id, "short_name": hotel_id,
+            "city": "Taipei", "country": "TW", "booking_url": "https://example.com", "adapter": "test",
+        }
+        return Hotel(**(fields | updates))
+
+    hotels = [
+        hotel("low"), hotel("high_outside", city="Taichung"), hotel("covered"),
+        hotel("priority"), hotel("supplemental", market_scope="supplemental", collection_frequency="weekly"),
+        hotel("pinned", priority_track=True), hotel("ota_only"),
+    ]
+    path = tmp_path / "history.jsonl"
+    base = {
+        "queried_at": "2026-12-09T07:00:00Z", "status": "live", "source_platform": "official",
+        "rooms": 1, "adults": 2, "children": 0, "nights": 1, "currency": "TWD",
+    }
+    rows = [
+        base | {"hotel_id": item.id, "total_twd": 5000 if item.id == "low" else 6000}
+        for item in hotels if item.id not in {"pinned", "ota_only"}
+    ]
+    rows.extend([
+        base | {"hotel_id": "covered", "total_twd": 6000, "queried_at": "2026-12-10T22:30:00Z"},
+        base | {"hotel_id": "ota_only", "total_twd": 9000, "source_platform": "booking_com"},
+        base | {"hotel_id": "priority", "total_twd": 9000, "queried_at": "2026-12-10T22:30:00Z",
+                "source_platform": "booking_com"},
+    ])
+    path.write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
+    settings = Settings(
+        local_data_path=path, lead_days="1", priority_only=True,
+        adapter_health_path=tmp_path / "health.json", diagnostic_snapshot_dir=tmp_path / "diag",
+    )
+    started = datetime(2026, 12, 11, 7, 43, tzinfo=UTC)
+    attempts = []
+
+    class Recorder(EmptyScraper):
+        async def fetch_rates(self, hotel, check_in, check_out, adults=2):
+            attempts.append(hotel.id)
+            return []
+
+    monkeypatch.setattr(daily_rates, "load_hotels", lambda: hotels)
+    monkeypatch.setattr(daily_rates, "get_scraper", lambda *args: Recorder())
+    monkeypatch.setattr(daily_rates, "get_store", lambda settings: MemoryStore())
+    qualified, covered = daily_rates.priority_hotel_coverage(hotels, settings, started)
+    assert qualified == {"high_outside", "covered", "priority", "pinned"}
+    assert covered == {"covered"}
+    ordered = sorted(hotels, key=lambda item: daily_rates.collection_priority(item, qualified))
+    assert [item.id for item in ordered[:4]] == ["pinned", "covered", "priority", "high_outside"]
+
+    result = asyncio.run(daily_rates.run_daily_rates(settings, started_at=started))
+    assert attempts == ["pinned", "priority"]
+    assert result.priority_already_covered == ["covered"]
+    assert result.priority_live_rows == {"priority": 0, "pinned": 0}
 
 
 def test_daily_job_checks_all_dates_without_cooling_down_on_empty_availability(monkeypatch, tmp_path):

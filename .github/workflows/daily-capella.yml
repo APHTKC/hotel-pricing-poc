@@ -7,6 +7,8 @@ on:
     # Avoid the top of the hour, when GitHub warns scheduled runs are more
     # likely to be delayed or dropped during Actions load spikes.
     - cron: "17 22 * * *"
+    # 07:43 UTC = 15:43 Asia/Taipei. Recover missing Taipei priority quotes.
+    - cron: "43 7 * * *"
 
 permissions:
   contents: write
@@ -26,7 +28,10 @@ jobs:
     # active-hotel set grows. Keep a bounded ceiling, with enough room to save
     # verified source and generated artifacts after the second pytest run.
     timeout-minutes: 60
+    outputs:
+      publish_ready: ${{ steps.dashboard.outcome == 'success' }}
     env:
+      PRIORITY_ONLY: ${{ github.event.schedule == '43 7 * * *' && 'true' || 'false' }}
       # Daily official and OTA collectors belong to one publication batch.
       # Include run_attempt so a manual rerun cannot merge with the first try.
       RATE_RUN_ID: github-${{ github.run_id }}-${{ github.run_attempt }}
@@ -52,9 +57,11 @@ jobs:
           playwright install --with-deps chromium
 
       - name: Update Google Finance currency rates
+        if: env.PRIORITY_ONLY != 'true'
         run: python -m scripts.update_google_fx
 
       - name: Collect six stay dates for active hotels
+        id: official_rates
         env:
           DEMO_MODE: "false"
           STORAGE_BACKEND: local
@@ -66,6 +73,7 @@ jobs:
         run: python -m scripts.run_daily_once
 
       - name: Collect configured Booking.com partner rates
+        if: env.PRIORITY_ONLY != 'true'
         env:
           DEMO_MODE: "false"
           STORAGE_BACKEND: local
@@ -88,6 +96,7 @@ jobs:
       # avoids conflicts across the many public/data shards; the shards are
       # rebuilt from the rebased source immediately afterwards.
       - name: Checkpoint collected source data
+        if: env.PRIORITY_ONLY != 'true' || steps.official_rates.outputs.has_new_rates == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -96,6 +105,8 @@ jobs:
           git pull --rebase origin main
 
       - name: Build static dashboard data
+        id: build_dashboard
+        if: env.PRIORITY_ONLY != 'true' || steps.official_rates.outputs.has_new_rates == 'true'
         run: |
           python -m scripts.deduplicate_rate_history
           python -m scripts.build_rate_warehouse
@@ -107,12 +118,25 @@ jobs:
           python -m scripts.build_site_meta
 
       - name: Validate release artifacts
+        if: steps.build_dashboard.outcome == 'success'
         run: python -m pytest -q
 
       - name: Save new rate history
+        if: steps.build_dashboard.outcome == 'success'
         run: |
           git add data/rates data/warehouse data/adapter_health.json public/data
           git diff --cached --quiet || git commit -m "data: update Taiwan hotel rates"
+          git push
+
+      - name: Save priority adapter health without publishing
+        if: env.PRIORITY_ONLY == 'true' && steps.official_rates.outputs.has_new_rates == 'false'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/adapter_health.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "data: record Taipei priority collection health"
+          git pull --rebase origin main
           git push
 
       - name: Upload sanitized scraper diagnostics
@@ -125,12 +149,15 @@ jobs:
           retention-days: 7
 
       - name: Upload dashboard
+        id: dashboard
+        if: steps.build_dashboard.outcome == 'success'
         uses: actions/upload-pages-artifact@v5
         with:
           path: public
 
   publish:
     needs: collect
+    if: needs.collect.outputs.publish_ready == 'true'
     runs-on: ubuntu-24.04
     environment:
       name: github-pages

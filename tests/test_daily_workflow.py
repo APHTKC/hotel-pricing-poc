@@ -10,6 +10,10 @@ def test_daily_workflow_avoids_top_of_hour_schedule() -> None:
 
     assert 'cron: "17 22 * * *"' in workflow
     assert 'cron: "0 22 * * *"' not in workflow
+    assert 'cron: "43 7 * * *"' in workflow
+    assert "github.event.schedule == '43 7 * * *'" in workflow
+    assert "steps.official_rates.outputs.has_new_rates == 'true'" in workflow
+    assert "if: needs.collect.outputs.publish_ready == 'true'" in workflow
 
 
 def test_daily_workflow_allows_release_validation_to_finish() -> None:

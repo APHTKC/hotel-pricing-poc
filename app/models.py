@@ -33,6 +33,7 @@ class Hotel(BaseModel):
     market_scope: Literal["core", "supplemental"] = "core"
     collection_frequency: Literal["daily", "weekly"] = "daily"
     recheck_lead_days: tuple[PositiveInt, ...] = ()
+    priority_track: bool = False
 
 
 class RateObservation(BaseModel):
@@ -126,4 +127,6 @@ class JobResult(BaseModel):
     finished_at: datetime
     observations: int
     failures: list[dict[str, str]] = Field(default_factory=list)
+    priority_live_rows: dict[str, int] = Field(default_factory=dict)
+    priority_already_covered: list[str] = Field(default_factory=list)
     storage_backend: str

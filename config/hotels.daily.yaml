@@ -8,6 +8,7 @@ hotels:
     booking_url: https://capellahotels.com/en/capella-taipei
     adapter: capella
     recheck_lead_days: [1, 7]
+    priority_track: true
   - id: okura_prestige_taipei
     name: The Okura Prestige Taipei
     short_name: Okura

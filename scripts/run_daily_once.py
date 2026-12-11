@@ -1,12 +1,30 @@
 import asyncio
+import os
+from pathlib import Path
 
-from jobs.daily_rates import run_daily_rates
+from app.settings import get_settings
+from jobs.daily_rates import TAIPEI_TIMEZONE, run_daily_rates
+from services.timezones import local_date_at
 
 
 async def main() -> None:
-    result = await run_daily_rates()
+    settings = get_settings()
+    result = await run_daily_rates(settings)
     print(result.model_dump_json(indent=2))
-    if result.observations == 0:
+    if output := os.environ.get("GITHUB_OUTPUT"):
+        with Path(output).open("a", encoding="utf-8") as handle:
+            handle.write(f"has_new_rates={str(result.observations > 0).lower()}\n")
+    if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
+        day = local_date_at(result.started_at, TAIPEI_TIMEZONE)
+        missing = sorted(hotel for hotel, count in result.priority_live_rows.items() if count == 0)
+        with Path(summary).open("a", encoding="utf-8") as handle:
+            handle.write(f"## Priority hotel rates for {day} (Taipei)\n\n")
+            handle.write(f"- New observations saved by this run: {result.observations}\n")
+            handle.write(f"- Priority hotels that returned live official rates: {sum(count > 0 for count in result.priority_live_rows.values())}\n")
+            handle.write(f"- Priority hotels already covered before recovery: {len(result.priority_already_covered)}\n")
+            if missing:
+                handle.write("- Priority hotels with no live official rates this run: " + ", ".join(missing) + "\n")
+    if result.observations == 0 and not settings.priority_only:
         raise SystemExit(
             "No live observations were collected; existing published data was preserved."
         )

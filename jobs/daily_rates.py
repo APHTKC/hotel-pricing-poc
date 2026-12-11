@@ -1,20 +1,28 @@
 import asyncio
 import logging
+from collections import defaultdict
 from datetime import UTC, datetime, timedelta
+from statistics import median
 from time import perf_counter
 from uuid import uuid4
 
-from app.models import JobResult
+from app.models import Hotel, JobResult
 from app.settings import Settings, get_settings
 from config.loader import load_hotels
 from scrapers.registry import get_scraper
 from services.adapter_health import AdapterHealthStore, BackoffPolicy, status_code_from_exception
+from services.pricing import nightly_adr_twd
 from services.timezones import local_date_at, utc_now
 from storage.factory import get_store
+from storage.local_jsonl import iter_jsonl_records, jsonl_partition_paths
 
 logger = logging.getLogger(__name__)
 MAX_CONSECUTIVE_FAILURES = 2
 SUPPLEMENTAL_LEAD_DAYS = (14, 60)
+PRIORITY_MIN_ADR_TWD = 5000
+PRIORITY_LOOKBACK_DAYS = 60
+TAIPEI_TIMEZONE = "Asia/Taipei"
+CITY_PRIORITY = ("Taipei", "Taichung", "Kaohsiung", "Hsinchu")
 
 
 def parse_lead_days(value: str) -> tuple[int, ...]:
@@ -22,6 +30,65 @@ def parse_lead_days(value: str) -> tuple[int, ...]:
     if not days or any(day < 1 for day in days):
         raise ValueError("LEAD_DAYS must contain positive comma-separated integers")
     return days
+
+
+def priority_hotel_coverage(
+    hotels: list[Hotel], settings: Settings, started: datetime
+) -> tuple[set[str], set[str]]:
+    """Use the median of daily official, two-adult room-night medians."""
+    eligible = {
+        hotel.id for hotel in hotels
+        if hotel.enabled and hotel.market_scope == "core" and hotel.collection_frequency == "daily"
+    }
+    pinned = {hotel.id for hotel in hotels if hotel.priority_track and hotel.id in eligible}
+    if not eligible or settings.demo_mode or settings.storage_backend != "local":
+        return pinned, set()
+    today = local_date_at(started, TAIPEI_TIMEZONE)
+    first_day = today - timedelta(days=PRIORITY_LOOKBACK_DAYS)
+    first_shard = (first_day - timedelta(days=1)).isoformat()
+    prices = defaultdict(lambda: defaultdict(list))
+    covered_today = set()
+    for shard in jsonl_partition_paths(settings.local_data_path):
+        # One UTC shard can contain observations from the next Taipei day.
+        # Monthly shards must still be read if they can cover the cutoff.
+        shard_date = shard.stem
+        if len(shard_date) == 10 and shard_date < first_shard:
+            continue
+        if len(shard_date) == 7 and shard_date < first_shard[:7]:
+            continue
+        for row in iter_jsonl_records(shard):
+            hotel_id = row.get("hotel_id")
+            if (hotel_id not in eligible or row.get("status") != "live"
+                    or (row.get("source_platform") or "official") != "official"
+                    or row.get("adults") != 2 or row.get("children") != 0
+                    or row.get("rooms") != 1):
+                continue
+            try:
+                queried = datetime.fromisoformat(row["queried_at"])
+                day = local_date_at(queried, TAIPEI_TIMEZONE)
+            except (KeyError, TypeError, ValueError):
+                continue
+            if not first_day <= day <= today or queried >= started:
+                continue
+            price = nightly_adr_twd(row)
+            if price is None:
+                continue
+            if day == today:
+                covered_today.add(hotel_id)
+            else:
+                prices[hotel_id][day].append(price)
+    qualified = {
+        hotel_id for hotel_id, days in prices.items()
+        if median([median(values) for values in days.values()]) > PRIORITY_MIN_ADR_TWD
+    }
+    return pinned | qualified, covered_today
+
+
+def collection_priority(hotel: Hotel, priority_ids: set[str]) -> tuple:
+    if hotel.id not in priority_ids:
+        return 1, 0, False
+    city_rank = CITY_PRIORITY.index(hotel.city) if hotel.city in CITY_PRIORITY else len(CITY_PRIORITY)
+    return 0, city_rank, not hotel.priority_track
 
 
 async def run_daily_rates(
@@ -51,7 +118,15 @@ async def run_daily_rates(
         ),
     )
 
-    for hotel in load_hotels():
+    hotels = load_hotels()
+    priority_ids, covered_today = priority_hotel_coverage(hotels, settings, started)
+    already_covered = []
+    if settings.priority_only:
+        hotels = [hotel for hotel in hotels if hotel.city == "Taipei" and hotel.id in priority_ids]
+        already_covered = sorted(hotel.id for hotel in hotels if hotel.id in covered_today)
+        hotels = [hotel for hotel in hotels if hotel.id not in covered_today]
+    priority_live_rows = {hotel.id: 0 for hotel in hotels if hotel.id in priority_ids}
+    for hotel in sorted(hotels, key=lambda item: collection_priority(item, priority_ids)):
         if not hotel.enabled:
             continue
         try:
@@ -121,6 +196,11 @@ async def run_daily_rates(
                         )
                         for rate in rates
                     )
+                    if hotel.id in priority_live_rows:
+                        priority_live_rows[hotel.id] += sum(
+                            rate.status == "live" and (rate.source_platform or "official") == "official"
+                            for rate in rates
+                        )
                     health_store.record_success(hotel.adapter, hotel.id, duration_ms)
                     consecutive_failures = 0
                 except Exception as exc:  # One date/hotel must not stop the daily run.
@@ -149,6 +229,8 @@ async def run_daily_rates(
         finished_at=utc_now(),
         observations=written,
         failures=failures,
+        priority_live_rows=priority_live_rows,
+        priority_already_covered=already_covered,
         storage_backend=settings.storage_backend,
     )
 
