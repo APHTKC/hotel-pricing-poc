@@ -3717,6 +3717,8 @@ def test_hotel_profile_page_lists_upcoming_luxury_hotels_separately():
         assert "EV" in highlights[11] or language == "zh"
         assert "16" in highlights[5]
         assert "18" in highlights[6]
+        assert all(term in highlights[4] for term in ("Alley Lounge & Bar", "06:30", "23:00"))
+        assert all(term in highlights[12] for term in ("Trip.com", "Booking.com", "15:00", "12:00", "11:00"))
         assert "24" in highlights[7]
     assert "嬰兒床與加床" in centric["project_highlights_zh"][7]
     assert "subject to availability" in centric["project_highlights_en"][8]
@@ -3735,6 +3737,7 @@ def test_hotel_profile_page_lists_upcoming_luxury_hotels_separately():
     assert "餐廳另收 10%" in centric["project_highlights_zh"][-1]
     assert "lodging service charge remains unverified" in centric["project_highlights_en"][-1]
     assert "https://www.hyatt.com/hyatt-centric/en-US/tsact-hyatt-centric-east-taipei/policies" in centric["source_urls"]
+    assert 'https://www.hyatt.com/hyatt-centric/en-US/tsact-hyatt-centric-east-taipei/dining' in centric["source_urls"]
     assert "https://www.hyatt.com/hyatt-centric/en-US/tsact-hyatt-centric-east-taipei/faqs" in centric["source_urls"]
     assert any(url.endswith("tsact-hyatt-centric-east-taipei/rooms") for url in centric["source_urls"])
     assert "https://www.hyatt.com/hyatt-centric/en-US/tsact-hyatt-centric-east-taipei/hotel-info" in centric["source_urls"]
