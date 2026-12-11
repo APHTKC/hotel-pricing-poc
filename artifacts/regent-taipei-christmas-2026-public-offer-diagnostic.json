@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "hotel_id": "regent_taipei",
+  "source_type": "official",
+  "source_url": "https://www.regenttaiwan.com/news/2026regent_merry_christmas",
+  "observed_at": "2026-12-11",
+  "status": "public_offer_without_bookable_rate_details",
+  "official_offer": {
+    "name_zh": "晶選耶誕假期",
+    "currency": "TWD",
+    "advertised_from_per_guest_per_night": 6839,
+    "advertised_occupancy_adults": 2,
+    "breakfast_advertised": true,
+    "gift_per_room": true
+  },
+  "booking_route": {
+    "url": "https://member.silkshotelgroup.com/RT",
+    "probe_count": 1,
+    "observed": "The published call to action leads to the general Chinese-language hotel landing page. It exposes search sections and other offers but no matching Christmas product, date-specific quote or final total in the public response.",
+    "bookable_rows": 0
+  },
+  "unverified_fields": [
+    "stay_dates",
+    "stable_room_type_id",
+    "returned_occupancy",
+    "cancellation_class",
+    "cancellation_deadline",
+    "tax_inclusion",
+    "bookable_total_twd"
+  ],
+  "decision": "Treat the amount as an advertised per-person minimum, not a confirmed room-night quote. Leave fact history and daily eligibility unchanged until the hotel exposes a complete product for a specific stay."
+}
