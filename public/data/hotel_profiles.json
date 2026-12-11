@@ -2811,6 +2811,7 @@
           }
         },
       "room_inventory": 175,
+      "room_inventory_evidence": {"source_type": "official", "source_url": "https://www.hilton.com/en/hotels/tsaupup-hotel-resonance-taipei/", "observed_at": "2026-12-11"},
       "service_charge_percent": 10,
       "service_charge_source_type": "observed",
       "service_charge_observed_at": "2026-10-01",
@@ -2829,6 +2830,20 @@
         "observed_at": "2026-12-03",
         "source_type": "government_registry",
         "source_url": "https://media.taiwan.net.tw/en-us/portal/travel/details/hotel_a15010000h_028176",
+        "inventory_by_category": {
+          "source_type": "dated_media",
+          "source_url": "https://www.elle.com/tw/life/style/g34800651/hotel-resonance-taipei-new-open/",
+          "published_at": "2020-12-03",
+          "observed_at": "2026-12-11",
+          "categories": [
+            {"name_zh": "精選客房", "name_en": "Guest Rooms", "name_ja": "ゲストルーム", "room_count": 118},
+            {"name_zh": "轉角客房", "name_en": "Corner Rooms", "name_ja": "コーナールーム", "room_count": 41},
+            {"name_zh": "豪華客房", "name_en": "Deluxe Rooms", "name_ja": "デラックスルーム", "room_count": 3},
+            {"name_zh": "尊榮客房", "name_en": "Premium Rooms", "name_ja": "プレミアムルーム", "room_count": 4},
+            {"name_zh": "無障礙客房", "name_en": "Accessible Rooms", "name_ja": "バリアフリールーム", "room_count": 2},
+            {"name_zh": "時代套房", "name_en": "Times Suites", "name_ja": "タイムズスイート", "room_count": 7}
+          ]
+        },
         "rooms": [
           {"name_zh": "精選客房（一大床）", "name_en": "King Guest Room", "name_ja": "King Guest Room", "size_sqm": 30, "aliases": [{"label": "特大雙人床客房", "language": "zh-TW", "source_type": "ota", "source_platform": "booking_com", "room_type_code": "booking:688012101", "label_match": false, "source_url": "https://www.booking.com/hotel/tw/resonance.zh-tw.html?checkin=2026-12-11&checkout=2026-12-12&group_adults=2&group_children=0&no_rooms=1&selected_currency=TWD", "observed_at": "2026-10-13"}]},
           {"name_zh": "精選客房（兩小床）", "name_en": "Twin Guest Room", "name_ja": "Twin Guest Room", "size_sqm": 30},
@@ -2841,6 +2856,7 @@
         ]
       },
       "source_urls": [
+        "https://www.elle.com/tw/life/style/g34800651/hotel-resonance-taipei-new-open/",
         "https://www.hilton.com/en/hotels/tsaupup-hotel-resonance-taipei/hotel-location/",
           "https://www.hilton.com/en/hotels/tsaupup-hotel-resonance-taipei/hotel-info/",
         "https://www.hilton.com/zh-hant/hotels/tsaupup-hotel-resonance-taipei/",

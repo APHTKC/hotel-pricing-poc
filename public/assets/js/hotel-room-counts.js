@@ -17,16 +17,30 @@
     ja: ["公式カテゴリー別客室数", "客室カテゴリー", "下の客室タイプ表の「—」は個別の室数が未公表であることを示します。", "公式資料"],
   };
 
+  const datedCategoryLabels = {
+    zh: ["開幕時房型大類房數", "開幕報導", "報導刊登於", "細分房型間數以現行官方資料為準。"],
+    en: ["Opening-era room inventory by category", "Opening coverage", "Published", "Current individual room-type counts require hotel confirmation."],
+    ja: ["開業時のカテゴリー別客室数", "開業時の報道", "掲載日", "現時点の個別客室タイプの室数はホテルにご確認ください。"],
+  };
+
   function addCategoryInventory(profile, roomTable) {
     const inventory = profile.room_snapshot.inventory_by_category;
     if (!inventory?.categories?.length) return;
 
-    const [title, category, note, source] = categoryLabels[lang] || categoryLabels.en;
+    let [title, category, note, source] = categoryLabels[lang] || categoryLabels.en;
+    let countLabel = labels[lang] || labels.en;
+    if (inventory.source_type === "dated_media") {
+      const [datedTitle, datedSource, dateLabel, datedNote] = datedCategoryLabels[lang] || datedCategoryLabels.en;
+      title = datedTitle;
+      source = datedSource;
+      note = `${dateLabel} ${esc(inventory.published_at)} · ${datedNote}`;
+      countLabel = {zh: "間數", en: "Rooms", ja: "室数"}[lang];
+    }
     const section = document.createElement("section");
     section.className = "room-inventory-summary";
     section.innerHTML = `<p><strong>${title}</strong></p>
       <div class="room-table"><table aria-label="${title}">
-        <thead><tr><th scope="col">${category}</th><th scope="col" class="num">${labels[lang] || labels.en}</th></tr></thead>
+        <thead><tr><th scope="col">${category}</th><th scope="col" class="num">${countLabel}</th></tr></thead>
         <tbody>${inventory.categories.map((room) =>
           `<tr><th scope="row">${esc(localizedRoomName(room))}</th><td class="num">${room.room_count.toLocaleString(locale[lang])}</td></tr>`
         ).join("")}</tbody>

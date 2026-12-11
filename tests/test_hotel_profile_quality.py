@@ -475,3 +475,18 @@ def test_indigo_official_suite_count_does_not_assign_counts_to_individual_types(
     assert [row["type_en"] for row in profile["restaurants"]] == ["Thai seafood buffet", "Cocktail bar"]
     assert all(row["source_type"] == "official" and row["source_url"] in profile["source_urls"]
                for row in profile["restaurants"])
+
+
+def test_resonance_opening_inventory_preserves_category_scope_and_provenance():
+    payload = json.loads(Path("public/data/hotel_profiles.json").read_text(encoding="utf-8"))
+    hotel = next(row for row in payload["profiles"] if row["hotel_id"] == "hotel_resonance_taipei")
+    inventory = hotel["room_snapshot"]["inventory_by_category"]
+    assert inventory["source_type"] == "dated_media"
+    assert inventory["published_at"] == "2020-12-03"
+    assert inventory["source_url"] in hotel["source_urls"]
+    assert hotel["room_inventory_evidence"]["source_type"] == "official"
+    counts = {row["name_en"]: row["room_count"] for row in inventory["categories"]}
+    assert counts == {"Guest Rooms": 118, "Corner Rooms": 41, "Deluxe Rooms": 3,
+                      "Premium Rooms": 4, "Accessible Rooms": 2, "Times Suites": 7}
+    assert sum(counts.values()) == hotel["room_inventory"] == 175
+    assert all("room_count" not in row for row in hotel["room_snapshot"]["rooms"])
