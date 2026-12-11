@@ -3822,11 +3822,17 @@ def test_hotel_profile_page_lists_upcoming_luxury_hotels_separately():
     assert ambassador_palace["planned_room_size_max_sqm"] == 240
     assert ambassador_palace["planned_restaurants_bars"] == 7
     assert ambassador_palace["planned_facilities"] == [
-        "Garden Lounge",
+        "Guest-only lounge",
+        "Swimming pool",
         "SPA",
         "Fitness gym",
+        "Event space",
     ]
-    assert "2028" in ambassador_palace["expected_opening_zh"]
+    assert "2028 年第 4 季" in ambassador_palace["expected_opening_zh"]
+    assert "fourth-quarter 2028" in ambassador_palace["expected_opening_en"]
+    assert "2028年第4四半期" in ambassador_palace["expected_opening_ja"]
+    assert "six dining venues and a bakeshop" in ambassador_palace["project_highlights_en"][2]
+    assert "a lounge reserved for hotel guests" in ambassador_palace["project_highlights_en"][3]
     assert len(ambassador_palace["project_highlights_zh"]) == 4
     assert "Palace Hotel" in ambassador_palace["project_highlights_zh"][0]
     assert "106" in ambassador_palace["project_highlights_zh"][1]

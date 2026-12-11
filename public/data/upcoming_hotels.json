@@ -386,31 +386,31 @@
       "address_zh": "台北市中山區中山北路二段 63 號",
       "address_en": "No. 63, Sec. 2, Zhongshan N. Rd., Zhongshan District, Taipei",
       "opening_status": "upcoming",
-      "expected_opening_zh": "預計 2028 年",
-      "expected_opening_en": "Expected in 2028",
-      "expected_opening_ja": "2028年開業予定",
+      "expected_opening_zh": "國賓永續報告書預計 2028 年第 4 季開幕，確切日期待公布",
+      "expected_opening_en": "Ambassador targets a fourth-quarter 2028 opening. Exact date pending.",
+      "expected_opening_ja": "アンバサダーの報告書では2028年第4四半期の開業予定。具体的な日付は未発表。",
       "planned_rooms": 106,
       "planned_room_size_min_sqm": 50,
       "planned_room_size_max_sqm": 240,
       "planned_restaurants_bars": 7,
-      "planned_facilities": ["Garden Lounge", "SPA", "Fitness gym"],
+      "planned_facilities": ["Guest-only lounge", "Swimming pool", "SPA", "Fitness gym", "Event space"],
       "project_highlights_zh": [
         "國賓大飯店與日本 Palace Hotel 共同品牌，並由 Palace Hotel 受託經營",
         "Palace Hotel 官方規劃 106 間客房，面積約 50–240㎡",
-        "規劃 7 個餐廳與酒吧，包含頂樓酒吧、日本料理及牛排館",
-        "規劃 Garden Lounge、SPA 與健身房；詳細設施仍以開幕時官方公告為準"
+        "Palace Hotel 規劃六處餐飲場所及一間烘焙坊。餐飲場所包含頂樓酒吧及由 Palace Hotel 經營的日本料理餐廳。",
+        "規劃住客專用酒廊、游泳池、SPA、健身中心與活動空間。房型名稱、酒廊使用細則、入住退房時間及住宿服務費仍待公布。"
       ],
       "project_highlights_en": [
         "A co-brand between Ambassador Hotels and Japan's Palace Hotel, with Palace Hotel as operator",
         "Palace Hotel officially plans 106 guestrooms ranging from approximately 50 to 240 sq m",
-        "Seven restaurants and bars are planned, including a rooftop bar, Japanese restaurant, and steakhouse",
-        "A garden lounge, spa, and fitness gym are planned; final facilities remain subject to opening announcements"
+        "Palace Hotel plans six dining venues and a bakeshop. The venues include a top-floor bar and a Japanese restaurant managed by Palace Hotel.",
+        "Plans include a lounge reserved for hotel guests, a swimming pool, spa, fitness center and event space. Room names, detailed lounge access, stay times and lodging service charges remain pending."
       ],
       "project_highlights_ja": [
         "アンバサダーホテルと日本のパレスホテルによる共同ブランドで、パレスホテルが運営を受託",
         "パレスホテルの公式計画では、客室は106室、広さは約50～240㎡",
-        "最上階バー、日本料理、ステーキハウスを含む7つのレストラン＆バーを計画",
-        "ガーデンラウンジ、スパ、フィットネスジムを計画。最終的な施設は開業時の公式発表に準拠"
+        "パレスホテルは飲食施設6か所とベーカリー1店を計画。最上階のバーと、パレスホテルが運営する日本料理店が含まれます。",
+        "宿泊者専用ラウンジ、プール、スパ、フィットネスセンター、イベントスペースを計画。客室名、ラウンジの詳細な利用条件、チェックイン・チェックアウト時刻、宿泊サービス料は未発表です。"
       ],
       "source_urls": [
         "https://www.palacehoteltokyo.com/newsroom/latest-news/news/ambassador-palace-hotel-taipei/",
@@ -418,7 +418,9 @@
         "https://www.mjd.co.jp/zh-CHT/news/57406/",
         "https://www.cna.com.tw/news/afe/202309200321.aspx",
         "https://prtimes.jp/main/html/rd/p/000000006.000063624.html",
-        "https://news.cnyes.com/news/id/5329553"
+        "https://news.cnyes.com/news/id/5329553",
+        "https://en.palacehoteltokyo.com/news/palace-hotel-brand-announces-international-expansion/",
+        "https://financialfilings.com/filings/ambh-2704/environmental-social-information/2026/75589414/"
       ]
     },
     {
