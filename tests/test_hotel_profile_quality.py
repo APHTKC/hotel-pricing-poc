@@ -460,3 +460,18 @@ def test_mandarin_oriental_inventory_preserves_official_room_and_suite_totals():
     assert counts == {"Guest Rooms": 256, "Suites": 47}
     assert sum(counts.values()) == profile["room_inventory"] == 303
     assert all("room_count" not in row for row in snapshot["rooms"])
+
+
+def test_indigo_official_suite_count_does_not_assign_counts_to_individual_types():
+    payload = json.loads(Path("public/data/hotel_profiles.json").read_text(encoding="utf-8"))
+    profile = next(row for row in payload["profiles"] if row["hotel_id"] == "indigo_taipei_north")
+    snapshot = profile["room_snapshot"]
+    inventory = snapshot["inventory_by_category"]
+    assert profile["room_inventory"] == 149
+    assert [(row["name_en"], row["room_count"]) for row in inventory["categories"]] == [("Suites", 9)]
+    assert inventory["source_type"] == "official"
+    assert inventory["source_url"] in profile["source_urls"]
+    assert all("room_count" not in row for row in snapshot["rooms"])
+    assert [row["type_en"] for row in profile["restaurants"]] == ["Thai seafood buffet", "Cocktail bar"]
+    assert all(row["source_type"] == "official" and row["source_url"] in profile["source_urls"]
+               for row in profile["restaurants"])
