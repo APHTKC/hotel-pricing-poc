@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "hotel_id": "grand_mayfull_taipei",
+  "source_type": "official",
+  "source_url": "https://www.grandmayfull.com/posts/1601",
+  "observed_at": "2026-12-11",
+  "status": "advertised_campaign_price_grid_without_live_quote",
+  "existing_adapter": "grand_mayfull",
+  "cooldown_until": "2026-12-11T11:12:32.680643+00:00",
+  "booking_engine_requests": 0,
+  "offer": {
+    "name": "2027美福璀璨跨年假期",
+    "sale_from": "2026-10-01",
+    "sale_through": "2026-12-31",
+    "arrival_dates": [
+      "2026-12-30",
+      "2026-12-31"
+    ],
+    "currency": "TWD",
+    "room_price_grid": [
+      {
+        "room": "行政客房（一大床）",
+        "one_night": 18000,
+        "two_nights": 36000
+      },
+      {
+        "room": "雅仕客房（一大床）",
+        "one_night": 20000,
+        "two_nights": 40000
+      },
+      {
+        "room": "菁英客房（兩中床）",
+        "one_night": 28000,
+        "two_nights": 56000
+      }
+    ],
+    "service_charge_percent_added": 10,
+    "tax_percent_added": 5,
+    "fee_waiver_booking_deadline": "2026-11-30",
+    "breakfast_scope": "Based on room occupancy",
+    "two_night_dinner_included": true,
+    "indexed_booking_host": "book-directonline.com",
+    "verified_quote_rows": 0
+  },
+  "unverified_for_strict_parity": [
+    "available_stay_dates",
+    "selected_occupancy",
+    "stable_room_type_id",
+    "cancellation_category",
+    "cancellation_deadline",
+    "bookable_rate_total",
+    "queried_at"
+  ],
+  "decision": "Preserve the published tariff and booking-date waiver as campaign evidence. No availability or checkout total was verified. Maintain the adapter cooldown and keep the advertised prices outside the rate fact table."
+}
