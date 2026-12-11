@@ -2621,6 +2621,15 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert max(room["size_sqm"] for room in solaria_rooms) == 39
     assert {room["name_ja"] for room in solaria_rooms} >= {"コンパクトクイーン", "プレミアムルーム"}
     assert by_id["regent_taipei"]["room_inventory"] == 538
+    regent_snapshot = by_id["regent_taipei"]["room_snapshot"]
+    inventory = regent_snapshot["inventory_by_category"]
+    assert inventory["source_type"] == "official"
+    assert inventory["source_url"] == "https://www.regenttaiwan.com/about/"
+    assert inventory["source_url"] in by_id["regent_taipei"]["source_urls"]
+    counts = {row["name_en"]: row["room_count"] for row in inventory["categories"]}
+    assert counts == {"Guest Rooms": 478, "Suites": 60}
+    assert sum(counts.values()) == by_id["regent_taipei"]["room_inventory"]
+    assert all("room_count" not in row for row in regent_snapshot["rooms"])
     assert len(by_id["regent_taipei"]["restaurants"]) == 8
     assert by_id["regent_taipei"]["facilities"]["sauna"] is True
     assert regent["facilities"]["steam_room"] is True

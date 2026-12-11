@@ -822,6 +822,15 @@
         "observed_at": "2026-11-17",
         "source_type": "official",
         "source_url": "https://www.regenttaiwan.com/accommodation",
+        "inventory_by_category": {
+          "source_type": "official",
+          "source_url": "https://www.regenttaiwan.com/about/",
+          "observed_at": "2026-12-11",
+          "categories": [
+            {"name_zh": "客房", "name_en": "Guest Rooms", "name_ja": "客室", "room_count": 478},
+            {"name_zh": "套房", "name_en": "Suites", "name_ja": "スイート", "room_count": 60}
+          ]
+        },
         "rooms": [
           {"name_zh": "精緻客房", "name_en": "Superior Room", "name_ja": "スペリアルーム", "size_sqm": 39},
           {"name_zh": "豪華客房", "name_en": "Deluxe Room", "name_ja": "デラックス ルーム", "size_sqm": 45, "aliases": [{"label": "豪華特大雙人床房", "language": "zh-TW", "source_type": "ota", "source_platform": "booking_com", "source_url": "https://www.booking.com/hotel/tw/the-regent-taipei.zh-tw.html?checkin=2026-12-18&checkout=2026-12-19&group_adults=2&group_children=0&no_rooms=1&selected_currency=TWD", "observed_at": "2026-10-14"}, {"label": "經典客房－1 張特大雙人床", "language": "zh-TW", "source_type": "ota", "source_platform": "expedia_group", "room_type_code": "expedia:25187:classic-king", "label_match": false, "source_url": "https://tw.hotels.com/ho121325/tai-bei-jing-hua-jiu-dian-tai-bei-tai-wan/?chkin=2026-12-20&chkout=2026-12-21&rm1=a2&top_cur=TWD", "observed_at": "2026-10-16"}]},
@@ -866,6 +875,7 @@
       "source_urls": [
         "https://www.regenttaiwan.com/wellness",
         "https://www.regenttaiwan.com/accommodation",
+        "https://www.regenttaiwan.com/about/",
         "https://www.ihg.com/regent/hotels/us/en/taipei/tperg/hoteldetail",
         "https://www.ihg.com/regent/hotels/jp/ja/taipei/tperg/hoteldetail/rooms-and-suites",
         "https://www.ihg.com/regent/hotels/gb/en/taipei/tperg/hoteldetail/rooms-and-suites",
