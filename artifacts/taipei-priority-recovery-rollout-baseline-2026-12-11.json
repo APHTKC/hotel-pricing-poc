@@ -1,0 +1,173 @@
+{
+  "schema_version": "1.0",
+  "checked_at": "2026-12-11T07:56:10+00:00",
+  "timezone": "Asia/Taipei",
+  "workflow": "daily-capella.yml",
+  "schedule_main_utc": "17 22 * * *",
+  "schedule_recovery_utc": "43 7 * * *",
+  "recovery_commit": "8107bd2f512b00112f57502de3854fd5298248dd",
+  "visible_runs": [
+    {
+      "id": 48525442017,
+      "event": "schedule",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-10T10:29:01Z",
+      "updated_at": "2026-12-10T10:52:18Z",
+      "head_sha": "9ce1f91f7b7b66d5c5bcab781823dc9a04228c1b"
+    },
+    {
+      "id": 48246645656,
+      "event": "schedule",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-09T06:48:14Z",
+      "updated_at": "2026-12-09T07:09:54Z",
+      "head_sha": "5074ece46cc0151d93a0ac917ba7327075681215"
+    },
+    {
+      "id": 48013345884,
+      "event": "schedule",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-08T07:45:14Z",
+      "updated_at": "2026-12-08T08:08:50Z",
+      "head_sha": "9b0c3171b9b6083a0ae2d5051647175f1c042f88"
+    },
+    {
+      "id": 47743426353,
+      "event": "schedule",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-07T03:35:28Z",
+      "updated_at": "2026-12-07T03:57:46Z",
+      "head_sha": "677174b378ac5aec8851c0883c7804f4ff78d59a"
+    },
+    {
+      "id": 47602569661,
+      "event": "schedule",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-06T03:18:28Z",
+      "updated_at": "2026-12-06T03:39:48Z",
+      "head_sha": "b991e90b48678fa6874c1a0c1f19dbe683eb7047"
+    }
+  ],
+  "recovery_run_visible_since_rollout": false,
+  "last_fact_shard": "2026-12-10",
+  "official_taipei_priority_hotels": [
+    {
+      "hotel_id": "capella_taipei",
+      "covered_2026_12_10": true,
+      "covered_2026_12_11_at_check": false,
+      "last_success_at": "2026-12-10T10:31:55.141268+00:00",
+      "last_status": "success",
+      "cooldown_until": null
+    },
+    {
+      "hotel_id": "eslite_hotel",
+      "covered_2026_12_10": true,
+      "covered_2026_12_11_at_check": false,
+      "last_success_at": "2026-12-10T10:45:28.469385+00:00",
+      "last_status": "success",
+      "cooldown_until": null
+    },
+    {
+      "hotel_id": "grand_hilai_taipei",
+      "covered_2026_12_10": true,
+      "covered_2026_12_11_at_check": false,
+      "last_success_at": "2026-12-10T10:34:58.732304+00:00",
+      "last_status": "success",
+      "cooldown_until": null
+    },
+    {
+      "hotel_id": "grand_hotel_taipei",
+      "covered_2026_12_10": true,
+      "covered_2026_12_11_at_check": false,
+      "last_success_at": "2026-12-10T10:48:29.397713+00:00",
+      "last_status": "success",
+      "cooldown_until": null
+    },
+    {
+      "hotel_id": "grand_mayfull_taipei",
+      "covered_2026_12_10": false,
+      "covered_2026_12_11_at_check": false,
+      "last_success_at": "2026-10-26T00:34:44.381213+00:00",
+      "last_status": "failed",
+      "cooldown_until": "2026-12-11T11:12:32.680643+00:00"
+    },
+    {
+      "hotel_id": "hotel_metropolitan_premier_taipei",
+      "covered_2026_12_10": false,
+      "covered_2026_12_11_at_check": false,
+      "last_success_at": "2026-11-22T02:31:17.347129+00:00",
+      "last_status": "failed",
+      "cooldown_until": "2026-12-14T03:50:04.520084+00:00"
+    },
+    {
+      "hotel_id": "mo_taipei",
+      "covered_2026_12_10": true,
+      "covered_2026_12_11_at_check": false,
+      "last_success_at": "2026-12-10T10:34:20.289834+00:00",
+      "last_status": "success",
+      "cooldown_until": null
+    },
+    {
+      "hotel_id": "okura_prestige_taipei",
+      "covered_2026_12_10": true,
+      "covered_2026_12_11_at_check": false,
+      "last_success_at": "2026-12-10T10:33:02.512659+00:00",
+      "last_status": "success",
+      "cooldown_until": null
+    },
+    {
+      "hotel_id": "palais_de_chine",
+      "covered_2026_12_10": true,
+      "covered_2026_12_11_at_check": false,
+      "last_success_at": "2026-12-10T10:41:13.710915+00:00",
+      "last_status": "failed",
+      "cooldown_until": "2026-12-10T16:43:03.869499+00:00"
+    },
+    {
+      "hotel_id": "royal_nikko_taipei",
+      "covered_2026_12_10": false,
+      "covered_2026_12_11_at_check": false,
+      "last_success_at": "2026-12-02T17:41:05.576891+00:00",
+      "last_status": "failed",
+      "cooldown_until": "2026-12-16T06:55:25.840226+00:00"
+    },
+    {
+      "hotel_id": "shangrila_taipei",
+      "covered_2026_12_10": false,
+      "covered_2026_12_11_at_check": false,
+      "last_success_at": "2026-11-30T03:36:47.069771+00:00",
+      "last_status": "failed",
+      "cooldown_until": "2026-12-15T07:51:05.863862+00:00"
+    },
+    {
+      "hotel_id": "solaria_nishitetsu_taipei",
+      "covered_2026_12_10": true,
+      "covered_2026_12_11_at_check": false,
+      "last_success_at": "2026-12-10T10:45:06.544512+00:00",
+      "last_status": "success",
+      "cooldown_until": null
+    },
+    {
+      "hotel_id": "taipei_garden_hotel",
+      "covered_2026_12_10": true,
+      "covered_2026_12_11_at_check": false,
+      "last_success_at": "2026-12-10T10:47:40.073792+00:00",
+      "last_status": "success",
+      "cooldown_until": null
+    },
+    {
+      "hotel_id": "the_gaia_taipei",
+      "covered_2026_12_10": true,
+      "covered_2026_12_11_at_check": false,
+      "last_success_at": "2026-12-10T10:35:29.456034+00:00",
+      "last_status": "success",
+      "cooldown_until": null
+    }
+  ],
+  "decision": "Observe the existing scheduled workflow. Historical scheduled starts have arrived hours after nominal time. Absence of a listed run at this checkpoint is not a terminal failure and does not justify a duplicate dispatch."
+}
