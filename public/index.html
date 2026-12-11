@@ -133,7 +133,47 @@ const districtName=name=>(DISTRICT_NAMES[lang]&&DISTRICT_NAMES[lang][name])||nam
 const geoRank=(value,order)=>{const rank=order.indexOf(value);return rank<0?order.length:rank};
 const sourceOf=row=>row.source_platform||'official',sourceName=name=>name==='official'?T[lang].officialSource:(T[lang][name]||name);
 const qualityBadge=hotelId=>{const record=qualityWarnings.get(hotelId);if(!record)return'';const details=(record.warnings||[]).map(item=>item.message_zh||item.code).join('；');return`<span class="quality-warning" title="${esc(details)}">⚠ ${esc(T[lang].qualityWarning)}</span>`};
-function renderMarketInsights(){let block=document.querySelector('#marketInsights');if(!block){block=document.createElement('aside');block.id='marketInsights';block.className='market-insights';block.innerHTML='<h2 data-i18n="marketInsights"></h2><ul id="marketInsightList"></ul>';document.querySelector('.metrics')?.before(block)}const insights=digestData?.insights||[];block.hidden=!insights.length;block.querySelector('h2').textContent=T[lang].marketInsights;block.querySelector('ul').innerHTML=insights.map(item=>`<li>${esc(item)}</li>`).join('')}
+const marketInsightText={
+  zh:{
+    core:value=>`45–59 平方公尺核心客房的平均每日房價較 7 天前變動 ${value}。`,
+    increase:(name,value)=>`未來 30 天房價漲幅最大為 ${name}（${value}）。`,
+    decrease:(name,value)=>`未來 30 天房價降幅最大為 ${name}（${value}）。`,
+    parity:(value,normal,total)=>`官網與 OTA 可嚴格比價的同商品中，價差在 ±5% 內的比例為 ${value}（${normal}/${total} 組）。`,
+    noParity:'目前沒有條件完整一致的官網與 OTA 商品可供比價。',
+  },
+  en:{
+    core:value=>`Average daily rates for 45–59 m² rooms changed by ${value} compared with seven days ago.`,
+    increase:(name,value)=>`Largest rate increase for stays over the next 30 days: ${name} (${value}).`,
+    decrease:(name,value)=>`Largest rate decrease for stays over the next 30 days: ${name} (${value}).`,
+    parity:(value,normal,total)=>`Among exact matches between official and OTA offers, ${value} were within ±5% of each other (${normal} of ${total}).`,
+    noParity:'No official and OTA offers currently meet the exact-match criteria.',
+  },
+  ja:{
+    core:value=>`45～59㎡の客室の平均客室単価は、7日前比で ${value} でした。`,
+    increase:(name,value)=>`今後30日間の宿泊料金の値上がり幅が最も大きいホテルは ${name}（${value}）です。`,
+    decrease:(name,value)=>`今後30日間の宿泊料金の値下がり幅が最も大きいホテルは ${name}（${value}）です。`,
+    parity:(value,normal,total)=>`公式サイトとOTAで条件が完全に一致するプランのうち、価格差が±5%以内の割合は ${value}（${normal}/${total}件）でした。`,
+    noParity:'現在、公式サイトとOTAで条件が完全に一致するプランはありません。',
+  },
+};
+function localizedMarketInsights(digest){
+  if(!digest?.available)return [];
+  const m=digest.metrics;
+  if(!m)return lang==='zh'?(digest.insights||[]):[];
+  const copy=marketInsightText[lang];
+  const change=new Intl.NumberFormat(LOCALES[lang],{style:'percent',signDisplay:'exceptZero',minimumFractionDigits:1,maximumFractionDigits:1});
+  const percent=new Intl.NumberFormat(LOCALES[lang],{style:'percent',maximumFractionDigits:0});
+  const count=new Intl.NumberFormat(LOCALES[lang]);
+  const insights=[];
+  if(Number.isFinite(m.core_adr_change_pct))insights.push(copy.core(change.format(m.core_adr_change_pct)));
+  const increase=m.largest_increase,decrease=m.largest_decrease;
+  if(increase?.change_pct>0)insights.push(copy.increase(hotelName(increase.hotel_id,increase.hotel_name),change.format(increase.change_pct)));
+  if(decrease?.change_pct<0)insights.push(copy.decrease(hotelName(decrease.hotel_id,decrease.hotel_name),change.format(decrease.change_pct)));
+  const total=m.rate_parity_comparable_products,rate=m.rate_parity_normal_rate;
+  insights.push(total>0&&Number.isFinite(rate)?copy.parity(percent.format(rate),count.format(Math.round(rate*total)),count.format(total)):copy.noParity);
+  return insights;
+}
+function renderMarketInsights(){let block=document.querySelector('#marketInsights');if(!block){block=document.createElement('aside');block.id='marketInsights';block.className='market-insights';block.innerHTML='<h2 data-i18n="marketInsights"></h2><ul id="marketInsightList"></ul>';document.querySelector('.metrics')?.before(block)}const insights=localizedMarketInsights(digestData);block.hidden=!insights.length;block.querySelector('h2').textContent=T[lang].marketInsights;block.querySelector('ul').innerHTML=insights.map(item=>`<li>${esc(item)}</li>`).join('')}
 const hasOtaData=rows=>rows.some(r=>sourceOf(r)!=='official');
 const officialSourceNote={zh:'資料來源：各飯店官方公開訂房頁；匯率採 Google Finance。市場指標先按飯店計算再等權彙整，避免房型或方案較多的飯店權重過高；實際價格與條件以飯店官網為準。',en:'Sources: official public hotel booking pages; foreign exchange rates from Google Finance. Market indicators are calculated by hotel and then equally weighted so hotels with more room types or rate plans do not dominate. Final rates and terms are subject to each hotel website.',ja:'出典：各ホテルの公式公開予約ページ。為替レートは Google Finance。市場指標はホテルごとに計算してから均等加重し、客室タイプやプラン数が多いホテルへの偏りを防ぎます。実際の料金と条件は各ホテル公式サイトをご確認ください。'};
 const esc=s=>String(s??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));const hotelName=(id,fallback)=>lang==='zh'?(hotelNamesZh[id]||fallback):fallback;const band=roomSizeBand;const money=n=>formatMoney(n,{locale:LOCALES[lang],currency,rates:fx});
