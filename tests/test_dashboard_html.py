@@ -3699,7 +3699,13 @@ def test_hotel_profile_page_lists_upcoming_luxury_hotels_separately():
     assert hualuxe["name_zh"] == "台北福容華邑酒店"
     assert hualuxe["district"] == "Datong"
     assert hualuxe["planned_rooms"] is None
-    assert "2027 年試營運" in hualuxe["expected_opening_zh"]
+    assert "2027 年第 1 季" in hualuxe["expected_opening_zh"]
+    assert "first-quarter 2027" in hualuxe["expected_opening_en"]
+    assert "2027年第1四半期" in hualuxe["expected_opening_ja"]
+    assert "https://money.udn.com/money/story/5612/9664790" in hualuxe["source_urls"]
+    assert "熨燙兩件衣物" in hualuxe["project_highlights_zh"][2]
+    assert "ironing for two garments" in hualuxe["project_highlights_en"][2]
+    assert "2点までのアイロンがけ" in hualuxe["project_highlights_ja"][2]
     for lang in ("zh", "en", "ja"):
         highlights = " ".join(hualuxe[f"project_highlights_{lang}"])
         assert all(term in highlights for term in ("15:00", "12:00", "DIMSUM", "Mian+"))

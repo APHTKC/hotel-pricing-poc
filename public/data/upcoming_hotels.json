@@ -98,28 +98,28 @@
       "address_zh": "台北市大同區承德路三段255號",
       "country": "TW",
       "opening_status": "upcoming",
-      "expected_opening_zh": "福容預計 2027 年試營運，日期待公布",
-      "expected_opening_en": "Fullon targets a 2027 soft opening. Date pending.",
-      "expected_opening_ja": "福容は2027年のプレオープンを予定。日付は未発表。",
+      "expected_opening_zh": "IHG 公告預計 2027 年第 1 季開幕，確切日期待公布",
+      "expected_opening_en": "IHG expects a first-quarter 2027 opening. Exact date pending.",
+      "expected_opening_ja": "IHGは2027年第1四半期の開業を予定。具体的な日付は未発表。",
       "planned_rooms": null,
       "project_highlights_zh": [
         "IHG 公布入住 15:00、退房 12:00。地址依 IHG 與福容公布的門牌，地圖以鄰近捷運圓山站標示約略位置。",
         "餐飲包括粵菜 DIMSUM、西式料理 Xianyan、茶飲 LUXE TEA，以及供應宵夜麵食的 Mian+。",
-        "IHG 客房頁列出一般客房與俱樂部客房，並列出俱樂部酒廊的早餐、晚間調酒、茶點禮遇。完整房型名稱與面積、客房總數、休閒設施與住宿服務費仍待核實。",
+        "IHG 客房頁列一般客房與俱樂部客房。一般客房備有茶具與茶品。俱樂部客房另享酒廊早餐、晚間調酒、茶點、免費商務服務，以及住宿期間可申請熨燙兩件衣物。各房型面積、客房總數、休閒設施與住宿服務費仍待核實。",
         "IHG 列有禮賓服務及停車設施，交通頁載明無免費接駁。停車地點、費用與使用條件仍待公布。",
         "IHG 簽約公告確認，台北福容華邑酒店將是華邑品牌在台灣的首間飯店。"
       ],
       "project_highlights_en": [
         "IHG lists check-in at 15:00 and checkout at 12:00. IHG and Fullon publish the street address. The map uses nearby Yuanshan MRT station as an approximate location.",
         "The hotel lists Cantonese dining at DIMSUM, Western dishes at Xianyan, tea at LUXE TEA, and late-night noodles at Mian+.",
-        "IHG lists guest rooms and club rooms, with club lounge breakfast, evening cocktails, tea and pastries. Detailed room names and sizes, total inventory, leisure facilities, and accommodation service charges remain unverified.",
+        "IHG lists two broad categories: Guest Room and Club Room. Guest Rooms come with a tea set and Chinese tea. Club Rooms also include lounge breakfast, evening cocktails and refreshments, complimentary business services, and ironing for two garments on request during the stay. Room sizes, total inventory, leisure facilities and the lodging service charge remain unverified.",
         "IHG lists concierge service and parking. Its transportation page lists no complimentary shuttle. Parking location, fees, and access terms remain unverified.",
         "IHG’s signing announcement confirms that HUALUXE Taipei will be the brand’s first hotel in Taiwan."
       ],
       "project_highlights_ja": [
         "IHGの案内ではチェックイン15:00、チェックアウト12:00です。住所はIHGと福容の公式案内に基づき、地図は近隣のMRT圓山駅を目安に表示しています。",
         "飲食施設は広東料理のDIMSUM、洋食のXianyan、中国茶のLUXE TEA、夜食の麺料理を提供するMian+です。",
-        "IHGの客室ページには一般客室とクラブルームが掲載され、クラブラウンジでは朝食、夕方のカクテル、お茶と菓子を提供する予定です。詳しい客室名、面積、総室数、レジャー施設、宿泊サービス料は確認待ちです。",
+        "IHGの客室案内には一般客室とクラブルームが掲載されています。一般客室には茶器と中国茶を用意し、クラブルームにはラウンジでの朝食、イブニングカクテル、茶菓に加え、無料のビジネスサービスと滞在中2点までのアイロンがけ（希望制）が含まれます。客室面積、総室数、レジャー施設、宿泊サービス料は確認待ちです。",
         "IHGはコンシェルジュサービスと駐車場を案内しており、交通案内には無料シャトルなしと記載されています。駐車場の場所、料金、利用条件は確認待ちです。",
         "IHGの契約発表によると、台北福容華邑ホテルは台湾初のHUALUXEブランドホテルとなります。"
       ],
@@ -129,7 +129,8 @@
         "https://www.ihg.com/hualuxe/hotels/gb/en/taipei/tpetc/hoteldetail/hotel-room-rates",
         "https://www.ihg.com/hualuxe/hotels/gb/en/taipei/tpetc/hoteldetail/directions",
         "https://www.fullon-hotels.com.tw/tw/news-detail/1022/",
-        "https://www.fullon-hotels.com.tw/en/location/business/"
+        "https://www.fullon-hotels.com.tw/en/location/business/",
+        "https://money.udn.com/money/story/5612/9664790"
       ]
     },
     {
