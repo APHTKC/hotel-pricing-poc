@@ -3964,7 +3964,7 @@ def test_history_selector_includes_regent_from_ota_detail_index():
     october = next(month for month in index["months"] if month["month"] == "2026-10")
     regent = next(hotel for hotel in october["hotels"] if hotel["hotel_id"] == "regent_taipei")
     data = json.dumps({
-        "summary": [row for row in summary["daily"] if row["hotel_id"] != "regent_taipei"],
+        "summary": [row for row in summary["daily"] if row["hotel_id"] not in {"regent_taipei", "caesar_park_taipei"}],
         "index": {"months": [{"month": "2026-10", "hotels": [regent]}, {"month": "2026-12", "hotels": []}]},
         "hotels": hotels,
         "locations": locations,
@@ -3974,21 +3974,33 @@ const assert = require("node:assert/strict");
 const esc = value => value;
 const historyRateIndex = data.index;
 const lang = "zh";
-const T = {zh:{monthlyPeriods:"單月",annualPeriods:"年度彙整"}};
+const T = {zh:{monthlyPeriods:"單月",annualPeriods:"年度彙整",noHistory:"尚無歷史房價"}};
 function yearSelected(period){return /^\d{4}$/.test(period)}
 const hotel = {value:"regent_taipei"};
 const month = {value:"2026-12", innerHTML:""};
 const document = {querySelector: selector => selector === "#hotel" ? hotel : month};
 const options = buildHistoryHotelOptions(data.summary, data.index, data.hotels, data.locations);
+const taipei = options.filter(row => row.city === "Taipei").map(row => row.hotel_id).sort();
+assert.deepEqual(taipei, data.hotels.filter(row => row.city === "Taipei").map(row => row.id).sort());
+const noRates = options.find(row => row.hotel_id === "caesar_park_taipei");
+assert.equal(noRates.district, "Zhongzheng");
+assert.equal(noRates.hasHistory, false);
 const regent = options.filter(row => row.hotel_id === "regent_taipei");
 assert.deepEqual(regent, [{
-    hotel_id:"regent_taipei", hotel_name:"Regent Taipei", city:"Taipei", district:"Zhongshan",
+    hotel_id:"regent_taipei", hotel_name:"Regent Taipei", city:"Taipei", district:"Zhongshan", hasHistory:true,
 }]);
 assert.deepEqual(indexedHistoryFiles("2026-10", hotel.value), ["rates/2026-10/regent_taipei.json"]);
 updateHistoryMonths();
 assert.ok(month.innerHTML.includes('<option value="2026-10">2026-10</option>'));
 assert.ok(month.innerHTML.includes('<option value="2026">2026</option>'));
 assert.deepEqual(indexedHistoryFiles("2026", hotel.value), ["rates/2026-10/regent_taipei.json"]);
+hotel.value = "caesar_park_taipei";
+updateHistoryMonths();
+assert.equal(month.disabled, true);
+assert.equal(month.innerHTML, '<option value="">尚無歷史房價</option>');
+hotel.value = "regent_taipei";
+updateHistoryMonths();
+assert.equal(month.disabled, false);
 """
     subprocess.run([node], input=helpers + "\nconst data = " + data + ";\n" + checks,
                    encoding="utf-8", check=True)
