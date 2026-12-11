@@ -605,6 +605,14 @@
         "observed_at": "2026-10-01",
         "source_type": "official",
         "source_url": "https://www.grandmayfull.com/room",
+        "inventory_by_category": {
+          "source_type": "official",
+          "source_url": "https://www.grandmayfull.com/room",
+          "observed_at": "2026-12-11",
+          "categories": [
+            {"name_zh": "套房", "name_en": "Suites", "name_ja": "スイート", "room_count": 20}
+          ]
+        },
         "rooms": [
           {"name_zh": "行政客房（一大床）", "name_en": "Executive King", "name_ja": "Executive King", "size_sqm": 50, "aliases": [{"label": "行政客房, 1 張特大雙人床", "language": "zh-TW", "source_type": "ota", "source_platform": "expedia_group", "source_url": "https://tw.hotels.com/ho588590/tai-bei-mei-fu-da-fan-dian-tai-bei-tai-wan/?chkin=2026-12-31&chkout=2027-01-01&rm1=a2&top_cur=TWD", "observed_at": "2026-10-17"}, {"label": "行政雙人房", "language": "zh-TW", "source_type": "ota", "source_platform": "booking_com", "room_type_code": "booking:172712714", "label_match": false, "source_url": "https://www.booking.com/hotel/tw/tai-bei-mei-fu-da-fan-dian-grand-mayfull-taipei.zh-tw.html?checkin=2026-10-19&checkout=2026-10-20&group_adults=2&group_children=0&no_rooms=1&selected_currency=TWD", "observed_at": "2026-10-12"}]},
           {"name_zh": "行政客房（兩小床）", "name_en": "Executive Twin", "name_ja": "Executive Twin", "size_sqm": 50, "aliases": [{"label": "行政客房, 2 張單人床", "language": "zh-TW", "source_type": "ota", "source_platform": "expedia_group", "source_url": "https://tw.hotels.com/ho588590/tai-bei-mei-fu-da-fan-dian-tai-bei-tai-wan/?chkin=2026-12-31&chkout=2027-01-01&rm1=a2&top_cur=TWD", "observed_at": "2026-10-17"}, {"label": "行政雙床房", "language": "zh-TW", "source_type": "ota", "source_platform": "booking_com", "room_type_code": "booking:172712715", "label_match": false, "source_url": "https://www.booking.com/hotel/tw/tai-bei-mei-fu-da-fan-dian-grand-mayfull-taipei.zh-tw.html?checkin=2026-10-19&checkout=2026-10-20&group_adults=2&group_children=0&no_rooms=1&selected_currency=TWD", "observed_at": "2026-10-12"}]},
@@ -963,6 +971,18 @@
         "count_note_zh": "飯店官網目前明確記載全館 288 間客房，並逐項列出 21 種可辨識的房型與面積；官方未公布各房型間數，因此不將總房數推分至個別房型。",
         "count_note_en": "The official website currently states a total of 288 guest rooms and lists 21 identifiable room configurations with their floor areas. Inventory by individual room type is not published, so the total is not estimated across categories.",
         "count_note_ja": "公式サイトでは全288室と明記され、面積を確認できる21種類の客室構成が掲載されています。タイプ別室数は公表されていないため、各カテゴリーへの推定配分は行っていません。",
+        "inventory_by_category": {
+          "source_type": "official",
+          "source_url": "https://www.jreast.co.jp/tc/pdf/press_20210825_tc.pdf#page=4",
+          "observed_at": "2026-12-11",
+          "published_at": "2021-08-19",
+          "categories": [
+            {"name_zh": "都會客房／大都會客房", "name_en": "Metropolitan Guest Rooms / Premier Metropolitan Guest Rooms", "name_ja": "メトロポリタンルーム／プレミアメトロポリタンルーム", "room_count": 192},
+            {"name_zh": "行政客房／行政尊榮客房", "name_en": "Executive Guest Rooms / Executive Premier Guest Rooms", "name_ja": "エグゼクティブルーム／エグゼクティブプレミアルーム", "room_count": 54},
+            {"name_zh": "行政景隅客房", "name_en": "Executive Corner Rooms", "name_ja": "エグゼクティブコーナールーム", "room_count": 11},
+            {"name_zh": "套房", "name_en": "Suites", "name_ja": "スイート", "room_count": 31}
+          ]
+        },
         "rooms": [
           {"name_zh": "都會客房一大床", "name_en": "Deluxe King", "name_ja": "Deluxe King", "size_sqm": 36, "aliases": [{"label": "標準特大雙人床房", "language": "zh-TW", "source_type": "ota", "source_platform": "booking_com", "room_type_code": "booking:715720902", "source_url": "https://www.booking.com/hotel/tw/jr-dong-ri-ben-da-fan-dian-tai-bei.zh-tw.html?checkin=2026-12-20&checkout=2026-12-21&group_adults=2&group_children=0&no_rooms=1&selected_currency=TWD", "observed_at": "2026-10-14"}]},
           {"name_zh": "都會客房雙床房", "name_en": "Deluxe Twin", "name_ja": "Deluxe Twin", "size_sqm_min": 36, "size_sqm_max": 39, "aliases": [{"label": "標準雙床房", "language": "zh-TW", "source_type": "ota", "source_platform": "booking_com", "room_type_code": "booking:715720901", "source_url": "https://www.booking.com/hotel/tw/jr-dong-ri-ben-da-fan-dian-tai-bei.zh-tw.html?checkin=2026-12-20&checkout=2026-12-21&group_adults=2&group_children=0&no_rooms=1&selected_currency=TWD", "observed_at": "2026-10-14"}]},
@@ -989,6 +1009,7 @@
       },
       "source_urls": [
         "https://taipei.metropolitan.tw/stay/roomservice/index.html",
+        "https://www.jreast.co.jp/tc/pdf/press_20210825_tc.pdf#page=4",
         "https://taipei.metropolitan.tw/download/m665430000004ouq-att/WelcomeletterCN.pdf#page=1",
         "https://taipei.metropolitan.tw/spa/pool.html",
         "https://taipei.metropolitan.tw/spa/Fitness.html",

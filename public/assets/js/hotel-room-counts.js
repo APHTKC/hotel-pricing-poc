@@ -29,10 +29,10 @@
 
     let [title, category, note, source] = categoryLabels[lang] || categoryLabels.en;
     let countLabel = labels[lang] || labels.en;
-    if (inventory.source_type === "dated_media") {
+    if (inventory.published_at || inventory.source_type === "dated_media") {
       const [datedTitle, datedSource, dateLabel, datedNote] = datedCategoryLabels[lang] || datedCategoryLabels.en;
       title = datedTitle;
-      source = datedSource;
+      if (inventory.source_type === "dated_media") source = datedSource;
       note = `${dateLabel} ${esc(inventory.published_at)} · ${datedNote}`;
       countLabel = {zh: "間數", en: "Rooms", ja: "室数"}[lang];
     }

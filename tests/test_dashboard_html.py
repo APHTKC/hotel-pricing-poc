@@ -2408,7 +2408,14 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert next(room for room in shangrila_rooms if room["name_en"] == "Horizon Superior Room")["size_sqm"] == 36
     assert next(room for room in shangrila_rooms if room["name_en"] == "Superior Room")["name_ja"] == "スーペリアルーム"
     assert next(room for room in shangrila_rooms if room["name_en"] == "Two Deluxe Rooms Inter-Connecting")["size_sqm"] == 80
-    assert by_id["grand_mayfull_taipei"]["room_inventory"] == 146
+    mayfull = by_id["grand_mayfull_taipei"]
+    assert mayfull["room_inventory"] == 146
+    mayfull_inventory = mayfull["room_snapshot"]["inventory_by_category"]
+    assert mayfull_inventory["source_type"] == "official"
+    assert mayfull_inventory["source_url"] == "https://www.grandmayfull.com/room"
+    assert mayfull_inventory["source_url"] in mayfull["source_urls"]
+    assert [(row["name_en"], row["room_count"]) for row in mayfull_inventory["categories"]] == [("Suites", 20)]
+    assert all("room_count" not in row for row in mayfull["room_snapshot"]["rooms"])
     assert by_id["grand_mayfull_taipei"]["lounge"]["kind"] == "members_club"
     mayfull_rooms = by_id["grand_mayfull_taipei"]["room_snapshot"]["rooms"]
     assert len(mayfull_rooms) == 9
@@ -2587,7 +2594,15 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert metropolitan["stay_times"]["observed_at"] == "2026-11-20"
     assert metropolitan["room_snapshot"]["observed_at"] == "2026-11-20"
     assert "288 間" in metropolitan["room_snapshot"]["count_note_zh"]
+    jr_inventory = metropolitan["room_snapshot"]["inventory_by_category"]
+    assert jr_inventory["source_type"] == "official"
+    assert jr_inventory["source_url"] == "https://www.jreast.co.jp/tc/pdf/press_20210825_tc.pdf#page=4"
+    assert jr_inventory["source_url"] in metropolitan["source_urls"]
+    assert jr_inventory["published_at"] == "2021-08-19"
+    assert [row["room_count"] for row in jr_inventory["categories"]] == [192, 54, 11, 31]
+    assert sum(row["room_count"] for row in jr_inventory["categories"]) == metropolitan["room_inventory"] == 288
     jr_rooms = metropolitan["room_snapshot"]["rooms"]
+    assert all("room_count" not in row for row in jr_rooms)
     assert len(jr_rooms) == 21
     assert min(room.get("size_sqm_min", room.get("size_sqm")) for room in jr_rooms) == 36
     assert max(room.get("size_sqm_max", room.get("size_sqm")) for room in jr_rooms) == 210
