@@ -129,6 +129,7 @@ def test_pages_workflows_verify_the_public_build_after_deployment() -> None:
 
         assert deploy < verify
         assert '--url "${{ steps.deployment.outputs.page_url }}"' in workflow
+        assert '--expected-run "$GITHUB_RUN_ID"' in workflow
         if path == WORKFLOW:
             assert '--expected-build "${GITHUB_SHA::7}"' in workflow
         else:

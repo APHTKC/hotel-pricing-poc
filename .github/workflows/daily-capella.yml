@@ -184,3 +184,6 @@ jobs:
           python -m scripts.verify_pages_deployment
           --url "${{ steps.deployment.outputs.page_url }}"
           --expected-build "${GITHUB_SHA::7}"
+          --expected-run "$GITHUB_RUN_ID"
+          --attempts 66
+          --delay-seconds 10

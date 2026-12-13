@@ -92,3 +92,21 @@ def test_verify_with_retries_fails_closed(monkeypatch):
             delay_seconds=0,
             sleep=lambda _seconds: None,
         )
+
+
+
+@pytest.mark.parametrize("published_run", ["49174550579", None, "49176655601"])
+def test_verify_once_distinguishes_daily_deployments_of_same_build(monkeypatch, published_run):
+    def fake_open(url, timeout):
+        if "site_meta.json" in url:
+            assert url.endswith("site_meta.json?deployment_run=49176655601")
+            return _Response(json.dumps({"build": "f2a994d", "deployment_run": published_run}))
+        return _Response(verify_pages_deployment.HOME_MARKER)
+
+    monkeypatch.setattr(verify_pages_deployment, "urlopen", fake_open)
+    arguments = ("https://example.github.io/project", "f2a994d")
+    if published_run == "49176655601":
+        verify_pages_deployment.verify_once(*arguments, expected_run="49176655601")
+    else:
+        with pytest.raises(ValueError, match="published deployment run"):
+            verify_pages_deployment.verify_once(*arguments, expected_run="49176655601")
