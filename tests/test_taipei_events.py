@@ -67,3 +67,16 @@ def test_calendar_covers_local_overseas_and_school_periods_with_sources():
     assert by_id["taipei-school-winter-2027"]["days"][-1]["date"] == "2027-02-10"
     assert all(set(event["name"]) == {"zh", "en", "ja"} and event["source_url"].startswith("https://")
                for event in result["events"])
+
+
+def test_history_links_to_separate_event_page_without_mounting_its_controls():
+    public = Path("public")
+    history = (public / "history.html").read_text(encoding="utf-8")
+    event_page = (public / "history-events.html").read_text(encoding="utf-8")
+    assert 'id="eventAnalysisLink" href="./history-events.html"' in history
+    assert "location.hash === '#taipeiEvents'" in history
+    assert "mountTaipeiEvents" not in history
+    assert 'id="eventSearch"' not in history
+    assert 'href="./history.html" id="backToHistory"' in event_page
+    assert 'id="eventSearch"' in event_page
+    assert "history-events-page.js" in event_page

@@ -215,7 +215,7 @@ export function mountTaipeiEvents(root, options) {
   }
 
   function load() {
-    if (started || !root.open) return;
+    if (started) return;
     started = true;
     render();
     window.HotelDataLoader.loadJson('./data/taipei_event_rates.json').then((payload) => {
@@ -227,8 +227,6 @@ export function mountTaipeiEvents(root, options) {
     }).catch(() => { failure = true; render(); });
   }
 
-  root.addEventListener('toggle', load);
-  if (location.hash === '#taipeiEvents') root.open = true;
   search.addEventListener('input', render);
   [date, type, venue, district].forEach((input) => input.addEventListener('change', render));
   selection.addEventListener('change', () => { selected = selection.value; render(); });

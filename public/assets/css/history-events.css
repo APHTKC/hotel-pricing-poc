@@ -1,0 +1,34 @@
+:root{color-scheme:light;--ink:#222;--muted:#5b5b58;--paper:#f5f4f0;--line:#e2e2dc;--blue:#005689}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 Inter,"Noto Sans TC","Noto Sans JP",system-ui,sans-serif}
+header{background:#fafafa;border-bottom:4px double #111}
+.header-inner,main{max-width:1240px;margin:auto;padding:20px 24px}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header a,main a{color:var(--blue);font-weight:650;text-underline-offset:3px}
+h1{flex-basis:100%;margin:6px 0 4px;font:400 clamp(29px,4vw,46px)/1.15 Georgia,"Noto Serif TC",serif}
+h3{margin:22px 0 8px;font-size:16px}
+.preferences{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.event-analysis{background:#fff;border:1px solid var(--line);padding:18px 20px 24px}
+.event-analysis>p:first-child{margin-top:0;color:var(--muted)}
+.event-filters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;border-block:1px solid var(--line);padding:14px 0}
+.event-filters[hidden]{display:none}
+.event-filters label{display:block;margin-bottom:4px}
+select,input,button{background:#fff;border:1px solid #999;color:inherit;font:inherit;padding:6px 8px;border-radius:4px}
+.event-filters :is(select,input){width:100%;min-width:0}
+button{cursor:pointer}
+button:hover{border-color:var(--blue)}
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;min-width:530px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}
+thead th{border-top:2px solid #111;color:var(--muted);font-size:13px}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.chart-wrap{position:relative;overflow:visible}
+.chart-wrap svg{display:block;width:100%;height:auto}
+.chart-series-hit{fill:none;stroke:transparent;stroke-width:16}
+.chart-point{cursor:help}
+.chart-tooltip{position:absolute;z-index:4;max-width:270px;border:1px solid #111;background:#fff;padding:6px 9px;pointer-events:none;transform:translate(10px,-110%)}
+.chart-tooltip[hidden]{display:none}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.legend-item.is-hidden{opacity:.45;text-decoration:line-through}
+.legend-dot{display:inline-block;width:9px;height:9px;margin-right:5px;border-radius:50%}
+@media(max-width:760px){.header-inner,main{padding:16px 12px}.event-analysis{padding:14px}.event-filters{grid-template-columns:1fr 1fr}.event-filters>div:first-child{grid-column:1/-1}}

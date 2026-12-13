@@ -1,3 +1,5 @@
+export const DISTRICT_NAMES={zh:{Songshan:'松山區',Zhongshan:'中山區',"Da'an":'大安區',Nangang:'南港區',Datong:'大同區',Wanhua:'萬華區',Xinyi:'信義區',Zhongzheng:'中正區',Beitou:'北投區',Shilin:'士林區'},en:{},ja:{Songshan:'松山区',Zhongshan:'中山区',"Da'an":'大安区',Nangang:'南港区',Datong:'大同区',Wanhua:'万華区',Xinyi:'信義区',Zhongzheng:'中正区',Beitou:'北投区',Shilin:'士林区'}};
+
 export const LOCALES = { zh: 'zh-TW', en: 'en-US', ja: 'ja-JP' };
 export const CITY_ORDER = ['Taipei', 'New Taipei', 'Taoyuan', 'Hsinchu', 'Taichung', 'Chiayi', 'Tainan', 'Kaohsiung', 'Yilan', 'Hualien', 'Taitung', 'Nantou', 'Other'];
 export const DISTRICT_ORDER = ['Beitou', 'Shilin', 'Neihu', 'Nangang', 'Zhongshan', 'Songshan', 'Xinyi', 'Daan', 'Zhongzheng', 'Wanhua'];
