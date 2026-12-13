@@ -1252,15 +1252,11 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     by_id = {profile["hotel_id"]: profile for profile in profiles["profiles"]}
     assert by_id["regent_taipei"]["stay_times"]["check_in"] == "15:00"
     assert by_id["regent_taipei"]["stay_times"]["check_out"] == "11:00"
-    expected_ota_stay_times = {
-        "grand_mayfull_taipei": ("16:00", "11:00"),
-    }
-    for hotel_id, (check_in, check_out) in expected_ota_stay_times.items():
-        stay_times = by_id[hotel_id]["stay_times"]
-        assert stay_times["check_in"] == check_in
-        assert stay_times["check_out"] == check_out
-        assert stay_times["source_type"] == "ota"
-        assert stay_times["source_url"].startswith("https://www.booking.com/")
+    mayfull_stay = by_id["grand_mayfull_taipei"]["stay_times"]
+    assert (mayfull_stay["check_in"], mayfull_stay["check_out"]) == ("16:00", "11:00")
+    assert mayfull_stay["source_type"] == "official"
+    assert mayfull_stay["source_url"] == "https://www.grandmayfull.com/public/room"
+    assert all(mayfull_stay["notes"][lang] for lang in ("zh", "en", "ja"))
     assert by_id["royal_nikko_taipei"]["stay_times"] == {
         "check_in": "15:00",
         "check_out": "11:00",
@@ -2415,7 +2411,7 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert mayfull["room_inventory"] == 146
     mayfull_inventory = mayfull["room_snapshot"]["inventory_by_category"]
     assert mayfull_inventory["source_type"] == "official"
-    assert mayfull_inventory["source_url"] == "https://www.grandmayfull.com/room"
+    assert mayfull_inventory["source_url"] == "https://www.grandmayfull.com/public/room"
     assert mayfull_inventory["source_url"] in mayfull["source_urls"]
     assert [(row["name_en"], row["room_count"]) for row in mayfull_inventory["categories"]] == [("Suites", 20)]
     assert all("room_count" not in row for row in mayfull["room_snapshot"]["rooms"])
@@ -2426,6 +2422,12 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert max(room["size_sqm"] for room in mayfull_rooms) == 250
     assert by_id["grand_mayfull_taipei"]["service_charge_percent"] == 10
     assert by_id["grand_mayfull_taipei"]["service_charge_source_type"] == "official"
+    assert "5% 稅" in mayfull["service_charge_note_zh"]
+    assert mayfull["lounge"]["source_url"] == "https://www.grandmayfull.com/public/club9"
+    assert "members" in mayfull["lounge"]["access_en"]
+    steam_room = mayfull["facilities_evidence"]["steam_room"]
+    assert steam_room["source_url"] == "https://www.grandmayfull.com/public/facilities"
+    assert steam_room["observed_at"] == mayfull["verified_at"]
     assert by_id["grand_hyatt_taipei"]["room_inventory"] == 850
     assert len(by_id["grand_hyatt_taipei"]["restaurants"]) == 8
     assert by_id["grand_hyatt_taipei"]["verified_at"] == "2026-11-20"

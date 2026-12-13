@@ -569,24 +569,34 @@
     },
     {
       "hotel_id": "grand_mayfull_taipei",
-      "verified_at": "2026-10-20",
+      "verified_at": "2026-12-13",
       "stay_times": {
         "check_in": "16:00",
         "check_out": "11:00",
-        "source_type": "ota",
-        "source_url": "https://www.booking.com/hotel/tw/tai-bei-mei-fu-da-fan-dian-grand-mayfull-taipei.html"
+        "source_type": "official",
+        "source_url": "https://www.grandmayfull.com/public/room",
+        "observed_at": "2026-12-13",
+        "notes": {
+          "zh": "官網列有無障礙客房，可洽訂房中心。住宿期間可免費搭乘飯店與捷運大直站之間的接駁車，請向服務中心預約。",
+          "en": "Contact reservations for accessible rooms. Hotel guests can reserve a free shuttle to and from Dazhi MRT Station during their stay.",
+          "ja": "バリアフリー対応客室は予約センターへお問い合わせください。宿泊中はホテルとMRT大直駅間の無料送迎を予約できます。"
+        }
       },
       "room_inventory": 146,
       "service_charge_percent": 10,
       "service_charge_source_type": "official",
-      "service_charge_source_url": "https://www.grandmayfull.com/room/detail/3",
+      "service_charge_source_url": "https://www.grandmayfull.com/public/room/detail/3",
+      "service_charge_observed_at": "2026-12-13",
+      "service_charge_note_zh": "官網客房定價另加 10% 服務費與 5% 稅。各訂房方案的含稅費情況以顯示金額為準。",
+      "service_charge_note_en": "The official room tariff is subject to a 10% service charge and 5% tax. Check the displayed inclusions for your selected rate.",
+      "service_charge_note_ja": "公式客室料金にはサービス料10%と税5%が別途加算されます。予約プランの表示内容をご確認ください。",
       "restaurants": [
         {"name": "palette", "type_zh": "國際自助餐", "type_en": "International buffet", "type_ja": "各国料理ビュッフェ"},
         {"name": "CHIU YUET FONG", "type_zh": "粵菜與港式點心", "type_en": "Cantonese and Hong Kong dim sum", "type_ja": "広東料理・香港点心"},
         {"name": "MIPON", "type_zh": "台灣料理", "type_en": "Taiwanese", "type_ja": "台湾料理"},
         {"name": "HARUYAMA", "type_zh": "日本料理、割烹、鐵板燒、壽司與鍋物", "type_en": "Japanese, kappo, teppanyaki, sushi and hot pot", "type_ja": "日本料理・割烹・鉄板焼・寿司・鍋物"},
         {"name": "GMT Italian Restaurant", "type_zh": "義大利料理", "type_en": "Italian", "type_ja": "イタリア料理"},
-        {"name": "Cocoon Poolside Bar", "type_zh": "池畔酒吧", "type_en": "Poolside bar", "type_ja": "プールサイドバー"},
+        {"name": "Cocoon Poolside Bar", "type_zh": "4 樓池畔酒吧，自 2026 年 11 月 1 日起每日 19:00–23:00", "type_en": "Fourth-floor poolside bar, daily 19:00–23:00 since November 1, 2026", "type_ja": "4階プールサイドバー。2026年11月1日から毎日19:00～23:00"},
         {"name": "Moment café & bakery", "type_zh": "咖啡、甜點與烘焙", "type_en": "Café, desserts and bakery", "type_ja": "カフェ・デザート・ベーカリー"}
       ],
       "michelin_restaurants": [
@@ -600,15 +610,57 @@
         }
       ],
       "facilities": {"pool": true, "fitness": true, "spa": true, "sauna": true, "steam_room": true},
-      "lounge": {"available": true, "name": "Club9 Exclusive Lounge", "kind": "members_club"},
+      "facilities_evidence": {
+        "pool": {
+          "source_type": "official",
+          "source_url": "https://www.grandmayfull.com/public/facilities",
+          "observed_at": "2026-12-13"
+        },
+        "fitness": {
+          "source_type": "official",
+          "source_url": "https://www.grandmayfull.com/public/facilities",
+          "observed_at": "2026-12-13"
+        },
+        "spa": {
+          "source_type": "official",
+          "source_url": "https://www.grandmayfull.com/public/club9",
+          "observed_at": "2026-12-13"
+        },
+        "sauna": {
+          "source_type": "official",
+          "source_url": "https://www.grandmayfull.com/public/facilities",
+          "observed_at": "2026-12-13"
+        },
+        "steam_room": {
+          "source_type": "official",
+          "source_url": "https://www.grandmayfull.com/public/facilities",
+          "observed_at": "2026-12-13"
+        }
+      },
+      "facility_notes": {
+        "zh": "4 樓 25 公尺戶外恆溫泳池、健身房與沐三溫暖每日 06:00–22:00 開放，21:00 最後進場，例行保養時段除外。沐設乾式烤箱、蒸氣室及冷熱水池。健身房及三溫暖限 16 歲以上，未滿 14 歲房客使用泳池須家長陪同。SPA 證據涵蓋水療設施，療程服務待確認。",
+        "en": "The fourth-floor 25-meter heated outdoor pool, gym and bathing area are open daily 06:00–22:00, with last entry at 21:00, outside scheduled maintenance. The bathing area has a dry sauna, steam room and hot and cold pools. The gym and bathing area are for ages 16 and up. Guests under 14 need a parent at the pool. Spa evidence covers hydrotherapy facilities. Treatment services are unconfirmed.",
+        "ja": "4階の25m屋外温水プール、ジム、温浴施設は定期点検時を除き毎日6:00～22:00、最終入場は21:00です。温浴施設にはドライサウナ、スチームルーム、温水・冷水浴槽があります。ジムと温浴施設は16歳以上が利用でき、14歳未満の宿泊者がプールを利用する場合は保護者の同伴が必要です。スパは水療設備が確認でき、施術サービスは未確認です。"
+      },
+      "lounge": {
+        "available": true,
+        "name": "Club9 Exclusive Lounge",
+        "kind": "members_club",
+        "source_type": "official",
+        "source_url": "https://www.grandmayfull.com/public/club9",
+        "observed_at": "2026-12-13",
+        "access_zh": "美福會交誼廳為會員專屬空間，設有閱覽室及私人會議空間。",
+        "access_en": "Club9's lounge is reserved for members and has a reading room and private meeting space.",
+        "access_ja": "美福会の会員専用ラウンジには閲覧室とプライベート会議室があります。"
+      },
       "room_snapshot": {
         "observed_at": "2026-10-01",
         "source_type": "official",
         "source_url": "https://www.grandmayfull.com/room",
         "inventory_by_category": {
           "source_type": "official",
-          "source_url": "https://www.grandmayfull.com/room",
-          "observed_at": "2026-12-11",
+          "source_url": "https://www.grandmayfull.com/public/room",
+          "observed_at": "2026-12-13",
           "categories": [
             {"name_zh": "套房", "name_en": "Suites", "name_ja": "スイート", "room_count": 20}
           ]
@@ -632,7 +684,11 @@
         "https://www.grandmayfull.com/room/detail/11",
         "https://www.grandmayfull.com/dining",
         "https://www.grandmayfull.com/facilities",
-        "https://www.grandmayfull.com/club9",
+        "https://www.grandmayfull.com/public/room",
+        "https://www.grandmayfull.com/public/room/detail/3",
+        "https://www.grandmayfull.com/public/facilities",
+        "https://www.grandmayfull.com/public/club9",
+        "https://www.grandmayfull.com/public/dining/Cocoon",
         "https://www.booking.com/hotel/tw/tai-bei-mei-fu-da-fan-dian-grand-mayfull-taipei.html"
       ]
     },
