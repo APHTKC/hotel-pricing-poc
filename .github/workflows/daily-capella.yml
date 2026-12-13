@@ -31,7 +31,7 @@ jobs:
     outputs:
       publish_ready: ${{ steps.dashboard.outcome == 'success' }}
     env:
-      PRIORITY_ONLY: ${{ github.event.schedule == '43 7 * * *' && 'true' || 'false' }}
+      RECOVERY_ONLY: ${{ github.event.schedule == '43 7 * * *' && 'true' || 'false' }}
       # Daily official and OTA collectors belong to one publication batch.
       # Include run_attempt so a manual rerun cannot merge with the first try.
       RATE_RUN_ID: github-${{ github.run_id }}-${{ github.run_attempt }}
@@ -57,12 +57,13 @@ jobs:
           playwright install --with-deps chromium
 
       - name: Update Google Finance currency rates
-        if: env.PRIORITY_ONLY != 'true'
+        if: env.RECOVERY_ONLY != 'true'
         run: python -m scripts.update_google_fx
 
       - name: Collect six stay dates for active hotels
         id: official_rates
         env:
+          PRIORITY_ONLY: ${{ env.RECOVERY_ONLY }}
           DEMO_MODE: "false"
           STORAGE_BACKEND: local
           LOCAL_DATA_PATH: data/rates
@@ -73,7 +74,7 @@ jobs:
         run: python -m scripts.run_daily_once
 
       - name: Collect configured Booking.com partner rates
-        if: env.PRIORITY_ONLY != 'true'
+        if: env.RECOVERY_ONLY != 'true'
         env:
           DEMO_MODE: "false"
           STORAGE_BACKEND: local
@@ -96,7 +97,7 @@ jobs:
       # avoids conflicts across the many public/data shards; the shards are
       # rebuilt from the rebased source immediately afterwards.
       - name: Checkpoint collected source data
-        if: env.PRIORITY_ONLY != 'true' || steps.official_rates.outputs.has_new_rates == 'true'
+        if: env.RECOVERY_ONLY != 'true' || steps.official_rates.outputs.has_new_rates == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -106,7 +107,7 @@ jobs:
 
       - name: Build static dashboard data
         id: build_dashboard
-        if: env.PRIORITY_ONLY != 'true' || steps.official_rates.outputs.has_new_rates == 'true'
+        if: env.RECOVERY_ONLY != 'true' || steps.official_rates.outputs.has_new_rates == 'true'
         run: |
           python -m scripts.deduplicate_rate_history
           python -m scripts.build_rate_warehouse
@@ -129,7 +130,7 @@ jobs:
           git push
 
       - name: Save priority adapter health without publishing
-        if: env.PRIORITY_ONLY == 'true' && steps.official_rates.outputs.has_new_rates == 'false'
+        if: env.RECOVERY_ONLY == 'true' && steps.official_rates.outputs.has_new_rates == 'false'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

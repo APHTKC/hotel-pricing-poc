@@ -1,5 +1,7 @@
 from pathlib import Path
 
+import yaml
+
 
 WORKFLOW = Path(".github/workflows/daily-capella.yml")
 PUBLISH_WORKFLOW = Path(".github/workflows/publish-dashboard.yml")
@@ -14,6 +16,17 @@ def test_daily_workflow_avoids_top_of_hour_schedule() -> None:
     assert "github.event.schedule == '43 7 * * *'" in workflow
     assert "steps.official_rates.outputs.has_new_rates == 'true'" in workflow
     assert "if: needs.collect.outputs.publish_ready == 'true'" in workflow
+
+
+def test_only_official_collection_receives_priority_mode() -> None:
+    collect = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))["jobs"]["collect"]
+    assert "PRIORITY_ONLY" not in collect["env"]
+    scoped_steps = {
+        step.get("id"): step["env"]["PRIORITY_ONLY"]
+        for step in collect["steps"]
+        if "PRIORITY_ONLY" in step.get("env", {})
+    }
+    assert scoped_steps == {"official_rates": "${{ env.RECOVERY_ONLY }}"}
 
 
 def test_daily_workflow_allows_release_validation_to_finish() -> None:
