@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "hotel_id": "fleur_de_chine",
+  "source_type": "official",
+  "source_url": "https://bookings.fleurdechinehotel.com/zh-TW/FLEUR-NT/Packages/Details/Flash1210",
+  "official_referrer_url": "https://fleurdechinehotel.com/fdc_tw/pages/31/31/600",
+  "observed_at": "2026-12-14",
+  "timezone": "Asia/Taipei",
+  "status": "gobooking_campaign_detail_without_dated_inventory",
+  "booking_engine": "gobooking",
+  "probe_count": 1,
+  "availability_requests": 0,
+  "offer": {
+    "code": "Flash1210",
+    "room_label_zh": "經典山景一大床",
+    "maximum_guests_for_listed_room": 2,
+    "advertised_guest_count": 2,
+    "advertised_price_floor_twd": 12120,
+    "price_floor_includes_tax_and_service": true,
+    "breakfast_included": true,
+    "dinner_included": true,
+    "advertised_stay_from": "2026-12-10",
+    "advertised_stay_through": "2027-02-28",
+    "booking_closes_at": "2026-12-14T12:00:00+08:00",
+    "excluded_stay_ranges": [
+      [
+        "2026-12-25",
+        "2026-12-26"
+      ],
+      [
+        "2026-12-31",
+        "2027-01-01"
+      ],
+      [
+        "2027-02-05",
+        "2027-02-08"
+      ],
+      [
+        "2027-02-27",
+        "2027-02-28"
+      ]
+    ],
+    "cancel_full_deposit_refund_days_before_arrival": 14,
+    "cancellation_cutoff_local_time": null
+  },
+  "unverified_for_strict_parity": [
+    "bookable_stay_dates",
+    "selected_occupancy",
+    "stable_room_type_code",
+    "dated_bookable_total",
+    "exact_cancellation_deadline",
+    "quote_queried_at"
+  ],
+  "decision": "Treat the public GoBooking campaign detail as a source of plan-level tax and meal terms only. Its start price is not a bookable quote and the refund rule has no exact cutoff time. Keep this limited campaign out of collection and parity.",
+  "fact_rows_added": 0
+}
