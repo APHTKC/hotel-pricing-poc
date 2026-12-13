@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "hotel_id": "radium_kagaya_taipei",
+  "source_type": "official",
+  "source_url": "https://www.kagaya.com.tw/news/weekday-escape-21/",
+  "observed_at": "2026-12-14",
+  "timezone": "Asia/Taipei",
+  "status": "three_guest_offer_without_complete_bookable_quote",
+  "booking_engine_host": "tlathena.ec-hotel.net",
+  "booking_engine_requests": 0,
+  "offer": {
+    "name_zh": "一起放個假 2+1 平日限定專案",
+    "advertised_end_date": "2027-03-31",
+    "advertised_days": [
+      "Sunday",
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday"
+    ],
+    "availability_restriction": "Selected weekdays and suites only. Holidays and special dates are excluded. The page refers December 31 pricing to the booking engine.",
+    "advertised_room_label_zh": "園景指定套房",
+    "occupancy": 3,
+    "breakfast_servings": 3,
+    "currency": "TWD",
+    "advertised_starting_price": 15500,
+    "advertised_surcharge_percent": 10
+  },
+  "missing_for_canonical_comparison": [
+    "bookable_stay_date",
+    "stable_room_type",
+    "dated_bookable_price",
+    "tax_inclusion",
+    "cancellation_category",
+    "cancellation_deadline"
+  ],
+  "decision": "Keep the advertised floor as campaign evidence. The offer is for three guests and cannot be matched to a two-adult quote. The legacy engine was not retried.",
+  "fact_rows_added": 0
+}
