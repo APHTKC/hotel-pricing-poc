@@ -332,3 +332,31 @@ def test_voco_chiayi_is_listed_without_daily_rates_and_shihlin_remains_upcoming(
     upcoming = json.loads((public / "upcoming_hotels.json").read_text(encoding="utf-8"))["hotels"]
     assert any(item["id"] == "voco_taipei_shihlin" and item["opening_status"] == "upcoming"
                for item in upcoming)
+
+
+
+def test_upcoming_mitsui_and_lukang_keep_dated_planning_evidence_separate_from_rates():
+    data = Path("public/data")
+    upcoming = json.loads((data / "upcoming_hotels.json").read_text(encoding="utf-8"))["hotels"]
+    by_id = {hotel["id"]: hotel for hotel in upcoming}
+    mitsui = by_id["mitsui_garden_taipei_dunhua_north"]
+    indigo = by_id["hotel_indigo_lukang"]
+    assert mitsui["planned_rooms"] is None
+    assert "185" in mitsui["project_highlights_zh"][1]
+    assert "472" in mitsui["project_highlights_zh"][1]
+    assert indigo["planned_rooms"] == 115
+    assert "2028" in indigo["expected_opening_zh"]
+    assert "Neighborhood café" in indigo["planned_facilities"]
+
+    ids = {mitsui["id"], indigo["id"]}
+    registered = json.loads((data / "hotels.json").read_text(encoding="utf-8"))["hotels"]
+    latest = json.loads((data / "latest_details/index.json").read_text(encoding="utf-8"))["hotels"]
+    assert not ids.intersection(hotel["id"] for hotel in registered)
+    assert not ids.intersection(hotel["hotel_id"] for hotel in latest)
+    for hotel in (mitsui, indigo, by_id["voco_taipei_shihlin"]):
+        assert hotel["opening_status"] == "upcoming"
+        assert any(item["source_type"] == "field_report" for item in hotel["planning_evidence"])
+        for item in hotel["planning_evidence"]:
+            assert item["source_url"] in hotel["source_urls"]
+            assert len(item["published_at"]) == 10
+            assert all(item[f"note_{lang}"] for lang in ("zh", "en", "ja"))

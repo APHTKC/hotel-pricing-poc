@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11",
+  "updated_at": "2026-12-13",
   "hotels": [
     {
       "id": "hyatt_centric_east_taipei",
@@ -180,7 +180,18 @@
         "https://www.shihlin.com.tw/download/2025/20251222rsc.pdf#page=14",
         "https://tw.linkedin.com/jobs/view/chef-de-cuisine-at-ihg-hotels-resorts-4486370042",
         "https://www.cna.com.tw/news/afe/202512220306.aspx",
-        "https://www.bella.tw/articles/travel%26foodies/55935/taipei-voco-hotel"
+        "https://www.bella.tw/articles/travel%26foodies/55935/taipei-voco-hotel",
+        "https://patrickshotelblog.net/2025/12/29/2025%E5%B9%B4%E5%A0%B4%E5%8B%98%E6%96%87-%E6%96%B0%E6%99%82%E4%BB%A3%E7%9A%84%E8%A9%A6%E7%85%89%E8%88%87%E5%9C%8B%E9%9A%9B%E5%B8%82%E5%A0%B4%E7%9A%84%E9%80%A3%E7%B5%90-%E7%9E%A7%E7%9E%A7%E5%9C%8B-3/"
+      ],
+      "planning_evidence": [
+        {
+          "source_type": "field_report",
+          "published_at": "2025-12-29",
+          "source_url": "https://patrickshotelblog.net/2025/12/29/2025%E5%B9%B4%E5%A0%B4%E5%8B%98%E6%96%87-%E6%96%B0%E6%99%82%E4%BB%A3%E7%9A%84%E8%A9%A6%E7%85%89%E8%88%87%E5%9C%8B%E9%9A%9B%E5%B8%82%E5%A0%B4%E7%9A%84%E9%80%A3%E7%B5%90-%E7%9E%A7%E7%9E%A7%E5%9C%8B-3/",
+          "note_zh": "場勘將 voco 對應至士林五號倉庫開發案，並釐清與鄰近智選假日的案場關係。",
+          "note_en": "The field report identifies voco with the Shilin Warehouse No. 5 redevelopment and explains its relation to the nearby Holiday Inn Express.",
+          "note_ja": "現地レポートはvocoを士林第5倉庫再開発に位置づけ、近隣のホリデイ・イン エクスプレスとの関係を整理。"
+        }
       ]
     },
     {
@@ -225,7 +236,18 @@
         "https://www.ihg.com/holidayinnexpress/hotels/us/en/taipei-city/tpesh/hoteldetail",
         "https://www.ihg.com/holidayinnexpress/hotels/tw/zh/taipei-city/tpesh/hoteldetail/amenities",
         "https://www.ihg.com/holidayinnexpress/hotels/tw/zh/taipei-city/tpesh/hoteldetail/directions",
-        "https://www.ihgplc.com/en/news-and-media/news-releases/2026/ihg-hotels-and-resorts-expands-in-the-taiwan-market-with-new-hotel-signings-and-enhances-digital-member-services"
+        "https://www.ihgplc.com/en/news-and-media/news-releases/2026/ihg-hotels-and-resorts-expands-in-the-taiwan-market-with-new-hotel-signings-and-enhances-digital-member-services",
+        "https://patrickshotelblog.net/2025/12/29/2025%E5%B9%B4%E5%A0%B4%E5%8B%98%E6%96%87-%E6%96%B0%E6%99%82%E4%BB%A3%E7%9A%84%E8%A9%A6%E7%85%89%E8%88%87%E5%9C%8B%E9%9A%9B%E5%B8%82%E5%A0%B4%E7%9A%84%E9%80%A3%E7%B5%90-%E7%9E%A7%E7%9E%A7%E5%9C%8B-3/"
+      ],
+      "planning_evidence": [
+        {
+          "source_type": "field_report",
+          "published_at": "2025-12-29",
+          "source_url": "https://patrickshotelblog.net/2025/12/29/2025%E5%B9%B4%E5%A0%B4%E5%8B%98%E6%96%87-%E6%96%B0%E6%99%82%E4%BB%A3%E7%9A%84%E8%A9%A6%E7%85%89%E8%88%87%E5%9C%8B%E9%9A%9B%E5%B8%82%E5%A0%B4%E7%9A%84%E9%80%A3%E7%B5%90-%E7%9E%A7%E7%9E%A7%E5%9C%8B-3/",
+          "note_zh": "場勘記錄福德路 18 號案場外觀，當時整理的規劃為地上 10 層、地下 3 層及 71 間客房。",
+          "note_en": "The site visit documents the exterior at 18 Fude Road. The report lists 10 above-ground floors, three basement levels, and 71 planned rooms.",
+          "note_ja": "福徳路18号の外観を記録。当時の計画は地上10階、地下3階、71室。"
+        }
       ]
     },
     {
@@ -274,7 +296,12 @@
       "expected_opening_en": "Expected in 2028",
       "expected_opening_ja": "2028年開業予定",
       "planned_rooms": null,
-      "planned_facilities": ["Executive club lounge", "Fitness centre", "Outdoor pool", "Spa"],
+      "planned_facilities": [
+        "Executive club lounge",
+        "Fitness centre",
+        "Outdoor pool",
+        "Spa"
+      ],
       "project_highlights_zh": [
         "品牌官網列為 2028 年開幕，確切日期待公布。",
         "2023 年品牌公告與設計資料列約 260 間客房，品牌籌備職缺列 250 間。最終客房數待核實。",
@@ -393,7 +420,13 @@
       "planned_room_size_min_sqm": 50,
       "planned_room_size_max_sqm": 240,
       "planned_restaurants_bars": 7,
-      "planned_facilities": ["Guest-only lounge", "Swimming pool", "SPA", "Fitness gym", "Event space"],
+      "planned_facilities": [
+        "Guest-only lounge",
+        "Swimming pool",
+        "SPA",
+        "Fitness gym",
+        "Event space"
+      ],
       "project_highlights_zh": [
         "國賓大飯店與日本 Palace Hotel 共同品牌，並由 Palace Hotel 受託經營",
         "Palace Hotel 官方規劃 106 間客房，面積約 50–240㎡",
@@ -456,7 +489,18 @@
         "https://www.marriott.com/en-us/hotels/tpesx-sheraton-new-taipei-xinzhuang/overview/",
         "https://www.marriott.com/en-us/hotels/tpesx-sheraton-new-taipei-xinzhuang/rooms/",
         "https://www.travelerluxe.com/article/desc/260013015",
-        "https://www.vogue.com.tw/article/%E6%96%B0%E5%8C%97%E7%82%8E%E6%B4%B2%E5%96%9C%E4%BE%86%E7%99%BB%E9%85%92%E5%BA%97-%E6%96%B0%E8%8E%8A-sheraton-new-taipei-xinzhuang"
+        "https://www.vogue.com.tw/article/%E6%96%B0%E5%8C%97%E7%82%8E%E6%B4%B2%E5%96%9C%E4%BE%86%E7%99%BB%E9%85%92%E5%BA%97-%E6%96%B0%E8%8E%8A-sheraton-new-taipei-xinzhuang",
+        "https://patrickshotelblog.net/2026/01/04/2025%E5%B9%B4%E5%A0%B4%E5%8B%98%E6%96%87-%E6%96%B0%E6%99%82%E4%BB%A3%E7%9A%84%E8%A9%A6%E7%85%89%E8%88%87%E5%9C%8B%E9%9A%9B%E5%B8%82%E5%A0%B4%E7%9A%84%E9%80%A3%E7%B5%90-%E7%9E%A7%E7%9E%A7%E5%9C%8B-4/"
+      ],
+      "planning_evidence": [
+        {
+          "source_type": "field_report",
+          "published_at": "2026-01-04",
+          "source_url": "https://patrickshotelblog.net/2026/01/04/2025%E5%B9%B4%E5%A0%B4%E5%8B%98%E6%96%87-%E6%96%B0%E6%99%82%E4%BB%A3%E7%9A%84%E8%A9%A6%E7%85%89%E8%88%87%E5%9C%8B%E9%9A%9B%E5%B8%82%E5%A0%B4%E7%9A%84%E9%80%A3%E7%B5%90-%E7%9E%A7%E7%9E%A7%E5%9C%8B-4/",
+          "note_zh": "2025 年 10 月場勘已看到中央路 80 號門牌，客房內裝當時仍在施工。",
+          "note_en": "An October 2025 site visit documented the street number at 80 Zhongyang Road and guest-room interiors still under construction.",
+          "note_ja": "2025年10月の現地確認では中央路80号の表示があり、客室内装は施工中でした。"
+        }
       ]
     },
     {
@@ -569,7 +613,16 @@
       "expected_opening_ja": "2029年開業予定（ブランド公式サイト最新情報、当初発表は2028年）",
       "planned_rooms": 65,
       "planned_room_size_min_sqm": 197,
-      "planned_facilities": ["Private pool", "Private hot spring", "SPA", "Swimming pools", "Fitness gym", "Onsen bathhouses", "Capella Living Room", "Clubhouse"],
+      "planned_facilities": [
+        "Private pool",
+        "Private hot spring",
+        "SPA",
+        "Swimming pools",
+        "Fitness gym",
+        "Onsen bathhouses",
+        "Capella Living Room",
+        "Clubhouse"
+      ],
       "project_highlights_zh": [
         "品牌官網目前將墾丁列為 2029 年開幕；2024 年最初公告為 2028 年，故以最新官方年份為主",
         "規劃 65 棟獨立 Villa，住宿空間自約 197㎡ 起；最終房型與面積仍待開幕前官方資料表確認",
@@ -747,6 +800,134 @@
         "https://stories.hilton.com/emea/releases/hilton-luxury-sets-the-stage-for-2027",
         "https://stories.hilton.com/apac/releases/signing-of-signia-by-hilton-tainan",
         "https://www.tainan.gov.tw/News_Content.aspx?n=13370&s=8779687"
+      ]
+    },
+    {
+      "id": "mitsui_garden_taipei_dunhua_north",
+      "name": "Mitsui Garden Hotel Dunhua North Road (tentative)",
+      "name_zh": "三井花園飯店 敦化北路（暫稱）",
+      "city": "Taipei",
+      "district": "Songshan",
+      "country": "TW",
+      "address_zh": "台北市松山區敦化北路（近松山機場站）",
+      "opening_status": "upcoming",
+      "expected_opening_zh": "三井不動產預計 2027 年春季開幕",
+      "expected_opening_en": "Mitsui Fudosan targets spring 2027",
+      "expected_opening_ja": "三井不動産は2027年春の開業を予定",
+      "planned_rooms": null,
+      "planned_room_size_min_sqm": null,
+      "planned_room_size_max_sqm": null,
+      "planned_facilities": [
+        "Restaurant planned on level 1",
+        "Lobby bar planned on level 14"
+      ],
+      "project_highlights_zh": [
+        "台灣三井不動產將敦化北路案列為三井花園飯店品牌。正式店名及確切開幕日待公布。",
+        "2023 年動工時規劃約 185 間客房。2026 年三井公告只列敦化北路與台北忠孝兩館合計 472 間，敦化北路單館房數待確認。",
+        "早期設計規劃一樓餐廳、14 樓迎賓大廳及酒吧。餐廳名稱、房型與營運時間待公布。地圖以松山機場站標示約略位置。"
+      ],
+      "project_highlights_en": [
+        "Mitsui Fudosan Taiwan lists the Dunhua North Road project under Mitsui Garden Hotels. The official property name and exact opening date are pending.",
+        "The 2023 groundbreaking plan called for about 185 rooms. Mitsui’s 2026 announcement gives 472 rooms across Dunhua North Road and Taipei Zhongxiao. The count for Dunhua North Road itself is pending confirmation.",
+        "Early plans show a ground-floor restaurant and a reception lobby and bar on level 14. Restaurant names, room types, and hours are pending. The map uses Songshan Airport Station as an approximate reference."
+      ],
+      "project_highlights_ja": [
+        "台湾三井不動産は敦化北路の計画を三井ガーデンホテルとして案内しています。正式な施設名と開業日は未発表です。",
+        "2023年の着工時点では約185室の計画でした。2026年の発表では敦化北路と台北忠孝の合計472室のみが示され、敦化北路単館の室数は確認待ちです。",
+        "初期計画では1階にレストラン、14階にロビーとバーを設ける予定です。店舗名、客室タイプ、営業時間は未発表です。地図は松山空港駅を目安に表示します。"
+      ],
+      "source_urls": [
+        "https://www.mitsuifudosan.co.jp/corporate/news/2026/0914/",
+        "https://www.tw-mf.com/business/hotel",
+        "https://www.cna.com.tw/news/ahel/202302140198.aspx",
+        "https://patrickshotelblog.net/2025/12/22/2025%E5%B9%B4%E5%A0%B4%E5%8B%98%E6%96%87-%E6%96%B0%E6%99%82%E4%BB%A3%E7%9A%84%E8%A9%A6%E7%85%89%E8%88%87%E5%9C%8B%E9%9A%9B%E5%B8%82%E5%A0%B4%E7%9A%84%E9%80%A3%E7%B5%90-%E7%9E%A7%E7%9E%A7%E5%9C%8B-2/"
+      ],
+      "planning_evidence": [
+        {
+          "source_type": "official",
+          "published_at": "2026-09-14",
+          "source_url": "https://www.mitsuifudosan.co.jp/corporate/news/2026/0914/",
+          "note_zh": "公告列 2027 年春季，兩館的合計房數為 472 間。",
+          "note_en": "The announcement targets spring 2027 and lists 472 rooms across both properties.",
+          "note_ja": "発表は2027年春の開業予定と2施設合計472室を記載。"
+        },
+        {
+          "source_type": "field_report",
+          "published_at": "2025-12-22",
+          "source_url": "https://patrickshotelblog.net/2025/12/22/2025%E5%B9%B4%E5%A0%B4%E5%8B%98%E6%96%87-%E6%96%B0%E6%99%82%E4%BB%A3%E7%9A%84%E8%A9%A6%E7%85%89%E8%88%87%E5%9C%8B%E9%9A%9B%E5%B8%82%E5%A0%B4%E7%9A%84%E9%80%A3%E7%B5%90-%E7%9E%A7%E7%9E%A7%E5%9C%8B-2/",
+          "note_zh": "場勘記錄主體外觀，並整理動工時約 185 間、一樓餐廳及 14 樓大廳酒吧的規劃。",
+          "note_en": "The site visit documents the exterior and summarizes the initial plans for about 185 rooms, a ground-floor restaurant, and a lobby bar on level 14.",
+          "note_ja": "現地レポートは外観を記録し、約185室、1階のレストラン、14階のロビーバーという初期計画を整理。"
+        }
+      ]
+    },
+    {
+      "id": "hotel_indigo_lukang",
+      "name": "Hotel Indigo Lukang",
+      "name_zh": "鹿港英迪格酒店",
+      "city": "Changhua",
+      "district": "Lukang",
+      "country": "TW",
+      "address_zh": "彰化縣鹿港鎮中正路與建國路口附近（鹿港轉運站旁）",
+      "opening_status": "upcoming",
+      "expected_opening_zh": "彰化縣政府預計 2028 年底完工啟用",
+      "expected_opening_en": "Changhua County expects completion and opening by late 2028",
+      "expected_opening_ja": "彰化県政府は2028年末の完成・供用開始を予定",
+      "planned_rooms": 115,
+      "planned_room_size_min_sqm": null,
+      "planned_room_size_max_sqm": null,
+      "planned_facilities": [
+        "Neighborhood café",
+        "Bar",
+        "Banquet hall",
+        "Heated indoor pool",
+        "Fitness center"
+      ],
+      "project_highlights_zh": [
+        "彰化縣政府公布將引進 IHG 旗下 Hotel Indigo，規劃 115 間客房。房型與個別房型間數待公布。",
+        "縣府列鄰里咖啡廳、酒吧、宴會廳、室內溫水泳池與健身中心。餐飲店名及營業時間待公布。",
+        "2026 年 11 月的落成典禮是鹿港轉運站，飯店仍在籌備。地圖以鄰近路口標示約略位置。"
+      ],
+      "project_highlights_en": [
+        "Changhua County announced an IHG Hotel Indigo with 115 planned rooms. Room types and counts by category are pending.",
+        "The county lists a neighborhood café, bar, banquet hall, heated indoor pool, and fitness center. Venue names and hours are pending.",
+        "The November 2026 ceremony marked completion of the bus terminal. The hotel is still in development. The map shows an approximate nearby intersection."
+      ],
+      "project_highlights_ja": [
+        "彰化県政府はIHGのホテルインディゴを誘致し、115室を計画しています。客室タイプと内訳は未発表です。",
+        "県政府はカフェ、バー、宴会場、屋内温水プール、フィットネスセンターを計画しています。店舗名と営業時間は未発表です。",
+        "2026年11月の式典はバスターミナルの竣工式です。ホテルは開業準備中です。地図は近くの交差点を目安に表示します。"
+      ],
+      "source_urls": [
+        "https://www.chcg.gov.tw/DTO/traffic/03bulletin/bulletin02_con.aspx?bull_id=441398",
+        "https://www.chcg.gov.tw/ch2/print_all.aspx?bull_id=432631",
+        "https://patrickshotelblog.net/2026/01/23/2025%E5%B9%B4%E5%A0%B4%E5%8B%98%E6%96%87-%E6%96%B0%E6%99%82%E4%BB%A3%E7%9A%84%E8%A9%A6%E7%85%89%E8%88%87%E5%9C%8B%E9%9A%9B%E5%B8%82%E5%A0%B4%E7%9A%84%E9%80%A3%E7%B5%90-%E7%9E%A7%E7%9E%A7%E5%9C%8B-7/"
+      ],
+      "planning_evidence": [
+        {
+          "source_type": "government",
+          "published_at": "2026-06-16",
+          "source_url": "https://www.chcg.gov.tw/ch2/print_all.aspx?bull_id=432631",
+          "note_zh": "縣府公布 115 間客房與設施規劃。",
+          "note_en": "The county published the 115-room plan and planned facilities.",
+          "note_ja": "県政府が115室と施設計画を公表。"
+        },
+        {
+          "source_type": "government",
+          "published_at": "2026-11-13",
+          "source_url": "https://www.chcg.gov.tw/DTO/traffic/03bulletin/bulletin02_con.aspx?bull_id=441398",
+          "note_zh": "轉運站落成時，縣府仍預計飯店於 2028 年底完工啟用。",
+          "note_en": "At the terminal ceremony, the county still expected the hotel to open by late 2028.",
+          "note_ja": "バスターミナル竣工時、県政府はホテルを2028年末に完成・供用予定と説明。"
+        },
+        {
+          "source_type": "field_report",
+          "published_at": "2026-01-23",
+          "source_url": "https://patrickshotelblog.net/2026/01/23/2025%E5%B9%B4%E5%A0%B4%E5%8B%98%E6%96%87-%E6%96%B0%E6%99%82%E4%BB%A3%E7%9A%84%E8%A9%A6%E7%85%89%E8%88%87%E5%9C%8B%E9%9A%9B%E5%B8%82%E5%A0%B4%E7%9A%84%E9%80%A3%E7%B5%90-%E7%9E%A7%E7%9E%A7%E5%9C%8B-7/",
+          "note_zh": "場勘記錄轉運站與飯店分區施工，並整理 115 間及咖啡廳、酒吧等規劃。",
+          "note_en": "The field report documents construction of the two sections and recaps the 115 rooms, café, and bar.",
+          "note_ja": "現地レポートは両区画の工事を記録し、115室、カフェ、バーなどの計画を整理。"
+        }
       ]
     }
   ]

@@ -53,7 +53,7 @@ Object.assign(T.zh,{brandLoyalty:'品牌定位／會員體系',loyaltyFilter:'�
 Object.assign(T.zh,{qualityWarning:'資料核實中'});Object.assign(T.en,{qualityWarning:'Data under review'});Object.assign(T.ja,{qualityWarning:'データ確認中'});
 Object.assign(T.zh,{redevelopmentStatus:'營運／重建狀態'});Object.assign(T.en,{redevelopmentStatus:'Operating / redevelopment status'});Object.assign(T.ja,{redevelopmentStatus:'営業・建替状況'});
 Object.assign(T.zh,{michelin:'米其林',michelinGuide:'米其林指南',michelinVerified:'有證據的米其林餐廳'});Object.assign(T.en,{michelin:'MICHELIN',michelinGuide:'MICHELIN Guide',michelinVerified:'Evidence-confirmed MICHELIN restaurants'});Object.assign(T.ja,{michelin:'ミシュラン',michelinGuide:'ミシュランガイド',michelinVerified:'根拠確認済みミシュラン掲載店'});
-const CITY_NAMES={zh:{Taipei:'台北',Taichung:'台中',Kaohsiung:'高雄',Pingtung:'屏東',Hsinchu:'新竹',Chiayi:'嘉義',Tainan:'台南','New Taipei':'新北',Hualien:'花蓮',Yilan:'宜蘭',Nantou:'南投',Taitung:'台東',Penghu:'澎湖'},ja:{Taipei:'台北',Taichung:'台中',Kaohsiung:'高雄',Pingtung:'屏東',Hsinchu:'新竹',Chiayi:'嘉義',Tainan:'台南','New Taipei':'新北',Hualien:'花蓮',Yilan:'宜蘭',Nantou:'南投',Taitung:'台東',Penghu:'澎湖'}};
+const CITY_NAMES={zh:{Taipei:'台北',Taichung:'台中',Kaohsiung:'高雄',Pingtung:'屏東',Hsinchu:'新竹',Changhua:'彰化',Chiayi:'嘉義',Tainan:'台南','New Taipei':'新北',Hualien:'花蓮',Yilan:'宜蘭',Nantou:'南投',Taitung:'台東',Penghu:'澎湖'},ja:{Taipei:'台北',Taichung:'台中',Kaohsiung:'高雄',Pingtung:'屏東',Hsinchu:'新竹',Changhua:'彰化',Chiayi:'嘉義',Tainan:'台南','New Taipei':'新北',Hualien:'花蓮',Yilan:'宜蘭',Nantou:'南投',Taitung:'台東',Penghu:'澎湖'}};
 const CITY_ORDER=['Taipei','New Taipei','Hsinchu','Taichung','Nantou','Tainan','Kaohsiung','Pingtung','Yilan','Hualien','Taitung','Penghu'],CITY_COLORS={Taipei:'#005689','New Taipei':'#46708a',Hsinchu:'#667f52',Taichung:'#9a6b1f',Nantou:'#7d7834',Tainan:'#a65332',Kaohsiung:'#a6192e',Pingtung:'#b16b3b',Yilan:'#5c6fa6',Hualien:'#6d5b8c',Taitung:'#825b73',Penghu:'#357c83'};
 const locale={zh:'zh-TW',en:'en-US',ja:'ja-JP'};let lang=localStorage.getItem('hotel-lang')||'zh',currency=localStorage.getItem('hotel-currency')||'TWD',fx={TWD:1,USD:.03178,JPY:4.9928},catalog=[],rates=[],latestDetailsIndex=null,loadedDetailHotels=new Set(),profiles=new Map(),roomTypeSummaries=new Map(),roomTypesByHotel=new Map(),affiliations=new Map(),namesZh={},qualityWarnings=new Map(),collectionHealth=new Map(),selectedId=null,profileSort={key:'geo',direction:'asc'};
 const esc=s=>String(s??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c])),median=a=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),m=Math.floor(s.length/2);return s.length%2?s[m]:(s[m-1]+s[m])/2},money=n=>n==null?'—':new Intl.NumberFormat(locale[lang],{style:'currency',currency,maximumFractionDigits:0}).format(n*(fx[currency]||1)),hotelName=h=>lang==='zh'?(h.name_zh||namesZh[h.id]||h.name):h.name,hotelDisplayName=h=>(h.opening_status==='upcoming'?'★ ':'')+hotelName(h),upcomingLabel=h=>h[`expected_opening_${lang}`]||h.expected_opening_en||T[lang].upcoming,openingYearLabel=h=>h.opening_status==='upcoming'?upcomingLabel(h):(h.opened_year?`${T[lang].opened} ${h.opened_year}`:T[lang].openingYearPending),openingYearTitle=h=>{const note=h[`opening_year_note_${lang}`]||h.opening_year_note_en;return note?`${openingYearLabel(h)} · ${note}`:openingYearLabel(h)},cityName=v=>(CITY_NAMES[lang]&&CITY_NAMES[lang][v])||v;
@@ -289,6 +289,20 @@ renderTable=function(){
   activateComparisonRows();
   updateComparisonFilterCounts();
 };
+const PLAN_EVIDENCE_LABELS = {
+  zh: { official: '業者公告', government: '政府公告', field_report: '場勘參考', heading: '規劃依據' },
+  en: { official: 'Company announcement', government: 'Government announcement', field_report: 'Field report', heading: 'Planning evidence' },
+  ja: { official: '事業者発表', government: '行政機関発表', field_report: '現地レポート', heading: '計画の出典' },
+};
+function renderPlanEvidence(hotel) {
+  const items = hotel?.opening_status === 'upcoming' ? hotel.planning_evidence : null;
+  if (!items?.length) return '';
+  const labels = PLAN_EVIDENCE_LABELS[lang] || PLAN_EVIDENCE_LABELS.en;
+  const entries = items.filter(item => item.source_url?.startsWith('https://')).map(item =>
+    `<li>${esc(item[`note_${lang}`] || item.note_en)} <small><a href="${esc(item.source_url)}" target="_blank" rel="noopener noreferrer">${esc(labels[item.source_type])} · ${esc(item.published_at)} ↗</a></small></li>`
+  );
+  return entries.length ? `<h4>${labels.heading}</h4><ul class="fact-list">${entries.join('')}</ul>` : '';
+}
 const baseRenderHotelDetail=renderDetail;
 renderDetail=function(){
   baseRenderHotelDetail();
@@ -312,7 +326,7 @@ renderDetail=function(){
   if(highlights.length){
     const section=document.createElement('section');
     section.id='projectHighlights';section.className='detail-section';
-    section.innerHTML=`<h3>${PROJECT_HIGHLIGHT_LABELS[lang]||PROJECT_HIGHLIGHT_LABELS.en}</h3><ul class="fact-list">${highlights.map(item=>`<li>${esc(item)}</li>`).join('')}</ul>`;
+    section.innerHTML=`<h3>${PROJECT_HIGHLIGHT_LABELS[lang]||PROJECT_HIGHLIGHT_LABELS.en}</h3><ul class="fact-list">${highlights.map(item=>`<li>${esc(item)}</li>`).join('')}</ul>${renderPlanEvidence(hotel)}`;
     grid.insertBefore(section,grid.querySelector('.room-table'));
   }
 };

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-11",
+  "updated_at": "2026-12-13",
   "source_note": "Project-site coordinates use announced addresses or the documented redevelopment site; district-level and nearby-landmark points are approximate and must not be used for navigation.",
   "locations": [
     {"hotel_id":"hyatt_centric_east_taipei","latitude":25.0514,"longitude":121.559,"accuracy":"project_site","coordinate_source_url":"https://www.hotelplanner.com/Hotels/275193/Reservations-W-Taipei-Taipei-10-Zhongxiao-East-Rd-Sec-5-110"},
@@ -20,6 +20,8 @@
     {"hotel_id":"hyatt_regency_kaohsiung","latitude":22.6273,"longitude":120.3014,"accuracy":"city_center"},
     {"hotel_id":"hyatt_house_kaohsiung_chengqing_lake","latitude":22.658529,"longitude":120.363972,"accuracy":"announced_intersection","coordinate_source_url":"https://www.hyatt.com/development/explore-hotels/map"},
     {"hotel_id":"caption_by_hyatt_tainan_city_center","latitude":22.991784,"longitude":120.188795,"accuracy":"announced_area_approximation","coordinate_source_url":"https://www.hyatt.com/development/explore-hotels/map"},
-    {"hotel_id":"signia_hilton_tainan","latitude":22.9879,"longitude":120.19793,"accuracy":"project_site","coordinate_source_url":"https://mapcarta.com/32112000"}
+    {"hotel_id":"signia_hilton_tainan","latitude":22.9879,"longitude":120.19793,"accuracy":"project_site","coordinate_source_url":"https://mapcarta.com/32112000"},
+    {"hotel_id":"mitsui_garden_taipei_dunhua_north","latitude":25.063144,"longitude":121.551664,"accuracy":"nearby_station_approximation","coordinate_source_url":"https://en.wikipedia.org/wiki/Songshan_Airport_metro_station"},
+    {"hotel_id":"hotel_indigo_lukang","latitude":24.0628,"longitude":120.4353,"accuracy":"announced_area_approximation","coordinate_source_url":"https://www.chpb.gov.tw/UploadPlugin?Caption=113%E5%B9%B4%E5%BD%B0%E5%8C%96%E7%B8%A3%E8%AD%A6%E5%AF%9F%E5%B1%80%E8%B7%AF%E5%8F%A3%E7%9B%A3%E8%A6%96%E5%99%A8%E5%9C%B0%E9%BB%9E%E8%A8%AD%E7%BD%AE%E4%B8%80%E8%A6%BD%E8%A1%A8&file=sOu2Btr71vaR%2FUCQVqdPw6RcGrmLfo1Jlh7g9KmT71kM9Vois7RyEOTdjJrOkB3S78a9TWt6kCCuBNaQBvDOmA%3D%3D#page=11"}
   ]
 }
