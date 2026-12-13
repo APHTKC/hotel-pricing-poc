@@ -2400,7 +2400,12 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert "合計 15%" in okura["service_charge_note_zh"]
     assert "service_charge_note_" in html
     shangrila = by_id["shangrila_taipei"]
-    assert shangrila["verified_at"] == "2026-11-20"
+    assert shangrila["verified_at"] == "2026-12-14"
+    assert "43 樓泳池開放至 15:00" in shangrila["facility_notes"]["zh"]
+    assert "closes at 20:00" in shangrila["lounge"]["access_en"]
+    assert shangrila["service_charge_source_url"] in shangrila["source_urls"]
+    assert "10%" in shangrila["service_charge_note_en"]
+    assert shangrila.get("service_charge_percent") is None
     assert shangrila["room_inventory"] == 420
     assert len(shangrila["restaurants"]) == 8
     assert shangrila["lounge"]["name"] == "Horizon Club Lounge"
