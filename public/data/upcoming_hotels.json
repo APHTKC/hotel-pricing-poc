@@ -929,6 +929,105 @@
           "note_ja": "現地レポートは両区画の工事を記録し、115室、カフェ、バーなどの計画を整理。"
         }
       ]
+    },
+    {
+      "id": "holiday_inn_pingtung_city_center",
+      "name": "Holiday Inn Pingtung City Center",
+      "name_zh": "屏東中心假日酒店",
+      "city": "Pingtung",
+      "district": "Pingtung City",
+      "country": "TW",
+      "address_zh": "屏東縣屏東市民生路255號",
+      "opening_status": "upcoming",
+      "expected_opening_zh": "IHG 官網標示即將開業，正式日期待公布",
+      "expected_opening_en": "IHG lists the hotel as opening soon. The opening date is pending.",
+      "expected_opening_ja": "IHG公式サイトでは開業予定。開業日は未発表。",
+      "planned_rooms": 159,
+      "planned_room_size_min_sqm": 26,
+      "planned_room_size_max_sqm": 54,
+      "planned_facilities": [
+        "Self-service laundry",
+        "Business services"
+      ],
+      "project_highlights_zh": [
+        "IHG 旗下 Holiday Inn，飯店官網列全館 159 間。各房型間數待公布。",
+        "官網房型：標準客房（Standard Rooms）26–30 平方公尺、尊榮客房（Premium Rooms）36 平方公尺、單臥室套房（One Bedroom Suite）與套房（Suite）均為 54 平方公尺。",
+        "飯店官網列入住 15:00、退房 11:00、最低入住年齡 18 歲，並提供館內自助洗衣與商務服務。",
+        "早期改裝消息曾列全日自助餐，現行 IHG 官網 FAQ 表示館內目前無餐廳。開幕餐飲安排、行政貴賓廳與住宿服務費維持待確認。"
+      ],
+      "project_highlights_en": [
+        "IHG's Holiday Inn site lists 159 rooms. Counts by category have yet to be published.",
+        "Official categories: Standard Rooms 26–30 sq m, Premium Rooms 36 sq m, and One Bedroom Suite and Suite at 54 sq m each.",
+        "The official site lists check-in at 3:00 p.m., checkout at 11:00 a.m., a minimum check-in age of 18, on-site self-service laundry and business services.",
+        "Early conversion reports mentioned all-day buffet dining. The current IHG FAQ says there is no on-site restaurant. Opening dining plans, executive lounge details and lodging service charges remain unconfirmed."
+      ],
+      "project_highlights_ja": [
+        "IHGのホリデイ・イン。公式サイトでは全159室と案内しています。客室タイプ別の室数は未発表です。",
+        "公式客室タイプはスタンダードルーム26～30㎡、プレミアムルーム36㎡、1ベッドルームスイートとスイートが各54㎡です。",
+        "公式サイトではチェックイン15:00、チェックアウト11:00、チェックイン可能年齢18歳以上と案内しています。館内にセルフランドリーとビジネスサービスがあります。",
+        "改装初期の報道では終日営業のビュッフェが伝えられました。現時点のIHG公式FAQでは館内レストランなしと案内しています。開業時の飲食計画、エグゼクティブラウンジ、宿泊サービス料は未確認です。"
+      ],
+      "source_urls": [
+        "https://www.ihg.com/holidayinn/hotels/us/en/pingtung/pifcc/hoteldetail",
+        "https://www.ihg.com/holidayinn/hotels/us/en/pingtung/pifcc/hoteldetail/rooms",
+        "https://www.ihg.com/holidayinn/hotels/us/en/pingtung/pifcc/hoteldetail/amenities",
+        "https://www.ihgplc.com/en/news-and-media/news-releases/2026/ihg-hotels-and-resorts-expands-in-the-taiwan-market-with-new-hotel-signings-and-enhances-digital-member-services",
+        "https://kjafcl.com/news_detail.php?NewsID=769",
+        "https://fishhotel.com.tw/tc/pi/traffic/index.html"
+      ],
+      "planning_evidence": [
+        {
+          "source_type": "official",
+          "published_at": "2026-08-18",
+          "source_url": "https://www.ihgplc.com/en/news-and-media/news-releases/2026/ihg-hotels-and-resorts-expands-in-the-taiwan-market-with-new-hotel-signings-and-enhances-digital-member-services",
+          "note_zh": "IHG 公布 Holiday Inn 屏東市中心簽約案。",
+          "note_en": "IHG announced the Holiday Inn signing in central Pingtung.",
+          "note_ja": "IHGが平東市中心部でのホリデイ・インの契約を発表。"
+        }
+      ]
+    },
+    {
+      "id": "crowne_plaza_taitung_zhiben_hot_spring",
+      "name": "Crowne Plaza Taitung Zhiben Hot Spring",
+      "name_zh": "台東知本溫泉皇冠假日酒店",
+      "city": "Taitung",
+      "district": "Beinan",
+      "country": "TW",
+      "address_zh": "台東縣卑南鄉知本溫泉區（確切地址待公布）",
+      "opening_status": "upcoming",
+      "expected_opening_zh": "IHG 已公布簽約，開幕日期待公布",
+      "expected_opening_en": "IHG has announced the signing. The opening date is pending.",
+      "expected_opening_ja": "IHGが契約を発表。開業日は未発表。",
+      "planned_rooms": null,
+      "planned_room_size_min_sqm": null,
+      "planned_room_size_max_sqm": null,
+      "planned_facilities": [],
+      "project_highlights_zh": [
+        "IHG 公布在知本溫泉區引進 Crowne Plaza，定位為溫泉休閒住宿。",
+        "飯店確切地址、客房數、房型與面積、餐飲和館內設施待公布。地圖僅標示知本溫泉區約略位置。"
+      ],
+      "project_highlights_en": [
+        "IHG signed a Crowne Plaza in the Zhiben Hot Spring area as a leisure hotel.",
+        "The exact address, room inventory, room types and sizes, dining and on-site facilities have yet to be announced. The map shows the approximate hot-spring area."
+      ],
+      "project_highlights_ja": [
+        "IHGは知本温泉エリアへのクラウンプラザ進出を発表しました。温泉地でのレジャー滞在を想定しています。",
+        "正確な住所、客室数、客室タイプと面積、飲食施設、館内設備は未発表です。地図は知本温泉エリアのおおよその位置を示します。"
+      ],
+      "source_urls": [
+        "https://www.ihgplc.com/en/news-and-media/news-releases/2026/ihg-hotels-and-resorts-expands-in-the-taiwan-market-with-new-hotel-signings-and-enhances-digital-member-services",
+        "https://www.taiwan.net.tw/m1.aspx?id=772&sno=0001016"
+      ],
+      "planning_evidence": [
+        {
+          "source_type": "official",
+          "published_at": "2026-08-18",
+          "source_url": "https://www.ihgplc.com/en/news-and-media/news-releases/2026/ihg-hotels-and-resorts-expands-in-the-taiwan-market-with-new-hotel-signings-and-enhances-digital-member-services",
+          "note_zh": "IHG 公布知本溫泉 Crowne Plaza 簽約。",
+          "note_en": "IHG announced the Crowne Plaza signing in Zhiben Hot Spring.",
+          "note_ja": "IHGが知本温泉でのクラウンプラザの契約を発表。"
+        }
+      ]
     }
   ]
 }

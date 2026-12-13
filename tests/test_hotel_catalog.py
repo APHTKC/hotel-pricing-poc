@@ -360,3 +360,34 @@ def test_upcoming_mitsui_and_lukang_keep_dated_planning_evidence_separate_from_r
             assert item["source_url"] in hotel["source_urls"]
             assert len(item["published_at"]) == 10
             assert all(item[f"note_{lang}"] for lang in ("zh", "en", "ja"))
+
+
+def test_upcoming_ihg_projects_preserve_confirmed_inventory_and_site_precision():
+    data = Path("public/data")
+    upcoming = json.loads((data / "upcoming_hotels.json").read_text(encoding="utf-8"))
+    hotels = {hotel["id"]: hotel for hotel in upcoming["hotels"]}
+    pins = json.loads((data / "upcoming_hotel_locations.json").read_text(encoding="utf-8"))
+    locations = {point["hotel_id"]: point for point in pins["locations"]}
+
+    pingtung = hotels["holiday_inn_pingtung_city_center"]
+    assert pingtung["planned_rooms"] == 159
+    assert (pingtung["planned_room_size_min_sqm"], pingtung["planned_room_size_max_sqm"]) == (26, 54)
+    assert "館內目前無餐廳" in pingtung["project_highlights_zh"][-1]
+    assert locations[pingtung["id"]]["accuracy"] == "project_site"
+
+    taitung = hotels["crowne_plaza_taitung_zhiben_hot_spring"]
+    assert taitung["planned_rooms"] is None
+    assert not taitung["planned_facilities"]
+    assert locations[taitung["id"]]["accuracy"] == "announced_area_approximation"
+
+    latest = json.loads((data / "latest_details/index.json").read_text(encoding="utf-8"))
+    live_ids = {hotel["hotel_id"] for hotel in latest["hotels"]}
+    for hotel in (pingtung, taitung):
+        assert hotel["opening_status"] == "upcoming"
+        assert hotel["id"] not in live_ids
+        assert locations[hotel["id"]]["coordinate_source_url"] in hotel["source_urls"]
+        evidence, = hotel["planning_evidence"]
+        assert evidence["source_type"] == "official"
+        assert evidence["published_at"] == "2026-08-18"
+        assert evidence["source_url"] in hotel["source_urls"]
+        assert all(evidence[f"note_{lang}"] for lang in ("zh", "en", "ja"))
