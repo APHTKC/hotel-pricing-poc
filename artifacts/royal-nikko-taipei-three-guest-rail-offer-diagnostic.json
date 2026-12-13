@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "hotel_id": "royal_nikko_taipei",
+  "source_type": "official",
+  "source_url": "https://www.royal-taipei.com.tw/news-detail/0__156/",
+  "published_at": "2026-11-03",
+  "observed_at": "2026-12-14",
+  "timezone": "Asia/Taipei",
+  "status": "advertised_starting_price_without_complete_bookable_offer",
+  "booking_engine_host": "tlathena.ec-hotel.net",
+  "booking_engine_requests": 0,
+  "last_scheduled_success_at": "2026-12-03T01:41:05+08:00",
+  "cooldown_until": "2026-12-16T14:55:25+08:00",
+  "offer": {
+    "name_zh": "高鐵飯店聯票・三人趣旅行",
+    "first_advertised_stay_date": "2026-12-01",
+    "last_advertised_stay_date": "2027-02-28",
+    "advertised_room_label_zh": "尊爵客房三人房",
+    "guest_count": 3,
+    "breakfast_included": false,
+    "rail_ticket_included": false,
+    "currency": "TWD",
+    "advertised_starting_price": 5800,
+    "eligibility_zh": "限國人及持有在台居留證之外籍人士"
+  },
+  "missing_for_canonical_comparison": [
+    "bookable_stay_date",
+    "stable_room_type",
+    "dated_bookable_price",
+    "tax_inclusion",
+    "cancellation_category",
+    "cancellation_deadline"
+  ],
+  "decision": "Retain as evidence of a restricted three-guest offer. Its floating price floor cannot be compared with a dated two-adult quote. The link still points to legacy EC-Hotel and the adapter remains in cooldown.",
+  "fact_rows_added": 0
+}
