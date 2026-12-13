@@ -399,7 +399,7 @@
     },
     {
       "hotel_id": "okura_prestige_taipei",
-      "verified_at": "2026-11-20",
+      "verified_at": "2026-12-14",
       "stay_times": {
         "check_in": "15:00",
         "check_out": "11:00",
@@ -412,9 +412,9 @@
       "service_charge_note_en": "The official site states a combined 15% tax and service charge, without separating the service-charge percentage.",
       "service_charge_note_ja": "公式サイトは税金・サービス料の合計15%のみを表示し、サービス料率を個別には示していません。",
       "restaurants": [
-        {"name": "Yamazato", "type_zh": "日本料理、壽司、天婦羅與鐵板燒", "type_en": "Japanese, sushi, tempura and teppanyaki", "type_ja": "日本料理・寿司・天ぷら・鉄板焼"},
-        {"name": "Toh Ka Lin", "type_zh": "粵菜與中華料理", "type_en": "Cantonese and Chinese", "type_ja": "広東料理・中華料理"},
-        {"name": "The Continental Room", "type_zh": "國際自助餐", "type_en": "International buffet", "type_ja": "各国料理ビュッフェ"},
+        {"name": "Yamazato", "type_zh": "5 樓日本料理，設和食、壽司、天婦羅與鐵板燒區。早餐 07:30–10:00，須於前一日 21:00 前預約。", "type_en": "Fifth-floor Japanese dining with washoku, sushi, tempura and teppanyaki. Breakfast runs 07:30–10:00. Reserve by 21:00 the day before.", "type_ja": "5階の和食、寿司、天ぷら、鉄板焼。朝食07:30～10:00は前日21:00までに要予約。", "source_type": "official", "source_url": "https://www.okurataipei.com.tw/dining-detail/yamazato/", "observed_at": "2026-12-14"},
+        {"name": "Toh Ka Lin", "type_zh": "桃花林供應粵菜與中華料理，午餐 11:30–14:30。", "type_en": "Toh Ka Lin serves Cantonese and Chinese cuisine. Lunch 11:30–14:30.", "type_ja": "桃花林では広東料理と中華料理を提供。ランチ11:30～14:30。", "source_type": "official", "source_url": "https://www.okurataipei.com.tw/dining-detail/toh-ka-lin/", "observed_at": "2026-12-14"},
+        {"name": "The Continental Room", "type_zh": "2 樓歐風館國際自助餐，早餐 06:30–10:00。", "type_en": "Second-floor international buffet. Breakfast 06:30–10:00.", "type_ja": "2階の各国料理ビュッフェ。朝食06:30～10:00。", "source_type": "official", "source_url": "https://www.okurataipei.com.tw/dining-detail/continental-room/", "observed_at": "2026-12-14"},
         {"name": "The Nine Bakery", "type_zh": "烘焙坊", "type_en": "Bakery", "type_ja": "ベーカリー"},
         {"name": "The Pearl Lounge & Bar", "type_zh": "酒吧與輕食", "type_en": "Bar and light dining", "type_ja": "バー・軽食"}
       ],
@@ -471,6 +471,9 @@
         ]
       },
       "source_urls": [
+        "https://www.okurataipei.com.tw/dining-detail/yamazato/",
+        "https://www.okurataipei.com.tw/dining-detail/toh-ka-lin/",
+        "https://www.okurataipei.com.tw/dining-detail/continental-room/",
         "https://www.okurataipei.com.tw/en/fac-detail/gym/",
         "https://www.okurataipei.com.tw/fac-detail/spa-massage/",
         "https://www.okurataipei.com.tw/en/fac-detail/sauna/",

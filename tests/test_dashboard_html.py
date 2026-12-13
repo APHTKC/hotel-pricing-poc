@@ -2372,7 +2372,13 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert hilai_taipei["service_charge_source_type"] == "official"
     assert "https://taipei.grand-hilai.com.tw/facilities/" in hilai_taipei["source_urls"]
     okura = by_id["okura_prestige_taipei"]
-    assert okura["verified_at"] == "2026-11-20"
+    venues = {venue["name"]: venue for venue in okura["restaurants"]}
+    for name in ("Yamazato", "Toh Ka Lin", "The Continental Room"):
+        assert venues[name]["source_type"] == "official"
+        assert venues[name]["source_url"] in okura["source_urls"]
+    assert "前一日 21:00" in venues["Yamazato"]["type_zh"]
+    assert "06:30–10:00" in venues["The Continental Room"]["type_en"]
+    assert okura["verified_at"] == "2026-12-14"
     assert okura["room_inventory"] == 208
     assert len(okura["restaurants"]) == 5
     assert "Technogym" in okura["facility_notes"]["zh"]

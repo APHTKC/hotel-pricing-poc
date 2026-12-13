@@ -1,0 +1,25 @@
+{
+  "hotel_id": "okura_prestige_taipei",
+  "source_platform": "official",
+  "observed_date_local": "2026-12-14",
+  "timezone": "Asia/Taipei",
+  "source_url": "https://www.okurataipei.com.tw/news-detail/459/",
+  "source_type": "official_campaign_page",
+  "status": "not_eligible_for_rate_ingestion",
+  "published_stay_window": {
+    "start": "2026-12-01",
+    "end": "2026-12-19"
+  },
+  "booking_engine_link_host": "be.synxis.com",
+  "result": "The public campaign lists a floating-rate discount and links to SynXis. It does not publish a dated room quote or complete booking terms. The listing gave no evidence of a changed booking flow.",
+  "missing_evidence": [
+    "dated_price",
+    "occupancy",
+    "breakfast_included",
+    "cancellation_class",
+    "cancellation_deadline",
+    "tax_inclusion"
+  ],
+  "booking_engine_requested": false,
+  "fact_rows_added": 0
+}
