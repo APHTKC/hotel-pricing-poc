@@ -306,9 +306,9 @@ def test_committed_profile_quality_has_complete_sourced_stay_times():
     assert tai_urban["lounge"]["source_type"] == "official"
     assert tai_urban["room_snapshot"]["observed_at"] == "2026-11-21"
     assert report["profile_coverage"]["monthly_review_current"] == {
-        "count": 45,
+        "count": 46,
         "total": 72,
-        "percent": 62.5,
+        "percent": 63.89,
     }
     assert report["profile_coverage"]["all_rooms_have_area"] == {
         "count": 72,
@@ -490,3 +490,27 @@ def test_resonance_opening_inventory_preserves_category_scope_and_provenance():
                       "Premium Rooms": 4, "Accessible Rooms": 2, "Times Suites": 7}
     assert sum(counts.values()) == hotel["room_inventory"] == 175
     assert all("room_count" not in row for row in hotel["room_snapshot"]["rooms"])
+
+
+def test_renaissance_shihlin_profile_review_preserves_verified_inventory_scope():
+    payload = json.loads(Path("public/data/hotel_profiles.json").read_text(encoding="utf-8"))
+    hotel = next(row for row in payload["profiles"] if row["hotel_id"] == "renaissance_taipei_shihlin")
+    assert hotel["room_inventory"] == 104
+    inventory = hotel["room_inventory_evidence"]
+    assert inventory["source_type"] == "official"
+    assert inventory["source_url"] in hotel["source_urls"]
+    assert inventory["observed_at"] == hotel["verified_at"] == "2026-12-13"
+
+    snapshot = hotel["room_snapshot"]
+    assert snapshot["observed_at"] == hotel["verified_at"]
+    assert sorted(room["size_sqm"] for room in snapshot["rooms"]) == [31, 31, 31, 31, 31, 86, 126]
+    assert all("room_count" not in room for room in snapshot["rooms"])
+    assert len(hotel["restaurants"]) == 4
+    assert all(
+        entry["source_type"] == "official"
+        and entry["source_url"] in hotel["source_urls"]
+        and entry["observed_at"] == hotel["verified_at"]
+        for entry in hotel["restaurants"]
+    )
+    assert hotel["facilities"]["spa"] is None
+    assert hotel["facilities"]["steam_room"] is None

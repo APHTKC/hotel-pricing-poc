@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11",
+  "updated_at": "2026-12-13",
   "profiles": [
     {
       "hotel_id": "intercontinental_taipei",
@@ -2311,13 +2311,13 @@
     },
     {
       "hotel_id": "renaissance_taipei_shihlin",
-      "verified_at": "2026-10-21",
+      "verified_at": "2026-12-13",
       "stay_times": {
         "check_in": "16:00",
         "check_out": "11:00",
         "source_type": "official",
         "source_url": "https://www.marriott.com/en-us/hotels/tpesh-renaissance-taipei-shihlin-hotel/overview/",
-        "observed_at": "2026-12-03",
+        "observed_at": "2026-12-13",
         "notes": {
           "zh": "辦理入住須年滿 18 歲。萬豪官網列有無障礙停車位及通往頂樓泳池的無障礙動線，並載明歡迎服務性動物，無須支付費用或出示文件。",
           "en": "The minimum check-in age is 18. Marriott lists accessible on-site parking and an accessible route to the rooftop pool. Service animals are welcome without a fee or documentation.",
@@ -2325,33 +2325,34 @@
         }
       },
       "room_inventory": 104,
+      "room_inventory_evidence": {"source_type": "official", "source_url": "https://www.marriott.com/en-us/hotels/tpesh-renaissance-taipei-shihlin-hotel/rooms/", "observed_at": "2026-12-13"},
       "service_charge_source_type": "pending",
       "service_charge_source_url": "https://hotel.gobooking.com.tw/zh-TW/RENSL/Packages/Details/b527811c-fd34-42dd-b3c9-9780994928c6",
       "service_charge_note_zh": "官方訂房網站的「生日假期」專案載明，2026 年 1 月 1 日至 2027 年 1 月 1 日的適用入住期間內，該專案訂房總額已含 10% 服務費與 5% 政府稅。一般住房服務費比例待核實。",
       "service_charge_note_en": "The official Birthday Holiday package for stays from January 1, 2026 through January 1, 2027 includes a 10% service charge and 5% government tax in its booking total. The service-charge percentage for regular stays remains unverified.",
       "service_charge_note_ja": "公式予約サイトの「生日假期」プランは、2026年1月1日から2027年1月1日までの宿泊を対象とし、予約総額にサービス料10%と政府税5%が含まれます。通常宿泊のサービス料率は確認待ちです。",
       "restaurants": [
-        {"name": "士林廚房 Shihlin Kitchen", "type_zh": "多國料理與全日餐廳", "type_en": "International cuisine and all-day dining", "type_ja": "各国料理・オールデイダイニング"},
-        {"name": "萬麗軒 Wan Li Restaurant", "type_zh": "中華料理與粵菜", "type_en": "Chinese and Cantonese cuisine", "type_ja": "中華料理・広東料理"},
-        {"name": "R bar 逸庭", "type_zh": "酒吧與輕食", "type_en": "Bar and light dining", "type_ja": "バー・軽食"},
-        {"name": "TEA LAB 茶坊", "type_zh": "茶飲、咖啡與輕食", "type_en": "Tea, coffee and light dining", "type_ja": "お茶・コーヒー・軽食"}
+        {"name": "士林廚房 Shihlin Kitchen", "type_zh": "多國料理與全日餐廳", "type_en": "International cuisine and all-day dining", "type_ja": "各国料理・オールデイダイニング", "source_type": "official", "source_url": "https://www.marriott.com/en-us/hotels/tpesh-renaissance-taipei-shihlin-hotel/dining/", "observed_at": "2026-12-13"},
+        {"name": "萬麗軒 Wan Li Restaurant", "type_zh": "中華料理與粵菜", "type_en": "Chinese and Cantonese cuisine", "type_ja": "中華料理・広東料理", "source_type": "official", "source_url": "https://www.marriott.com/en-us/hotels/tpesh-renaissance-taipei-shihlin-hotel/dining/", "observed_at": "2026-12-13"},
+        {"name": "R bar 逸庭", "type_zh": "酒吧與輕食", "type_en": "Bar and light dining", "type_ja": "バー・軽食", "source_type": "official", "source_url": "https://www.marriott.com/en-us/hotels/tpesh-renaissance-taipei-shihlin-hotel/dining/", "observed_at": "2026-12-13"},
+        {"name": "TEA LAB 茶坊", "type_zh": "茶飲、咖啡與輕食", "type_en": "Tea, coffee and light dining", "type_ja": "お茶・コーヒー・軽食", "source_type": "official", "source_url": "https://www.marriott.com/en-us/hotels/tpesh-renaissance-taipei-shihlin-hotel/dining/", "observed_at": "2026-12-13"}
       ],
       "facilities": {"pool": true, "fitness": true, "spa": null, "sauna": true, "steam_room": null},
       "facilities_evidence": {
         "pool": {
           "source_type": "official",
           "source_url": "https://www.renaissancetaipei.com/%E9%A3%AF%E5%BA%97%E8%A8%AD%E6%96%BD",
-          "observed_at": "2026-12-02"
+          "observed_at": "2026-12-13"
         },
         "fitness": {
           "source_type": "official",
           "source_url": "https://www.renaissancetaipei.com/%E9%A3%AF%E5%BA%97%E8%A8%AD%E6%96%BD",
-          "observed_at": "2026-12-02"
+          "observed_at": "2026-12-13"
         },
         "sauna": {
           "source_type": "official",
           "source_url": "https://www.renaissancetaipei.com/%E9%A3%AF%E5%BA%97%E8%A8%AD%E6%96%BD",
-          "observed_at": "2026-12-02"
+          "observed_at": "2026-12-13"
         }
       },
       "facility_notes": {
@@ -2365,13 +2366,13 @@
         "kind": "executive_lounge",
         "source_type": "official",
         "source_url": "https://www.renaissancetaipei.com/%E9%A3%AF%E5%BA%97%E8%A8%AD%E6%96%BD",
-        "observed_at": "2026-12-01",
+        "observed_at": "2026-12-13",
         "access_zh": "9 樓行政酒廊開放給萬豪旅享家白金卡、鈦金卡及大使級會員，以及預訂含酒廊禮遇的住客。孩童須年滿 13 歲。12:00–22:00 供應咖啡、茶和軟性飲料，17:00–19:50 供應酒類及小點。",
         "access_en": "The ninth-floor lounge is open to Marriott Bonvoy Platinum, Titanium, and Ambassador Elite members and guests whose stay includes lounge access. Children must be 13 or older. Coffee, tea, and soft drinks are served 12:00–22:00. Happy hour runs 17:00–19:50.",
         "access_ja": "9階のラウンジは、Marriott Bonvoyのプラチナ、チタン、アンバサダーエリート会員と、ラウンジ利用付きプランの宿泊者が利用できます。お子様は13歳以上から入場できます。コーヒー、紅茶、ソフトドリンクは12:00〜22:00、ハッピーアワーは17:00〜19:50です。"
       },
       "room_snapshot": {
-        "observed_at": "2026-10-01",
+        "observed_at": "2026-12-13",
         "source_type": "official",
         "source_url": "https://www.renaissancetaipei.com/%E5%AE%A2%E6%88%BF%E4%BB%8B%E7%B4%B9",
         "rooms": [
@@ -2390,6 +2391,7 @@
         "https://www.renaissancetaipei.com/%E9%A4%90%E9%A3%B2%E7%BE%8E%E9%A5%8C",
         "https://www.renaissancetaipei.com/%E9%A3%AF%E5%BA%97%E8%A8%AD%E6%96%BD",
         "https://www.marriott.com/en-us/hotels/tpesh-renaissance-taipei-shihlin-hotel/rooms/",
+        "https://www.marriott.com/en-us/hotels/tpesh-renaissance-taipei-shihlin-hotel/dining/",
         "https://www.marriott.com/en-us/hotels/tpesh-renaissance-taipei-shihlin-hotel/overview/",
         "https://www.taiwanstay.net.tw/TSA/web_page/TSA020200.jsp?hohi_id=12977&lang2=en"
       ]

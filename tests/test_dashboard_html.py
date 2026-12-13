@@ -3506,7 +3506,7 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
         assert all(time in social[f"access_{lang}"] for time in ("10:00", "22:30", "17:00", "19:00"))
     renaissance = by_id["renaissance_taipei_shihlin"]
     assert renaissance["room_inventory"] == 104
-    assert renaissance["stay_times"]["observed_at"] == "2026-12-03"
+    assert renaissance["stay_times"]["observed_at"] == "2026-12-13"
     assert "check-in age is 18" in renaissance["stay_times"]["notes"]["en"]
     assert "accessible route to the rooftop pool" in renaissance["stay_times"]["notes"]["en"]
     assert "service_charge_percent" not in renaissance
@@ -3539,7 +3539,7 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
         "https://www.renaissancetaipei.com/%E9%A3%AF%E5%BA%97%E8%A8%AD%E6%96%BD"
     )
     assert renaissance_lounge["source_url"] in renaissance["source_urls"]
-    assert renaissance_lounge["observed_at"] == "2026-12-01"
+    assert renaissance_lounge["observed_at"] == "2026-12-13"
     assert "年滿 13 歲" in renaissance_lounge["access_zh"]
     assert "Titanium" in renaissance_lounge["access_en"]
     assert "13歳以上" in renaissance_lounge["access_ja"]
