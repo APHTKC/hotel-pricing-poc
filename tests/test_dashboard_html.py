@@ -1315,6 +1315,13 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert len(ic_taipei["restaurants"]) == 7
     dining = {venue["name"]: venue for venue in ic_taipei["restaurants"]}
     assert "breakfast and lunch buffets" in dining["逸匯 Yi Social"]["type_en"]
+    for name in ("NTD Eatery", "Akira Back", "DOSA", "Rough Cuts", "逸匯 Yi Social"):
+        venue = dining[name]
+        assert venue["source_type"] == "official"
+        assert venue["source_url"] in ic_taipei["source_urls"]
+        assert all(venue[f"type_{lang}"] for lang in ("zh", "en", "ja"))
+    assert "06:30–10:00" in dining["逸匯 Yi Social"]["type_zh"]
+    assert "closed Tuesdays" in dining["Akira Back"]["type_en"]
     assert "cocktails" in dining["初卉 Thea Lounge"]["type_en"]
     assert "https://www.ihg.com/intercontinental/hotels/tw/zh/taipei/tpepi/hoteldetail/dining" in ic_taipei["source_urls"]
     assert "minimum check-in age of 18" in ic_taipei["facility_notes"]["en"]
@@ -1327,8 +1334,8 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert all("Vogue Taiwan" in ic_taipei["lounge"][f"access_{lang}"] for lang in ("zh", "en", "ja"))
     assert ic_taipei["facilities_evidence"]["fitness"] == {
         "source_type": "official",
-        "source_url": ic_taipei["lounge"]["source_url"],
-        "observed_at": "2026-12-02",
+        "source_url": "https://www.ihg.com/intercontinental/hotels/tw/zh/taipei/tpepi/hoteldetail/amenities",
+        "observed_at": "2026-12-13",
     }
     assert ic_taipei["lounge"]["source_url"] in ic_taipei["source_urls"]
     assert "18th-floor" in ic_taipei["lounge"]["access_en"]
