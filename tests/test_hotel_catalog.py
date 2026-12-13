@@ -66,7 +66,7 @@ def test_published_hotel_catalog_contains_all_new_taipei_hotels():
     ids = {hotel["id"] for hotel in payload["hotels"]}
 
     assert set(NEW_TAIPEI_HOTELS) | {"intercontinental_taipei"} <= ids
-    assert len(payload["hotels"]) == 80
+    assert len(payload["hotels"]) == 81
 
 
 def test_published_catalog_matches_registered_source_ids():
@@ -183,8 +183,8 @@ def test_published_location_cache_exactly_covers_registered_hotels():
 
     catalog_ids = {hotel["id"] for hotel in catalog["hotels"]}
     location_ids = {location["hotel_id"] for location in locations["locations"]}
-    assert len(catalog_ids) == len(catalog["hotels"]) == 80
-    assert len(location_ids) == len(locations["locations"]) == 80
+    assert len(catalog_ids) == len(catalog["hotels"]) == 81
+    assert len(location_ids) == len(locations["locations"]) == 81
     assert location_ids == catalog_ids
 
 
@@ -318,3 +318,17 @@ def test_published_catalog_records_grand_hilai_kaohsiung_ota_coverage():
     assert hotel["automation_status"] == "verified"
     assert "Official daily tracking remains active" in hotel["automation_note"]
     assert "Hotels.com/Expedia" in hotel["automation_note"]
+
+
+def test_voco_chiayi_is_listed_without_daily_rates_and_shihlin_remains_upcoming():
+    public = Path("public/data")
+    hotels = json.loads((public / "hotels.json").read_text(encoding="utf-8"))["hotels"]
+    hotel = next(item for item in hotels if item["id"] == "voco_chiayi")
+    assert (hotel["city"], hotel["district"], hotel["enabled"]) == ("Chiayi", "West", False)
+    assert "/voco/" in hotel["booking_url"]
+    assert hotel["booking_url"] in hotel["source_urls"]
+    latest = json.loads((public / "latest_details/index.json").read_text(encoding="utf-8"))
+    assert all(item["hotel_id"] != "voco_chiayi" for item in latest["hotels"])
+    upcoming = json.loads((public / "upcoming_hotels.json").read_text(encoding="utf-8"))["hotels"]
+    assert any(item["id"] == "voco_taipei_shihlin" and item["opening_status"] == "upcoming"
+               for item in upcoming)

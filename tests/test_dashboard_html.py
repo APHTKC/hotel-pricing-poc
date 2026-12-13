@@ -3596,7 +3596,7 @@ def test_traditional_chinese_hotel_names_cover_the_registered_catalog_exactly():
     )["names"]
     hotel_ids = [hotel["id"] for hotel in hotels]
 
-    assert len(hotel_ids) == len(set(hotel_ids)) == 80
+    assert len(hotel_ids) == len(set(hotel_ids)) == 81
     assert set(names) == set(hotel_ids)
     assert all(isinstance(name, str) and name.strip() for name in names.values())
     assert all(any("\u4e00" <= char <= "\u9fff" for char in name) for name in names.values())
@@ -4273,7 +4273,7 @@ def test_hotel_map_covers_catalog_and_taipei_districts():
     )
     locations = location_data["locations"]
 
-    assert len(catalog) == 80
+    assert len(catalog) == 81
     assert len(locations) == len(catalog)
     assert {row["hotel_id"] for row in locations} == {row["id"] for row in catalog}
     assert all(21.5 <= row["latitude"] <= 26.5 for row in locations)

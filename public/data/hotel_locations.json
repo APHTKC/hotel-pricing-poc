@@ -1,8 +1,23 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-11-16T08:20:00+00:00",
+  "updated_at": "2026-12-13T10:00:00+00:00",
   "source_note": "Coordinates are cached from OpenStreetMap place data and official hotel address cross-checks. They are for visualization, not navigation.",
   "locations": [
+    {
+      "hotel_id": "voco_chiayi",
+      "name_zh": "嘉義福容voco酒店",
+      "name_en": "voco Chiayi",
+      "city": "Chiayi",
+      "district": "West",
+      "latitude": 23.48678,
+      "longitude": 120.4257,
+      "booking_url": "https://www.ihg.com/voco/hotels/tw/zh/chiayi/cyiyi/hoteldetail",
+      "daily_tracked": false,
+      "source": "OpenStreetMap building point cross-checked against the official address",
+      "source_url": "https://www.fullon-hotels.com.tw/voco/cy/tw/location/",
+      "coordinate_source_url": "https://www.openstreetmap.org/way/1300682962",
+      "accuracy": "mapped_point"
+    },
     {
       "hotel_id": "intercontinental_taipei",
       "name_zh": "台北洲際酒店",
