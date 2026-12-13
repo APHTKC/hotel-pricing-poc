@@ -1368,6 +1368,14 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert "six months" in mitsui["stay_times"]["notes"]["en"]
     assert "statutory taxes" in mitsui["service_charge_note_en"]
     capella = by_id["capella_taipei"]
+    seasonal = {venue["name"]: venue for venue in capella["restaurants"]}
+    for name in ("Mizue", "Ember 28", "Plume"):
+        venue = seasonal[name]
+        assert venue["source_type"] == "official"
+        assert venue["source_url"] in capella["source_urls"]
+        assert all(venue[f"type_{lang}"] for lang in ("zh", "en", "ja"))
+    assert "2027/01/01–03" in seasonal["Mizue"]["type_zh"]
+    assert "10 sets per day" in seasonal["Plume"]["type_en"]
     assert capella.get("service_charge_percent") is None
     assert capella["service_charge_source_type"] == "pending"
     assert capella["service_charge_source_url"] in capella["source_urls"]
