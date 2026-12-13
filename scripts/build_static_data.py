@@ -10,6 +10,7 @@ from pathlib import Path
 from app.models import RateObservation
 from services.deduplication import deduplicate_observations
 from services.asset_manifest import build_asset_manifest
+from services.taipei_events import build_taipei_events
 from services.market_metrics import calculate_market_summary
 from services.hotel_profile_quality import build_hotel_profile_quality
 from services.pricing import nightly_adr_twd, nightly_price_per_sqm_twd, stay_nights
@@ -1354,6 +1355,11 @@ def main() -> None:
         )
     if LEGACY_LATEST_TARGET.exists():
         LEGACY_LATEST_TARGET.unlink()
+    event_calendar = json.loads(Path("config/taipei_events.json").read_text(encoding="utf-8"))
+    HISTORY_SUMMARY_TARGET.with_name("taipei_event_rates.json").write_text(
+        json.dumps(build_taipei_events(event_calendar, rows), ensure_ascii=False),
+        encoding="utf-8",
+    )
     ASSET_MANIFEST_TARGET.write_text(
         json.dumps(build_asset_manifest(Path("public")), ensure_ascii=False),
         encoding="utf-8",

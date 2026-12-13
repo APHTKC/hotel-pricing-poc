@@ -1,0 +1,554 @@
+[
+  {
+    "id": "stray-kids-2026",
+    "series": "stray-kids",
+    "category": "concert",
+    "venue": "dome",
+    "name": {
+      "zh": "Stray Kids《RUN IT TAIPEI》",
+      "en": "Stray Kids: RUN IT TAIPEI",
+      "ja": "Stray Kids「RUN IT TAIPEI」"
+    },
+    "dates": [
+      "2026-12-12"
+    ],
+    "source_url": "https://www.livenation.com.tw/skz-tpe26"
+  },
+  {
+    "id": "eastwave-2026",
+    "series": "eastwave",
+    "category": "festival",
+    "venue": "dome",
+    "name": {
+      "zh": "臺北大巨蛋拾光祭",
+      "en": "Taipei Dome EastWAVE Festival",
+      "ja": "台北ドーム EastWAVE フェスティバル"
+    },
+    "start": "2026-12-11",
+    "end": "2026-12-13",
+    "source_url": "https://majorevent.gov.taipei/News.aspx?_CSN=8D18FD57993DE65E&n=3D3E2948CDA72DD8&sms=E2A80B3BD6378AB0"
+  },
+  {
+    "id": "f-forever-2026",
+    "series": "f-forever",
+    "category": "concert",
+    "venue": "dome",
+    "name": {
+      "zh": "F✦FOREVER《恆星之城》",
+      "en": "F✦FOREVER Taipei Concert",
+      "ja": "F✦FOREVER 台北公演"
+    },
+    "start": "2026-11-28",
+    "end": "2026-11-29",
+    "source_url": "https://www.youtube.com/watch?v=8_gszmoVsR4"
+  },
+  {
+    "id": "taiwan-series-2026",
+    "series": "taiwan-series",
+    "category": "sports",
+    "venue": "dome",
+    "name": {
+      "zh": "中職台灣大賽（前四戰）",
+      "en": "CPBL Taiwan Series (Games 1–4)",
+      "ja": "台湾シリーズ（第1〜4戦）"
+    },
+    "dates": [
+      "2026-10-17",
+      "2026-10-18",
+      "2026-10-20",
+      "2026-10-21"
+    ],
+    "source_url": "https://www.taichung.gov.tw/8868/8872/9962/3391443/"
+  },
+  {
+    "id": "computex-2026",
+    "series": "computex",
+    "category": "exhibition",
+    "venue": "computex",
+    "name": {
+      "zh": "台北國際電腦展 COMPUTEX",
+      "en": "COMPUTEX Taipei",
+      "ja": "COMPUTEX 台北"
+    },
+    "start": "2026-06-02",
+    "end": "2026-06-05",
+    "source_url": "https://www.computextaipei.com.tw/en/news/8F914C77B6AF77A5/info.html"
+  },
+  {
+    "id": "computex-2027",
+    "series": "computex",
+    "category": "exhibition",
+    "venue": "computex",
+    "name": {
+      "zh": "台北國際電腦展 COMPUTEX",
+      "en": "COMPUTEX Taipei",
+      "ja": "COMPUTEX 台北"
+    },
+    "start": "2027-06-01",
+    "end": "2027-06-04",
+    "source_url": "https://www.computextaipei.com.tw/en/media/85CFC9452F48279C/info.html?cr=4"
+  },
+  {
+    "id": "national-day-2026",
+    "series": "national-day",
+    "category": "holiday",
+    "venue": "taiwan",
+    "name": {
+      "zh": "國慶連假",
+      "en": "Taiwan National Day holiday",
+      "ja": "台湾の国慶節連休"
+    },
+    "start": "2026-10-09",
+    "end": "2026-10-11",
+    "source_url": "https://www.dgpa.gov.tw/information?pid=12574&uid=2"
+  },
+  {
+    "id": "mid-autumn-2026",
+    "series": "mid-autumn",
+    "category": "holiday",
+    "venue": "taiwan",
+    "name": {
+      "zh": "中秋節與教師節連假",
+      "en": "Mid-Autumn Festival and Teachers’ Day holiday",
+      "ja": "中秋節・教師節連休"
+    },
+    "start": "2026-09-25",
+    "end": "2026-09-28",
+    "source_url": "https://www.dgpa.gov.tw/information?pid=12574&uid=2"
+  },
+  {
+    "id": "lunar-new-year-2027",
+    "series": "lunar-new-year",
+    "category": "holiday",
+    "venue": "taiwan",
+    "name": {
+      "zh": "春節連假",
+      "en": "Lunar New Year holiday",
+      "ja": "春節連休"
+    },
+    "start": "2027-02-04",
+    "end": "2027-02-10",
+    "source_url": "https://www.dgpa.gov.tw/information?pid=12982&uid=30"
+  },
+  {
+    "id": "japan-golden-week-2027",
+    "series": "japan-golden-week",
+    "category": "international",
+    "venue": "japan",
+    "name": {
+      "zh": "日本黃金週觀察期",
+      "en": "Japan Golden Week window",
+      "ja": "ゴールデンウィーク観測期間"
+    },
+    "start": "2027-04-29",
+    "end": "2027-05-05",
+    "source_url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html"
+  },
+  {
+    "id": "christmas-2026",
+    "series": "christmas",
+    "category": "international",
+    "venue": "west",
+    "name": {
+      "zh": "歐美聖誕觀察期（英美日曆）",
+      "en": "Christmas travel window (UK and US calendars)",
+      "ja": "クリスマス観測期間（英米の暦）"
+    },
+    "start": "2026-12-25",
+    "end": "2026-12-28",
+    "source_url": "https://www.gov.uk/bank-holidays",
+    "additional_source_url": "https://www.opm.gov/policy-data-oversight/pay-leave/pay-administration/fact-sheets/holidays-work-schedules-and-pay"
+  },
+  {
+    "id": "lunar-new-year-2026",
+    "series": "lunar-new-year",
+    "category": "holiday",
+    "venue": "taiwan",
+    "name": {
+      "zh": "春節連假",
+      "en": "Lunar New Year holiday",
+      "ja": "春節連休"
+    },
+    "start": "2026-02-14",
+    "end": "2026-02-22",
+    "source_url": "https://www.dgpa.gov.tw/information?pid=12574&uid=2"
+  },
+  {
+    "id": "peace-day-2026",
+    "series": "peace-day",
+    "category": "holiday",
+    "venue": "taiwan",
+    "name": {
+      "zh": "和平紀念日連假",
+      "en": "Peace Memorial Day holiday",
+      "ja": "和平記念日連休"
+    },
+    "start": "2026-02-27",
+    "end": "2026-03-01",
+    "source_url": "https://www.dgpa.gov.tw/information?pid=12574&uid=2"
+  },
+  {
+    "id": "peace-day-2027",
+    "series": "peace-day",
+    "category": "holiday",
+    "venue": "taiwan",
+    "name": {
+      "zh": "和平紀念日連假",
+      "en": "Peace Memorial Day holiday",
+      "ja": "和平記念日連休"
+    },
+    "start": "2027-02-27",
+    "end": "2027-03-01",
+    "source_url": "https://www.dgpa.gov.tw/information?fid=9898&pid=12982&uid=30"
+  },
+  {
+    "id": "children-qingming-2026",
+    "series": "children-qingming",
+    "category": "holiday",
+    "venue": "taiwan",
+    "name": {
+      "zh": "兒童節與清明節（春季連假）",
+      "en": "Children’s Day and Qingming spring break",
+      "ja": "児童節・清明節の春季連休"
+    },
+    "start": "2026-04-03",
+    "end": "2026-04-06",
+    "source_url": "https://www.dgpa.gov.tw/information?pid=12574&uid=2"
+  },
+  {
+    "id": "children-qingming-2027",
+    "series": "children-qingming",
+    "category": "holiday",
+    "venue": "taiwan",
+    "name": {
+      "zh": "兒童節與清明節（春季連假）",
+      "en": "Children’s Day and Qingming spring break",
+      "ja": "児童節・清明節の春季連休"
+    },
+    "start": "2027-04-03",
+    "end": "2027-04-06",
+    "source_url": "https://www.dgpa.gov.tw/information?fid=9898&pid=12982&uid=30"
+  },
+  {
+    "id": "labor-day-2026",
+    "series": "labor-day",
+    "category": "holiday",
+    "venue": "taiwan",
+    "name": {
+      "zh": "勞動節連假",
+      "en": "Labor Day holiday",
+      "ja": "労働節連休"
+    },
+    "start": "2026-05-01",
+    "end": "2026-05-03",
+    "source_url": "https://www.dgpa.gov.tw/information?pid=12574&uid=2"
+  },
+  {
+    "id": "labor-day-2027",
+    "series": "labor-day",
+    "category": "holiday",
+    "venue": "taiwan",
+    "name": {
+      "zh": "勞動節連假",
+      "en": "Labor Day holiday",
+      "ja": "労働節連休"
+    },
+    "start": "2027-04-30",
+    "end": "2027-05-02",
+    "source_url": "https://www.dgpa.gov.tw/information?fid=9898&pid=12982&uid=30"
+  },
+  {
+    "id": "dragon-boat-2026",
+    "series": "dragon-boat",
+    "category": "holiday",
+    "venue": "taiwan",
+    "name": {
+      "zh": "端午節",
+      "en": "Dragon Boat Festival",
+      "ja": "端午節"
+    },
+    "start": "2026-06-19",
+    "end": "2026-06-21",
+    "source_url": "https://www.dgpa.gov.tw/information?pid=12574&uid=2"
+  },
+  {
+    "id": "dragon-boat-2027",
+    "series": "dragon-boat",
+    "category": "holiday",
+    "venue": "taiwan",
+    "name": {
+      "zh": "端午節",
+      "en": "Dragon Boat Festival",
+      "ja": "端午節"
+    },
+    "start": "2027-06-09",
+    "end": "2027-06-09",
+    "source_url": "https://www.dgpa.gov.tw/information?fid=9898&pid=12982&uid=30"
+  },
+  {
+    "id": "restoration-day-2026",
+    "series": "restoration-day",
+    "category": "holiday",
+    "venue": "taiwan",
+    "name": {
+      "zh": "臺灣光復暨金門古寧頭大捷紀念日連假",
+      "en": "Taiwan Retrocession and Kinmen Guningtou Victory Memorial holiday",
+      "ja": "台湾光復・古寧頭戦勝記念日連休"
+    },
+    "start": "2026-10-24",
+    "end": "2026-10-26",
+    "source_url": "https://www.dgpa.gov.tw/information?pid=12574&uid=2"
+  },
+  {
+    "id": "restoration-day-2027",
+    "series": "restoration-day",
+    "category": "holiday",
+    "venue": "taiwan",
+    "name": {
+      "zh": "臺灣光復暨金門古寧頭大捷紀念日連假",
+      "en": "Taiwan Retrocession and Kinmen Guningtou Victory Memorial holiday",
+      "ja": "台湾光復・古寧頭戦勝記念日連休"
+    },
+    "start": "2027-10-23",
+    "end": "2027-10-25",
+    "source_url": "https://www.dgpa.gov.tw/information?fid=9898&pid=12982&uid=30"
+  },
+  {
+    "id": "constitution-day-2026",
+    "series": "constitution-day",
+    "category": "holiday",
+    "venue": "taiwan",
+    "name": {
+      "zh": "行憲紀念日連假",
+      "en": "Constitution Day holiday",
+      "ja": "憲法記念日連休"
+    },
+    "start": "2026-12-25",
+    "end": "2026-12-27",
+    "source_url": "https://www.dgpa.gov.tw/information?pid=12574&uid=2"
+  },
+  {
+    "id": "constitution-day-2027",
+    "series": "constitution-day",
+    "category": "holiday",
+    "venue": "taiwan",
+    "name": {
+      "zh": "行憲紀念日連假",
+      "en": "Constitution Day holiday",
+      "ja": "憲法記念日連休"
+    },
+    "start": "2027-12-24",
+    "end": "2027-12-26",
+    "source_url": "https://www.dgpa.gov.tw/information?fid=9898&pid=12982&uid=30"
+  },
+  {
+    "id": "national-day-2027",
+    "series": "national-day",
+    "category": "holiday",
+    "venue": "taiwan",
+    "name": {
+      "zh": "國慶連假",
+      "en": "Taiwan National Day holiday",
+      "ja": "台湾の国慶節連休"
+    },
+    "start": "2027-10-09",
+    "end": "2027-10-11",
+    "source_url": "https://www.dgpa.gov.tw/information?fid=9898&pid=12982&uid=30"
+  },
+  {
+    "id": "new-year-2027",
+    "series": "new-year",
+    "category": "holiday",
+    "venue": "taiwan",
+    "name": {
+      "zh": "元旦連假",
+      "en": "New Year’s Day holiday",
+      "ja": "元日連休"
+    },
+    "start": "2027-01-01",
+    "end": "2027-01-03",
+    "source_url": "https://www.dgpa.gov.tw/information?fid=9898&pid=12982&uid=30"
+  },
+  {
+    "id": "japan-golden-week-2026",
+    "series": "japan-golden-week",
+    "category": "international",
+    "venue": "japan",
+    "name": {
+      "zh": "日本黃金週觀察期",
+      "en": "Japan Golden Week window",
+      "ja": "ゴールデンウィーク観測期間"
+    },
+    "start": "2026-04-29",
+    "end": "2026-05-06",
+    "source_url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html"
+  },
+  {
+    "id": "japan-silver-week-2026",
+    "series": "japan-silver-week",
+    "category": "international",
+    "venue": "japan",
+    "name": {
+      "zh": "日本銀色週（敬老日與秋分日連假）",
+      "en": "Japan Silver Week",
+      "ja": "シルバーウィーク"
+    },
+    "start": "2026-09-19",
+    "end": "2026-09-23",
+    "source_url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html"
+  },
+  {
+    "id": "japan-sports-day-2026",
+    "series": "japan-sports-day",
+    "category": "international",
+    "venue": "japan",
+    "name": {
+      "zh": "日本運動日連假",
+      "en": "Japan Sports Day weekend",
+      "ja": "スポーツの日の連休"
+    },
+    "start": "2026-10-10",
+    "end": "2026-10-12",
+    "source_url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html"
+  },
+  {
+    "id": "japan-labor-thanks-2026",
+    "series": "japan-labor-thanks",
+    "category": "international",
+    "venue": "japan",
+    "name": {
+      "zh": "日本勤勞感謝日連假",
+      "en": "Japan Labor Thanksgiving Day weekend",
+      "ja": "勤労感謝の日の連休"
+    },
+    "start": "2026-11-21",
+    "end": "2026-11-23",
+    "source_url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html"
+  },
+  {
+    "id": "japan-vernal-2027",
+    "series": "japan-vernal",
+    "category": "international",
+    "venue": "japan",
+    "name": {
+      "zh": "日本春分日連假",
+      "en": "Japan Vernal Equinox weekend",
+      "ja": "春分の日の連休"
+    },
+    "start": "2027-03-20",
+    "end": "2027-03-22",
+    "source_url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html"
+  },
+  {
+    "id": "japan-marine-2027",
+    "series": "japan-marine",
+    "category": "international",
+    "venue": "japan",
+    "name": {
+      "zh": "日本海之日連假",
+      "en": "Japan Marine Day weekend",
+      "ja": "海の日の連休"
+    },
+    "start": "2027-07-17",
+    "end": "2027-07-19",
+    "source_url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html"
+  },
+  {
+    "id": "japan-sports-day-2027",
+    "series": "japan-sports-day",
+    "category": "international",
+    "venue": "japan",
+    "name": {
+      "zh": "日本運動日連假",
+      "en": "Japan Sports Day weekend",
+      "ja": "スポーツの日の連休"
+    },
+    "start": "2027-10-09",
+    "end": "2027-10-11",
+    "source_url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html"
+  },
+  {
+    "id": "taipei-school-summer-2026",
+    "series": "taipei-school-summer",
+    "category": "school",
+    "venue": "taipei-schools",
+    "name": {
+      "zh": "台北市學校暑假",
+      "en": "Taipei City school summer break",
+      "ja": "台北市の学校の夏休み"
+    },
+    "start": "2026-07-01",
+    "end": "2026-08-29",
+    "source_url": "https://www.doe.gov.taipei/News_Content.aspx?n=9AA0CC873BD001A2&s=93B684D1AE565C49"
+  },
+  {
+    "id": "taipei-school-winter-2027",
+    "series": "taipei-school-winter",
+    "category": "school",
+    "venue": "taipei-schools",
+    "name": {
+      "zh": "台北市學校寒假",
+      "en": "Taipei City school winter break",
+      "ja": "台北市の学校の冬休み"
+    },
+    "start": "2027-01-21",
+    "end": "2027-02-10",
+    "source_url": "https://www.doe.gov.taipei/News_Content.aspx?n=9AA0CC873BD001A2&s=93B684D1AE565C49"
+  },
+  {
+    "id": "nerima-school-summer-2026",
+    "series": "nerima-school-summer",
+    "category": "school",
+    "venue": "nerima",
+    "name": {
+      "zh": "東京都練馬區立中小學暑假",
+      "en": "Tokyo Nerima municipal school summer break",
+      "ja": "練馬区立小中学校の夏休み"
+    },
+    "start": "2026-07-21",
+    "end": "2026-08-31",
+    "source_url": "https://www.city.nerima.tokyo.jp/kosodatekyoiku/kyoiku/oshirase/nyuugakusikitou.html"
+  },
+  {
+    "id": "nerima-school-winter-2026",
+    "series": "nerima-school-winter",
+    "category": "school",
+    "venue": "nerima",
+    "name": {
+      "zh": "東京都練馬區立中小學寒假",
+      "en": "Tokyo Nerima municipal school winter break",
+      "ja": "練馬区立小中学校の冬休み"
+    },
+    "start": "2026-12-26",
+    "end": "2027-01-07",
+    "source_url": "https://www.city.nerima.tokyo.jp/kosodatekyoiku/kyoiku/oshirase/nyuugakusikitou.html"
+  },
+  {
+    "id": "nerima-school-spring-2027",
+    "series": "nerima-school-spring",
+    "category": "school",
+    "venue": "nerima",
+    "name": {
+      "zh": "東京都練馬區立中小學春假",
+      "en": "Tokyo Nerima municipal school spring break",
+      "ja": "練馬区立小中学校の春休み"
+    },
+    "start": "2027-03-26",
+    "end": "2027-04-06",
+    "source_url": "https://www.city.nerima.tokyo.jp/kosodatekyoiku/kyoiku/oshirase/nyuugakusikitou.html"
+  },
+  {
+    "id": "nerima-school-summer-2027",
+    "series": "nerima-school-summer",
+    "category": "school",
+    "venue": "nerima",
+    "name": {
+      "zh": "東京都練馬區立中小學暑假",
+      "en": "Tokyo Nerima municipal school summer break",
+      "ja": "練馬区立小中学校の夏休み"
+    },
+    "start": "2027-07-21",
+    "end": "2027-08-31",
+    "source_url": "https://www.city.nerima.tokyo.jp/kosodatekyoiku/kyoiku/oshirase/nyuugakusikitou.html"
+  }
+]
