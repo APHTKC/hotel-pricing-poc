@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13",
+  "updated_at": "2026-12-14",
   "profiles": [
     {
       "hotel_id": "intercontinental_taipei",
@@ -1084,7 +1084,7 @@
     },
     {
       "hotel_id": "eslite_hotel",
-      "verified_at": "2026-11-12",
+      "verified_at": "2026-12-14",
       "stay_times": {
         "check_in": "15:00",
         "check_out": "12:00",
@@ -1093,9 +1093,9 @@
       },
       "room_inventory": 104,
       "restaurants": [
-        {"name": "The Lounge", "type_zh": "大廳書坊、咖啡與茶飲", "type_en": "Lobby lounge, coffee and tea", "type_ja": "ロビーラウンジ・コーヒー・お茶"},
-        {"name": "The Chapter", "type_zh": "全日餐廳", "type_en": "All-day dining", "type_ja": "オールデイダイニング"},
-        {"name": "In Between", "type_zh": "歐陸料理與牛排", "type_en": "European dining and steakhouse", "type_ja": "ヨーロッパ料理・ステーキ"}
+        {"name": "The Lounge", "type_zh": "1 樓大廳書坊與茶咖啡。平日 10:00–22:00，假日 10:00–23:00。", "type_en": "First-floor book lounge with tea and coffee. Weekdays 10:00–22:00 and weekends and holidays 10:00–23:00.", "type_ja": "1階のブックラウンジ。お茶とコーヒーを提供。平日10:00～22:00、休日10:00～23:00。", "source_type": "official", "source_url": "https://www.eslitehotel.com/restaurant/the-lounge/", "observed_at": "2026-12-14"},
+        {"name": "The Chapter", "type_zh": "1 樓全日餐廳，供應早餐、下午茶與調酒。", "type_en": "First-floor all-day restaurant serving breakfast, afternoon tea and cocktails.", "type_ja": "1階のオールデイダイニング。朝食、アフタヌーンティー、カクテルを提供。", "source_type": "official", "source_url": "https://www.eslitehotel.com/restaurant/the-chapter/", "observed_at": "2026-12-14"},
+        {"name": "In Between", "type_zh": "2 樓歐陸料理與牛排。午餐 11:30–14:00、晚餐 18:00–21:30，週一公休。", "type_en": "Second-floor European dining and steakhouse. Lunch 11:30–14:00, dinner 18:00–21:30, closed Mondays.", "type_ja": "2階のヨーロッパ料理とステーキ。ランチ11:30～14:00、ディナー18:00～21:30、月曜定休。", "source_type": "official", "source_url": "https://www.eslitehotel.com/restaurant/in-between/", "observed_at": "2026-12-14"}
       ],
       "facilities": {"pool": null, "fitness": true, "spa": null, "sauna": null, "steam_room": null},
       "facility_notes": {
@@ -1103,7 +1103,10 @@
         "en": "The current official website explicitly lists a third-floor fitness center open from 06:00 to 22:00, and the official The Lounge page verifies the first-floor lobby lounge. The current official facilities information does not explicitly address a pool, spa, sauna, or steam room, so those fields remain pending rather than being inferred as unavailable.",
         "ja": "現行の公式サイトでは3階のフィットネスセンターを06:00～22:00営業と明記し、The Loungeの公式ページでは1階のロビーラウンジを確認できます。プール、SPA、サウナ、スチームルームは現行の公式施設情報に明記がないため未確認のままとし、記載がないことを「なし」とは判断していません。"
       },
-      "lounge": {"available": true, "name": "The Lounge", "kind": "lobby_lounge"},
+      "facilities_evidence": {
+        "fitness": {"source_type": "official", "source_url": "https://www.eslitehotel.com/jp/", "observed_at": "2026-12-14"}
+      },
+      "lounge": {"available": true, "name": "The Lounge", "kind": "lobby_lounge", "source_type": "official", "source_url": "https://www.eslitehotel.com/restaurant/the-lounge/", "observed_at": "2026-12-14"},
       "room_snapshot": {
         "observed_at": "2026-11-12",
         "source_type": "official",
@@ -1117,6 +1120,8 @@
         ]
       },
       "source_urls": [
+        "https://www.eslitehotel.com/restaurant/the-chapter/",
+        "https://www.eslitehotel.com/restaurant/in-between/",
         "https://www.eslitehotel.com/",
         "https://www.eslitehotel.com/en/",
         "https://www.eslitehotel.com/jp/",

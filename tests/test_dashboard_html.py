@@ -2545,12 +2545,23 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert len(by_id["eslite_hotel"]["restaurants"]) == 3
     assert by_id["eslite_hotel"]["facilities"]["fitness"] is True
     assert by_id["eslite_hotel"]["facilities"]["pool"] is None
-    assert by_id["eslite_hotel"]["verified_at"] == "2026-11-12"
+    assert by_id["eslite_hotel"]["verified_at"] == "2026-12-14"
+    eslite = by_id["eslite_hotel"]
+    assert eslite["lounge"]["kind"] == "lobby_lounge"
+    assert eslite["lounge"]["source_url"].endswith("/restaurant/the-lounge/")
+    assert eslite["facilities_evidence"]["fitness"]["source_url"] == "https://www.eslitehotel.com/jp/"
+    eslite_dining = {venue["name"]: venue for venue in eslite["restaurants"]}
+    assert all(venue["source_type"] == "official" and venue["source_url"] in eslite["source_urls"]
+               for venue in eslite_dining.values())
+    assert "closed Mondays" in eslite_dining["In Between"]["type_en"]
     assert "06:00–22:00" in by_id["eslite_hotel"]["facility_notes"]["zh"]
     assert by_id["eslite_hotel"]["lounge"] == {
         "available": True,
         "name": "The Lounge",
         "kind": "lobby_lounge",
+        "source_type": "official",
+        "source_url": "https://www.eslitehotel.com/restaurant/the-lounge/",
+        "observed_at": "2026-12-14",
     }
     eslite_rooms = by_id["eslite_hotel"]["room_snapshot"]["rooms"]
     assert len(eslite_rooms) == 5
