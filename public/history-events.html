@@ -23,20 +23,46 @@
   </div>
 </header>
 <main id="taipeiEvents">
-<div class="event-analysis">
-      <p data-event-text="basis"></p>
-      <p><a data-event-text="officialCalendar" href="https://majorevent.gov.taipei/News.aspx?n=3D3E2948CDA72DD8&amp;sms=E2A80B3BD6378AB0" target="_blank" rel="noopener noreferrer">台北市大型活動行事曆</a></p>
-      <section class="event-filters" data-event-controls hidden>
-        <div><label for="eventSearch" data-event-text="search">搜尋活動或場館</label><input id="eventSearch" type="search" data-event-search></div>
-        <div><label for="eventDate" data-event-text="date">入住日</label><input id="eventDate" type="date" data-event-date></div>
-        <div><label for="eventType" data-event-text="type">類型</label><select id="eventType" data-event-type></select></div>
-        <div><label for="eventVenue" data-event-text="venue">場館／地區</label><select id="eventVenue" data-event-venue></select></div>
-        <div><label for="eventSelection" data-event-text="event">活動</label><select id="eventSelection" data-event-selection></select></div>
-        <div><label for="eventDistrict" data-event-text="district">飯店行政區</label><select id="eventDistrict" data-event-district></select></div>
-      </section>
-      <p role="status" data-event-status></p>
-      <div data-event-output></div>
+  <section class="event-picker" data-event-controls aria-labelledby="eventPickerTitle" hidden>
+    <h2 id="eventPickerTitle" data-event-text="choose">選擇活動或假期</h2>
+    <div class="event-categories" role="group" aria-labelledby="eventPickerTitle" data-event-categories></div>
+    <div class="event-filters">
+      <div><label for="eventSearch" data-event-text="search">搜尋活動或場館</label><input id="eventSearch" type="search" data-event-search></div>
+      <div><label for="eventSelection" data-event-text="event">活動</label><select id="eventSelection" data-event-selection></select></div>
     </div>
+    <div class="event-picker-actions">
+      <span data-event-count role="status"></span>
+      <button type="button" data-event-reset data-event-text="reset">清除搜尋條件</button>
+    </div>
+    <details class="event-more">
+      <summary data-event-text="more">更多篩選條件</summary>
+      <div class="event-filters event-filters-extra">
+        <div><label for="eventVenue" data-event-text="venue">場館／地區</label><select id="eventVenue" data-event-venue></select></div>
+        <div><label for="eventDate" data-event-text="eventDate">活動日期</label><input id="eventDate" type="date" data-event-date></div>
+      </div>
+    </details>
+  </section>
+  <p class="event-status" role="status" data-event-status></p>
+  <section class="event-analysis" data-event-results aria-labelledby="eventResultTitle" hidden>
+    <div class="event-result-head">
+      <div>
+        <span class="event-category-tag" data-event-tag></span>
+        <h2 id="eventResultTitle" tabindex="-1" data-event-heading></h2>
+        <p class="event-scope" data-event-scope></p>
+      </div>
+      <div class="event-district"><label for="eventDistrict" data-event-text="district">飯店行政區</label><select id="eventDistrict" data-event-district></select></div>
+    </div>
+    <p class="event-status" role="status" data-event-result-status></p>
+    <div data-event-output></div>
+  </section>
+  <details class="event-method" data-event-method hidden>
+    <summary data-event-text="method">比較方式與資料來源</summary>
+    <p data-event-text="basis"></p>
+    <p data-event-text="market"></p>
+    <p data-event-text="summaryBasis"></p>
+    <p data-event-school-source hidden></p>
+    <p><a data-event-text="officialCalendar" href="https://majorevent.gov.taipei/News.aspx?n=3D3E2948CDA72DD8&amp;sms=E2A80B3BD6378AB0" target="_blank" rel="noopener noreferrer">台北市大型活動行事曆</a></p>
+  </details>
 </main>
 <script src="./assets/js/data-loader.js"></script>
 <script type="module" src="./assets/js/history-events-page.js"></script>
