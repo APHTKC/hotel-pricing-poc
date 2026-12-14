@@ -17,6 +17,8 @@ def test_home_places_exports_in_a_collapsed_menu_beside_the_rate_stamp():
     assert header.count('class="locale-control"') == 2
     assert '<nav class="section-nav"' in main
     assert '<section class="data-tools"' not in main
+    assert ".export-controls{display:grid;grid-template-columns:minmax(0,1fr)" in html
+    assert ".export-controls{grid-template-columns:repeat(" not in html
     assert '<div class="header-utilities"><div class="stamp" id="updated">' in header
     assert '<details class="header-export" id="headerExport"><summary data-i18n="downloadData">' in header
     assert 'aria-label="資料匯出與列印"' in header
