@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "observed_at": "2026-12-14T08:46:13+08:00",
+  "status": "completed_daily_deployment_not_observed_at_public_url",
+  "deployment": {
+    "workflow_run": 49176655601,
+    "deployment_id": 8521207047,
+    "workflow_conclusion": "success",
+    "source_build": "f2a994d",
+    "data_commit": "59247165",
+    "pages_artifact_id": 16702926332,
+    "pages_artifact_sha256": "adea68d05edc87a082278641d46b6a9bc86eff1746f21ca00a0bc0082427292f",
+    "latest_data_updated_at": "2026-12-13T23:15:26.279953Z",
+    "latest_rows": 3644,
+    "warehouse_rows": 207767,
+    "manifest_assets": 861
+  },
+  "public_observation": {
+    "source_url": "https://aphtkc.github.io/hotel-pricing-poc/data/site_meta.json?verify=49176655601",
+    "deployment_run": 49174550579,
+    "source_build": "f2a994d",
+    "pages_artifact_id": 16700544254,
+    "pages_artifact_sha256": "e5d978743a3ef75bc5cf606ff880e732541e50b1de4bc2f914397c4c4ffaa088",
+    "latest_data_updated_at": "2026-12-13T09:58:07.770023Z",
+    "latest_rows": 3678,
+    "warehouse_rows": 206692,
+    "manifest_assets": 837
+  },
+  "new_daily_quality": {
+    "actionable_latest": 0,
+    "review_registry_matched": 52,
+    "review_registry_total": 54,
+    "new_stale_review": {
+      "hotel_id": "okura_prestige_taipei",
+      "source_platform": "official",
+      "missing_fields": [
+        "breakfast_included"
+      ],
+      "reason": "The new canonical batch added 149 official rows for this hotel. The stored breakfast field is explicit in all 149: 50 included and 99 excluded. The former review signature no longer matches."
+    },
+    "unchanged_stale_review": {
+      "hotel_id": "eslite_hotel",
+      "source_platform": "official",
+      "missing_fields": [
+        "breakfast_included",
+        "tax_inclusion"
+      ],
+      "latest_reviewed_fields": [
+        "breakfast_included",
+        "cancellation_class",
+        "cancellation_deadline",
+        "tax_inclusion"
+      ]
+    }
+  },
+  "decision": "The completed runs reference the same source build and different Pages artifacts. The public URL still returned the previous deployment run during this check. The cause of stale delivery remains unverified. Keep the existing run and wait for a new eligible deployment to exercise the exact-run verification introduced in 3615d7e2.",
+  "manual_redeploy_triggered": false
+}
