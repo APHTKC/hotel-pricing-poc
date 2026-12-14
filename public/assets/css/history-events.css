@@ -32,3 +32,7 @@ thead th{border-top:2px solid #111;color:var(--muted);font-size:13px}
 .legend-item.is-hidden{opacity:.45;text-decoration:line-through}
 .legend-dot{display:inline-block;width:9px;height:9px;margin-right:5px;border-radius:50%}
 @media(max-width:760px){.header-inner,main{padding:16px 12px}.event-analysis{padding:14px}.event-filters{grid-template-columns:1fr 1fr}.event-filters>div:first-child{grid-column:1/-1}}
+@media print{
+  #backToHistory,.preferences,.event-filters{display:none!important}
+  .table-wrap{overflow:visible}
+}

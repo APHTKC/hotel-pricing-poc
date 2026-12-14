@@ -3,9 +3,9 @@ import { formatMoney } from './metrics.js';
 import { mountTaipeiEvents } from './taipei-events.js';
 
 const text = {
-  zh: { back: '← 歷史房價分析', title: '台北活動與假期分析', language: '語言', currency: '幣別' },
-  en: { back: '← Historical rate analysis', title: 'Taipei event and holiday analysis', language: 'Language', currency: 'Currency' },
-  ja: { back: '← 料金履歴分析', title: '台北のイベント・休暇分析', language: '言語', currency: '通貨' },
+  zh: { back: '← 歷史房價分析', title: '台北活動與假期分析', language: '語言', currency: '幣別', printPage: 'PDF／列印' },
+  en: { back: '← Historical rate analysis', title: 'Taipei event and holiday analysis', language: 'Language', currency: 'Currency', printPage: 'PDF / Print' },
+  ja: { back: '← 料金履歴分析', title: '台北のイベント・休暇分析', language: '言語', currency: '通貨', printPage: 'PDF／印刷' },
 };
 
 const language = document.querySelector('#language');

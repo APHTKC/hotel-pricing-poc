@@ -17,7 +17,8 @@ def test_home_places_exports_in_a_collapsed_menu_beside_the_rate_stamp():
     assert header.count('class="locale-control"') == 2
     assert '<nav class="section-nav"' in main
     assert '<section class="data-tools"' not in main
-    assert ".export-controls{display:grid;grid-template-columns:minmax(0,1fr)" in html
+    css = Path("public/assets/css/header-tools.css").read_text(encoding="utf-8")
+    assert ".export-controls{display:grid;grid-template-columns:minmax(0,1fr)" in css
     assert ".export-controls{grid-template-columns:repeat(" not in html
     assert '<div class="header-utilities"><div class="stamp" id="updated">' in header
     assert '<details class="header-export" id="headerExport"><summary data-i18n="downloadData">' in header
@@ -77,7 +78,7 @@ def test_history_has_visible_export_tools():
     assert "匯出範圍：請先選擇飯店" in html
     assert "Export scope: select a hotel first" in html
     assert "出力範囲：先にホテルを選択してください" in html
-    assert ".export-controls button:disabled" in html
+    assert ".export-controls button:disabled" in Path("public/assets/css/header-tools.css").read_text(encoding="utf-8")
     assert "updateExportScopeStatus(valid)" in html
     assert "status.dataset.state='pending'" in html
     assert "status.dataset.state='ready'" in html
@@ -85,7 +86,7 @@ def test_history_has_visible_export_tools():
     assert "匯出範圍：尚未載入明細" in html
     assert "Export scope: details not loaded" in html
     assert "出力範囲：明細未読み込み" in html
-    assert "export-scope-status.is-ready" in html
+    assert ".export-scope-status.is-ready" in Path("public/assets/css/header-tools.css").read_text(encoding="utf-8")
     assert "overflow-wrap:anywhere" in html
     assert "mode:'selected_month_hotel_details'" in html
     assert "filtered_rows:rows.length" in html
@@ -130,10 +131,22 @@ def test_history_has_visible_export_tools():
         "source_url",
     ):
         assert f"'{column}'" in html
-    assert html.index('<section class="data-tools"') < html.index('<section class="panel filters"')
-    assert 'aria-label="資料匯出與列印"' in html
-    assert ".export-controls{grid-template-columns:repeat(4,1fr)}" in html
-    assert "@media(max-width:760px){.export-controls{grid-template-columns:repeat(2,1fr)}.export-controls button:last-child{grid-column:auto}}" in html
+    header, main = html.split("</header>", 1)
+    assert '<details class="header-export" id="headerExport"><summary data-i18n="downloadData">' in header
+    assert '<section class="data-tools"' in header
+    assert '<section class="data-tools"' not in main
+    assert ".export-controls{grid-template-columns:repeat(" not in html
+
+
+@pytest.mark.parametrize("page", ["hotels.html", "map.html", "history-events.html"])
+def test_comparison_map_and_event_pages_share_the_header_print_button(page):
+    html = (Path("public") / page).read_text(encoding="utf-8")
+    header = html.split("</header>", 1)[0]
+
+    assert 'href="./assets/css/header-tools.css"' in html
+    assert 'src="./assets/js/header-tools.js" defer' in html
+    assert '<button class="header-print" type="button" data-page-print' in header
+    assert 'class="header-export"' not in header
 
 
 def test_csv_exports_share_a_spreadsheet_safe_serializer():
@@ -171,7 +184,7 @@ def test_latest_exports_prevent_duplicates_and_skip_empty_files():
     assert "目前篩選條件沒有可匯出的最新房價資料。" in html
     assert "No latest rate rows match the current filters." in html
     assert "現在の絞り込み条件に一致する最新料金データはありません。" in html
-    assert ".export-controls button:disabled" in html
+    assert ".export-controls button:disabled" in Path("public/assets/css/header-tools.css").read_text(encoding="utf-8")
     assert "async function exportJson(){return withLatestExport" in html
     assert "async function exportExcel(){return withLatestExport" in html
 
@@ -211,7 +224,7 @@ def test_latest_page_shows_a_live_trilingual_export_scope():
     assert "匯出範圍：正在載入最新明細…" in html
     assert "Export scope: latest batch {batch} · {count} rows" in html
     assert "出力範囲：最新バッチ {batch} · {count}件" in html
-    assert ".export-scope-status.is-ready" in html
+    assert ".export-scope-status.is-ready" in Path("public/assets/css/header-tools.css").read_text(encoding="utf-8")
     assert "overflow-wrap:anywhere" in html
 
 
