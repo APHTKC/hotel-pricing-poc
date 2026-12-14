@@ -1,10 +1,11 @@
 """Same-product, same-weekday comparisons for Taipei event dates."""
 
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import date, timedelta
-from math import isfinite
+from math import asin, cos, isfinite, radians, sin, sqrt
 from statistics import median
 
+NEARBY_DISTANCE_KM = 2
 BASELINE_WEEKS = (-4, -3, -2, -1, 1, 2, 3, 4)
 
 
@@ -46,13 +47,26 @@ def _summary(pairs):
     }
 
 
-def build_taipei_events(events, rows):
+def _distance_km(a, b):
+    lat1, lon1 = (radians(a[field]) for field in ("latitude", "longitude"))
+    lat2, lon2 = (radians(b[field]) for field in ("latitude", "longitude"))
+    haversine = sin((lat2 - lat1) / 2) ** 2 + cos(lat1) * cos(lat2) * sin((lon2 - lon1) / 2) ** 2
+    return 6371 * 2 * asin(sqrt(min(1, haversine)))
+
+
+def build_taipei_events(events, rows, *, venue_areas=None, hotel_locations=()):
+    venue_areas = venue_areas or {}
+    locations = {
+        item["hotel_id"]: item for item in hotel_locations
+        if all(isinstance(item.get(key), (int, float)) and isfinite(item[key]) for key in ("latitude", "longitude"))
+    }
     dates_by_id = {event["id"]: event_days(event) for event in events}
     if len(dates_by_id) != len(events):
         raise ValueError("Duplicate Taipei event ID")
     event_dates = set().union(*dates_by_id.values())
     needed = event_dates | {day for target in event_dates for day in _baseline_days(target, event_dates)}
     quotes = defaultdict(lambda: defaultdict(list))
+    observations = defaultdict(Counter)
     hotels = {}
     for row in rows:
         if row["city"] != "Taipei" or row["source_platform"] != "official" or row["nights"] != 1:
@@ -64,7 +78,11 @@ def build_taipei_events(events, rows):
         hotel_id = row["hotel_id"]
         hotels[hotel_id] = {"name": row["hotel_name"], "district": row["district"]}
         amount = row["nightly_adr_twd"]
-        if not row["comparison_key"] or not row["rate_plan_name"] or not amount or not isfinite(amount) or amount < 0:
+        if not amount or not isfinite(amount) or amount < 0:
+            continue
+        if day in event_dates:
+            observations[day][hotel_id] += 1
+        if not row["comparison_key"] or not row["rate_plan_name"]:
             continue
         quotes[day][_product(row, day)].append(amount)
     prices = {day: {key: median(values) for key, values in products.items()} for day, products in quotes.items()}
@@ -91,8 +109,22 @@ def build_taipei_events(events, rows):
             other["id"] for other in events
             if other != event and set(dates).intersection(dates_by_id[other["id"]])
         ]
+        areas = [venue_areas[area] for area in event.get("venue_areas", [])] if venue_areas else []
+        event_observations = Counter()
+        if areas:
+            for day in dates:
+                event_observations.update(observations.get(day, {}))
+        distances = {
+            hotel_id: round(min(_distance_km(locations[hotel_id], area) for area in areas), 4)
+            for hotel_id in event_observations.keys() | hotel_pairs.keys() if hotel_id in locations
+        } if areas else {}
+        nearby_observations = {
+            hotel_id: count for hotel_id, count in event_observations.items()
+            if distances.get(hotel_id, float("inf")) <= NEARBY_DISTANCE_KM
+        }
         results.append({
             **event, "days": days, "overlaps": overlaps,
+            **({"venue_distances_km": distances, "nearby_observations": nearby_observations} if areas else {}),
             "hotels": {key: _summary(pairs) for key, pairs in hotel_pairs.items()},
         })
-    return {"schema_version": "1.0", "events": results, "hotels": hotels}
+    return {"schema_version": "1.0", "nearby_distance_km": NEARBY_DISTANCE_KM, "events": results, "hotels": hotels}

@@ -11,7 +11,10 @@ h3{margin:22px 0 8px;font-size:16px}
 .header-inner>.header-utilities{width:100%;margin-top:0}
 .event-picker,.event-analysis,.event-method{background:#fff;border:1px solid var(--line);padding:18px 20px}
 .event-picker h2,.event-result-head h2{margin:0 0 12px;font-size:clamp(19px,3vw,25px);line-height:1.25}
-.event-categories{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.event-categories,.event-venue-shortcuts{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.event-venue-shortcuts[hidden]{display:none}
+.event-venue-shortcuts button{padding:4px 8px;font-size:13px;color:var(--blue)}
+.event-venue-shortcuts button[aria-pressed="true"]{border-color:var(--blue);background:#e6f2f7;font-weight:700}
 [data-category]{--category-bg:#f0efeb;--category-ink:#474642}
 [data-category="concert"]{--category-bg:#f2eafb;--category-ink:#582884}
 [data-category="sports"]{--category-bg:#e6f4e9;--category-ink:#1e5b35}

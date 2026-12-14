@@ -26,6 +26,16 @@
   <section class="event-picker" data-event-controls aria-labelledby="eventPickerTitle" hidden>
     <h2 id="eventPickerTitle" data-event-text="choose">選擇活動或假期</h2>
     <div class="event-categories" role="group" aria-labelledby="eventPickerTitle" data-event-categories></div>
+    <div class="event-venue-shortcuts" data-event-venue-shortcuts data-venue-category="exhibition" hidden>
+      <button type="button" data-venue-shortcut="" data-event-text="allVenues">所有展館</button>
+      <button type="button" data-venue-shortcut="twtc" data-event-text="twtcVenue">台北世貿一館</button>
+      <button type="button" data-venue-shortcut="tainex" data-event-text="tainexVenue">南港展覽館</button>
+    </div>
+    <div class="event-venue-shortcuts" data-event-venue-shortcuts data-venue-category="concert" hidden>
+      <button type="button" data-venue-shortcut="" data-event-text="allVenues">所有場館</button>
+      <button type="button" data-venue-shortcut="arena" data-event-text="arenaVenue">臺北小巨蛋</button>
+      <button type="button" data-venue-shortcut="dome" data-event-text="domeVenue">臺北大巨蛋</button>
+    </div>
     <div class="event-filters">
       <div><label for="eventSearch" data-event-text="search">搜尋活動或場館</label><input id="eventSearch" type="search" data-event-search></div>
       <div><label for="eventSelection" data-event-text="event">活動</label><select id="eventSelection" data-event-selection></select></div>
@@ -50,7 +60,8 @@
         <h2 id="eventResultTitle" tabindex="-1" data-event-heading></h2>
         <p class="event-scope" data-event-scope></p>
       </div>
-      <div class="event-district"><label for="eventDistrict" data-event-text="district">飯店行政區</label><select id="eventDistrict" data-event-district></select></div>
+      <div class="event-district" data-event-geo hidden><label for="eventGeo" data-event-text="geo">房價比較範圍</label><select id="eventGeo" data-event-geo-selection></select></div>
+      <div class="event-district" data-event-district-control><label for="eventDistrict" data-event-text="district">飯店行政區</label><select id="eventDistrict" data-event-district></select></div>
     </div>
     <p class="event-status" role="status" data-event-result-status></p>
     <div data-event-output></div>
@@ -60,6 +71,7 @@
     <p data-event-text="basis"></p>
     <p data-event-text="market"></p>
     <p data-event-text="summaryBasis"></p>
+    <p data-event-text="distanceBasis"></p>
     <p data-event-school-source hidden></p>
     <p><a data-event-text="officialCalendar" href="https://majorevent.gov.taipei/News.aspx?n=3D3E2948CDA72DD8&amp;sms=E2A80B3BD6378AB0" target="_blank" rel="noopener noreferrer">台北市大型活動行事曆</a></p>
   </details>

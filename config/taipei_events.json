@@ -12,7 +12,10 @@
     "dates": [
       "2026-12-12"
     ],
-    "source_url": "https://www.livenation.com.tw/skz-tpe26"
+    "source_url": "https://www.livenation.com.tw/skz-tpe26",
+    "venue_areas": [
+      "dome"
+    ]
   },
   {
     "id": "eastwave-2026",
@@ -26,7 +29,10 @@
     },
     "start": "2026-12-11",
     "end": "2026-12-13",
-    "source_url": "https://majorevent.gov.taipei/News.aspx?_CSN=8D18FD57993DE65E&n=3D3E2948CDA72DD8&sms=E2A80B3BD6378AB0"
+    "source_url": "https://majorevent.gov.taipei/News.aspx?_CSN=8D18FD57993DE65E&n=3D3E2948CDA72DD8&sms=E2A80B3BD6378AB0",
+    "venue_areas": [
+      "dome"
+    ]
   },
   {
     "id": "f-forever-2026",
@@ -40,7 +46,10 @@
     },
     "start": "2026-11-28",
     "end": "2026-11-29",
-    "source_url": "https://www.youtube.com/watch?v=8_gszmoVsR4"
+    "source_url": "https://www.youtube.com/watch?v=8_gszmoVsR4",
+    "venue_areas": [
+      "dome"
+    ]
   },
   {
     "id": "taiwan-series-2026",
@@ -58,7 +67,10 @@
       "2026-10-20",
       "2026-10-21"
     ],
-    "source_url": "https://www.taichung.gov.tw/8868/8872/9962/3391443/"
+    "source_url": "https://www.taichung.gov.tw/8868/8872/9962/3391443/",
+    "venue_areas": [
+      "dome"
+    ]
   },
   {
     "id": "computex-2026",
@@ -72,7 +84,11 @@
     },
     "start": "2026-06-02",
     "end": "2026-06-05",
-    "source_url": "https://www.computextaipei.com.tw/en/news/8F914C77B6AF77A5/info.html"
+    "source_url": "https://www.computextaipei.com.tw/en/news/8F914C77B6AF77A5/info.html",
+    "venue_areas": [
+      "tainex",
+      "twtc"
+    ]
   },
   {
     "id": "computex-2027",
@@ -86,7 +102,11 @@
     },
     "start": "2027-06-01",
     "end": "2027-06-04",
-    "source_url": "https://www.computextaipei.com.tw/en/media/85CFC9452F48279C/info.html?cr=4"
+    "source_url": "https://www.computextaipei.com.tw/zh-tw/news/1083AF3C32DB9C38/list-info.html",
+    "venue_areas": [
+      "tainex",
+      "twtc"
+    ]
   },
   {
     "id": "national-day-2026",
@@ -101,6 +121,287 @@
     "start": "2026-10-09",
     "end": "2026-10-11",
     "source_url": "https://www.dgpa.gov.tw/information?pid=12574&uid=2"
+  },
+  {
+    "id": "arena-vaundy-2026",
+    "series": "arena-vaundy",
+    "category": "concert",
+    "venue": "arena",
+    "name": {
+      "zh": "Vaundy 台北演唱會",
+      "en": "Vaundy Asia Arena Tour in Taipei",
+      "ja": "Vaundy 台北公演"
+    },
+    "dates": [
+      "2026-10-31",
+      "2026-11-01"
+    ],
+    "source_url": "https://www.arena.taipei/News_Content.aspx?n=4A7BFF61FA074F0F&s=44EFCD82A9D43986&sms=F9A95D3F5A5C2C68",
+    "venue_areas": [
+      "arena"
+    ]
+  },
+  {
+    "id": "arena-mamamoo-2026",
+    "series": "arena-mamamoo",
+    "category": "concert",
+    "venue": "arena",
+    "name": {
+      "zh": "MAMAMOO 台北演唱會",
+      "en": "MAMAMOO World Tour in Taipei",
+      "ja": "MAMAMOO 台北公演"
+    },
+    "dates": [
+      "2026-11-28",
+      "2026-11-29"
+    ],
+    "source_url": "https://www.arena.taipei/News_Content.aspx?n=4A7BFF61FA074F0F&s=55BD65177B7B10B3&sms=F9A95D3F5A5C2C68",
+    "venue_areas": [
+      "arena"
+    ]
+  },
+  {
+    "id": "arena-renee-liu-2026",
+    "series": "arena-renee-liu",
+    "category": "concert",
+    "venue": "arena",
+    "name": {
+      "zh": "劉若英《飛行日》台北演唱會",
+      "en": "Rene Liu: Flying Day in Taipei",
+      "ja": "レネ・リウ 台北公演"
+    },
+    "dates": [
+      "2026-12-05"
+    ],
+    "source_url": "https://www.arena.taipei/News.aspx?n=4A7BFF61FA074F0F&sms=F9A95D3F5A5C2C68",
+    "venue_areas": [
+      "arena"
+    ]
+  },
+  {
+    "id": "arena-hebe-tien-2026",
+    "series": "arena-hebe-tien",
+    "category": "concert",
+    "venue": "arena",
+    "name": {
+      "zh": "田馥甄《要去什麼地方》台北演唱會",
+      "en": "Hebe Tien in Taipei",
+      "ja": "ヒビ・ティエン 台北公演"
+    },
+    "dates": [
+      "2026-12-12",
+      "2026-12-13",
+      "2026-12-15",
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-20"
+    ],
+    "source_url": "https://www.arena.taipei/News_Content.aspx?n=2E1489AFE4B1BEA1&s=8DA71330A665A8F4&sms=F9A95D3F5A5C2C68",
+    "venue_areas": [
+      "arena"
+    ]
+  },
+  {
+    "id": "arena-mr-children-2026",
+    "series": "arena-mr-children",
+    "category": "concert",
+    "venue": "arena",
+    "name": {
+      "zh": "Mr.Children 台北演唱會",
+      "en": "Mr.Children: Saturday in the Park",
+      "ja": "Mr.Children 台北公演"
+    },
+    "dates": [
+      "2026-12-26",
+      "2026-12-27"
+    ],
+    "source_url": "https://www.arena.taipei/News_Content.aspx?n=2E1489AFE4B1BEA1&s=1A4179D898446F51&sms=F9A95D3F5A5C2C68",
+    "venue_areas": [
+      "arena"
+    ]
+  },
+  {
+    "id": "arena-nct-127-2027",
+    "series": "arena-nct-127",
+    "category": "concert",
+    "venue": "arena",
+    "name": {
+      "zh": "NCT 127 台北演唱會",
+      "en": "NCT 127: The Redline in Taipei",
+      "ja": "NCT 127 台北公演"
+    },
+    "dates": [
+      "2027-01-02"
+    ],
+    "source_url": "https://www.arena.taipei/News.aspx?n=2E1489AFE4B1BEA1&sms=F9A95D3F5A5C2C68",
+    "venue_areas": [
+      "arena"
+    ]
+  },
+  {
+    "id": "world-stamp-exhibition-2026",
+    "series": "world-stamp-exhibition",
+    "category": "exhibition",
+    "venue": "twtc",
+    "name": {
+      "zh": "臺北世界郵展",
+      "en": "World Stamp Championship Exhibition",
+      "ja": "台北世界切手展"
+    },
+    "start": "2026-11-20",
+    "end": "2026-11-25",
+    "source_url": "https://taipei2026.post.gov.tw/taipei2026/index.jsp?ID=1465094271219",
+    "venue_areas": [
+      "twtc"
+    ]
+  },
+  {
+    "id": "taipei-marathon-2026",
+    "series": "taipei-marathon",
+    "category": "sports",
+    "venue": "taipei",
+    "name": {
+      "zh": "臺北馬拉松",
+      "en": "Taipei Marathon",
+      "ja": "台北マラソン"
+    },
+    "dates": [
+      "2026-12-20"
+    ],
+    "source_url": "https://www.taipeicitymarathon.com/jp/REGULATIONS.php"
+  },
+  {
+    "id": "taipei-nye-2027",
+    "series": "taipei-nye",
+    "category": "festival",
+    "venue": "taipei",
+    "name": {
+      "zh": "臺北跨年晚會",
+      "en": "Taipei New Year's Eve Celebration",
+      "ja": "台北カウントダウンイベント"
+    },
+    "start": "2026-12-31",
+    "end": "2027-01-01",
+    "source_url": "https://www.travel.taipei/zh-tw/event-calendar/details/66403/"
+  },
+  {
+    "id": "semicon-taiwan-2026",
+    "series": "semicon-taiwan",
+    "category": "exhibition",
+    "venue": "tainex",
+    "name": {
+      "zh": "國際半導體展 SEMICON Taiwan",
+      "en": "SEMICON Taiwan",
+      "ja": "SEMICON Taiwan 半導体展示会"
+    },
+    "start": "2026-09-02",
+    "end": "2026-09-04",
+    "source_url": "https://www.tainex.com.tw/en/event/669",
+    "venue_areas": [
+      "tainex"
+    ]
+  },
+  {
+    "id": "taiwan-itf-2026",
+    "series": "taiwan-itf",
+    "category": "exhibition",
+    "venue": "tainex",
+    "name": {
+      "zh": "ITF 台灣國際旅展",
+      "en": "ITF Taiwan International Travel Fair",
+      "ja": "ITF 台湾国際旅行博"
+    },
+    "start": "2026-11-06",
+    "end": "2026-11-09",
+    "source_url": "https://www.taiwanitf.org.tw/Company1",
+    "venue_areas": [
+      "tainex"
+    ]
+  },
+  {
+    "id": "taipei-it-month-2026",
+    "series": "taipei-it-month",
+    "category": "exhibition",
+    "venue": "twtc",
+    "name": {
+      "zh": "資訊月暨臺灣教育科技展",
+      "en": "IT Month and Taiwan Education Technology Exhibition",
+      "ja": "資訊月・台湾教育テクノロジー展"
+    },
+    "start": "2026-11-12",
+    "end": "2026-11-15",
+    "source_url": "https://www.itmonth.org.tw/",
+    "venue_areas": [
+      "twtc"
+    ]
+  },
+  {
+    "id": "taipei-building-show-2026",
+    "series": "taipei-building-show",
+    "category": "exhibition",
+    "venue": "tainex",
+    "name": {
+      "zh": "台北國際建築建材暨產品展",
+      "en": "Taipei Building Show",
+      "ja": "台北国際建築建材・製品展"
+    },
+    "start": "2026-12-10",
+    "end": "2026-12-13",
+    "source_url": "https://www.twtc.com.tw/exhibition_more.aspx?id=31246&p=home",
+    "venue_areas": [
+      "tainex"
+    ]
+  },
+  {
+    "id": "fintech-taipei-2026",
+    "series": "fintech-taipei",
+    "category": "exhibition",
+    "venue": "twtc",
+    "name": {
+      "zh": "FinTech Taipei 台北金融科技展",
+      "en": "FinTech Taipei",
+      "ja": "FinTech Taipei 台北フィンテック展"
+    },
+    "start": "2026-12-18",
+    "end": "2026-12-19",
+    "source_url": "https://www.tfsr.org.tw/fintechDevelopmentFund?kind=%E9%87%91%E8%9E%8D%E7%A7%91%E6%8A%80%E7%99%BC%E5%B1%95%E5%9F%BA%E9%87%91%3A%3A%E9%87%91%E8%9E%8D%E7%A7%91%E6%8A%80%E5%B1%95%E8%88%87%E8%AB%96%E5%A3%87",
+    "venue_areas": [
+      "twtc"
+    ]
+  },
+  {
+    "id": "taipei-game-show-2027",
+    "series": "taipei-game-show",
+    "category": "exhibition",
+    "venue": "tainex",
+    "name": {
+      "zh": "台北國際電玩展",
+      "en": "Taipei Game Show",
+      "ja": "台北ゲームショウ"
+    },
+    "start": "2027-01-21",
+    "end": "2027-01-24",
+    "source_url": "https://tgs.tca.org.tw/?p=event_info_e",
+    "venue_areas": [
+      "tainex"
+    ]
+  },
+  {
+    "id": "taipei-book-exhibition-2027",
+    "series": "taipei-book-exhibition",
+    "category": "exhibition",
+    "venue": "twtc",
+    "name": {
+      "zh": "台北國際書展",
+      "en": "Taipei International Book Exhibition",
+      "ja": "台北国際ブックフェア"
+    },
+    "start": "2027-02-16",
+    "end": "2027-02-21",
+    "source_url": "https://announce.tibe.org.tw/tw/news_detail/19/1928",
+    "venue_areas": [
+      "twtc"
+    ]
   },
   {
     "id": "mid-autumn-2026",

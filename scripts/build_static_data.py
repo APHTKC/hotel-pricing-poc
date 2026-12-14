@@ -1085,6 +1085,18 @@ def _assert_room_type_dimension_integrity(payload: dict) -> None:
         )
 
 
+def _write_taipei_events(rows):
+    event_calendar = json.loads(Path("config/taipei_events.json").read_text(encoding="utf-8"))
+    venue_areas = json.loads(Path("config/taipei_venue_areas.json").read_text(encoding="utf-8"))
+    locations_path = HISTORY_SUMMARY_TARGET.with_name("hotel_locations.json")
+    locations = json.loads(locations_path.read_text(encoding="utf-8"))["locations"] if locations_path.exists() else []
+    event_rates = build_taipei_events(event_calendar, rows, venue_areas=venue_areas, hotel_locations=locations)
+    HISTORY_SUMMARY_TARGET.with_name("taipei_event_rates.json").write_text(
+        json.dumps(event_rates, ensure_ascii=False),
+        encoding="utf-8",
+    )
+
+
 def main() -> None:
     profiles_payload = (
         json.loads(HOTEL_PROFILES_SOURCE.read_text(encoding="utf-8"))
@@ -1355,11 +1367,7 @@ def main() -> None:
         )
     if LEGACY_LATEST_TARGET.exists():
         LEGACY_LATEST_TARGET.unlink()
-    event_calendar = json.loads(Path("config/taipei_events.json").read_text(encoding="utf-8"))
-    HISTORY_SUMMARY_TARGET.with_name("taipei_event_rates.json").write_text(
-        json.dumps(build_taipei_events(event_calendar, rows), ensure_ascii=False),
-        encoding="utf-8",
-    )
+    _write_taipei_events(rows)
     ASSET_MANIFEST_TARGET.write_text(
         json.dumps(build_asset_manifest(Path("public")), ensure_ascii=False),
         encoding="utf-8",

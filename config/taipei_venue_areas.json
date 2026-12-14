@@ -1,0 +1,22 @@
+{
+  "twtc": {
+    "latitude": 25.033765,
+    "longitude": 121.56238,
+    "source_url": "https://eng.taiwan.net.tw/m1.aspx?id=A12-00415&sNo=0002090"
+  },
+  "tainex": {
+    "latitude": 25.05654,
+    "longitude": 121.61818,
+    "source_url": "https://www.openstreetmap.org/way/73567706"
+  },
+  "arena": {
+    "latitude": 25.051102,
+    "longitude": 121.54985,
+    "source_url": "https://eng.taiwan.net.tw/m1.aspx?id=5974&sNo=0000208"
+  },
+  "dome": {
+    "latitude": 25.04239,
+    "longitude": 121.55958,
+    "source_url": "https://www.openstreetmap.org/way/442195153"
+  }
+}

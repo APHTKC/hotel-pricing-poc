@@ -54,12 +54,51 @@ def test_matches_cancellation_deadlines_by_days_before_arrival():
     assert build_taipei_events(events, rows)["events"][0]["hotels"]["taipei-hotel"]["baseline_twd"] == 5000
 
 
+def test_venue_distances_keep_unmatched_official_quotes_separate():
+    events = [{"id": "show", "dates": ["2026-12-05"], "venue_areas": ["first", "second"]}]
+    areas = {
+        "first": {"latitude": 25.03, "longitude": 121.56},
+        "second": {"latitude": 25.056, "longitude": 121.618},
+    }
+    locations = [
+        {"hotel_id": "near", "latitude": 25.056, "longitude": 121.619},
+        {"hotel_id": "far", "latitude": 25.0, "longitude": 121.52},
+        {"hotel_id": "unmatched", "latitude": 25.056, "longitude": 121.62},
+    ]
+    rows = [
+        _rate(day, price, hotel_id=hotel)
+        for hotel in ("near", "far", "unknown-location")
+        for day, price in (("2026-12-05", 6000), ("2026-11-28", 5000))
+    ] + [
+        _rate("2026-12-05", 5000, hotel_id="unmatched", comparison_key=None),
+        _rate("2026-12-05", 4500, hotel_id="unmatched", source_platform="expedia_group"),
+    ]
+
+    result = build_taipei_events(events, rows, venue_areas=areas, hotel_locations=locations)
+    event = result["events"][0]
+    assert set(event["hotels"]) == {"near", "far", "unknown-location"}
+    assert event["nearby_observations"] == {"near": 1, "unmatched": 1}
+    assert event["venue_distances_km"]["near"] < 0.2
+    assert event["venue_distances_km"]["far"] > result["nearby_distance_km"]
+    assert "unknown-location" not in event["venue_distances_km"]
+    assert "unmatched" not in event["hotels"]
+
+
 def test_calendar_covers_local_overseas_and_school_periods_with_sources():
     events = json.loads(Path("config/taipei_events.json").read_text(encoding="utf-8"))
     result = build_taipei_events(events, [])
     by_id = {event["id"]: event for event in result["events"]}
     assert by_id["stray-kids-2026"]["venue"] == "dome"
     assert by_id["taiwan-series-2026"]["category"] == "sports"
+    assert len([event for event in events if event["category"] == "exhibition"]) >= 10
+    assert by_id["taiwan-itf-2026"]["venue_areas"] == ["tainex"]
+    assert by_id["taipei-it-month-2026"]["venue_areas"] == ["twtc"]
+    assert by_id["computex-2027"]["venue_areas"] == ["tainex", "twtc"]
+    assert by_id["arena-hebe-tien-2026"]["venue"] == "arena"
+    assert [day["date"] for day in by_id["arena-hebe-tien-2026"]["days"]] == [
+        "2026-12-12", "2026-12-13", "2026-12-15", "2026-12-18", "2026-12-19", "2026-12-20",
+    ]
+    assert "taipei-marathon-2026" in by_id["arena-hebe-tien-2026"]["overlaps"]
     assert len(by_id["taiwan-series-2026"]["days"]) == 4
     assert len(by_id["lunar-new-year-2027"]["days"]) == 7
     assert by_id["japan-golden-week-2027"]["category"] == "international"

@@ -20,8 +20,15 @@ const labels = {
     market: '每日數字以有配對的飯店中位數呈現。各飯店的活動價、對照價與逐組百分比各自取中位數。',
     officialCalendar: '台北市大型活動行事曆',
     types: {concert:'演唱會', sports:'球賽', exhibition:'展會', festival:'大型活動', holiday:'台灣假期', japanHoliday:'日本假期', international:'其他海外假期', school:'親子／學校假期'},
+    arenaVenue: '臺北小巨蛋', domeVenue: '臺北大巨蛋', taipeiVenue: '台北市',
+    nearbyObserved: '周邊飯店已觀測的官網報價', observations: '報價筆數',
+    observationNote: '以下飯店有活動日報價，尚未找到同條件對照日，因此不列價差。',
+    allVenues: '所有展館', twtcVenue: '台北世貿一館', tainexVenue: '南港展覽館',
+    geo: '房價比較範圍', nearby: '展館周邊 2 公里', citywide: '全台北市', distance: '距展館',
+    nearbyEmpty: '展館周邊 2 公里內尚無同條件房價可比較，可切到全台北市查看。',
+    distanceBasis: '場館型活動預設比較場館參考點直線 2 公里內的飯店，多展區以最近的展區計算。只計入有配對的官網報價，價差是同期變化。同日活動可能重疊，無法單獨歸因。',
     schoolSource: '日本學校假期採東京都練馬區立中小學的公開日程作地區樣本，各地校曆可能不同。',
-    venues: {dome:'臺北大巨蛋', computex:'南港展覽館等展區', taiwan:'台灣', japan:'日本', west:'英美', 'taipei-schools':'台北市學校'},
+    venues: {dome:'臺北大巨蛋', computex:'南港展覽館、台北世貿等展區', taiwan:'台灣', japan:'日本', west:'英美', 'taipei-schools':'台北市學校'},
   },
   en: {
     title: 'Taipei event room rates', search: 'Search events or venues', type: 'Type', venue: 'Venue or region',
@@ -41,8 +48,15 @@ const labels = {
     market: 'Daily figures are medians across matched hotels. Each hotel’s event rate, baseline rate, and percentage change are calculated as separate medians.',
     officialCalendar: 'Taipei City major events calendar',
     types: {concert:'Concert', sports:'Sports', exhibition:'Exhibition', festival:'Major event', holiday:'Taiwan holiday', japanHoliday:'Japan holidays', international:'Other overseas holidays', school:'Family / school breaks'},
+    arenaVenue: 'Taipei Arena', domeVenue: 'Taipei Dome', taipeiVenue: 'Taipei',
+    nearbyObserved: 'Official quotes observed near the venue', observations: 'Quotes',
+    observationNote: 'These hotels have event-day quotes but no like-for-like baseline, so no price change is shown.',
+    allVenues: 'All venues', twtcVenue: 'TWTC Exhibition Hall 1', tainexVenue: 'TaiNEX',
+    geo: 'Rate comparison area', nearby: 'Within 2 km of the venue', citywide: 'All Taipei', distance: 'Venue distance',
+    nearbyEmpty: 'No comparable rates within 2 km. Switch to All Taipei to see the wider market.',
+    distanceBasis: 'Venue-based comparisons default to hotels within 2 km straight-line distance of the venue reference point. Multi-venue events use the nearest exhibition area. Changes compare matched official quotes on event and baseline days. Overlapping events can contribute to the same change.',
     schoolSource: 'Japan school breaks use the published calendar for Nerima municipal schools in Tokyo as a local sample. School schedules vary by area.',
-    venues: {dome:'Taipei Dome', computex:'TaiNEX and other venues', taiwan:'Taiwan', japan:'Japan', west:'UK and US', 'taipei-schools':'Taipei City schools'},
+    venues: {dome:'Taipei Dome', computex:'TaiNEX, TWTC and other venues', taiwan:'Taiwan', japan:'Japan', west:'UK and US', 'taipei-schools':'Taipei City schools'},
   },
   ja: {
     title: '台北のイベント別客室料金', search: 'イベント名・会場を検索', type: '種類', venue: '会場・地域',
@@ -62,8 +76,15 @@ const labels = {
     market: '日別の数値は比較できたホテルの中央値です。各ホテルの開催日料金、比較日料金、変動率はそれぞれ中央値を集計しています。',
     officialCalendar: '台北市の大型イベントカレンダー',
     types: {concert:'コンサート', sports:'スポーツ', exhibition:'展示会', festival:'大型イベント', holiday:'台湾の祝日', japanHoliday:'日本の祝日・連休', international:'その他の海外の祝日', school:'家族向け・学校休暇'},
+    arenaVenue: '台北アリーナ', domeVenue: '台北ドーム', taipeiVenue: '台北市',
+    nearbyObserved: '会場周辺で観測した公式料金', observations: '観測件数',
+    observationNote: '開催日の料金を観測しましたが、同条件の比較日料金がないため変動率は表示しません。',
+    allVenues: 'すべての会場', twtcVenue: '台北世界貿易センター第1ホール', tainexVenue: '南港展覧館',
+    geo: '料金の比較範囲', nearby: '会場から直線2 km以内', citywide: '台北市全域', distance: '会場からの距離',
+    nearbyEmpty: '会場から2 km以内に比較可能な料金がありません。台北市全域に切り替えて確認できます。',
+    distanceBasis: '会場があるイベントは会場の基準点から直線2 km以内を既定とし、複数会場の場合は最寄りの会場エリアを使います。開催日と比較日に条件をそろえた公式料金を集計します。同日の複数イベントの影響を個別に特定することはできません。',
     schoolSource: '日本の学校休暇は東京都練馬区立小中学校の公開日程を地域サンプルとして使用しています。学校暦は地域によって異なります。',
-    venues: {dome:'台北ドーム', computex:'南港展覧館ほか', taiwan:'台湾', japan:'日本', west:'英米', 'taipei-schools':'台北市の学校'},
+    venues: {dome:'台北ドーム', computex:'南港展覧館・台北世界貿易センターほか', taiwan:'台湾', japan:'日本', west:'英米', 'taipei-schools':'台北市の学校'},
   },
 };
 
@@ -85,6 +106,8 @@ export function mountTaipeiEvents(root, options) {
   const tag = find('tag');
   const schoolSource = find('school-source');
   const venue = find('venue');
+  const venueShortcuts = root.querySelectorAll('[data-event-venue-shortcuts]');
+  const geo = find('geo-selection');
   const selection = find('selection');
   const district = find('district');
   const controls = find('controls');
@@ -98,6 +121,7 @@ export function mountTaipeiEvents(root, options) {
   let started = false;
   let selected = '';
   let category = '';
+  let lastEvent = '';
   const todayInTaipei = () => new Intl.DateTimeFormat('sv-SE', {
     timeZone: 'Asia/Taipei', dateStyle: 'short',
   }).format(new Date());
@@ -160,6 +184,7 @@ export function mountTaipeiEvents(root, options) {
         button.type = 'button';
         button.dataset.category = id;
         button.addEventListener('click', () => {
+          if (id !== category) venue.value = '';
           category = id;
           render();
         });
@@ -171,7 +196,17 @@ export function mountTaipeiEvents(root, options) {
       button.textContent = label;
       button.setAttribute('aria-pressed', String(id === category));
     }
-    fill(venue, [['', t.all], ...Object.entries(t.venues)], venue.value);
+    const venueNames = { ...t.venues, twtc: t.twtcVenue, tainex: t.tainexVenue, arena: t.arenaVenue, taipei: t.taipeiVenue };
+    const venueOptions = category === 'exhibition'
+      ? [['twtc', t.twtcVenue], ['tainex', t.tainexVenue]]
+      : category === 'concert' ? [['arena', t.arenaVenue], ['dome', t.domeVenue]] : Object.entries(venueNames);
+    fill(venue, [['', t.all], ...venueOptions], venue.value);
+    for (const panel of venueShortcuts) {
+      panel.hidden = category !== panel.dataset.venueCategory;
+      for (const button of panel.children) {
+        button.setAttribute('aria-pressed', String(button.dataset.venueShortcut === venue.value));
+      }
+    }
     const districts = [...new Set(Object.values(data.hotels).map((hotel) => hotel.district).filter(Boolean))];
     districts.sort((a, b) => districtName(a).localeCompare(districtName(b), locale));
     fill(district, [['', t.all], ...districts.map((id) => [id, districtName(id)])], district.value);
@@ -182,9 +217,12 @@ export function mountTaipeiEvents(root, options) {
     const query = searchable(search.value.trim());
     const events = data.events.filter((event) =>
       (!date.value || event.days.some((day) => day.date === date.value)) &&
-      (!category || category === categoryOf(event)) && (!venue.value || venue.value === venueOf(event)) &&
+      (!category || category === categoryOf(event)) && (!venue.value || venue.value === venueOf(event) || event.venue_areas?.includes(venue.value)) &&
       [event.id, ...Object.values(event.name), ...Object.values(schoolSampleNames[event.series] || {}),
-        ...Object.values(labels).flatMap((item) => [item.types[categoryOf(event)], item.venues[venueOf(event)]])]
+        ...Object.values(labels).flatMap((item) => [
+          item.types[categoryOf(event)], item.venues[venueOf(event)],
+          ...(event.venue_areas || []).map((area) => item[`${area}Venue`]), item[`${event.venue}Venue`],
+        ])].filter(Boolean)
         .some((text) => searchable(text).includes(query)));
     const filtered = Boolean(query || date.value || category || venue.value);
     reset.disabled = !filtered;
@@ -201,6 +239,13 @@ export function mountTaipeiEvents(root, options) {
     const event = byId.get(selected);
     results.hidden = !event;
     if (!event) return;
+    const distances = event.venue_distances_km;
+    const hasGeography = Boolean(distances);
+    find('geo').hidden = !hasGeography;
+    find('district-control').hidden = hasGeography;
+    fill(geo, [['nearby', t.nearby], ['city', t.citywide]], lastEvent === event.id ? geo.value : 'nearby');
+    lastEvent = event.id;
+    const nearbyOnly = hasGeography && geo.value === 'nearby';
     const firstDate = event.days[0].date;
     const lastDate = event.days.at(-1).date;
     const dateRange = firstDate === lastDate ? firstDate : `${firstDate} – ${lastDate}`;
@@ -216,7 +261,8 @@ export function mountTaipeiEvents(root, options) {
     source.textContent = t.source;
     source.target = '_blank';
     source.rel = 'noopener noreferrer';
-    scope.replaceChildren(`${dateRange} · ${t.venues[venueOf(event)]} · `, source);
+    const areaLabel = hasGeography ? ` · ${nearbyOnly ? t.nearby : t.citywide}` : '';
+    scope.replaceChildren(`${dateRange} · ${venueNames[venueOf(event)]}${areaLabel} · `, source);
     if (event.additional_source_url) {
       const extra = source.cloneNode(true);
       extra.href = event.additional_source_url;
@@ -224,7 +270,10 @@ export function mountTaipeiEvents(root, options) {
       scope.append(' · ', extra);
     }
 
-    const include = ([id]) => !district.value || data.hotels[id].district === district.value;
+    const include = ([id]) => {
+      if (hasGeography) return !nearbyOnly || (Number.isFinite(distances[id]) && distances[id] <= data.nearby_distance_km);
+      return !district.value || data.hotels[id].district === district.value;
+    };
     const percent = new Intl.NumberFormat(locale, { style:'percent', signDisplay:'exceptZero', maximumFractionDigits:1 });
     const formatChange = (value) => value === null ? '—' : percent.format(value / 100);
     const format = (row) => [
@@ -246,7 +295,8 @@ export function mountTaipeiEvents(root, options) {
     const matchedDates = daily.filter((day) => day.pairs > 0).length;
     resultStatus.textContent = ranked.length
       ? (isFuture ? t.future : '')
-      : (district.value && Object.keys(event.hotels).length ? t.districtEmpty : isFuture ? t.futureEmpty : t.noData);
+      : (nearbyOnly ? t.nearbyEmpty : !hasGeography && district.value && Object.keys(event.hotels).length
+        ? t.districtEmpty : isFuture ? t.futureEmpty : t.noData);
     if (ranked.length) {
       const summary = document.createElement('dl');
       summary.className = 'event-kpis';
@@ -290,8 +340,12 @@ export function mountTaipeiEvents(root, options) {
     if (ranked.length) {
       const dailyTable = table(t.daily, [t.date, ...columns], daily.map((day) => [day.date, ...format(day)]), { showHeading: daily.length === 1 });
       if (daily.length === 1) output.append(dailyTable);
-      output.append(table(t.ranking, [t.hotel, ...columns],
-        ranked.map(([id, item]) => [hotelName(id, data.hotels[id].name), ...format(item)])));
+      const km = new Intl.NumberFormat(locale, { style:'unit', unit:'kilometer', maximumFractionDigits:1 });
+      output.append(table(t.ranking, [t.hotel, ...columns, ...(hasGeography ? [t.distance] : [])],
+        ranked.map(([id, item]) => [
+          hotelName(id, data.hotels[id].name), ...format(item),
+          ...(hasGeography ? [Number.isFinite(distances[id]) ? km.format(distances[id]) : '—'] : []),
+        ])));
       if (daily.length > 1) {
         const detail = document.createElement('details');
         detail.className = 'event-more';
@@ -300,6 +354,14 @@ export function mountTaipeiEvents(root, options) {
         detail.append(title, dailyTable);
         output.append(detail);
       }
+    }
+
+    if (nearbyOnly && !ranked.length && Object.keys(event.nearby_observations || {}).length) {
+      const note = document.createElement('p');
+      note.textContent = t.observationNote;
+      output.append(note, table(t.nearbyObserved, [t.hotel, t.observations], Object.entries(event.nearby_observations)
+        .sort(([a], [b]) => distances[a] - distances[b])
+        .map(([id, count]) => [hotelName(id, data.hotels[id].name), number.format(count)])));
     }
 
     const related = data.events.filter((item) => item.series === event.series && item.id !== event.id);
@@ -352,7 +414,16 @@ export function mountTaipeiEvents(root, options) {
   }
 
   search.addEventListener('input', render);
-  [date, venue, district].forEach((input) => input.addEventListener('change', render));
+  for (const panel of venueShortcuts) {
+    panel.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-venue-shortcut]');
+      if (button) {
+        venue.value = button.dataset.venueShortcut;
+        render();
+      }
+    });
+  }
+  [date, venue, district, geo].forEach((input) => input.addEventListener('change', render));
   selection.addEventListener('change', () => {
     if (selection.value) selected = selection.value;
     render();
