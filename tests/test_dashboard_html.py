@@ -1191,16 +1191,6 @@ def test_history_charts_identify_hotels_and_rates_on_hover():
     assert "renderLineChart({root:'#curveChart'" in html
 
 
-def test_home_shows_per_hotel_last_success_and_freshness():
-    html = Path("public/index.html").read_text(encoding="utf-8")
-
-    assert "const stampsByHotel=new Map()" in html
-    assert "age<=36?'fresh':age<=72?'aging':'stale'" in html
-    assert 'class="freshness freshness-${info.state}"' in html
-    assert 'class="data-health"' in html
-    assert "最近成功" in html
-
-
 def test_home_explains_suite_skew_and_compares_room_types_and_sizes():
     html = Path("public/index.html").read_text(encoding="utf-8")
 
@@ -4267,6 +4257,61 @@ def test_home_shows_sanitized_adapter_health_summary():
     assert "scheduledFresh.length}/${scheduled.length}" in html
     assert "排程來源已逾 36 小時" in html
     assert "冷卻中" in html
+
+
+def test_home_coverage_distinguishes_catalog_quote_counts_and_freshness():
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("Node.js is required to execute the dashboard JavaScript")
+    html = Path("public/index.html").read_text(encoding="utf-8")
+    functions = html.split("function latestOtaQuotesBySource(", 1)[1].split(
+        "function renderWarehouseQuality()", 1
+    )[0]
+    checks = """
+const assert = require('node:assert/strict');
+const block = {};
+const document = {querySelector: () => block};
+const locale = {zh:'zh-TW',en:'en-US',ja:'ja-JP'};
+const esc = String, sourceName = String, cityName = String, qualityBadge = () => '';
+const hotelName = id => id;
+const sourceOf = row => row.source_platform || 'official';
+Date.now = () => Date.parse('2026-12-14T02:00:00Z');
+const catalog = [
+    {id:'fresh', enabled:true}, {id:'old', enabled:true}, {id:'unpriced'},
+    {id:'unknown'}, {id:'future'},
+];
+const collectionHealth = [{hotel_id:'fresh', last_success_at:'2026-12-13T23:15:00Z'}];
+const latestRows = [
+    {hotel_id:'fresh', queried_at:'invalid'},
+    {hotel_id:'fresh', queried_at:'2026-12-13T23:15:00Z'},
+    {hotel_id:'old', queried_at:'2026-10-13T03:53:00Z'},
+    {hotel_id:'old', source_platform:'booking_com', queried_at:'2026-10-14T20:02:50Z'},
+    {hotel_id:'unknown', queried_at:'invalid'},
+    {hotel_id:'future', queried_at:'2027-01-01T00:00:00Z'},
+];
+let lang = 'zh';
+renderCoverage();
+assert.match(block.innerHTML, /<strong>5<.strong> 家登記飯店/);
+assert.match(block.innerHTML, /<strong>4<.strong> 家有公開房價/);
+assert.match(block.innerHTML, /<strong>1<.strong> 家目前無公開房價/);
+assert.match(block.innerHTML, /<strong>1<.strong> 家在最近 36 小時有查價紀錄.*2026.12.14/);
+assert.match(block.innerHTML, /booking_com.*已超過 36 小時/);
+assert.match(block.innerHTML, /<strong>1.2<.strong> 排程來源 36 小時內成功/);
+assert.match(block.innerHTML, /freshness-fresh[^<]*>最新 · 最近查價/);
+assert.match(block.innerHTML, /freshness-stale[^<]*>已超過 72 小時 · 最近查價/);
+assert.match(block.innerHTML, /unknown<.strong>.*查價時間未提供/);
+assert.match(block.innerHTML, /future<.strong>.*查價時間未提供/);
+lang = 'en';
+renderCoverage();
+assert.match(block.innerHTML, /4<.strong> hotels with published rates/);
+lang = 'ja';
+renderCoverage();
+assert.match(block.innerHTML, /4<.strong> 軒の料金を掲載/);
+"""
+    subprocess.run(
+        [node], input="function latestOtaQuotesBySource(" + functions + checks,
+        encoding="utf-8", check=True,
+    )
 
 
 def test_room_size_options_show_unique_room_type_counts_for_current_scope():
