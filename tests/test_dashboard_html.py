@@ -8,17 +8,22 @@ from pathlib import Path
 import pytest
 
 
-def test_home_separates_primary_navigation_locale_and_exports():
+def test_home_places_exports_in_a_collapsed_menu_beside_the_rate_stamp():
     html = Path("public/index.html").read_text(encoding="utf-8")
+    header = html.split("<header>", 1)[1].split("</header>", 1)[0]
+    main = html.split("<main>", 1)[1].split("</main>", 1)[0]
 
-    assert '<div class="locale-controls">' in html
-    assert html.count('class="locale-control"') == 2
-    assert '<nav class="section-nav"' in html
-    assert '<section class="data-tools"' in html
-    assert 'data-i18n="historyPage">歷史房價分析</strong>' in html
-    assert 'data-i18n="historyNavHint">長期趨勢與提前訂房曲線</small>' in html
-    assert html.index('<section class="data-tools"') < html.index('<section class="panel filters"')
-    assert 'aria-label="資料匯出與列印"' in html
+    assert '<div class="locale-controls">' in header
+    assert header.count('class="locale-control"') == 2
+    assert '<nav class="section-nav"' in main
+    assert '<section class="data-tools"' not in main
+    assert '<div class="header-utilities"><div class="stamp" id="updated">' in header
+    assert '<details class="header-export" id="headerExport"><summary data-i18n="downloadData">' in header
+    assert 'aria-label="資料匯出與列印"' in header
+    for control in ("exportJson", "exportExcel", "exportCsv", "exportPdf", "exportScopeStatus"):
+        assert f'id="{control}"' in header
+    assert 'data-i18n="historyPage">歷史房價分析</strong>' in main
+    assert 'data-i18n="historyNavHint">長期趨勢與提前訂房曲線</small>' in main
 
 
 def test_history_uses_the_same_primary_navigation_and_separate_locale_controls():
@@ -4573,6 +4578,25 @@ def test_home_loads_daily_market_digest_and_quality_warnings():
     assert "healthData.data_quality?.hotels" in hotels
     assert "qualityBadge" in hotels
     assert "資料核實中" in home and "資料核實中" in hotels
+
+
+def test_home_prioritizes_rate_charts_before_comparison_and_quality():
+    home = Path("public/index.html").read_text(encoding="utf-8")
+    main = home.split("<main>", 1)[1].split("</main>", 1)[0]
+    markers = (
+        'id="average"',
+        'id="chart"',
+        'id="priceHeatmap"',
+        'id="comparison"',
+        'id="rateDetails"',
+        'id="coverage"',
+        'id="warehouseQuality"',
+        '<footer class="source-note"',
+    )
+    positions = [main.index(marker) for marker in markers]
+
+    assert positions == sorted(positions)
+    assert "document.querySelector('.metrics')?.before(block)" in home
 
 
 def test_home_exposes_reproducible_comparability_quality():
