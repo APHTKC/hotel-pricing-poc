@@ -7,8 +7,8 @@
   "format": "parquet",
   "query_engine": "duckdb",
   "compression": "zstd",
-  "rows": 212255,
-  "natural_keys": 212255,
+  "rows": 214567,
+  "natural_keys": 214567,
   "partitions": [
     {
       "month": "2026-09",
@@ -41,10 +41,10 @@
       "month": "2026-12",
       "path": "rates/2026-12.parquet",
       "source_shards": 16,
-      "rows": 35100,
-      "natural_keys": 35100,
-      "bytes": 1140183,
-      "sha256": "e2a5c8fe8d510797498b22ad7e76d486a1f87a9bc1cceebe0eedd7f1ebf93279"
+      "rows": 37412,
+      "natural_keys": 37412,
+      "bytes": 1217542,
+      "sha256": "8a3040542d747ec160105adbc86d627a402d34fc1b2095f7b90a60b2d3b1cb1a"
     }
   ]
 }
