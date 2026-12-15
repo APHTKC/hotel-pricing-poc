@@ -1916,7 +1916,7 @@ def test_daily_market_digest_uses_core_rooms_movers_and_strict_parity():
             "total_twd": value, "rooms": 1, "adults": 2, "children": 0,
             "breakfast_included": True, "cancellation_policy": "Free cancellation",
             "tax_inclusion": "included", "source_platform": "official",
-            "stable_room_type_id": f"rt_{hotel_id}_core_room",
+            "stable_room_type_id": f"rt_{hotel_id}_core_room", "rate_plan_name": "Flexible",
         })
     rows.append({
         **rows[-2], "source_platform": "booking_com", "total_twd": 12300,
@@ -1962,3 +1962,36 @@ def test_history_row_chunks_stay_bounded_without_losing_rows():
     assert len(chunks) > 1
     assert [row for chunk in chunks for row in chunk] == rows
     assert all(chunk for chunk in chunks)
+
+def test_history_keeps_one_identity_across_district_and_name_changes():
+    row = {"hotel_id": "a", "city": "Taipei", "hotel_name": "Old", "lead_days": 7,
+           "queried_at": "2026-09-01T00:00:00Z", "total_twd": 5000}
+    rows = [row, {**row, "district": "Xinyi", "hotel_name": "New", "total_twd": 9000}]
+    catalog = [{"id": "a", "name": "Catalog", "district": "Songshan", "city": "Taipei"}]
+    history = _history_summary(rows, catalog)
+    for summary in [history, history["periods"]["2026"], history["periods"]["2026-09"]]:
+        for group in ("hotels", "lead_curve"):
+            item, = summary[group]
+            assert (item["hotel_name"], item["district"]) == ("Catalog", "Songshan")
+            assert (item["observations"], item["median_twd"]) == (2, 7000)
+    assert len(history["daily"]) == 1
+
+
+def test_digest_excludes_changed_hotel_mix_unmatched_dates_and_old_parity():
+    row = {"hotel_id": "a", "room_size_sqm": 50, "total_twd": 5000,
+           "queried_at": "2026-12-08T01:00:00Z", "check_in": "2026-12-22",
+           "check_out": "2026-12-23", "stable_room_type_id": "room",
+           "rooms": 1, "adults": 2, "children": 0, "breakfast_included": True,
+           "rate_plan_name": "Flexible", "tax_inclusion": "included",
+           "cancellation_policy": "Free cancellation"}
+    latest = {**row, "queried_at": "2026-12-15T01:00:00Z", "total_twd": 5500}
+    metrics = _daily_market_digest([
+        row, {**row, "hotel_id": "b", "total_twd": 20000},
+        {**row, "source_platform": "booking_com"}, latest,
+        {**latest, "check_in": "2026-12-29", "check_out": "2026-12-30", "total_twd": 5500},
+    ])["metrics"]
+    assert metrics["core_comparable_hotels"] == 1
+    assert metrics["core_adr_change_pct"] == 0.1
+    assert metrics["largest_increase"]["matched_products"] == 1
+    assert metrics["rate_parity_comparable_products"] == 0
+    assert _daily_market_digest([row, {**latest, "rate_plan_name": "Other"}])["metrics"]["largest_increase"] is None

@@ -4576,9 +4576,22 @@ const rows = [
 assert.deepEqual(upcomingStayRows(rows, new Date('2026-12-03T15:59:59Z')), rows.slice(0, 3));
 assert.deepEqual(upcomingStayRows(rows, new Date('2026-12-03T16:00:00Z')), rows.slice(1, 3));
 assert.equal(rows.length, 4);
+const sourceOf=row=>row.source_platform||'official';
+const now=new Date('2026-12-05T12:00:00Z');
+const boundary={check_in:'2026-12-06',queried_at:'2026-12-04T00:00:00Z',source_platform:'official'};
+const sample=[boundary, {...boundary,source_platform:'booking_com'},
+  {...boundary,queried_at:'2026-12-03T23:59:59Z'}, {...boundary,check_in:'2026-12-04'},
+  {...boundary,queried_at:'2026-12-06T00:00:00Z'}];
+assert.deepEqual(freshOfficialRows(upcomingStayRows(sample,now),now),[boundary]);
+const hotelName=id=>id;
+const stay={hotel_id:'a',nightly_adr_twd:6000,total_twd:12000,nights:2};
+const [stats]=hotelStatistics([stay],[stay]);
+assert.deepEqual([stats.avg,stats.adr,stats.core],[6000,6000,6000]);
 """
+    metrics = Path("public/assets/js/metrics.js").read_text(encoding="utf-8")
+    helpers = metrics.split("export function roomSizeBand", 1)[0].replace("export function", "function")
     subprocess.run(
-        [node], input="function upcomingStayRows(" + helper + checks,
+        [node], input=helpers + "function upcomingStayRows(" + helper + checks,
         encoding="utf-8", check=True,
     )
 
@@ -4737,7 +4750,9 @@ def test_frontend_adr_paths_prefer_nightly_normalized_values():
     hotels = Path("public/hotels.html").read_text(encoding="utf-8")
     charts = Path("public/assets/js/charts.js").read_text(encoding="utf-8")
 
-    assert home.count("nightly_adr_twd??r.total_twd") >= 5
+    assert "r.nightly_adr_twd??r.total_twd" in home
+    assert "hotelStatistics(marketRows," in home
+    assert "hotelStatistics(rows,coreRows)" in home
     assert "display_nightly_adr" in home
     assert "r.nightly_adr_twd??r.total_twd" in history
     assert "'nightly_adr_twd'" in history

@@ -767,36 +767,28 @@ def _rows_for_day(rows: list[dict], day) -> list[dict]:
     return selected
 
 
-def _equal_weight_median(rows: list[dict], *, core_only: bool = False) -> float | None:
-    by_hotel: dict[str, list[float]] = defaultdict(list)
+def _core_medians(rows: list[dict]) -> dict[str, float]:
+    grouped = defaultdict(list)
     for row in rows:
-        if core_only:
-            size = _number(row.get("room_size_sqm"))
-            if size is None or not 45 <= size < 60:
-                continue
+        size = _number(row.get("room_size_sqm"))
         value = _number(nightly_adr_twd(row))
-        if row.get("hotel_id") and value is not None:
-            by_hotel[row["hotel_id"]].append(value)
-    return _median([_median(values) for values in by_hotel.values() if values])
+        if row.get("hotel_id") and size is not None and 45 <= size < 60 and value is not None:
+            grouped[row["hotel_id"]].append(value)
+    return {hotel: _median(values) for hotel, values in grouped.items()}
 
 
-def _hotel_forward_medians(rows: list[dict], start, end) -> dict[str, dict]:
-    grouped: dict[str, list[float]] = defaultdict(list)
-    names: dict[str, str | None] = {}
+def _forward_products(rows: list[dict], start, end) -> dict:
+    grouped = defaultdict(list)
     for row in rows:
-        try:
-            check_in = datetime.fromisoformat(str(row.get("check_in"))).date()
-        except (TypeError, ValueError):
+        key = canonical_comparison_key(row, require_stable_room_type=True)
+        if key is None or not row.get("rate_plan_name") or not start <= key.check_in <= end:
             continue
         value = _number(nightly_adr_twd(row))
-        hotel_id = row.get("hotel_id")
-        if hotel_id and value is not None and start <= check_in <= end:
-            grouped[hotel_id].append(value)
-            names[hotel_id] = row.get("hotel_name")
-    return {
-        hotel_id: {"hotel_id": hotel_id, "hotel_name": names.get(hotel_id), "median_twd": _median(values)}
-        for hotel_id, values in grouped.items()
-    }
+        if value is not None:
+            product = (key.hotel_id, key.serialize(), row.get("source_method"),
+                       row.get("source_property_id"), row["rate_plan_name"])
+            grouped[product].append(value)
+    return {product: _median(values) for product, values in grouped.items()}
 
 
 def _daily_market_digest(rows: list[dict], names_zh: dict[str, str] | None = None) -> dict:
@@ -815,35 +807,42 @@ def _daily_market_digest(rows: list[dict], names_zh: dict[str, str] | None = Non
     comparison_day = latest_day - timedelta(days=7)
     current = _rows_for_day(rows, latest_day)
     previous = _rows_for_day(rows, comparison_day)
-    current_core = _equal_weight_median(current, core_only=True)
-    previous_core = _equal_weight_median(previous, core_only=True)
-    core_change = (
-        (current_core - previous_core) / previous_core
-        if current_core is not None and previous_core
-        else None
-    )
+    current_core = _core_medians(current)
+    previous_core = _core_medians(previous)
+    shared = current_core.keys() & previous_core.keys()
+    core_change = None
+    if shared:
+        present = _median([current_core[hotel] for hotel in shared])
+        past = _median([previous_core[hotel] for hotel in shared])
+        core_change = (present - past) / past
 
-    window_end = latest_day + timedelta(days=30)
-    current_hotels = _hotel_forward_medians(current, latest_day, window_end)
-    previous_hotels = _hotel_forward_medians(previous, latest_day, window_end)
+    window_end = (latest_day + timedelta(days=30)).isoformat()
+    today = latest_day.isoformat()
+    present_prices = _forward_products(current, today, window_end)
+    past_prices = _forward_products(previous, today, window_end)
+    products = defaultdict(list)
+    for product in present_prices.keys() & past_prices.keys():
+        products[product[0]].append(product)
+    names = {row["hotel_id"]: row.get("hotel_name") for row in current if row.get("hotel_id")}
     movers = []
-    for hotel_id in current_hotels.keys() & previous_hotels.keys():
-        present, past = current_hotels[hotel_id], previous_hotels[hotel_id]
-        if not past["median_twd"]:
-            continue
+    for hotel_id, matches in sorted(products.items()):
+        present = _median([present_prices[key] for key in matches])
+        past = _median([past_prices[key] for key in matches])
         movers.append({
             "hotel_id": hotel_id,
-            "hotel_name": present.get("hotel_name") or past.get("hotel_name"),
-            "change_pct": (present["median_twd"] - past["median_twd"]) / past["median_twd"],
-            "current_median_twd": present["median_twd"],
-            "previous_median_twd": past["median_twd"],
+            "hotel_name": names.get(hotel_id) or hotel_id,
+            "matched_products": len(matches),
+            "change_pct": (present - past) / past,
+            "current_median_twd": present,
+            "previous_median_twd": past,
         })
     largest_increase = max(movers, key=lambda item: item["change_pct"], default=None)
     largest_decrease = min(movers, key=lambda item: item["change_pct"], default=None)
 
     # Rate parity is a separate source-comparison metric. It may use OTA rows,
     # but those rows never enter the market ADR/mover calculations above.
-    parity = calculate_rate_parity(comparison_rows)
+    # The historical parity dataset remains available independently of today's digest.
+    parity = calculate_rate_parity(_rows_for_day(comparison_rows, latest_day))
     comparable = [item for item in parity if item.get("gap_percent") is not None]
     normal = [item for item in comparable if abs(item["gap_percent"]) <= .05]
     parity_rate = len(normal) / len(comparable) if comparable else None
@@ -854,11 +853,11 @@ def _daily_market_digest(rows: list[dict], names_zh: dict[str, str] | None = Non
     insights = []
     if core_change is not None:
         direction = "上漲" if core_change > 0 else "下降" if core_change < 0 else "持平"
-        insights.append(f"45–59㎡核心客房 ADR 較 7 天前{direction} {abs(core_change):.1%}。")
+        insights.append(f"相同 {len(shared)} 家飯店的 45–59㎡ 核心客房中位價較 7 天前{direction} {abs(core_change):.1%}。")
     if largest_increase and largest_increase["change_pct"] > 0:
-        insights.append(f"未來 30 天漲幅最大為 {display_name(largest_increase)}（{percent(largest_increase['change_pct'])}）。")
+        insights.append(f"未來 30 天同入住日同商品漲幅最大為 {display_name(largest_increase)}（{percent(largest_increase['change_pct'])}）。")
     if largest_decrease and largest_decrease["change_pct"] < 0:
-        insights.append(f"未來 30 天降價最多為 {display_name(largest_decrease)}（{percent(largest_decrease['change_pct'])}）。")
+        insights.append(f"未來 30 天同入住日同商品降價最多為 {display_name(largest_decrease)}（{percent(largest_decrease['change_pct'])}）。")
     if parity_rate is not None:
         insights.append(f"官網與 OTA 嚴格同商品價差在 ±5% 內的比例為 {parity_rate:.0%}（{len(normal)}/{len(comparable)} 組）。")
     else:
@@ -873,6 +872,7 @@ def _daily_market_digest(rows: list[dict], names_zh: dict[str, str] | None = Non
         "insights": insights[:4],
         "metrics": {
             "core_adr_change_pct": core_change,
+            "core_comparable_hotels": len(shared),
             "largest_increase": largest_increase,
             "largest_decrease": largest_decrease,
             "rate_parity_normal_rate": parity_rate,
@@ -931,9 +931,21 @@ def _data_quality_warnings(rows: list[dict]) -> dict:
     return {"as_of": latest.isoformat(), "hotels": warnings}
 
 
-def _history_summary(rows: list[dict]) -> dict:
+def _history_summary(rows: list[dict], catalog: list[dict] | None = None) -> dict:
     """Build the small, chart-ready payload loaded by the history landing page."""
     rows = _verified_market_rows(rows)
+    # Resolve display metadata once per ID, including legacy rows without districts.
+    master = {hotel["id"]: hotel for hotel in catalog or []}
+    identities = {}
+    for row in sorted(rows, key=lambda item: item.get("queried_at") or ""):
+        hotel_id = row.get("hotel_id")
+        hotel = master.get(hotel_id, {})
+        _, name, city, district = identities.get(hotel_id, (hotel_id, None, None, None))
+        identities[hotel_id] = (
+            hotel_id, hotel.get("name") or row.get("hotel_name") or name,
+            hotel.get("city") or row.get("city") or city,
+            hotel.get("district") or row.get("district") or district,
+        )
     daily_groups: dict[tuple, list[dict]] = defaultdict(list)
     lead_groups: dict[tuple, list[dict]] = defaultdict(list)
     hotel_groups: dict[tuple, list[dict]] = defaultdict(list)
@@ -945,9 +957,7 @@ def _history_summary(rows: list[dict]) -> dict:
         if not queried_at or total is None:
             continue
         queried_date = _parse_timestamp(queried_at).date().isoformat()
-        identity = (
-            row.get("hotel_id"), row.get("hotel_name"), row.get("city"), row.get("district")
-        )
+        identity = identities[row.get("hotel_id")]
         daily_groups[(queried_date, *identity)].append(row)
         hotel_groups[identity].append(row)
         lead = row.get("lead_days")
@@ -1212,8 +1222,10 @@ def main() -> None:
         rate_index["months"].append({"month": month, "hotels": hotels})
     RATES_INDEX_TARGET.write_text(json.dumps(rate_index, ensure_ascii=False), encoding="utf-8")
     HISTORY_SUMMARY_TARGET.parent.mkdir(parents=True, exist_ok=True)
+    catalog_path = HISTORY_SUMMARY_TARGET.with_name("hotels.json")
+    catalog = json.loads(catalog_path.read_text(encoding="utf-8"))["hotels"] if catalog_path.exists() else []
     HISTORY_SUMMARY_TARGET.write_text(
-        json.dumps(_history_summary(source_rows), ensure_ascii=False), encoding="utf-8"
+        json.dumps(_history_summary(source_rows, catalog), ensure_ascii=False), encoding="utf-8"
     )
     health_payload = {"adapters": {}}
     if HEALTH_SOURCE.exists():

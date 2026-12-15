@@ -28,7 +28,7 @@ html[lang="ja"] body,html[lang="ja"] h1,html[lang="ja"] h2,html[lang="ja"] .valu
 <header><div class="header-top"><div class="eyebrow" data-i18n="brand">Public rate intelligence · Taiwan</div><div class="locale-controls"><label class="locale-control"><span data-i18n="languageLabel">語言</span><select id="language" aria-label="Language"><option value="zh">繁體中文</option><option value="en">English</option><option value="ja">日本語</option></select></label><label class="locale-control"><span data-i18n="currencyLabel">幣別</span><select id="currency" aria-label="Currency"><option value="TWD">TWD · NT$</option><option value="USD">USD · $</option><option value="JPY">JPY · ¥</option></select></label></div></div><h1 data-i18n="title">台灣飯店房價查詢平台</h1><div class="subtitle" data-i18n="subtitle">每日追蹤台灣高端飯店官方訂房頁的公開房價、房型面積與提前訂房曲線。價格僅供市場觀察，實際訂房條件以官網為準。</div><div class="header-utilities"><div class="stamp" id="updated">等待首次資料更新</div><details class="header-export" id="headerExport"><summary data-i18n="downloadData">資料匯出與列印</summary><section class="data-tools" aria-label="資料匯出與列印"><div class="data-tools-intro"><span class="data-tools-hint" data-i18n="downloadHint">依目前篩選條件輸出資料</span><span class="export-scope-status" id="exportScopeStatus" role="status" aria-live="polite">匯出範圍：最新明細尚未載入；下載時會自動載入</span></div><div class="export-controls"><button id="exportJson" type="button" aria-describedby="exportScopeStatus notice"><span class="tool-icon" aria-hidden="true">{ }</span><span class="tool-copy"><strong data-i18n="exportJson">下載 JSON</strong><small data-i18n="exportJsonHint">完整結構化資料</small></span></button><button id="exportExcel" type="button" aria-describedby="exportScopeStatus notice"><span class="tool-icon" aria-hidden="true">X</span><span class="tool-copy"><strong data-i18n="exportExcel">下載 Excel (.xlsx)</strong><small data-i18n="exportExcelHint">試算表格式</small></span></button><button id="exportCsv" type="button" aria-describedby="exportScopeStatus notice"><span class="tool-icon" aria-hidden="true">C</span><span class="tool-copy"><strong data-i18n="exportCsv">下載 CSV</strong><small data-i18n="exportCsvHint">UTF-8</small></span></button><button id="exportPdf" type="button" data-page-print><span class="tool-icon" aria-hidden="true">P</span><span class="tool-copy"><strong data-i18n="exportPdf">PDF／列印</strong><small data-i18n="exportPdfHint">列印或另存 PDF</small></span></button></div></section></details></div></header>
 <main><nav class="section-nav" aria-label="Primary"><span class="active"><b class="nav-index">01</b><strong data-i18n="overview">即時總覽</strong><small data-i18n="overviewHint">最新房價、趨勢與飯店比較</small></span><a href="./history.html"><b class="nav-index">02</b><strong data-i18n="historyPage">歷史房價分析</strong><small data-i18n="historyNavHint">長期趨勢與提前訂房曲線</small></a><a href="./hotels.html"><b class="nav-index">03</b><strong data-i18n="profilesPage">飯店資料比較</strong><small data-i18n="profilesHint">房型、餐飲、設施與貴賓廳</small></a><a href="./map.html"><b class="nav-index">04</b><strong data-i18n="mapPage">飯店地圖</strong><small data-i18n="mapHint">全台分布與台北行政區</small></a></nav><section class="panel filters">
 <div><label for="city" data-i18n="city">城市</label><select id="city"></select></div><div><label for="district" data-i18n="district">台北行政區</label><select id="district" disabled><option value="" data-i18n="selectTaipei">請先選擇台北</option></select></div><div><label for="hotel" data-i18n="hotel">飯店</label><select id="hotel"></select></div><div id="rateSourceFilter"><label for="source" data-i18n="rateSource">價格來源</label><select id="source"></select></div><div><label for="size" data-i18n="size">房型大小</label><select id="size"><option value="" data-i18n="allSizes">所有大小</option><option value="&lt;45㎡" data-i18n="sizeCompact">&lt;45㎡</option><option value="45–59㎡" data-i18n="sizeCore">45–59㎡（核心比較）</option><option value="60–79㎡" data-i18n="sizeLarge">60–79㎡</option><option value="80㎡+" data-i18n="sizeSuite">80㎡+</option></select></div><div><label for="lead" data-i18n="lead">提前訂房天數</label><select id="lead"><option value="" data-i18n="allLead">所有天數</option><option value="1">+1</option><option value="7">+7</option><option value="14">+14</option><option value="30">+30</option><option value="60">+60</option><option value="90">+90</option></select></div><div><label for="plan" data-i18n="plan">價格方案</label><select id="plan"></select></div>
-</section><details class="competitor-set" id="competitorSet"><summary><span data-i18n="competitorSet">競爭飯店群組</span><span class="competitor-count" id="competitorCount"></span></summary><div class="competitor-set-body"><div class="competitor-set-actions"><button type="button" onclick="selectAllCompHotels()" data-i18n="selectAllHotels">全部選取</button><button type="button" onclick="clearCompHotels()" data-i18n="clearHotels">清除選取</button></div><div class="competitor-grid" id="competitorGrid"></div></div></details><section class="panel metrics"><div class="metric"><div class="label" data-i18n="marketAverageRate">市場平均房價</div><div class="value" id="average">—</div></div><div class="metric"><div class="label" data-i18n="marketMedianAdr">市場中位 ADR</div><div class="value" id="adr">—</div></div><div class="metric"><div class="label" data-i18n="coreRoomMedian">45–59㎡核心客房中位價</div><div class="value" id="coreRoom">—</div></div><div class="metric"><div class="label" data-i18n="marketSqmMedian">市場每㎡中位價</div><div class="value" id="sqm">—</div></div><div class="metric"><div class="label" data-i18n="rateCount">房價筆數</div><div class="value" id="count">—</div></div><div class="metric"><div class="label" data-i18n="roomCountPair">房型名稱／面積規格</div><div class="value" id="rooms">—</div></div></section><aside class="price-explainer" aria-live="polite"><strong data-i18n="priceNoteTitle">如何解讀房價</strong><p id="priceExplanation"></p></aside>
+</section><details class="competitor-set" id="competitorSet"><summary><span data-i18n="competitorSet">競爭飯店群組</span><span class="competitor-count" id="competitorCount"></span></summary><div class="competitor-set-body"><div class="competitor-set-actions"><button type="button" onclick="selectAllCompHotels()" data-i18n="selectAllHotels">全部選取</button><button type="button" onclick="clearCompHotels()" data-i18n="clearHotels">清除選取</button></div><div class="competitor-grid" id="competitorGrid"></div></div></details><section class="panel metrics"><div class="metric"><div class="label" data-i18n="marketAverageRate">市場平均房價</div><div class="value" id="average">—</div></div><div class="metric"><div class="label" data-i18n="marketMedianAdr">市場中位 ADR</div><div class="value" id="adr">—</div></div><div class="metric"><div class="label" data-i18n="coreRoomMedian">45–59㎡核心客房中位價</div><div class="value" id="coreRoom">—</div></div><div class="metric"><div class="label" data-i18n="marketSqmMedian">市場每㎡中位價</div><div class="value" id="sqm">—</div></div><div class="metric"><div class="label" data-i18n="rateCount">房價筆數</div><div class="value" id="count">—</div></div><div class="metric"><div class="label" data-i18n="roomCountPair">房型名稱／面積規格</div><div class="value" id="rooms">—</div></div></section><aside class="price-explainer" aria-live="polite"><strong data-i18n="priceNoteTitle">如何解讀房價</strong><p id="marketScope"></p><p id="priceExplanation"></p></aside>
 <h2 data-i18n="trend">未來入住日房價趨勢</h2><div class="panel chart-panel"><div class="chart-subtitle" data-i18n="trendHint">各飯店於不同入住日的含稅房價中位數；將游標移到線條可查看飯店名稱</div><div id="chart" class="chart-wrap"><div class="empty">…</div></div><div id="chartLegend" class="chart-legend"></div></div>
 <h2 data-i18n="heatmapTitle">日曆價格熱力圖</h2><div class="heatmap-toolbar"><div class="chart-subtitle" data-i18n="heatmapHint">顏色由綠至紅表示目前篩選市場中的相對價格；點選價格可直接篩選飯店與提前訂房天數。</div><button id="clearHeatmapSelection" class="heatmap-clear" type="button" data-i18n="clearHeatmapSelection" hidden>清除熱力圖選取</button></div><div id="priceHeatmap" class="panel price-heatmap"><div class="empty">…</div></div>
 <h2 data-i18n="compare">同期間飯店比較</h2><div class="panel table-wrap"><table><thead><tr><th><button class="sort-button" data-sort="name"><span data-i18n="hotel">飯店</span><span class="sort-arrow"></span></button></th><th class="num"><button class="sort-button" data-sort="avg"><span data-i18n="averageRate">平均房價</span><span class="sort-arrow"></span></button></th><th class="num"><button class="sort-button" data-sort="adr"><span data-i18n="adr">中位 ADR</span><span class="sort-arrow"></span></button></th><th class="num"><button class="sort-button" data-sort="core"><span data-i18n="coreRoomShort">核心客房中位價</span><span class="sort-arrow"></span></button></th><th class="num"><button class="sort-button" data-sort="sqm"><span data-i18n="sqmMedian">每㎡中位價</span><span class="sort-arrow"></span></button></th><th class="num"><button class="sort-button" data-sort="rooms"><span data-i18n="roomCountPair">房型名稱／面積規格</span><span class="sort-arrow"></span></button></th><th class="num"><button class="sort-button" data-sort="rates"><span data-i18n="rateCount">房價筆數</span><span class="sort-arrow"></span></button></th></tr></thead><tbody id="comparison"><tr><td colspan="7" class="empty">…</td></tr></tbody></table></div>
@@ -170,25 +170,25 @@ const sourceOf=row=>row.source_platform||'official',sourceName=name=>name==='off
 const qualityBadge=hotelId=>{const record=qualityWarnings.get(hotelId);if(!record)return'';const details=(record.warnings||[]).map(item=>item.message_zh||item.code).join('；');return`<span class="quality-warning" title="${esc(details)}">⚠ ${esc(T[lang].qualityWarning)}</span>`};
 const marketInsightText={
   zh:{
-    core:value=>`45–59 平方公尺核心客房的平均每日房價較 7 天前變動 ${value}。`,
-    increase:(name,value)=>`未來 30 天房價漲幅最大為 ${name}（${value}）。`,
-    decrease:(name,value)=>`未來 30 天房價降幅最大為 ${name}（${value}）。`,
+    core:(value,n)=>`相同 ${n} 家飯店的 45–59㎡ 核心客房中位價較 7 天前變動 ${value}。`,
+    increase:(name,value)=>`未來 30 天同入住日同商品漲幅最大為 ${name}（${value}）。`,
+    decrease:(name,value)=>`未來 30 天同入住日同商品降幅最大為 ${name}（${value}）。`,
     parity:(value,normal,total)=>`官網與 OTA 可嚴格比價的同商品中，價差在 ±5% 內的比例為 ${value}（${normal}/${total} 組）。`,
-    noParity:'目前沒有條件完整一致的官網與 OTA 商品可供比價。',
+    noParity:'本次查價日沒有符合嚴格比價條件的官網與 OTA 報價。',
   },
   en:{
-    core:value=>`Average daily rates for 45–59 m² rooms changed by ${value} compared with seven days ago.`,
-    increase:(name,value)=>`Largest rate increase for stays over the next 30 days: ${name} (${value}).`,
-    decrease:(name,value)=>`Largest rate decrease for stays over the next 30 days: ${name} (${value}).`,
+    core:(value,n)=>`Median rates for 45–59 m² rooms at the same ${n} hotels changed by ${value} compared with seven days ago.`,
+    increase:(name,value)=>`Largest rate increase for matched offers and stay dates over the next 30 days: ${name} (${value}).`,
+    decrease:(name,value)=>`Largest rate decrease for matched offers and stay dates over the next 30 days: ${name} (${value}).`,
     parity:(value,normal,total)=>`Among exact matches between official and OTA offers, ${value} were within ±5% of each other (${normal} of ${total}).`,
-    noParity:'No official and OTA offers currently meet the exact-match criteria.',
+    noParity:'No exact official and OTA matches on the latest observation day.',
   },
   ja:{
-    core:value=>`45～59㎡の客室の平均客室単価は、7日前比で ${value} でした。`,
-    increase:(name,value)=>`今後30日間の宿泊料金の値上がり幅が最も大きいホテルは ${name}（${value}）です。`,
-    decrease:(name,value)=>`今後30日間の宿泊料金の値下がり幅が最も大きいホテルは ${name}（${value}）です。`,
+    core:(value,n)=>`同じ${n}軒の45～59㎡の客室の料金中央値は、7日前比で ${value} でした。`,
+    increase:(name,value)=>`今後30日間の同一宿泊日・同一プランの値上がり幅が最も大きいホテルは ${name}（${value}）です。`,
+    decrease:(name,value)=>`今後30日間の同一宿泊日・同一プランの値下がり幅が最も大きいホテルは ${name}（${value}）です。`,
     parity:(value,normal,total)=>`公式サイトとOTAで条件が完全に一致するプランのうち、価格差が±5%以内の割合は ${value}（${normal}/${total}件）でした。`,
-    noParity:'現在、公式サイトとOTAで条件が完全に一致するプランはありません。',
+    noParity:'最新の調査日に公式サイトとOTAで条件が一致したプランはありません。',
   },
 };
 function localizedMarketInsights(digest){
@@ -200,7 +200,7 @@ function localizedMarketInsights(digest){
   const percent=new Intl.NumberFormat(LOCALES[lang],{style:'percent',maximumFractionDigits:0});
   const count=new Intl.NumberFormat(LOCALES[lang]);
   const insights=[];
-  if(Number.isFinite(m.core_adr_change_pct))insights.push(copy.core(change.format(m.core_adr_change_pct)));
+  if(Number.isFinite(m.core_adr_change_pct))insights.push(copy.core(change.format(m.core_adr_change_pct),count.format(m.core_comparable_hotels)));
   const increase=m.largest_increase,decrease=m.largest_decrease;
   if(increase?.change_pct>0)insights.push(copy.increase(hotelName(increase.hotel_id,increase.hotel_name),change.format(increase.change_pct)));
   if(decrease?.change_pct<0)insights.push(copy.decrease(hotelName(decrease.hotel_id,decrease.hotel_name),change.format(decrease.change_pct)));
@@ -297,17 +297,48 @@ function upcomingStayRows(rows, now=new Date()){
   const today=year+'-'+month+'-'+day;
   return rows.filter(({check_in})=>/^\d{4}-\d{2}-\d{2}$/.test(check_in)&&check_in>=today);
 }
+function freshOfficialRows(rows,now){
+  return rows.filter(row=>{
+    const age=now.getTime()-Date.parse(row.queried_at);
+    return sourceOf(row)==='official'&&age>=0&&age<=36*36e5;
+  });
+}
+function hotelStatistics(rows,coreRows){
+  const names=new Map(rows.map(row=>[row.hotel_id,row.hotel_name]));
+  const rates=items=>items.map(row=>Number(row.nightly_adr_twd??row.total_twd??row.total_price)).filter(Number.isFinite);
+  return [...names].map(([id,name])=>{
+    const items=rows.filter(row=>row.hotel_id===id);
+    const totals=rates(items);
+    const core=rates(coreRows.filter(row=>row.hotel_id===id));
+    const sizes=items.map(row=>Number(row.room_size_sqm)).filter(value=>value>0);
+    const units=items.map(row=>Number(row.price_per_sqm)).filter(value=>value>0);
+    return {
+      id,name:hotelName(id,name),avg:average(totals),adr:median(totals),core:median(core),
+      sqm:median(units),rooms:new Set(items.map(row=>row.room_type_code||row.room_type_name)).size,
+      areaSpecs:new Set(sizes).size,rates:items.length,
+    };
+  });
+}
 function render(){
+  const now=new Date();
   const rows=filteredRows();
   updateLatestExportScope(rows);
   const coreRows=filteredRows({ignoreSize:true}).filter(r=>{const size=Number(r.room_size_sqm);return size>=45&&size<60});
-  const upcomingRows=upcomingStayRows(rows);
+  const upcomingRows=upcomingStayRows(rows,now);
   renderInteractiveChart(upcomingRows);
   renderHeatmap(upcomingRows);
   renderSourceComparison();
   renderPriceExplanation(rows);
   renderRoomCatalog(rows);
-  const hotels=[...new Map(rows.map(r=>[r.hotel_id,r.hotel_name])).entries()].map(([id,name])=>{const h=rows.filter(r=>r.hotel_id===id),totals=h.map(r=>Number(r.nightly_adr_twd??r.total_twd??r.total_price)).filter(Number.isFinite),core=coreRows.filter(r=>r.hotel_id===id).map(r=>Number(r.nightly_adr_twd??r.total_twd??r.total_price)).filter(Number.isFinite),sizes=h.map(r=>Number(r.room_size_sqm)).filter(v=>Number.isFinite(v)&&v>0);return{id,name:hotelName(id,name),avg:average(totals),adr:median(totals),core:median(core),sqm:median(h.map(r=>Number(r.price_per_sqm)).filter(v=>Number.isFinite(v)&&v>0)),rooms:new Set(h.map(r=>r.room_type_code||r.room_type_name)).size,areaSpecs:new Set(sizes).size,rates:h.length}});
+  const comparisonHotels=hotelStatistics(rows,coreRows);
+  const marketRows=freshOfficialRows(upcomingRows,now);
+  const hotels=hotelStatistics(marketRows,freshOfficialRows(upcomingStayRows(coreRows,now),now));
+  const scope={
+    zh:`市場指標採近 36 小時官網報價，限今天起入住，共 ${hotels.length} 家。下方筆數與明細依篩選條件顯示。`,
+    en:`Market metrics cover ${hotels.length} hotels with direct quotes in the last 36 hours for stays starting today or later. Counts and details follow your filters.`,
+    ja:`市場指標は直近36時間の公式料金で、本日以降に宿泊する${hotels.length}軒が対象です。件数と明細は絞り込み条件に従います。`,
+  };
+  document.querySelector('#marketScope').textContent=scope[lang];
   document.querySelector('#average').textContent=money(average(hotels.map(h=>h.avg).filter(Number.isFinite)));
   document.querySelector('#adr').textContent=money(median(hotels.map(h=>h.adr).filter(Number.isFinite)));
   document.querySelector('#coreRoom').textContent=money(median(hotels.map(h=>h.core).filter(Number.isFinite)));
@@ -316,9 +347,9 @@ function render(){
   const roomNames=new Set(rows.map(r=>`${r.hotel_id}|${r.room_type_code||r.room_type_name}`)).size,areaSpecs=new Set(rows.map(r=>Number(r.room_size_sqm)).filter(v=>Number.isFinite(v)&&v>0)).size;
   document.querySelector('#rooms').textContent=`${roomNames}／${areaSpecs}`;
   const direction=comparisonSort.direction==='asc'?1:-1;
-  hotels.sort((a,b)=>comparisonSort.key==='name'?direction*a.name.localeCompare(b.name,locale[lang]):direction*((a[comparisonSort.key]??-Infinity)-(b[comparisonSort.key]??-Infinity)));
+  comparisonHotels.sort((a,b)=>comparisonSort.key==='name'?direction*a.name.localeCompare(b.name,locale[lang]):direction*((a[comparisonSort.key]??-Infinity)-(b[comparisonSort.key]??-Infinity)));
   document.querySelectorAll('.sort-button').forEach(button=>{const arrow=button.querySelector('.sort-arrow'),active=button.dataset.sort===comparisonSort.key;arrow.textContent=active?(comparisonSort.direction==='asc'?'▲':'▼'):'';button.setAttribute('aria-sort',active?(comparisonSort.direction==='asc'?'ascending':'descending'):'none')});
-  document.querySelector('#comparison').innerHTML=hotels.length?hotels.map(h=>`<tr><td><strong>${esc(h.name)}</strong>${qualityBadge(h.id)}</td><td class="num">${money(h.avg)}</td><td class="num">${money(h.adr)}</td><td class="num">${money(h.core)}</td><td class="num">${money(h.sqm)}</td><td class="num"><span class="room-count-pair" title="${esc(T[lang].roomCountPair)}"><strong>${h.rooms}</strong><small>／${h.areaSpecs}</small></span></td><td class="num">${h.rates}</td></tr>`).join(''):`<tr><td colspan="7" class="empty">${T[lang].noData}</td></tr>`;
+  document.querySelector('#comparison').innerHTML=comparisonHotels.length?comparisonHotels.map(h=>`<tr><td><strong>${esc(h.name)}</strong>${qualityBadge(h.id)}</td><td class="num">${money(h.avg)}</td><td class="num">${money(h.adr)}</td><td class="num">${money(h.core)}</td><td class="num">${money(h.sqm)}</td><td class="num"><span class="room-count-pair" title="${esc(T[lang].roomCountPair)}"><strong>${h.rooms}</strong><small>／${h.areaSpecs}</small></span></td><td class="num">${h.rates}</td></tr>`).join(''):`<tr><td colspan="7" class="empty">${T[lang].noData}</td></tr>`;
   document.querySelector('#rows').innerHTML=!detailsLoaded?`<tr><td colspan="10" class="empty">${T[lang].detailsDeferred}</td></tr>`:rows.length?rows.slice(0,300).map(r=>{const unit=Number(r.price_per_sqm);return`<tr><td><strong>${esc(hotelName(r.hotel_id,r.hotel_name))}</strong></td><td>${esc(sourceName(sourceOf(r)))}</td><td>${esc(r.room_type_name)}<br><span class="badge">${esc(r.room_size_sqm??'?')}㎡</span></td><td>${esc(r.check_in)}</td><td>+${esc(r.lead_days)}</td><td>${esc(r.rate_plan_name)}</td><td>${r.breakfast_included===true?T[lang].yes:r.breakfast_included===false?T[lang].no:T[lang].unknown}</td><td class="num">${money(r.price_before_tax==null?null:Number(r.price_before_tax))}</td><td class="num">${money(Number(r.total_price))}</td><td class="num">${money(r.price_per_sqm!=null&&Number.isFinite(unit)&&unit>0?unit:null)}</td></tr>`}).join(''):`<tr><td colspan="10" class="empty">${T[lang].noData}</td></tr>`;
 }
 Object.assign(T.zh,{exportCsv:'下載 CSV',exportCsvHint:'UTF-8'});
