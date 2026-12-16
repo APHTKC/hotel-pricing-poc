@@ -215,12 +215,20 @@ async def run_daily_rates(
                         )
                         consecutive_failures = 0
                         continue
-                    if extra and lead_days not in extra and not any(
-                        rate.hotel_id == hotel.id and rate.check_in == check_in
+                    matching = [
+                        rate for rate in rates
+                        if rate.hotel_id == hotel.id and rate.check_in == check_in
                         and rate.check_out == check_in + timedelta(days=1)
-                        and priority_nightly_price(rate) is not None
-                        for rate in rates
-                    ):
+                    ]
+                    if not matching:
+                        raise ValueError("No rates matched the requested hotel and stay dates")
+                    if len(matching) != len(rates):
+                        failures.append({
+                            "hotel_id": hotel.id, "lead_days": str(lead_days),
+                            "error": f"Excluded {len(rates) - len(matching)} mismatched hotel or stay rows",
+                        })
+                    rates = matching
+                    if extra and not any(priority_nightly_price(rate) is not None for rate in rates):
                         regular_covered = False
                     observations.extend(
                         rate.model_copy(

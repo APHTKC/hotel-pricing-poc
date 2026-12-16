@@ -419,7 +419,7 @@ def test_extra_date_requires_valid_matching_offers_on_every_regular_date(monkeyp
     hotel = next(h for h in load_hotels(Path("config/hotels.daily.yaml")) if h.adapter == "okura")
     started = datetime(2026, 12, 16, 1, tzinfo=UTC)
     monkeypatch.setattr(daily_rates, "load_hotels", lambda: [hotel])
-    monkeypatch.setattr(daily_rates, "get_store", lambda settings: MemoryStore())
+    monkeypatch.setattr(daily_rates, "get_store", lambda settings: store)
     settings = Settings(demo_mode=False, lead_days="1,7", local_data_path=tmp_path / "prices.jsonl",
                         adapter_health_path=tmp_path / "health.json", diagnostic_snapshot_dir=tmp_path / "diag")
 
@@ -439,5 +439,9 @@ def test_extra_date_requires_valid_matching_offers_on_every_regular_date(monkeyp
     for override in ({}, {"source_platform": "booking_com"}, {"check_in": started.date()},
                      {"hotel_id": "other"}, {"status": "unavailable"}, {"total_price": 0}):
         calls = []
-        asyncio.run(daily_rates.run_daily_rates(settings, started_at=started))
+        store = MemoryStore()
+        result = asyncio.run(daily_rates.run_daily_rates(settings, started_at=started))
+        if "check_in" in override or "hotel_id" in override:
+            assert [row.lead_days for row in store.rows] == [7]
+            assert "requested hotel" in result.failures[0]["error"]
         assert calls == ([1, 7] if override else [1, 7, 3])
