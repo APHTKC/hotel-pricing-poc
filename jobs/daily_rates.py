@@ -1,7 +1,7 @@
 import asyncio
 import logging
 from collections import defaultdict
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 from statistics import median
 from time import perf_counter
 from uuid import uuid4
@@ -42,7 +42,8 @@ def priority_nightly_price(row: object):
 
 
 def priority_hotel_coverage(
-    hotels: list[Hotel], settings: Settings, started: datetime
+    hotels: list[Hotel], settings: Settings, started: datetime,
+    *, missing_dates: dict[str, list[date]] | None = None,
 ) -> tuple[set[str], set[str]]:
     """Use the median of daily official, two-adult room-night medians."""
     eligible = {
@@ -83,6 +84,12 @@ def priority_hotel_coverage(
                 covered_today.add(hotel_id)
             else:
                 prices[hotel_id][day].append(price)
+    if missing_dates is not None:
+        # Count completed Taipei query days once, regardless of rooms or runs.
+        days = [today - timedelta(days=n) for n in range(30, 0, -1)]
+        for hotel_id in sorted(eligible):
+            observed = prices.get(hotel_id, {})
+            missing_dates[hotel_id] = [day for day in days if day not in observed]
     qualified = {
         hotel_id for hotel_id, days in prices.items()
         if median([median(values) for values in days.values()]) > PRIORITY_MIN_ADR_TWD
@@ -134,7 +141,10 @@ async def run_daily_rates(
     )
 
     hotels = load_hotels()
-    priority_ids, covered_today = priority_hotel_coverage(hotels, settings, started)
+    missing_dates = {}
+    priority_ids, covered_today = priority_hotel_coverage(
+        hotels, settings, started, missing_dates=missing_dates
+    )
     already_covered = []
     if settings.priority_only:
         hotels = [hotel for hotel in hotels if hotel.city == "Taipei" and hotel.id in priority_ids]
@@ -259,6 +269,7 @@ async def run_daily_rates(
         finished_at=utc_now(),
         observations=written,
         failures=failures,
+        core_missing_dates=missing_dates,
         priority_live_rows=priority_live_rows,
         priority_already_covered=already_covered,
         storage_backend=settings.storage_backend,

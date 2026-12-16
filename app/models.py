@@ -129,5 +129,6 @@ class JobResult(BaseModel):
     observations: int
     failures: list[dict[str, str]] = Field(default_factory=list)
     priority_live_rows: dict[str, int] = Field(default_factory=dict)
+    core_missing_dates: dict[str, list[date]] = Field(default_factory=dict)
     priority_already_covered: list[str] = Field(default_factory=list)
     storage_backend: str

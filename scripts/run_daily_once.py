@@ -24,6 +24,13 @@ async def main() -> None:
             handle.write(f"- Priority hotels already covered before recovery: {len(result.priority_already_covered)}\n")
             if missing:
                 handle.write("- Priority hotels with no live official rates this run: " + ", ".join(missing) + "\n")
+            if result.core_missing_dates:
+                handle.write("\n### Core hotels · previous 30 complete Taipei query days\n\n")
+                handle.write("Live official quotes for one room and two adults. A gap does not imply sold out.\n\n")
+                handle.write("| Hotel | Days covered | Missing query dates |\n|---|---:|---|\n")
+                for hotel_id, gaps in result.core_missing_dates.items():
+                    dates = ", ".join(d.isoformat() for d in gaps) or "—"
+                    handle.write(f"| {hotel_id} | {30 - len(gaps)}/30 | {dates} |\n")
     if result.observations == 0 and not settings.priority_only:
         raise SystemExit(
             "No live observations were collected; existing published data was preserved."

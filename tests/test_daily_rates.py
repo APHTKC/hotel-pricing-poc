@@ -126,6 +126,13 @@ def test_priority_recovers_only_uncovered_taipei_core_hotels(monkeypatch, tmp_pa
     result = asyncio.run(daily_rates.run_daily_rates(settings, started_at=started))
     assert attempts == ["pinned", "priority"]
     assert result.priority_already_covered == ["covered"]
+    gaps = result.core_missing_dates
+    assert "supplemental" not in gaps
+    assert len(gaps["covered"]) == 29
+    assert "2026-12-09" not in [d.isoformat() for d in gaps["covered"]]
+    assert gaps["covered"][-1].isoformat() == "2026-12-10"
+    assert len(gaps["ota_only"]) == len(gaps["pinned"]) == 30
+    assert gaps["pinned"][0].isoformat() == "2026-11-11"
     assert result.priority_live_rows == {"priority": 0, "pinned": 0}
 
 
