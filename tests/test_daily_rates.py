@@ -358,3 +358,23 @@ def test_invalid_prices_cannot_count_as_official_coverage():
 
     for invalid in ("NaN", "Infinity", "-Infinity", "sNaN"):
         assert nightly_adr_twd({"total_twd": invalid, "nights": 1}) is None
+
+
+def test_daily_stops_remaining_dates_when_first_failure_starts_cooldown(monkeypatch, tmp_path):
+    class FailingScraper(EmptyScraper):
+        async def fetch_rates(self, *args, **kwargs):
+            self.calls += 1
+            raise TimeoutError("timeout")
+
+    scraper = FailingScraper()
+    hotel = Hotel(id="test", name="Test", short_name="Test", city="Taipei",
+                  country="TW", booking_url="https://example.com", adapter="test")
+    monkeypatch.setattr(daily_rates, "load_hotels", lambda: [hotel])
+    monkeypatch.setattr(daily_rates, "get_scraper", lambda *args: scraper)
+    monkeypatch.setattr(daily_rates, "get_store", lambda *args: MemoryStore())
+    settings = Settings(local_data_path=tmp_path / "history.jsonl", lead_days="1,7,14",
+                        backoff_failure_threshold=1, adapter_health_path=tmp_path / "health.json",
+                        diagnostic_snapshot_dir=tmp_path / "diag")
+    asyncio.run(daily_rates.run_daily_rates(settings))
+    assert scraper.calls == 1
+    assert scraper.closed
