@@ -404,3 +404,33 @@ def test_okura_three_day_pilot_is_bounded_and_skips_recovery():
     assert extra(okura, (1,), False) == ()
     assert extra(okura.model_copy(update={"market_scope": "supplemental"}), regular, False) == ()
     assert extra(okura.model_copy(update={"extra_lead_day": None}), regular, False) == ()
+
+
+def test_extra_date_requires_valid_matching_offers_on_every_regular_date(monkeypatch, tmp_path):
+    from app.models import RateObservation
+
+    hotel = next(h for h in load_hotels(Path("config/hotels.daily.yaml")) if h.adapter == "okura")
+    started = datetime(2026, 12, 16, 1, tzinfo=UTC)
+    monkeypatch.setattr(daily_rates, "load_hotels", lambda: [hotel])
+    monkeypatch.setattr(daily_rates, "get_store", lambda settings: MemoryStore())
+    settings = Settings(demo_mode=False, lead_days="1,7", local_data_path=tmp_path / "prices.jsonl",
+                        adapter_health_path=tmp_path / "health.json", diagnostic_snapshot_dir=tmp_path / "diag")
+
+    class Recorder(EmptyScraper):
+        async def fetch_rates(self, hotel, check_in, check_out, adults=2):
+            lead = (check_in - started.date()).days
+            calls.append(lead)
+            offer = RateObservation(
+                observation_id=str(lead), queried_at=started, check_in=check_in, check_out=check_out,
+                lead_days=lead, hotel_id=hotel.id, hotel_name=hotel.name, room_type_code="R",
+                room_type_name="Room", rate_plan_code="BAR", rate_plan_name="BAR",
+                total_price=8000, currency="TWD", source_url="https://example.com", status="live",
+            )
+            return [offer.model_copy(update=override)] if lead == 1 else [offer]
+
+    monkeypatch.setattr(daily_rates, "get_scraper", lambda *args: Recorder())
+    for override in ({}, {"source_platform": "booking_com"}, {"check_in": started.date()},
+                     {"hotel_id": "other"}, {"status": "unavailable"}, {"total_price": 0}):
+        calls = []
+        asyncio.run(daily_rates.run_daily_rates(settings, started_at=started))
+        assert calls == ([1, 7] if override else [1, 7, 3])

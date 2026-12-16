@@ -185,8 +185,9 @@ async def run_daily_rates(
                 lead_days_to_collect = tuple(dict.fromkeys((*lead_days_to_collect, *comparison_days)))
             extra = extra_stay_days(hotel, lead_days_to_collect, settings.priority_only)
             failures_before = len(failures)
+            regular_covered = True
             for lead_days in (*lead_days_to_collect, *extra):
-                if lead_days in extra and len(failures) != failures_before:
+                if lead_days in extra and (not regular_covered or len(failures) != failures_before):
                     break
                 check_in = hotel_today + timedelta(days=lead_days)
                 request_started = perf_counter()
@@ -204,6 +205,13 @@ async def run_daily_rates(
                         )
                         consecutive_failures = 0
                         continue
+                    if extra and lead_days not in extra and not any(
+                        rate.hotel_id == hotel.id and rate.check_in == check_in
+                        and rate.check_out == check_in + timedelta(days=1)
+                        and priority_nightly_price(rate) is not None
+                        for rate in rates
+                    ):
+                        regular_covered = False
                     observations.extend(
                         rate.model_copy(
                             update={
