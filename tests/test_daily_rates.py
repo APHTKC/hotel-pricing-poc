@@ -378,3 +378,16 @@ def test_daily_stops_remaining_dates_when_first_failure_starts_cooldown(monkeypa
     asyncio.run(daily_rates.run_daily_rates(settings))
     assert scraper.calls == 1
     assert scraper.closed
+
+
+def test_priority_live_and_saved_rates_share_eligibility():
+    from types import SimpleNamespace
+
+    valid = dict(status="live", source_platform="official", adults=2, children=0,
+                 rooms=1, total_twd=12000, nights=2)
+    for convert in (dict, SimpleNamespace):
+        assert daily_rates.priority_nightly_price(convert(**valid)) == 6000
+        for change in (dict(source_platform=""), dict(source_platform="booking_com"),
+                       dict(status="demo"), dict(adults=1), dict(children=1),
+                       dict(rooms=2), dict(total_twd=0), dict(total_twd="NaN")):
+            assert daily_rates.priority_nightly_price(convert(**(valid | change))) is None

@@ -11,7 +11,7 @@ from app.settings import Settings, get_settings
 from config.loader import load_hotels
 from scrapers.registry import get_scraper
 from services.adapter_health import AdapterHealthStore, BackoffPolicy, status_code_from_exception
-from services.pricing import nightly_adr_twd
+from services.pricing import field, nightly_adr_twd
 from services.timezones import local_date_at, utc_now
 from storage.factory import get_store
 from storage.local_jsonl import iter_jsonl_records, jsonl_partition_paths
@@ -30,6 +30,15 @@ def parse_lead_days(value: str) -> tuple[int, ...]:
     if not days or any(day < 1 for day in days):
         raise ValueError("LEAD_DAYS must contain positive comma-separated integers")
     return days
+
+
+def priority_nightly_price(row: object):
+    """Apply the same eligibility rules to live responses and saved observations."""
+    if (field(row, "status") != "live" or field(row, "source_platform") != "official"
+            or field(row, "adults") != 2 or field(row, "children") != 0
+            or field(row, "rooms") != 1):
+        return None
+    return nightly_adr_twd(row)
 
 
 def priority_hotel_coverage(
@@ -58,10 +67,7 @@ def priority_hotel_coverage(
             continue
         for row in iter_jsonl_records(shard):
             hotel_id = row.get("hotel_id")
-            if (hotel_id not in eligible or row.get("status") != "live"
-                    or row.get("source_platform") != "official"
-                    or row.get("adults") != 2 or row.get("children") != 0
-                    or row.get("rooms") != 1):
+            if hotel_id not in eligible:
                 continue
             try:
                 queried = datetime.fromisoformat(row["queried_at"])
@@ -70,7 +76,7 @@ def priority_hotel_coverage(
                 continue
             if not first_day <= day <= today or queried >= started:
                 continue
-            price = nightly_adr_twd(row)
+            price = priority_nightly_price(row)
             if price is None:
                 continue
             if day == today:
@@ -198,7 +204,7 @@ async def run_daily_rates(
                     )
                     if hotel.id in priority_live_rows:
                         priority_live_rows[hotel.id] += sum(
-                            rate.status == "live" and (rate.source_platform or "official") == "official"
+                            rate.hotel_id == hotel.id and priority_nightly_price(rate) is not None
                             for rate in rates
                         )
                     health_store.record_success(hotel.adapter, hotel.id, duration_ms)
