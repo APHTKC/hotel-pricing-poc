@@ -90,6 +90,11 @@ def test_priority_recovers_only_uncovered_taipei_core_hotels(monkeypatch, tmp_pa
         base | {"hotel_id": item.id, "total_twd": 5000 if item.id == "low" else 6000}
         for item in hotels if item.id not in {"pinned", "ota_only"}
     ]
+    # Unknown sources cannot qualify a hotel or suppress a real recovery.
+    for source in (None, "", "unknown"):
+        rows.append(base | {"hotel_id": "ota_only", "total_twd": 9000, "source_platform": source})
+        rows.append(base | {"hotel_id": "pinned", "total_twd": 9000, "source_platform": source,
+                            "queried_at": "2026-12-10T22:30:00Z"})
     rows.extend([
         base | {"hotel_id": "covered", "total_twd": 6000, "queried_at": "2026-12-10T22:30:00Z"},
         base | {"hotel_id": "ota_only", "total_twd": 9000, "source_platform": "booking_com"},
@@ -346,3 +351,10 @@ def test_weekly_supplemental_hotels_collect_only_representative_lead_days(monkey
     assert scraper.calls == 2
     assert scraper.closed is True
     assert {failure["lead_days"] for failure in result.failures} == {"14", "60"}
+
+
+def test_invalid_prices_cannot_count_as_official_coverage():
+    from services.pricing import nightly_adr_twd
+
+    for invalid in ("NaN", "Infinity", "-Infinity", "sNaN"):
+        assert nightly_adr_twd({"total_twd": invalid, "nights": 1}) is None

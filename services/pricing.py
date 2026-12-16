@@ -50,7 +50,7 @@ def nightly_adr_twd(row: object) -> Decimal | None:
         value = Decimal(str(total))
     except (TypeError, ValueError, InvalidOperation):
         return None
-    if value <= 0 or not nights:
+    if not value.is_finite() or value <= 0 or not nights:
         return None
     return value / Decimal(nights)
 

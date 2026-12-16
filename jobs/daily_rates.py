@@ -59,7 +59,7 @@ def priority_hotel_coverage(
         for row in iter_jsonl_records(shard):
             hotel_id = row.get("hotel_id")
             if (hotel_id not in eligible or row.get("status") != "live"
-                    or (row.get("source_platform") or "official") != "official"
+                    or row.get("source_platform") != "official"
                     or row.get("adults") != 2 or row.get("children") != 0
                     or row.get("rooms") != 1):
                 continue
