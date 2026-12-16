@@ -32,6 +32,7 @@ class Hotel(BaseModel):
     enabled: bool = True
     market_scope: Literal["core", "supplemental"] = "core"
     collection_frequency: Literal["daily", "weekly"] = "daily"
+    extra_lead_day: PositiveInt | None = None
     recheck_lead_days: tuple[PositiveInt, ...] = ()
     priority_track: bool = False
 

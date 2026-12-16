@@ -17,6 +17,7 @@ hotels:
     country: TW
     booking_url: https://www.okurataipei.com.tw/en/
     adapter: okura
+    extra_lead_day: 3
     automation_status: verified
     automation_note: "Official Okura daily tracking remains active. Public OTA coverage includes Booking.com plus Hotels.com/Expedia. On 2026-10-18, the official engine returned 23 offers for 2026-12-22; its written three-day cancellation deadline is normalized to 2026-12-19. Hotels.com loaded the canonical property but explicitly showed no availability for that stay, so no alternate date was retried and no false parity was produced. The prior 2027-01-08 Hotels.com snapshot remains available with four complete two-adult, room-only, tax-inclusive offers from TWD 8,384 to 9,419."
   - id: mo_taipei

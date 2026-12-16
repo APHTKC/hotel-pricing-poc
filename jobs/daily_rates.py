@@ -97,6 +97,15 @@ def collection_priority(hotel: Hotel, priority_ids: set[str]) -> tuple:
     return 0, city_rank, not hotel.priority_track
 
 
+def extra_stay_days(hotel: Hotel, regular: tuple[int, ...], recovery: bool) -> tuple[int, ...]:
+    """Bound the near-term pilot to one additional date per opted-in daily hotel."""
+    day = hotel.extra_lead_day
+    if (recovery or hotel.market_scope != "core" or hotel.collection_frequency != "daily"
+            or day is None or day in regular or not {1, 7}.issubset(regular)):
+        return ()
+    return (day,)
+
+
 async def run_daily_rates(
     settings: Settings | None = None,
     health_store: AdapterHealthStore | None = None,
@@ -174,7 +183,11 @@ async def run_daily_rates(
                     day + 1 for day in hotel.recheck_lead_days if day in lead_days_to_collect
                 )
                 lead_days_to_collect = tuple(dict.fromkeys((*lead_days_to_collect, *comparison_days)))
-            for lead_days in lead_days_to_collect:
+            extra = extra_stay_days(hotel, lead_days_to_collect, settings.priority_only)
+            failures_before = len(failures)
+            for lead_days in (*lead_days_to_collect, *extra):
+                if lead_days in extra and len(failures) != failures_before:
+                    break
                 check_in = hotel_today + timedelta(days=lead_days)
                 request_started = perf_counter()
                 try:

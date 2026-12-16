@@ -391,3 +391,16 @@ def test_priority_live_and_saved_rates_share_eligibility():
                        dict(status="demo"), dict(adults=1), dict(children=1),
                        dict(rooms=2), dict(total_twd=0), dict(total_twd="NaN")):
             assert daily_rates.priority_nightly_price(convert(**(valid | change))) is None
+
+
+def test_okura_three_day_pilot_is_bounded_and_skips_recovery():
+    hotels = load_hotels(Path("config/hotels.daily.yaml"))
+    regular = (1, 7, 14, 30, 60, 90)
+    okura = next(h for h in hotels if h.id == "okura_prestige_taipei")
+    extra = daily_rates.extra_stay_days
+    assert extra(okura, regular, False) == (3,)
+    assert extra(okura, regular, True) == ()
+    assert extra(okura, regular + (3,), False) == ()
+    assert extra(okura, (1,), False) == ()
+    assert extra(okura.model_copy(update={"market_scope": "supplemental"}), regular, False) == ()
+    assert extra(okura.model_copy(update={"extra_lead_day": None}), regular, False) == ()
