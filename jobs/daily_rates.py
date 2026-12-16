@@ -1,5 +1,8 @@
 import asyncio
 import logging
+import json
+from pathlib import Path
+from services.taipei_events import event_days
 from collections import defaultdict
 from datetime import UTC, date, datetime, timedelta
 from statistics import median
@@ -104,12 +107,25 @@ def collection_priority(hotel: Hotel, priority_ids: set[str]) -> tuple:
     return 0, city_rank, not hotel.priority_track
 
 
-def extra_stay_days(hotel: Hotel, regular: tuple[int, ...], recovery: bool) -> tuple[int, ...]:
+def extra_stay_days(hotel: Hotel, regular: tuple[int, ...], recovery: bool, today: date | None = None) -> tuple[int, ...]:
     """Bound the near-term pilot to one additional date per opted-in daily hotel."""
     day = hotel.extra_lead_day
     if (recovery or hotel.market_scope != "core" or hotel.collection_frequency != "daily"
             or day is None or day in regular or not {1, 7}.issubset(regular)):
         return ()
+    if hotel.extra_event_id:
+        if today is None or hotel.city != "Taipei":
+            return ()
+        calendar = Path(__file__).resolve().parents[1] / "config/taipei_events.json"
+        events = json.loads(calendar.read_text(encoding="utf-8"))
+        targets = {d for e in events if e["id"] == hotel.extra_event_id for d in event_days(e)}
+        stay = today + timedelta(days=day)
+        if stay not in targets:
+            # Sample the same weekdays one and two weeks before the event.
+            if not any(stay + timedelta(weeks=n) in targets for n in (1, 2)):
+                return ()
+            if any(stay in event_days(e) for e in events):
+                return ()
     return (day,)
 
 
@@ -193,7 +209,7 @@ async def run_daily_rates(
                     day + 1 for day in hotel.recheck_lead_days if day in lead_days_to_collect
                 )
                 lead_days_to_collect = tuple(dict.fromkeys((*lead_days_to_collect, *comparison_days)))
-            extra = extra_stay_days(hotel, lead_days_to_collect, settings.priority_only)
+            extra = extra_stay_days(hotel, lead_days_to_collect, settings.priority_only, hotel_today)
             failures_before = len(failures)
             regular_covered = True
             for lead_days in (*lead_days_to_collect, *extra):

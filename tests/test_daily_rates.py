@@ -445,3 +445,19 @@ def test_extra_date_requires_valid_matching_offers_on_every_regular_date(monkeyp
             assert [row.lead_days for row in store.rows] == [7]
             assert "requested hotel" in result.failures[0]["error"]
         assert calls == ([1, 7] if override else [1, 7, 3])
+
+
+def test_nangang_exhibition_pilot_matches_lead_and_excludes_other_holidays():
+    from datetime import date, timedelta
+
+    hotel = next(h for h in load_hotels() if h.id == "grand_hilai_taipei")
+
+    def extra(stay, recovery=False):
+        today = date.fromisoformat(stay) - timedelta(days=21)
+        return daily_rates.extra_stay_days(hotel, (1, 7, 14, 30, 60, 90), recovery, today)
+
+    assert extra("2027-01-21") == extra("2027-01-24") == (21,)
+    assert extra("2027-01-14") == (21,)
+    assert extra("2027-01-21", True) == ()
+    assert extra("2027-01-20") == extra("2027-01-25") == ()
+    assert extra("2027-01-02") == ()
