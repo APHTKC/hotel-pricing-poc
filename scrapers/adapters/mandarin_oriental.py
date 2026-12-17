@@ -132,11 +132,6 @@ class MandarinOrientalScraper(CapellaScraper):
                 )
                 cancellation = await self._read_cancellation_policy(page, rate)
                 breakfast = breakfast_included([plan_name, description])
-                if breakfast is None and any(
-                    term in plan_name.casefold()
-                    for term in ("best available rate", "plan ahead")
-                ):
-                    breakfast = False
 
                 service_charge = displayed_price * MO_SERVICE_RATE
                 tax = displayed_price * MO_VAT_ON_BASE_AND_SERVICE
