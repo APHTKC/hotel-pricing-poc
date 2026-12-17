@@ -165,6 +165,7 @@ class FastBookingScraper(CapellaScraper):
         for row in rows:
             room_code = str(row.get("room") or "").strip()
             rate_code = str(row.get("rate") or "").strip()
+            currency = str(row.get("currency") or config.get("currency") or "TWD").strip().upper()
             amount = row.get("totalPrice")
             if not room_code or not rate_code or amount is None:
                 continue
@@ -206,13 +207,13 @@ class FastBookingScraper(CapellaScraper):
                     tax=None,
                     tax_inclusion=TaxInclusion.UNKNOWN,
                     total_price=Decimal(str(amount)),
-                    currency=str(row.get("currency") or config.get("currency") or "TWD"),
+                    currency=currency,
                     source_platform="official",
                     source_method="public_booking_api",
                     source_property_id=config["property"],
                     source_url=source_url,
                     status=ScrapeStatus.LIVE,
-                    fx_rate_to_twd=Decimal("1"),
+                    fx_rate_to_twd=Decimal("1") if currency in {"TWD", "NTD"} else None,
                 )
             )
         return observations

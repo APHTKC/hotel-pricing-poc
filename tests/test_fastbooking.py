@@ -97,3 +97,18 @@ def test_observations_preserve_unknown_terms_instead_of_guessing():
     assert rate.breakfast_included is None
     assert rate.cancellation_policy is None
     assert rate.source_property_id == "twtai17118"
+
+
+@pytest.mark.parametrize("currency", ["USD", "JPY", None])
+def test_foreign_quotes_do_not_assume_twd_parity(currency):
+    config = dict(_config(), currency="USD")
+    rows = [{"room": "Premier-Twin", "rate": "BAR", "totalPrice": 125, "currency": currency}]
+    rate, = FastBookingScraper._observations(
+        rows, _hotel(), date(2026, 12, 31), date(2027, 1, 1), 2,
+        datetime(2026, 12, 17, tzinfo=UTC), config, "https://example.test/quotation",
+    )
+    assert rate.currency == (currency or "USD")
+    assert rate.total_price == Decimal("125")
+    assert rate.fx_rate_to_twd is None
+    assert rate.total_twd is None
+    assert rate.room_size_sqm is None
