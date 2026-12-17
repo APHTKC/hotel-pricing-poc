@@ -661,18 +661,18 @@
     "okura:okura_prestige_taipei": {
       "adapter": "okura",
       "hotel_id": "okura_prestige_taipei",
-      "attempts": 364,
+      "attempts": 365,
       "successes": 275,
-      "failures": 89,
+      "failures": 90,
       "blocked_count": 0,
-      "consecutive_failures": 3,
-      "total_response_ms": 6063627.818435009,
-      "average_response_ms": 16658.32,
-      "success_rate": 0.7555,
+      "consecutive_failures": 4,
+      "total_response_ms": 6111123.670461008,
+      "average_response_ms": 16742.8,
+      "success_rate": 0.7534,
       "last_status": "failed",
-      "last_attempt_at": "2026-12-17T02:35:01.528551+00:00",
+      "last_attempt_at": "2026-12-17T14:38:53.790956+00:00",
       "last_success_at": "2026-12-16T09:56:43.160730+00:00",
-      "cooldown_until": "2026-12-17T14:35:01.528551+00:00",
+      "cooldown_until": "2026-12-18T14:38:53.790956+00:00",
       "daily": {
         "2026-09-24": {
           "attempts": 11,
@@ -1287,13 +1287,13 @@
           "average_response_ms": 19410.23
         },
         "2026-12-17": {
-          "attempts": 1,
+          "attempts": 2,
           "successes": 0,
-          "failures": 1,
+          "failures": 2,
           "blocked": 0,
-          "response_ms": 48127.51,
+          "response_ms": 95623.36,
           "success_rate": 0.0,
-          "average_response_ms": 48127.51
+          "average_response_ms": 47811.68
         }
       }
     },
@@ -2501,18 +2501,18 @@
     "grand_hilai:grand_hilai_taipei": {
       "adapter": "grand_hilai",
       "hotel_id": "grand_hilai_taipei",
-      "attempts": 439,
+      "attempts": 440,
       "successes": 431,
-      "failures": 8,
+      "failures": 9,
       "blocked_count": 0,
-      "consecutive_failures": 3,
-      "total_response_ms": 3025570.631856999,
-      "average_response_ms": 6891.96,
-      "success_rate": 0.9818,
+      "consecutive_failures": 4,
+      "total_response_ms": 3074231.5937679987,
+      "average_response_ms": 6986.89,
+      "success_rate": 0.9795,
       "last_status": "failed",
-      "last_attempt_at": "2026-12-16T18:27:59.200655+00:00",
+      "last_attempt_at": "2026-12-17T14:39:42.496511+00:00",
       "last_success_at": "2026-12-15T16:11:14.908276+00:00",
-      "cooldown_until": "2026-12-17T06:27:59.200655+00:00",
+      "cooldown_until": "2026-12-18T14:39:42.496511+00:00",
       "daily": {
         "2026-09-24": {
           "attempts": 12,
@@ -3143,6 +3143,15 @@
           "response_ms": 154671.57,
           "success_rate": 0.0,
           "average_response_ms": 51557.19
+        },
+        "2026-12-17": {
+          "attempts": 1,
+          "successes": 0,
+          "failures": 1,
+          "blocked": 0,
+          "response_ms": 48660.96,
+          "success_rate": 0.0,
+          "average_response_ms": 48660.96
         }
       }
     },
@@ -11460,18 +11469,18 @@
     "grand_hilai:grand_hotel_taipei": {
       "adapter": "grand_hilai",
       "hotel_id": "grand_hotel_taipei",
-      "attempts": 369,
+      "attempts": 370,
       "successes": 366,
-      "failures": 3,
+      "failures": 4,
       "blocked_count": 0,
-      "consecutive_failures": 3,
-      "total_response_ms": 2566750.9612369975,
-      "average_response_ms": 6955.96,
-      "success_rate": 0.9919,
+      "consecutive_failures": 4,
+      "total_response_ms": 2621203.8641109974,
+      "average_response_ms": 7084.33,
+      "success_rate": 0.9892,
       "last_status": "failed",
-      "last_attempt_at": "2026-12-16T18:34:31.194915+00:00",
+      "last_attempt_at": "2026-12-17T14:40:36.994606+00:00",
       "last_success_at": "2026-12-15T16:17:01.122736+00:00",
-      "cooldown_until": "2026-12-17T06:34:31.194915+00:00",
+      "cooldown_until": "2026-12-18T14:40:36.994606+00:00",
       "daily": {
         "2026-10-07": {
           "attempts": 6,
@@ -11994,6 +12003,15 @@
           "response_ms": 164272.42,
           "success_rate": 0.0,
           "average_response_ms": 54757.47
+        },
+        "2026-12-17": {
+          "attempts": 1,
+          "successes": 0,
+          "failures": 1,
+          "blocked": 0,
+          "response_ms": 54452.9,
+          "success_rate": 0.0,
+          "average_response_ms": 54452.9
         }
       }
     },
