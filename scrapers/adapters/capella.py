@@ -36,12 +36,18 @@ def parse_room_size(text: str) -> Decimal | None:
 
 
 def breakfast_included(features: list[str]) -> bool | None:
-    joined = " ".join(features).lower()
-    if any(term in joined for term in ("不含早餐", "不含早", "無早餐", "純住宿", "breakfast not included", "room only")):
-        return False
-    if any(term in joined for term in ("含早餐", "含早", "早餐專案", "餐點: 早餐", "breakfast included", "with breakfast")):
-        return True
-    return None
+    excluded = included = False
+    for feature in features:
+        # Mask exclusions before looking for positive substrings such as 含早.
+        remaining, count = re.subn(
+            r"(?:不|未)(?:包)?含早(?:餐)?|無早餐|純住宿|"
+            r"\b(?:no breakfast(?: included)?|breakfast (?:is )?not included|room[ -]only|without breakfast)\b",
+            " ",
+            " ".join(feature.lower().split()),
+        )
+        excluded |= count > 0
+        included |= bool(re.search(r"含早|早餐專案|餐點[:：]\s*早餐|\b(?:breakfast included|with breakfast)\b", remaining))
+    return included if included != excluded else None
 
 
 def cancellation_text(features: list[str]) -> str | None:

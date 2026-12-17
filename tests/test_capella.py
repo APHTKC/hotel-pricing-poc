@@ -34,3 +34,15 @@ def test_capella_booking_url_contains_official_ids_and_dates():
 
 def test_capella_visible_total_is_tax_inclusive():
     assert CapellaScraper.displayed_total_tax_inclusion == TaxInclusion.INCLUDED
+
+
+def test_breakfast_exclusions_mask_positive_substrings():
+    for label in ("未含早餐", "不包含早餐", "No breakfast included", "Breakfast is not included", "Room-only"):
+        assert breakfast_included([label]) is False
+
+
+def test_breakfast_conflicting_or_incomplete_evidence_is_unknown():
+    assert breakfast_included(["純住宿", "含早餐"]) is None
+    assert breakfast_included(["Room only / With breakfast"]) is None
+    assert breakfast_included(["Breakfast", "Included parking"]) is None
+    assert breakfast_included(["早餐可加購"]) is None
