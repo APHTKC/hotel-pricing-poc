@@ -2,20 +2,13 @@ name: Probe Shangri-La Taipei rates
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "scrapers/adapters/shangrila.py"
-      - "config/hotels.shangrila-only.yaml"
-      - "scripts/run_shangrila_once.py"
-      - ".github/workflows/probe-shangrila-taipei.yml"
 
 permissions:
   contents: read
 
 jobs:
   probe:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
