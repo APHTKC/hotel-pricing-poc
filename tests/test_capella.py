@@ -10,6 +10,10 @@ from scrapers.adapters.shangrila import ShangriLaScraper
 from scrapers.adapters.gracery import GraceryScraper
 from scrapers.adapters.siteminder import SiteMinderScraper
 from scrapers.adapters.tripla import TriplaScraper
+from scrapers.adapters.grand_hilai import GrandHiLaiScraper
+from scrapers.adapters.grand_mayfull import GrandMayfullScraper
+from scrapers.adapters.ec_hotel_v4 import ECHotelV4Scraper
+from scrapers.adapters.grand_view import GrandViewScraper
 from services.adapter_health import status_code_from_exception
 from decimal import Decimal
 from datetime import date
@@ -78,6 +82,10 @@ def test_synxis_size_does_not_guess_metric_area():
     (MandarinOrientalScraper, "mo_taipei"),
     (OkuraScraper, "okura_prestige_taipei"),
     (ShangriLaScraper, "shangrila_taipei"),
+    (GrandHiLaiScraper, "grand_hilai_taipei"),
+    (GrandMayfullScraper, "grand_mayfull_taipei"),
+    (ECHotelV4Scraper, "hotel_royal_hsinchu"),
+    (GrandViewScraper, "grand_view_resort_beitou"),
     (TriplaScraper, "windsor_taichung"),
     (SiteMinderScraper, "eslite_hotel"),
     (GraceryScraper, "hotel_gracery_taipei"),
@@ -94,6 +102,7 @@ def test_blocked_navigation_stops_before_rate_lookup(cls, hotel_id, status):
         ))
     assert status_code_from_exception(caught.value) == status
     page.goto.assert_awaited_once()
+    page.get_by_placeholder.assert_not_called()
     page.get_by_role.assert_not_called()
     page.title.assert_not_called()
     page.locator.assert_not_called()

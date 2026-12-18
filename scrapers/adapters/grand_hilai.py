@@ -66,11 +66,7 @@ class GrandHiLaiScraper(CapellaScraper):
         queried_at = datetime.now(UTC)
         page = await self._page()
         try:
-            await page.goto(
-                BOOKING_URLS[hotel.id],
-                wait_until="domcontentloaded",
-                timeout=self.timeout_ms,
-            )
+            await self._open_booking_page(page, BOOKING_URLS[hotel.id])
             await page.get_by_placeholder("入住日").click()
             await select_calendar_date(page, check_in)
             await select_calendar_date(page, check_out)

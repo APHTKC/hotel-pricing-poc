@@ -175,11 +175,7 @@ class ECHotelV4Scraper(CapellaScraper):
         queried_at = datetime.now(UTC)
         page = await self._page()
         try:
-            await page.goto(
-                PROPERTIES[hotel.id]["booking_url"],
-                wait_until="domcontentloaded",
-                timeout=self.timeout_ms,
-            )
+            await self._open_booking_page(page, PROPERTIES[hotel.id]["booking_url"])
             await dismiss_startup_overlays(page)
             await page.locator(".athDateRange .el-date-editor").click(force=True)
             await select_calendar_date(page, check_in)

@@ -65,9 +65,7 @@ class GrandViewScraper(CapellaScraper):
         source_url = booking_url(check_in, check_out, adults)
         page = await self._page()
         try:
-            await page.goto(
-                OFFICIAL_URL, wait_until="domcontentloaded", timeout=self.timeout_ms
-            )
+            await self._open_booking_page(page, OFFICIAL_URL)
             response = await page.goto(
                 source_url,
                 wait_until="domcontentloaded",

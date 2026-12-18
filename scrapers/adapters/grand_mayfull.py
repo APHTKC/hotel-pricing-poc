@@ -48,9 +48,7 @@ class GrandMayfullScraper(CapellaScraper):
         source_url = booking_url(check_in, check_out, adults)
         page = await self._page()
         try:
-            await page.goto(
-                source_url, wait_until="domcontentloaded", timeout=self.timeout_ms
-            )
+            await self._open_booking_page(page, source_url)
             await page.locator("[id^='room-rate-']").first.wait_for()
             await page.wait_for_timeout(500)
             return await self._collect(
