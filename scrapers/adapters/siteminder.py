@@ -7,7 +7,7 @@ from urllib.parse import urlencode
 from playwright.async_api import Locator, Page
 
 from app.models import Hotel, RateObservation, ScrapeStatus, TaxInclusion
-from scrapers.adapters.capella import CapellaScraper, breakfast_included, parse_money
+from scrapers.adapters.capella import BookingAccessError, CapellaScraper, breakfast_included, parse_money
 
 
 PROPERTIES = {
@@ -86,9 +86,7 @@ class SiteMinderScraper(CapellaScraper):
         page = await self._page()
         response = None
         try:
-            response = await page.goto(
-                source_url, wait_until="domcontentloaded", timeout=self.timeout_ms
-            )
+            response = await self._open_booking_page(page, source_url)
             await self._dismiss_cookie(page)
             await page.locator("[id^='roomType-']").first.wait_for(
                 state="visible", timeout=self.timeout_ms
@@ -96,6 +94,8 @@ class SiteMinderScraper(CapellaScraper):
             return await self._collect(
                 page, hotel, check_in, check_out, adults, queried_at, source_url
             )
+        except BookingAccessError:
+            raise
         except Exception:
             title = await page.title()
             raw_body = await page.locator("body").text_content(timeout=3_000) or ""

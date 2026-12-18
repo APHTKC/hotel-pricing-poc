@@ -6,7 +6,7 @@ from decimal import Decimal
 from urllib.parse import parse_qs, urlencode, urlparse
 
 from app.models import Hotel, RateObservation, ScrapeStatus, TaxInclusion
-from scrapers.adapters.capella import CapellaScraper, parse_money
+from scrapers.adapters.capella import BookingAccessError, CapellaScraper, parse_money
 
 
 logger = logging.getLogger(__name__)
@@ -82,15 +82,15 @@ class GraceryScraper(CapellaScraper):
         page = await self._page()
         response = None
         try:
-            response = await page.goto(
-                source_url, wait_until="domcontentloaded", timeout=self.timeout_ms
-            )
+            response = await self._open_booking_page(page, source_url)
             await page.locator(".c-listRoom-item .c-listPlan-item").first.wait_for(
                 state="attached", timeout=self.timeout_ms
             )
             return await self._collect(
                 page, hotel, check_in, check_out, adults, queried_at, source_url
             )
+        except BookingAccessError:
+            raise
         except Exception:
             title = await page.title()
             raw_body = await page.locator("body").text_content(timeout=3_000) or ""

@@ -8,7 +8,7 @@ from urllib.parse import urlencode
 from playwright.async_api import Locator, Page
 
 from app.models import Hotel, RateObservation, ScrapeStatus
-from scrapers.adapters.capella import CapellaScraper, breakfast_included, parse_money
+from scrapers.adapters.capella import BookingAccessError, CapellaScraper, breakfast_included, parse_money
 from scrapers.adapters.gobooking import split_tax_inclusive_total
 
 
@@ -53,15 +53,15 @@ class TriplaScraper(CapellaScraper):
         page = await self._page()
         response = None
         try:
-            response = await page.goto(
-                source_url, wait_until="domcontentloaded", timeout=self.timeout_ms
-            )
+            response = await self._open_booking_page(page, source_url)
             rooms = page.locator("[data-cy='search-result-room-item']")
             await rooms.first.wait_for(state="visible", timeout=self.timeout_ms)
             await self._load_all_rooms(page, rooms)
             return await self._collect(
                 rooms, hotel, check_in, check_out, adults, queried_at, source_url
             )
+        except BookingAccessError:
+            raise
         except Exception:
             title = await page.title()
             raw_body = await page.locator("body").text_content(timeout=3_000) or ""
