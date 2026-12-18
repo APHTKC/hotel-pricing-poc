@@ -28,6 +28,7 @@ hotels:
     country: TW
     booking_url: https://www.mandarinoriental.com/en/taipei/songshan
     adapter: mandarin_oriental
+    extra_lead_day: 45
   - id: shangrila_taipei
     name: Shangri-La Far Eastern, Taipei
     short_name: Shangri-La Taipei

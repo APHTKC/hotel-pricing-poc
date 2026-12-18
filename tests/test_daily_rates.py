@@ -461,3 +461,17 @@ def test_nangang_exhibition_pilot_matches_lead_and_excludes_other_holidays():
     assert extra("2027-01-21", True) == ()
     assert extra("2027-01-20") == extra("2027-01-25") == ()
     assert extra("2027-01-02") == ()
+
+
+def test_mandarin_45_day_pilot_requires_both_neighboring_dates():
+    hotels = load_hotels(Path("config/hotels.daily.yaml"))
+    pilots = [hotel for hotel in hotels if hotel.extra_lead_day == 45]
+    assert [hotel.id for hotel in pilots] == ["mo_taipei"]
+    hotel = pilots[0]
+    regular = (1, 7, 14, 30, 60, 90)
+    extra = daily_rates.extra_stay_days
+    assert extra(hotel, regular, False) == (45,)
+    assert extra(hotel, regular, True) == ()
+    assert extra(hotel, regular + (45,), False) == ()
+    assert extra(hotel, (1, 7, 30), False) == ()
+    assert extra(hotel, (1, 7, 60), False) == ()

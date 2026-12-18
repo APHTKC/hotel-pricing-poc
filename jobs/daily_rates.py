@@ -113,6 +113,9 @@ def extra_stay_days(hotel: Hotel, regular: tuple[int, ...], recovery: bool, toda
     if (recovery or hotel.market_scope != "core" or hotel.collection_frequency != "daily"
             or day is None or day in regular or not {1, 7}.issubset(regular)):
         return ()
+    # Only add the 45-day query when both adjacent dates are enabled.
+    if day == 45 and not {30, 60}.issubset(regular):
+        return ()
     if hotel.extra_event_id:
         if today is None or hotel.city != "Taipei":
             return ()
