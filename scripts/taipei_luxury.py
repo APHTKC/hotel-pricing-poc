@@ -116,6 +116,32 @@ def pilot_report(stats, names, hotels, regular, today):
     ])
 
 
+def source_report(stats, names, hotels, adapters, now):
+    """Use the collector state even when a recovery did not rebuild public assets."""
+    enabled = {h.id: h.adapter for h in hotels if h.enabled and h.collection_frequency == "daily"}
+    lines = ["### 高端飯店查價來源（台北時間）", "最近一次結果與今天已取得的入住日分開統計。",
+             "", "|飯店|最近一次結果|最近嘗試|冷卻至|", "|---|---|---|---|"]
+    labels = {"failed": "失敗", "blocked": "受阻", "empty": "無報價", "success": "成功"}
+
+    def timestamp(raw):
+        try:
+            value = datetime.fromisoformat(raw)
+        except (TypeError, ValueError):
+            return None
+        return value.astimezone(TAIPEI) if value.tzinfo else None
+
+    for key in stats:
+        adapter = enabled.get(key)
+        record = adapters.get(f"{adapter}:{key}", {}) if adapter else {}
+        status = labels.get(record.get("last_status"), "無紀錄") if adapter else "未納入每日排程"
+        attempt = timestamp(record.get("last_attempt_at"))
+        until = timestamp(record.get("cooldown_until"))
+        last = attempt.strftime("%Y-%m-%d %H:%M") if attempt else "—"
+        cooldown = until.strftime("%Y-%m-%d %H:%M") if until and until > now else "—"
+        lines.append(f"|{names[key]}|{status}|{last}|{cooldown}|")
+    return "\n".join(lines)
+
+
 if __name__ == "__main__":
     paths = jsonl_partition_paths(Path("data/rates"))
     snapshots = Path("data/ota_browser_snapshots.jsonl")
@@ -128,4 +154,9 @@ if __name__ == "__main__":
         print("::warning::台北高端追蹤名單本批無新增官網報價，請核對既有涵蓋與冷卻狀態。", file=sys.stderr)
     regular = parse_lead_days(os.environ["LEAD_DAYS"]) if os.getenv("LEAD_DAYS") else ()
     print(report(stats, names, regular))
-    print(pilot_report(stats, names, load_hotels(), regular, now.astimezone(TAIPEI).date()))
+    hotels = load_hotels()
+    print(pilot_report(stats, names, hotels, regular, now.astimezone(TAIPEI).date()))
+    health = Path("data/adapter_health.json")
+    adapters = json.loads(health.read_bytes())["adapters"] if health.exists() else {}
+    print()
+    print(source_report(stats, names, hotels, adapters, now))

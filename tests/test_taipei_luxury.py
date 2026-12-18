@@ -1,7 +1,7 @@
 from datetime import date, datetime, timedelta
 
 from config.loader import load_hotels
-from scripts.taipei_luxury import coverage, pilot_report, report
+from scripts.taipei_luxury import coverage, pilot_report, report, source_report
 
 NOW = datetime.fromisoformat("2026-12-18T00:30:00+08:00")
 KEY = "mo_taipei"
@@ -93,3 +93,22 @@ def test_all_taipei_pilots_are_monitored_and_inactive_event_dates_are_omitted():
     assert "|grand_hilai_taipei|+21|2027-01-08|" in result
     inactive = pilot_report(stats, {k: k for k in stats}, pilots, (1, 7, 14, 30, 60, 90), date(2026, 9, 1))
     assert "grand_hilai_taipei" not in inactive
+
+
+def test_source_report_uses_current_adapter_and_only_active_cooldowns():
+    hotel = next(h for h in load_hotels() if h.id == KEY)
+    state = {"last_status": "failed", "last_attempt_at": "2026-12-17T16:00:00Z",
+             "cooldown_until": "2026-12-18T16:00:00Z"}
+    adapters = {f"{hotel.adapter}:{KEY}": state, f"old:{KEY}": {"last_status": "success"}}
+    stats = {KEY: {"today_leads": {1}}}
+    result = source_report(stats, {KEY: "MO"}, [hotel], adapters, NOW)
+    assert "|MO|失敗|2026-12-18 00:00|2026-12-19 00:00|" in result
+    state["cooldown_until"] = NOW.isoformat()
+    assert result != source_report(stats, {KEY: "MO"}, [hotel], adapters, NOW)
+    assert "|MO|失敗|2026-12-18 00:00|—|" in source_report(stats, {KEY: "MO"}, [hotel], adapters, NOW)
+
+
+def test_source_report_does_not_mislabel_unscheduled_hotels_as_failures():
+    old = {"old:regent_taipei": {"last_status": "failed"}}
+    result = source_report({"regent_taipei": {}}, {"regent_taipei": "晶華"}, [], old, NOW)
+    assert "|晶華|未納入每日排程|—|—|" in result
