@@ -1,5 +1,6 @@
 import hashlib
 import re
+from urllib.parse import parse_qs, urlsplit
 from datetime import UTC, date, datetime
 from decimal import Decimal, ROUND_HALF_UP
 
@@ -206,7 +207,7 @@ async def goto_when_content_ready(page, url: str, ready_locator, timeout_ms: int
     """
 
     try:
-        return await page.goto(
+        response = await page.goto(
             url,
             wait_until="domcontentloaded",
             timeout=timeout_ms,
@@ -219,7 +220,19 @@ async def goto_when_content_ready(page, url: str, ready_locator, timeout_ms: int
             )
         except PlaywrightTimeoutError:
             raise navigation_timeout
-        return None
+        response = None
+
+    # The previous room's .amount can remain attached after a navigation timeout.
+    expected = urlsplit(url)
+    if expected.path.endswith("/Reservations/Reserve"):
+        actual = urlsplit(page.url)
+        requested = parse_qs(expected.query, keep_blank_values=True)
+        received = parse_qs(actual.query, keep_blank_values=True)
+        if (actual.scheme != expected.scheme or actual.netloc != expected.netloc
+                or actual.path != expected.path
+                or any(received.get(key) != values for key, values in requested.items())):
+            raise ValueError("GoBooking reservation does not match the requested room, plan or arrival")
+    return response
 
 
 class GobookingScraper(CapellaScraper):

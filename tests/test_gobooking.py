@@ -4,6 +4,7 @@ from decimal import Decimal
 from pathlib import Path
 from unittest.mock import AsyncMock
 
+import pytest
 import yaml
 from playwright.async_api import TimeoutError as PlaywrightTimeoutError
 
@@ -584,3 +585,27 @@ def test_property_probe_workflows_do_not_fan_out_on_shared_adapter_changes():
     assert "workflow_dispatch:" in songjiang_workflow
     assert "push:" not in songjiang_workflow
     assert "python -m scripts.run_k_hotel_songjiang_once" in songjiang_workflow
+
+
+@pytest.mark.parametrize("changed", ["packageRoomId=other", "packageId=other", "arrival=2027-01-02"])
+def test_reservation_rejects_previous_price_after_timeout(changed):
+    page = AsyncMock()
+    page.goto.side_effect = PlaywrightTimeoutError("late navigation")
+    base = "https://example.test/Reservations/Reserve?"
+    params = dict(packageRoomId="room", packageId="plan", arrival="2027-01-01")
+    url = base + "&".join(f"{k}={v}" for k, v in params.items())
+    key = changed.split("=")[0]
+    page.url = url.replace(f"{key}={params[key]}", changed)
+    with pytest.raises(ValueError, match="reservation does not match"):
+        asyncio.run(goto_when_content_ready(page, url, AsyncMock(), 45000))
+
+
+def test_reservation_accepts_reordered_query_but_rejects_redirect_to_other_property():
+    page = AsyncMock()
+    base = "https://example.test/A/Reservations/Reserve?"
+    url = base + "packageId=p&packageRoomId=r&arrival=2027-01-01"
+    page.url = base + "arrival=2027-01-01&packageRoomId=r&packageId=p"
+    assert asyncio.run(goto_when_content_ready(page, url, AsyncMock(), 45000)) is page.goto.return_value
+    page.url = url.replace("/A/", "/B/")
+    with pytest.raises(ValueError, match="reservation does not match"):
+        asyncio.run(goto_when_content_ready(page, url, AsyncMock(), 45000))
