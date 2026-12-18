@@ -117,13 +117,16 @@ def collection_priority(hotel: Hotel, priority_ids: set[str]) -> tuple:
 
 
 def extra_stay_days(hotel: Hotel, regular: tuple[int, ...], recovery: bool, today: date | None = None) -> tuple[int, ...]:
-    """Bound the near-term pilot to one additional date per opted-in daily hotel."""
+    """Bound the sampling pilot to one additional date per opted-in daily hotel."""
     day = hotel.extra_lead_day
     if (recovery or hotel.market_scope != "core" or hotel.collection_frequency != "daily"
             or day is None or day in regular or not {1, 7}.issubset(regular)):
         return ()
     # Only add the 45-day query when both adjacent dates are enabled.
     if day == 45 and not {30, 60}.issubset(regular):
+        return ()
+    # Long-range sampling is only for full daily sweeps, never reduced runs.
+    if day >= 120 and not {14, 30, 60, 90}.issubset(regular):
         return ()
     if hotel.extra_event_id:
         if today is None or hotel.city != "Taipei":

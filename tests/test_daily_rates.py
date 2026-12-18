@@ -494,3 +494,17 @@ def test_off_schedule_or_invalid_stays_do_not_suppress_taipei_recovery(tmp_path)
     ]:
         path.write_text(json.dumps(dict(base, check_in=arrival, check_out=departure)), encoding="utf8")
         assert daily_rates.priority_hotel_coverage([hotel], settings, now)[1] == expected
+
+
+def test_gaia_long_range_pilot_requires_full_daily_sweep():
+    hotels = load_hotels(Path("config/hotels.daily.yaml"))
+    pilots = [h for h in hotels if h.extra_lead_day == 120]
+    assert [h.id for h in pilots] == ["the_gaia_taipei"]
+    hotel = pilots[0]
+    regular = (1, 7, 14, 30, 60, 90)
+    extra = daily_rates.extra_stay_days
+    assert extra(hotel, regular, False) == (120,)
+    assert extra(hotel, regular, True) == ()
+    assert extra(hotel, regular + (120,), False) == ()
+    for omitted in regular:
+        assert extra(hotel, tuple(d for d in regular if d != omitted), False) == ()

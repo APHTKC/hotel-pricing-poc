@@ -71,6 +71,7 @@ hotels:
     country: TW
     booking_url: https://book-directonline.com/properties/thegaiahoteltaipeidirect
     adapter: siteminder
+    extra_lead_day: 120
   - id: hotel_royal_hsinchu
     name: Hotel Royal Hsinchu
     short_name: Hotel Royal Hsinchu
