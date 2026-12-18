@@ -3,6 +3,7 @@ import json
 from datetime import UTC, datetime
 from pathlib import Path
 
+import pytest
 import yaml
 
 from app.models import Hotel
@@ -496,15 +497,19 @@ def test_off_schedule_or_invalid_stays_do_not_suppress_taipei_recovery(tmp_path)
         assert daily_rates.priority_hotel_coverage([hotel], settings, now)[1] == expected
 
 
-def test_gaia_long_range_pilot_requires_full_daily_sweep():
+@pytest.mark.parametrize("hotel_id, lead", [
+    ("the_gaia_taipei", 120),
+    ("palais_de_chine", 180),
+])
+def test_long_range_pilot_requires_full_daily_sweep(hotel_id, lead):
     hotels = load_hotels(Path("config/hotels.daily.yaml"))
-    pilots = [h for h in hotels if h.extra_lead_day == 120]
-    assert [h.id for h in pilots] == ["the_gaia_taipei"]
+    pilots = [h for h in hotels if h.extra_lead_day == lead]
+    assert [h.id for h in pilots] == [hotel_id]
     hotel = pilots[0]
     regular = (1, 7, 14, 30, 60, 90)
     extra = daily_rates.extra_stay_days
-    assert extra(hotel, regular, False) == (120,)
+    assert extra(hotel, regular, False) == (lead,)
     assert extra(hotel, regular, True) == ()
-    assert extra(hotel, regular + (120,), False) == ()
+    assert extra(hotel, regular + (lead,), False) == ()
     for omitted in regular:
         assert extra(hotel, tuple(d for d in regular if d != omitted), False) == ()
