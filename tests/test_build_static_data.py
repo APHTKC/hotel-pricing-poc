@@ -1914,7 +1914,7 @@ def test_daily_market_digest_uses_core_rooms_movers_and_strict_parity():
             "queried_at": f"{day}T01:00:00+00:00", "check_in": "2026-10-07",
             "check_out": "2026-10-08", "room_size_sqm": 50,
             "total_twd": value, "rooms": 1, "adults": 2, "children": 0,
-            "breakfast_included": True, "cancellation_policy": "Free cancellation",
+            "breakfast_included": True, "cancellation_policy": "Free cancellation anytime",
             "tax_inclusion": "included", "source_platform": "official",
             "stable_room_type_id": f"rt_{hotel_id}_core_room", "rate_plan_name": "Flexible",
         })
@@ -1983,7 +1983,7 @@ def test_digest_excludes_changed_hotel_mix_unmatched_dates_and_old_parity():
            "check_out": "2026-12-23", "stable_room_type_id": "room",
            "rooms": 1, "adults": 2, "children": 0, "breakfast_included": True,
            "rate_plan_name": "Flexible", "tax_inclusion": "included",
-           "cancellation_policy": "Free cancellation"}
+           "cancellation_policy": "Free cancellation anytime"}
     latest = {**row, "queried_at": "2026-12-15T01:00:00Z", "total_twd": 5500}
     metrics = _daily_market_digest([
         row, {**row, "hotel_id": "b", "total_twd": 20000},

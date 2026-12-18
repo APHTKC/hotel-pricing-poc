@@ -26,7 +26,7 @@ def product(**updates):
         "room_size_sqm": Decimal("55"),
         "stable_room_type_id": "rt_evidenced_deluxe_king",
         "breakfast_included": True,
-        "cancellation_policy": "Free cancellation before arrival",
+        "cancellation_policy": "Free cancellation anytime",
         "tax_inclusion": "included",
         "total_price": Decimal("10000"),
         "source_platform": "official",
@@ -374,3 +374,30 @@ def test_english_dated_room_charge_policy_is_conditional():
     row = product(cancellation_policy=policy, check_in="2026-10-12")
     assert normalize_cancellation_class(policy) == "conditional"
     assert normalize_cancellation_deadline(row) == "2026-10-11"
+
+
+@pytest.mark.parametrize("label", ["免費取消！", "Free cancellation", "キャンセル無料"])
+def test_free_badge_does_not_prove_unrestricted_cancellation(label):
+    row = product(cancellation_policy=label)
+    assert normalize_cancellation_class(label) == "free_cancellation"
+    assert normalize_cancellation_deadline(row) == "unknown"
+    assert "cancellation_deadline" in comparison_key_missing_fields(row)
+    assert canonical_comparison_key(row) is None
+
+
+def test_unrestricted_requires_explicit_anytime_terms():
+    assert normalize_cancellation_deadline(product(cancellation_policy="隨時可免費取消")) == "unrestricted"
+
+
+
+def test_dated_free_cancellation_keeps_local_clock():
+    for label in ("下午4:00", "16:00"):
+        row = product(cancellation_policy=f"2026年9月30日 {label} 前可免費取消")
+        assert normalize_cancellation_deadline(row) == "2026-09-30T16:00"
+    assert normalize_cancellation_deadline(product(cancellation_policy="Free cancellation until 2026-09-30")) == "2026-09-30"
+
+
+
+def test_localized_free_cancellation_before_day_resolves_year():
+    row = product(check_in=date(2027, 1, 2), cancellation_policy="12月31日 之前可免費取消")
+    assert normalize_cancellation_deadline(row) == "2026-12-31"

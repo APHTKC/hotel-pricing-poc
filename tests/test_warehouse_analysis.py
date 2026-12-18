@@ -123,7 +123,11 @@ def test_repository_metadata_reviews_preserve_known_source_blockers():
     ) in signature_statuses
     assert statuses["grand_hilai_taipei"] == "blocked_source_unavailable"
     assert statuses["hotel_nikko_kaohsiung"] == "blocked_source_unavailable"
-    assert statuses["silks_place_yilan"] == "blocked_source_unavailable"
+    for fields, status in [
+        ({"room_size", "tax_inclusion", "cancellation_deadline", "cancellation_class"}, "blocked_source_unavailable"),
+        ({"room_size", "tax_inclusion", "cancellation_deadline"}, "blocked_no_explicit_label"),
+    ]:
+        assert ("silks_place_yilan", "official", frozenset(fields), status) in signature_statuses
     assert statuses["taipei_marriott"] == "blocked_source_unavailable"
     assert statuses["grand_hyatt_taipei"] == "blocked_source_unavailable"
     assert statuses["hotel_gracery_taipei"] == "blocked_source_unavailable"
@@ -481,8 +485,8 @@ def test_metadata_review_registry_matches_a_latest_only_signature(tmp_path):
     connection.execute(
         """
         CREATE TABLE rows AS SELECT * FROM (VALUES
-          ('old', 'hotel-a', 'official', '2026-10-18T01:00:00Z', '2026-11-02', '2026-11-03', 1, 2, 0, NULL, '45.0', 'unknown', 'Free cancellation', 10000.0, NULL, NULL, NULL, NULL, 'older'),
-          ('new', 'hotel-a', 'official', '2026-10-18T02:00:00Z', '2026-11-02', '2026-11-03', 1, 2, 0, true, '45.0', 'unknown', 'Free cancellation', 10000.0, NULL, NULL, NULL, NULL, 'newer')
+          ('old', 'hotel-a', 'official', '2026-10-18T01:00:00Z', '2026-11-02', '2026-11-03', 1, 2, 0, NULL, '45.0', 'unknown', 'Free cancellation anytime', 10000.0, NULL, NULL, NULL, NULL, 'older'),
+          ('new', 'hotel-a', 'official', '2026-10-18T02:00:00Z', '2026-11-02', '2026-11-03', 1, 2, 0, true, '45.0', 'unknown', 'Free cancellation anytime', 10000.0, NULL, NULL, NULL, NULL, 'newer')
         ) AS t(observation_id, hotel_id, source_platform, queried_at,
                check_in, check_out, rooms, adults, children, breakfast_included,
                room_size_sqm, tax_inclusion, cancellation_policy, nightly_adr_twd,

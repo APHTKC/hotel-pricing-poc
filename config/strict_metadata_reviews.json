@@ -751,6 +751,21 @@
         "https://tlathena.ec-hotel.net/webhotel-v4/0839/index?_rand=uorudve9x7"
       ],
       "note": "以權威 JSONL 核實歷史缺欄。2026-09-15 至 10-08（台北時間）共 1,869 筆舊報價缺含稅標示，涵蓋高鐵聯票、生日住宿與住宿券等不同方案，不可由新方案條款回推。歷史缺欄組的 2,574 筆均無可核實的商品取消類別或精確期限；泛稱方案的早餐維持未知。歷史網址為原始觀測來源，未重試既有 EC-Hotel 流程，也未改寫原始房價或最新批次審查。"
+    },
+    {
+      "hotel_id": "silks_place_yilan",
+      "source_platform": "official",
+      "missing_fields": [
+        "cancellation_deadline",
+        "room_size",
+        "tax_inclusion"
+      ],
+      "status": "blocked_no_explicit_label",
+      "reviewed_at": "2026-12-18",
+      "evidence_urls": [
+        "https://book-directonline.com/properties/silksplaceyilanhoteldirect?locale=zh-TW&items%5B0%5D%5Badults%5D=2&items%5B0%5D%5Bchildren%5D=0&items%5B0%5D%5Binfants%5D=0&currency=TWD&checkInDate=2027-01-17&checkOutDate=2027-01-18"
+      ],
+      "note": "2026-12-18 官網原始 JSONL 共 10 筆，入住日為 2027-01-17。取消欄僅載「免費取消！」，未明示截止時間或可隨時取消。各筆均缺單一房型面積及商品含稅標示，保留未知。未重試原訂房流程，未更改歷史報價。"
     }
   ]
 }

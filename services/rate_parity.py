@@ -126,11 +126,11 @@ def normalize_cancellation_class(policy: str | None) -> str:
     # official/OTA match when both sources express the same deadline in
     # different word order.
     has_deadline = bool(
-        re.search(r"(?:before|prior to|抵達前|入住前|日前|日まで).{0,30}\d+", text)
+        re.search(r"(?:before|until|prior to|抵達前|入住前|日前|日まで).{0,30}\d+", text)
         or re.search(r"\d+.{0,30}(?:before|prior to|日前|日まで)", text)
         or re.search(r"(?:入住|抵達)\s*\d+\s*(?:天|日)前", text)
         or re.search(r"(?:預定)?住宿日前第[一二三四五六七八九十]+日以前", text)
-        or re.search(r"\d{4}\s*[年/-]\s*\d{1,2}\s*[月/-]\s*\d{1,2}\s*日前", text)
+        or re.search(r"\d{4}\s*[年/-]\s*\d{1,2}\s*[月/-]\s*\d{1,2}\s*日\s*(?:(?:上午|下午)?\s*\d{1,2}:\d{2}\s*)?前", text)
         or re.search(
             r"cancelled\s+after.{0,80}\d{1,2}\s+[a-z]{3,9}\s+20\d{2}",
             text,
@@ -142,7 +142,7 @@ def normalize_cancellation_class(policy: str | None) -> str:
         )
         or "day prior to arrival" in text
     )
-    if has_deadline:
+    if has_deadline or re.search(r"\d{1,2}\s*月\s*\d{1,2}\s*日\s*之前可免費取消", text):
         return "conditional"
     if any(term in text for term in ("free cancellation", "free cancel", "免費取消", "可免費取消", "無料キャンセル", "キャンセル無料")):
         return "free_cancellation"
@@ -175,7 +175,12 @@ def normalize_cancellation_deadline(row: Mapping[str, Any] | Any) -> str:
     if policy_class == "non_refundable":
         return "non_refundable"
     if policy_class == "free_cancellation":
-        return "unrestricted"
+        # A free-cancellation badge alone says nothing about the cutoff.
+        text = " ".join(str(policy).lower().split()).rstrip("!！.。")
+        if text in {"free cancellation at any time", "free cancellation anytime",
+                    "隨時可免費取消", "いつでもキャンセル無料"}:
+            return "unrestricted"
+        return UNKNOWN
     if policy_class != "conditional" or not policy:
         return UNKNOWN
 
@@ -187,7 +192,17 @@ def normalize_cancellation_deadline(row: Mapping[str, Any] | Any) -> str:
     match = re.search(r"(20\d{2})\s*[年/-]\s*(\d{1,2})\s*[月/-]\s*(\d{1,2})", text)
     if match:
         try:
-            return date(*(int(part) for part in match.groups())).isoformat()
+            day = date(*(int(part) for part in match.groups())).isoformat()
+            clock = re.match(r"日\s*(上午|下午)?\s*(\d{1,2}):(\d{2})\s*前", text[match.end():])
+            if clock:
+                period, hour, minute = clock.groups()
+                hour = int(hour)
+                if hour > 23 or int(minute) > 59 or (period and not 1 <= hour <= 12):
+                    return UNKNOWN
+                if period:
+                    hour = hour % 12 + (12 if period == "下午" else 0)
+                return f"{day}T{hour:02d}:{minute}"
+            return day
         except ValueError:
             return UNKNOWN
 
