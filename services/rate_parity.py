@@ -142,7 +142,7 @@ def normalize_cancellation_class(policy: str | None) -> str:
         )
         or "day prior to arrival" in text
     )
-    if has_deadline or re.search(r"\d{1,2}\s*月\s*\d{1,2}\s*日\s*之前可免費取消", text):
+    if has_deadline or re.search(r"\d{1,2}\s*月\s*\d{1,2}\s*日\s*(?:(?:上午|下午)?\s*\d{1,2}:\d{2}\s*)?之?前可免費取消", text):
         return "conditional"
     if any(term in text for term in ("free cancellation", "free cancel", "免費取消", "可免費取消", "無料キャンセル", "キャンセル無料")):
         return "free_cancellation"
@@ -160,6 +160,20 @@ def _as_date(value: Any) -> date | None:
         return date.fromisoformat(str(value)[:10])
     except ValueError:
         return None
+
+
+def _localized_cutoff(day: str, suffix: str) -> str:
+    """Keep explicit local times even when the year comes from check-in."""
+    clock = re.match(r"\s*(上午|下午)?\s*(\d{1,2}):(\d{2})\s*之?前", suffix)
+    if not clock:
+        return UNKNOWN if re.match(r"\s*(?:上午|下午|\d+:)", suffix) else day
+    period, hour, minute = clock.groups()
+    hour = int(hour)
+    if hour > 23 or int(minute) > 59 or (period and not 1 <= hour <= 12):
+        return UNKNOWN
+    if period:
+        hour = hour % 12 + (12 if period == "下午" else 0)
+    return f"{day}T{hour:02d}:{minute}"
 
 
 def normalize_cancellation_deadline(row: Mapping[str, Any] | Any) -> str:
@@ -193,16 +207,7 @@ def normalize_cancellation_deadline(row: Mapping[str, Any] | Any) -> str:
     if match:
         try:
             day = date(*(int(part) for part in match.groups())).isoformat()
-            clock = re.match(r"日\s*(上午|下午)?\s*(\d{1,2}):(\d{2})\s*前", text[match.end():])
-            if clock:
-                period, hour, minute = clock.groups()
-                hour = int(hour)
-                if hour > 23 or int(minute) > 59 or (period and not 1 <= hour <= 12):
-                    return UNKNOWN
-                if period:
-                    hour = hour % 12 + (12 if period == "下午" else 0)
-                return f"{day}T{hour:02d}:{minute}"
-            return day
+            return _localized_cutoff(day, text[match.end():].removeprefix("日"))
         except ValueError:
             return UNKNOWN
 
@@ -215,7 +220,7 @@ def normalize_cancellation_deadline(row: Mapping[str, Any] | Any) -> str:
             candidate = date(check_in.year, month, day)
             if candidate > check_in:
                 candidate = date(check_in.year - 1, month, day)
-            return candidate.isoformat()
+            return _localized_cutoff(candidate.isoformat(), text[match.end():])
         except ValueError:
             return UNKNOWN
 

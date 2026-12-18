@@ -401,3 +401,15 @@ def test_dated_free_cancellation_keeps_local_clock():
 def test_localized_free_cancellation_before_day_resolves_year():
     row = product(check_in=date(2027, 1, 2), cancellation_policy="12月31日 之前可免費取消")
     assert normalize_cancellation_deadline(row) == "2026-12-31"
+
+
+@pytest.mark.parametrize("clock, expected", [
+    ("上午12:00", "2026-12-31T00:00"),
+    ("下午12:00", "2026-12-31T12:00"),
+    ("16:30", "2026-12-31T16:30"),
+    ("下午13:00", "unknown"),
+    ("24:60", "unknown"),
+])
+def test_yearless_cutoff_keeps_clock_across_new_year(clock, expected):
+    row = product(check_in=date(2027, 1, 2), cancellation_policy=f"12月31日 {clock} 之前可免費取消")
+    assert normalize_cancellation_deadline(row) == expected
