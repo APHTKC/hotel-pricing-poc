@@ -31,8 +31,16 @@ def parse_money(text: str) -> Decimal:
 
 
 def parse_room_size(text: str) -> Decimal | None:
-    match = re.search(r"(\d+(?:\.\d+)?)", text)
-    return Decimal(match.group(1)) if match else None
+    # SynXis can show imperial and metric sizes together, in either order.
+    match = re.search(
+        r"(?<![\d.,])(\d+(?:\.\d+)?)\s*(?:平方米|平方公尺|㎡|m²|m2\b|sq\.?\s*m(?:eters?)?\b)",
+        text,
+        re.IGNORECASE,
+    )
+    if not match or re.search(r"\d\s*[-–—~～至]\s*$", text[:match.start()]):
+        return None
+    size = Decimal(match.group(1))
+    return size if size > 0 else None
 
 
 def breakfast_included(features: list[str]) -> bool | None:

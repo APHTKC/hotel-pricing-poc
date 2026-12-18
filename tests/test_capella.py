@@ -46,3 +46,14 @@ def test_breakfast_conflicting_or_incomplete_evidence_is_unknown():
     assert breakfast_included(["Room only / With breakfast"]) is None
     assert breakfast_included(["Breakfast", "Included parking"]) is None
     assert breakfast_included(["早餐可加購"]) is None
+
+
+def test_synxis_size_prefers_explicit_metric_area():
+    assert parse_room_size("2 guests • 517 sq ft / 48 m²") == Decimal("48")
+    assert parse_room_size("14坪 / 46.5 平方公尺") == Decimal("46.5")
+    assert parse_room_size("48 Sq. M / 517 ft²") == Decimal("48")
+
+
+def test_synxis_size_does_not_guess_metric_area():
+    for label in ("517 sq ft", "2 guests", "48–55 m²", "0 sqm", "unknown"):
+        assert parse_room_size(label) is None
