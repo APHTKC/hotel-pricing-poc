@@ -1,9 +1,13 @@
+import asyncio
+from types import SimpleNamespace
+from unittest.mock import AsyncMock, MagicMock
 from datetime import UTC, date, datetime
 from decimal import Decimal
 
 import pytest
 
 from app.models import Hotel, TaxInclusion
+from services.adapter_health import status_code_from_exception
 from scrapers.adapters.fastbooking import (
     FastBookingScraper,
     parse_widget_config,
@@ -112,3 +116,22 @@ def test_foreign_quotes_do_not_assume_twd_parity(currency):
     assert rate.fx_rate_to_twd is None
     assert rate.total_twd is None
     assert rate.room_size_sqm is None
+
+
+@pytest.mark.parametrize("status", [403, 429, 503, None])
+def test_landing_error_preserves_status_for_daily_backoff(status):
+    scraper = FastBookingScraper()
+    page = MagicMock()
+    response = SimpleNamespace(ok=False, status=status) if status is not None else None
+    page.goto = AsyncMock(return_value=response)
+    page.close = AsyncMock()
+    scraper._page = AsyncMock(return_value=page)
+
+    with pytest.raises(RuntimeError, match="Official hotel page returned") as caught:
+        asyncio.run(scraper.fetch_rates(_hotel(), date(2027, 1, 1), date(2027, 1, 2)))
+
+    assert status_code_from_exception(caught.value) == status
+    page.goto.assert_awaited_once()
+    page.locator.assert_not_called()
+    page.request.get.assert_not_called()
+    page.close.assert_awaited_once()

@@ -110,7 +110,7 @@ class FastBookingScraper(CapellaScraper):
                 timeout=self.timeout_ms,
             )
             if response is None or not response.ok:
-                status = response.status if response else "no response"
+                status = f"HTTP {response.status}" if response is not None else "no response"
                 raise RuntimeError(f"Official hotel page returned {status}")
 
             config_node = page.locator("#fb-widget-config")
