@@ -1,0 +1,91 @@
+"""Read-only Taipei luxury coverage for the daily and recovery job summaries."""
+import json
+import os
+import sys
+from datetime import date, datetime, timedelta
+from itertools import chain
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+from jobs.daily_rates import priority_nightly_price
+from services.timezones import utc_now
+from storage.local_jsonl import iter_jsonl_records, jsonl_partition_paths
+
+TAIPEI = ZoneInfo("Asia/Taipei")
+WATCH = (
+    "capella_taipei", "mo_taipei", "shangrila_taipei", "grand_mayfull_taipei",
+    "okura_prestige_taipei", "regent_taipei", "grand_hyatt_taipei", "w_taipei",
+    "taipei_marriott", "le_meridien_taipei", "sheraton_grand_taipei",
+    "kimpton_da_an", "humble_house_taipei", "intercontinental_taipei",
+    "radium_kagaya_taipei", "hotel_metropolitan_premier_taipei", "the_gaia_taipei",
+    "grand_hilai_taipei", "mitsui_garden_taipei_zhongxiao",
+)
+FLOORS = (8000, 10000, 15000, 20000)
+
+
+def coverage(rows, now, run_id):
+    today = now.astimezone(TAIPEI).date()
+    stats = {key: dict(new=0, dates=set(), prices=[], official=None, ota=None) for key in WATCH}
+    for row in rows:
+        item = stats.get(row.get("hotel_id"))
+        if item is None or row.get("status") != "live" or row.get("nights") != 1:
+            continue
+        if (row.get("rooms"), row.get("adults"), row.get("children")) != (1, 2, 0):
+            continue
+        try:
+            queried = datetime.fromisoformat(row["queried_at"])
+            stay = date.fromisoformat(row["check_in"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if queried.tzinfo is None or queried > now:
+            continue
+        source = row.get("source_platform")
+        if source in {"booking_com", "hotels_com", "expedia_group", "expedia", "agoda", "rakuten_travel"}:
+            if item["ota"] is None or queried > item["ota"]:
+                item["ota"] = queried
+            continue
+        price = priority_nightly_price(row)
+        if price is None or price <= 0:
+            continue
+        if item["official"] is None or queried > item["official"]:
+            item["official"] = queried
+        if run_id and row.get("run_id") == run_id:
+            item["new"] += 1
+        if now - queried <= timedelta(hours=36) and stay > today:
+            item["dates"].add(stay)
+            item["prices"].append(price)
+    return stats
+
+
+def report(stats, names):
+    def stamp(value):
+        return value.astimezone(TAIPEI).strftime("%Y-%m-%d %H:%M") if value else "無紀錄"
+
+    total = sum(item["new"] for item in stats.values())
+    lines = [
+        "## 台北高端飯店追蹤（台北時間）",
+        f"本批新增官網報價 {total} 筆。近 36 小時僅計未來入住、雙人一房一晚，含不同查價批次。",
+        "各價位欄為達門檻的官網報價筆數，可重疊。— 表示缺資料，不能推定售罄。OTA 僅列時間。",
+        "",
+        "|飯店|本批新增|官網末次|入住日數|有效筆數|" + "".join(f"≥{n:,}|" for n in FLOORS) + "OTA 末次|",
+        "|---|" + "---:|" * (5 + len(FLOORS)),
+    ]
+    for key, item in stats.items():
+        prices = item["prices"]
+        counts = [str(sum(p >= floor for p in prices)) if prices else "—" for floor in FLOORS]
+        cells = [names[key], str(item["new"]), stamp(item["official"]), str(len(item["dates"])),
+                 str(len(prices)), *counts, stamp(item["ota"])]
+        lines.append("|" + "|".join(cells) + "|")
+    return "\n".join(lines) + "\n"
+
+
+if __name__ == "__main__":
+    paths = jsonl_partition_paths(Path("data/rates"))
+    snapshots = Path("data/ota_browser_snapshots.jsonl")
+    rows = chain.from_iterable(iter_jsonl_records(path) for path in [*paths, snapshots] if path.exists())
+    names = json.loads(Path("public/data/hotel_names_zh.json").read_bytes())["names"]
+    run_id = os.environ.get("RATE_RUN_ID")
+    stats = coverage(rows, utc_now(), run_id)
+    if run_id and not any(item["new"] for item in stats.values()):
+        print("::warning::台北高端追蹤名單本批無新增官網報價，請核對既有涵蓋與冷卻狀態。", file=sys.stderr)
+    print(report(stats, names))

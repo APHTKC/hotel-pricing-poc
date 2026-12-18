@@ -88,6 +88,11 @@ jobs:
           BOOKING_COM_AFFILIATE_ID: ${{ secrets.BOOKING_COM_AFFILIATE_ID }}
         run: python -m scripts.run_ota_once
 
+      - name: Report Taipei luxury coverage
+        if: always() && !cancelled()
+        continue-on-error: true
+        run: python -m scripts.taipei_luxury >> "$GITHUB_STEP_SUMMARY"
+
       - name: Validate collected source data
         run: python -m pytest -q
 
