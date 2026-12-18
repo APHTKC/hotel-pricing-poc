@@ -96,7 +96,8 @@ def test_priority_recovers_only_uncovered_taipei_core_hotels(monkeypatch, tmp_pa
         rows.append(base | {"hotel_id": "pinned", "total_twd": 9000, "source_platform": source,
                             "queried_at": "2026-12-10T22:30:00Z"})
     rows.extend([
-        base | {"hotel_id": "covered", "total_twd": 6000, "queried_at": "2026-12-10T22:30:00Z"},
+        base | {"hotel_id": "covered", "check_in": "2026-12-12", "check_out": "2026-12-13",
+                "total_twd": 6000, "queried_at": "2026-12-10T22:30:00Z"},
         base | {"hotel_id": "ota_only", "total_twd": 9000, "source_platform": "booking_com"},
         base | {"hotel_id": "priority", "total_twd": 9000, "queried_at": "2026-12-10T22:30:00Z",
                 "source_platform": "booking_com"},
@@ -475,3 +476,21 @@ def test_mandarin_45_day_pilot_requires_both_neighboring_dates():
     assert extra(hotel, regular + (45,), False) == ()
     assert extra(hotel, (1, 7, 30), False) == ()
     assert extra(hotel, (1, 7, 60), False) == ()
+
+
+def test_off_schedule_or_invalid_stays_do_not_suppress_taipei_recovery(tmp_path):
+    hotel = next(h for h in load_hotels(Path("config/hotels.daily.yaml")) if h.id == "mo_taipei")
+    path = tmp_path / "prices.jsonl"
+    settings = Settings(local_data_path=path, lead_days="1,7", priority_only=True, demo_mode=False)
+    now = datetime(2026, 12, 11, 7, 43, tzinfo=UTC)
+    base = dict(hotel_id=hotel.id, queried_at="2026-12-10T22:30:00Z", status="live",
+                source_platform="official", rooms=1, adults=2, children=0, nights=1, total_twd=9000)
+    for arrival, departure, expected in [
+        ("2026-12-11", "2026-12-12", set()),
+        ("2026-12-14", "2026-12-15", set()),
+        ("2026-12-12", "2026-12-14", set()),
+        (None, None, set()),
+        ("2026-12-18", "2026-12-19", {hotel.id}),
+    ]:
+        path.write_text(json.dumps(dict(base, check_in=arrival, check_out=departure)), encoding="utf8")
+        assert daily_rates.priority_hotel_coverage([hotel], settings, now)[1] == expected

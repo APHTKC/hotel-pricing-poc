@@ -61,6 +61,7 @@ def priority_hotel_coverage(
     first_shard = (first_day - timedelta(days=1)).isoformat()
     prices = defaultdict(lambda: defaultdict(list))
     covered_today = set()
+    scheduled_leads = set(parse_lead_days(settings.lead_days))
     for shard in jsonl_partition_paths(settings.local_data_path):
         # One UTC shard can contain observations from the next Taipei day.
         # Monthly shards must still be read if they can cover the cutoff.
@@ -84,7 +85,15 @@ def priority_hotel_coverage(
             if price is None:
                 continue
             if day == today:
-                covered_today.add(hotel_id)
+                # A one-off event or expired stay must not suppress scheduled recovery.
+                try:
+                    stay = date.fromisoformat(row["check_in"])
+                    departure = date.fromisoformat(row["check_out"])
+                except (KeyError, TypeError, ValueError):
+                    continue
+                if (row.get("nights") == 1 and (departure - stay).days == 1
+                        and (stay - today).days in scheduled_leads):
+                    covered_today.add(hotel_id)
             else:
                 prices[hotel_id][day].append(price)
     if missing_dates is not None:
