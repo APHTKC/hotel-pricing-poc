@@ -44,6 +44,18 @@ def priority_nightly_price(row: object):
     return nightly_adr_twd(row)
 
 
+def one_night_arrival(row: dict) -> date | None:
+    """Require dated JSONL evidence for a one-night coverage claim."""
+    if row.get("nights") != 1:
+        return None
+    try:
+        stay = date.fromisoformat(row["check_in"])
+        departure = date.fromisoformat(row["check_out"])
+    except (KeyError, TypeError, ValueError):
+        return None
+    return stay if (departure - stay).days == 1 else None
+
+
 def priority_hotel_coverage(
     hotels: list[Hotel], settings: Settings, started: datetime,
     *, missing_dates: dict[str, list[date]] | None = None,
@@ -86,13 +98,8 @@ def priority_hotel_coverage(
                 continue
             if day == today:
                 # A one-off event or expired stay must not suppress scheduled recovery.
-                try:
-                    stay = date.fromisoformat(row["check_in"])
-                    departure = date.fromisoformat(row["check_out"])
-                except (KeyError, TypeError, ValueError):
-                    continue
-                if (row.get("nights") == 1 and (departure - stay).days == 1
-                        and (stay - today).days in scheduled_leads):
+                stay = one_night_arrival(row)
+                if stay is not None and (stay - today).days in scheduled_leads:
                     covered_today.add(hotel_id)
             else:
                 prices[hotel_id][day].append(price)

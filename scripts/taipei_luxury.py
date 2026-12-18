@@ -2,12 +2,12 @@
 import json
 import os
 import sys
-from datetime import date, datetime, timedelta
+from datetime import datetime, timedelta
 from itertools import chain
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from jobs.daily_rates import parse_lead_days, priority_nightly_price
+from jobs.daily_rates import one_night_arrival, parse_lead_days, priority_nightly_price
 from services.timezones import utc_now
 from storage.local_jsonl import iter_jsonl_records, jsonl_partition_paths
 
@@ -28,16 +28,16 @@ def coverage(rows, now, run_id):
     stats = {key: dict(new=0, today_leads=set(), dates=set(), prices=[], official=None, ota=None) for key in WATCH}
     for row in rows:
         item = stats.get(row.get("hotel_id"))
-        if item is None or row.get("status") != "live" or row.get("nights") != 1:
+        if item is None or row.get("status") != "live":
             continue
         if (row.get("rooms"), row.get("adults"), row.get("children")) != (1, 2, 0):
             continue
         try:
             queried = datetime.fromisoformat(row["queried_at"])
-            stay = date.fromisoformat(row["check_in"])
         except (KeyError, TypeError, ValueError):
             continue
-        if queried.tzinfo is None or queried > now:
+        stay = one_night_arrival(row)
+        if stay is None or queried.tzinfo is None or queried > now:
             continue
         source = row.get("source_platform")
         if source in {"booking_com", "hotels_com", "expedia_group", "expedia", "agoda", "rakuten_travel"}:

@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import date, datetime, timedelta
 
 from scripts.taipei_luxury import coverage, report
 
@@ -7,12 +7,14 @@ KEY = "mo_taipei"
 
 
 def quote(**changes):
-    return dict({
+    row = dict({
         "hotel_id": KEY, "source_platform": "official", "status": "live",
         "adults": 2, "children": 0, "rooms": 1, "nights": 1, "run_id": "current",
         "queried_at": "2026-12-17T16:00:00Z", "check_in": "2026-12-19",
         "total_price": 8000, "currency": "TWD",
     }, **changes)
+    row.setdefault("check_out", (date.fromisoformat(row["check_in"]) + timedelta(days=1)).isoformat())
+    return row
 
 
 def test_luxury_thresholds_and_run_isolation():
@@ -54,3 +56,12 @@ def test_today_leads_include_recovery_and_prior_run_without_double_counting():
     item = coverage(rows, NOW, "current")[KEY]
     assert item["new"] == 1
     assert "|MO|2/2|已齊全|" in report({KEY: item}, {KEY: "MO"}, (1, 7))
+
+
+def test_inconsistent_stays_cannot_mark_a_missing_date_covered():
+    for source in ("official", "booking_com"):
+        rows = [quote(source_platform=source, check_out=end)
+                for end in (None, "invalid", "2026-12-19", "2026-12-21")]
+        item = coverage(rows, NOW, "current")[KEY]
+        assert item["new"] == 0 and not item["today_leads"] and not item["prices"]
+        assert item["official"] is None and item["ota"] is None
