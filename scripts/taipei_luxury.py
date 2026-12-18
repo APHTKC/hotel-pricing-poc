@@ -7,7 +7,8 @@ from itertools import chain
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from jobs.daily_rates import one_night_arrival, parse_lead_days, priority_nightly_price
+from config.loader import load_hotels
+from jobs.daily_rates import extra_stay_days, one_night_arrival, parse_lead_days, priority_nightly_price
 from services.timezones import utc_now
 from storage.local_jsonl import iter_jsonl_records, jsonl_partition_paths
 
@@ -18,7 +19,7 @@ WATCH = (
     "taipei_marriott", "le_meridien_taipei", "sheraton_grand_taipei",
     "kimpton_da_an", "humble_house_taipei", "intercontinental_taipei",
     "radium_kagaya_taipei", "hotel_metropolitan_premier_taipei", "the_gaia_taipei",
-    "grand_hilai_taipei", "mitsui_garden_taipei_zhongxiao",
+    "palais_de_chine", "grand_hilai_taipei", "mitsui_garden_taipei_zhongxiao",
 )
 FLOORS = (8000, 10000, 15000, 20000)
 
@@ -92,13 +93,39 @@ def report(stats, names, lead_days=()):
     return "\n".join(lines) + "\n"
 
 
+def pilot_report(stats, names, hotels, regular, today):
+    lines = []
+    for hotel in hotels:
+        if not hotel.enabled or hotel.id not in stats:
+            continue
+        for day in extra_stay_days(hotel, regular, False, today):
+            covered = stats[hotel.id]["today_leads"]
+            if day in covered:
+                status = "已有官網報價"
+            elif set(regular) - covered:
+                status = "常規日期未齊"
+            else:
+                status = "未取得試行報價"
+            lines.append(f"|{names[hotel.id]}|+{day}|{today + timedelta(days=day)}|{status}|")
+    if not lines:
+        return ""
+    return "\n".join([
+        "### 今日額外入住日試行",
+        "依台北查價日彙整，補查批次不另加查。未取得報價不代表售罄。",
+        "", "|飯店|提前天數|入住日|今日涵蓋|", "|---|---:|---|---|", *lines,
+    ])
+
+
 if __name__ == "__main__":
     paths = jsonl_partition_paths(Path("data/rates"))
     snapshots = Path("data/ota_browser_snapshots.jsonl")
     rows = chain.from_iterable(iter_jsonl_records(path) for path in [*paths, snapshots] if path.exists())
     names = json.loads(Path("public/data/hotel_names_zh.json").read_bytes())["names"]
     run_id = os.environ.get("RATE_RUN_ID")
-    stats = coverage(rows, utc_now(), run_id)
+    now = utc_now()
+    stats = coverage(rows, now, run_id)
     if run_id and not any(item["new"] for item in stats.values()):
         print("::warning::台北高端追蹤名單本批無新增官網報價，請核對既有涵蓋與冷卻狀態。", file=sys.stderr)
-    print(report(stats, names, parse_lead_days(os.environ["LEAD_DAYS"]) if os.getenv("LEAD_DAYS") else ()))
+    regular = parse_lead_days(os.environ["LEAD_DAYS"]) if os.getenv("LEAD_DAYS") else ()
+    print(report(stats, names, regular))
+    print(pilot_report(stats, names, load_hotels(), regular, now.astimezone(TAIPEI).date()))

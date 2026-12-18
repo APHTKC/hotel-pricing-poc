@@ -1,6 +1,7 @@
 from datetime import date, datetime, timedelta
 
-from scripts.taipei_luxury import coverage, report
+from config.loader import load_hotels
+from scripts.taipei_luxury import coverage, pilot_report, report
 
 NOW = datetime.fromisoformat("2026-12-18T00:30:00+08:00")
 KEY = "mo_taipei"
@@ -65,3 +66,30 @@ def test_inconsistent_stays_cannot_mark_a_missing_date_covered():
         item = coverage(rows, NOW, "current")[KEY]
         assert item["new"] == 0 and not item["today_leads"] and not item["prices"]
         assert item["official"] is None and item["ota"] is None
+
+
+def test_pilot_report_separates_regular_gaps_from_missing_extra_quotes():
+    regular = (1, 7, 14, 30, 60, 90)
+    item = coverage([quote()], NOW, "current")[KEY]
+    hotels = load_hotels()
+
+    def render():
+        return pilot_report({KEY: item}, {KEY: "MO"}, hotels, regular, NOW.date())
+
+    assert "|MO|+45|2027-02-01|常規日期未齊|" in render()
+    item["today_leads"].update(regular)
+    assert "未取得試行報價" in render()
+    item["today_leads"].add(45)
+    assert "已有官網報價" in render()
+
+
+def test_all_taipei_pilots_are_monitored_and_inactive_event_dates_are_omitted():
+    hotels = load_hotels()
+    stats = coverage([], NOW, "current")
+    pilots = [h for h in hotels if h.city == "Taipei" and h.extra_lead_day and h.enabled]
+    assert all(h.id in stats for h in pilots)
+    result = pilot_report(stats, {k: k for k in stats}, pilots, (1, 7, 14, 30, 60, 90), NOW.date())
+    assert "|palais_de_chine|+180|" in result
+    assert "|grand_hilai_taipei|+21|2027-01-08|" in result
+    inactive = pilot_report(stats, {k: k for k in stats}, pilots, (1, 7, 14, 30, 60, 90), date(2026, 9, 1))
+    assert "grand_hilai_taipei" not in inactive
