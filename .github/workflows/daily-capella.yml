@@ -34,6 +34,7 @@ jobs:
       RECOVERY_ONLY: ${{ github.event.schedule == '43 7 * * *' && 'true' || 'false' }}
       # Daily official and OTA collectors belong to one publication batch.
       # Include run_attempt so a manual rerun cannot merge with the first try.
+      LEAD_DAYS: "1,7,14,30,60,90"
       RATE_RUN_ID: github-${{ github.run_id }}-${{ github.run_attempt }}
     steps:
       - name: Check out project
@@ -70,7 +71,6 @@ jobs:
           ADAPTER_HEALTH_PATH: data/adapter_health.json
           DIAGNOSTIC_SNAPSHOT_DIR: data/diagnostics
           HOTELS_CONFIG_PATH: config/hotels.daily.yaml
-          LEAD_DAYS: "1,7,14,30,60,90"
         run: python -m scripts.run_daily_once
 
       - name: Collect configured Booking.com partner rates
@@ -83,7 +83,6 @@ jobs:
           DIAGNOSTIC_SNAPSHOT_DIR: data/diagnostics
           HOTELS_CONFIG_PATH: config/hotels.daily.yaml
           OTA_CONFIG_PATH: config/ota-properties.yaml
-          LEAD_DAYS: "1,7,14,30,60,90"
           BOOKING_COM_API_KEY: ${{ secrets.BOOKING_COM_API_KEY }}
           BOOKING_COM_AFFILIATE_ID: ${{ secrets.BOOKING_COM_AFFILIATE_ID }}
         run: python -m scripts.run_ota_once

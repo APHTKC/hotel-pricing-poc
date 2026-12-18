@@ -7,7 +7,7 @@ from itertools import chain
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from jobs.daily_rates import priority_nightly_price
+from jobs.daily_rates import parse_lead_days, priority_nightly_price
 from services.timezones import utc_now
 from storage.local_jsonl import iter_jsonl_records, jsonl_partition_paths
 
@@ -25,7 +25,7 @@ FLOORS = (8000, 10000, 15000, 20000)
 
 def coverage(rows, now, run_id):
     today = now.astimezone(TAIPEI).date()
-    stats = {key: dict(new=0, dates=set(), prices=[], official=None, ota=None) for key in WATCH}
+    stats = {key: dict(new=0, today_leads=set(), dates=set(), prices=[], official=None, ota=None) for key in WATCH}
     for row in rows:
         item = stats.get(row.get("hotel_id"))
         if item is None or row.get("status") != "live" or row.get("nights") != 1:
@@ -51,13 +51,15 @@ def coverage(rows, now, run_id):
             item["official"] = queried
         if run_id and row.get("run_id") == run_id:
             item["new"] += 1
+        if queried.astimezone(TAIPEI).date() == today and stay > today:
+            item["today_leads"].add((stay - today).days)
         if now - queried <= timedelta(hours=36) and stay > today:
             item["dates"].add(stay)
             item["prices"].append(price)
     return stats
 
 
-def report(stats, names):
+def report(stats, names, lead_days=()):
     def stamp(value):
         return value.astimezone(TAIPEI).strftime("%Y-%m-%d %H:%M") if value else "無紀錄"
 
@@ -76,6 +78,17 @@ def report(stats, names):
         cells = [names[key], str(item["new"]), stamp(item["official"]), str(len(item["dates"])),
                  str(len(prices)), *counts, stamp(item["ota"])]
         lines.append("|" + "|".join(cells) + "|")
+    if lead_days:
+        targets = set(lead_days)
+        lines.extend([
+            "", "### 今日官網查價涵蓋（台北時間）",
+            "按今天查到的不同入住日計算，含早晚批次。未排程飯店也列入觀察，缺報不代表售罄。",
+            "", "|飯店|標準入住日涵蓋|缺報的提前天數|", "|---|---:|---|",
+        ])
+        for key, item in stats.items():
+            missing = targets - item["today_leads"]
+            gaps = "、".join(f"+{day}" for day in sorted(missing)) or "已齊全"
+            lines.append(f"|{names[key]}|{len(targets) - len(missing)}/{len(targets)}|{gaps}|")
     return "\n".join(lines) + "\n"
 
 
@@ -88,4 +101,4 @@ if __name__ == "__main__":
     stats = coverage(rows, utc_now(), run_id)
     if run_id and not any(item["new"] for item in stats.values()):
         print("::warning::台北高端追蹤名單本批無新增官網報價，請核對既有涵蓋與冷卻狀態。", file=sys.stderr)
-    print(report(stats, names))
+    print(report(stats, names, parse_lead_days(os.environ["LEAD_DAYS"]) if os.getenv("LEAD_DAYS") else ()))

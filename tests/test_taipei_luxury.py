@@ -37,3 +37,20 @@ def test_luxury_ota_never_fills_official_gaps():
     item = coverage([quote(source_platform="expedia_group"), quote(status="demo")], NOW, "current")[KEY]
     assert item["new"] == 0 and item["official"] is None
     assert "|—|—|—|—|2026-12-18 00:00|" in report({KEY: item}, {KEY: "MO"})
+
+
+def test_today_leads_exclude_previous_taipei_day_ota_and_duplicate_rooms():
+    rows = [quote(), quote(run_id="earlier"), quote(check_in="2026-12-21"),
+            quote(check_in="2026-12-25", queried_at="2026-12-17T15:59:59Z"),
+            quote(check_in="2026-12-25", source_platform="booking_com")]
+    item = coverage(rows, NOW, "current")[KEY]
+    assert item["today_leads"] == {1, 3}
+    assert len(item["dates"]) == 3
+    assert "|MO|1/3|+7、+14|" in report({KEY: item}, {KEY: "MO"}, (1, 7, 14))
+
+
+def test_today_leads_include_recovery_and_prior_run_without_double_counting():
+    rows = [quote(run_id="morning"), quote(check_in="2026-12-25")]
+    item = coverage(rows, NOW, "current")[KEY]
+    assert item["new"] == 1
+    assert "|MO|2/2|已齊全|" in report({KEY: item}, {KEY: "MO"}, (1, 7))
