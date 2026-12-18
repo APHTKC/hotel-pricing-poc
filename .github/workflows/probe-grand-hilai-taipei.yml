@@ -2,18 +2,13 @@ name: Probe Grand Hi-Lai Taipei rates
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "scripts/probe_grand_hilai_taipei.py"
-      - ".github/workflows/probe-grand-hilai-taipei.yml"
 
 permissions:
   contents: read
 
 jobs:
   probe:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4

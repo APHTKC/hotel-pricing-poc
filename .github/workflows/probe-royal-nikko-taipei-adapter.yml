@@ -2,19 +2,13 @@ name: Probe Royal-Nikko Taipei adapter
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "scrapers/adapters/royal_nikko.py"
-      - "scripts/run_royal_nikko_once.py"
-      - "config/hotels.royal-nikko-taipei-only.yaml"
 
 permissions:
   contents: read
 
 jobs:
   probe:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4

@@ -2,18 +2,13 @@ name: Probe Grand View Resort Beitou rates
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "scripts/probe_grand_view_beitou.py"
-      - ".github/workflows/probe-grand-view-beitou.yml"
 
 permissions:
   contents: read
 
 jobs:
   probe:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4

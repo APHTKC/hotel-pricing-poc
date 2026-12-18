@@ -2,18 +2,13 @@ name: Probe Grand Hyatt Taipei booking page
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "scripts/probe_grand_hyatt_taipei.py"
-      - ".github/workflows/probe-grand-hyatt-taipei.yml"
 
 permissions:
   contents: read
 
 jobs:
   probe:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4

@@ -2,19 +2,13 @@ name: Probe Grand Mayfull Taipei adapter
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "scrapers/adapters/grand_mayfull.py"
-      - "scripts/run_grand_mayfull_once.py"
-      - "config/hotels.grand-mayfull-taipei-only.yaml"
 
 permissions:
   contents: read
 
 jobs:
   probe:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4

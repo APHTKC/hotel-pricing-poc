@@ -2,18 +2,13 @@ name: Probe Royal-Nikko Taipei rates
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "scripts/probe_royal_nikko_taipei.py"
-      - ".github/workflows/probe-royal-nikko-taipei.yml"
 
 permissions:
   contents: read
 
 jobs:
   probe:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4

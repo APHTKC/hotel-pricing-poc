@@ -577,8 +577,11 @@ def test_property_probe_workflows_do_not_fan_out_on_shared_adapter_changes():
     for workflow, paths in expected_paths.items():
         text = Path(".github/workflows", workflow).read_text(encoding="utf-8")
         assert "scrapers/adapters/gobooking.py" not in text
-        for path in paths:
-            assert path in text
+        script, config = paths
+        module = script.removesuffix(".py").replace("/", ".")
+        assert f"python -m {module}" in text
+        assert config in Path(script).read_text(encoding="utf-8")
+        assert Path(config).is_file()
 
     songjiang_workflow = Path(
         ".github/workflows/probe-k-hotel-songjiang.yml"

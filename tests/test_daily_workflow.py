@@ -1,5 +1,6 @@
 from pathlib import Path
 
+import pytest
 import yaml
 
 
@@ -162,8 +163,9 @@ def test_pages_artifact_upload_and_deployment_use_separate_jobs() -> None:
         assert upload < publish_job < deploy
 
 
-def test_shangrila_probe_requires_manual_dispatch_and_compatible_runner():
-    path = WORKFLOW.with_name("probe-shangrila-taipei.yml")
+@pytest.mark.parametrize("path", sorted(WORKFLOW.parent.glob("probe-*.yml")), ids=str)
+def test_live_probe_requires_manual_dispatch_and_compatible_runner(path):
     workflow = yaml.load(path.read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
     assert set(workflow["on"]) == {"workflow_dispatch"}
-    assert workflow["jobs"]["probe"]["runs-on"] == "ubuntu-24.04"
+    for job in workflow["jobs"].values():
+        assert job["runs-on"] == "ubuntu-24.04"

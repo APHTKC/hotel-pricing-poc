@@ -2,18 +2,13 @@ name: Probe K Hotel Taipei Chang-An rates
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "scripts/run_k_hotel_changan_once.py"
-      - "config/hotels.k-hotel-changan-only.yaml"
 
 permissions:
   contents: read
 
 jobs:
   probe:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4

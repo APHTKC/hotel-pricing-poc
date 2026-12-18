@@ -2,19 +2,13 @@ name: Probe Grand View Resort Beitou adapter
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "scrapers/adapters/grand_view.py"
-      - "scripts/run_grand_view_once.py"
-      - "config/hotels.grand-view-beitou-only.yaml"
 
 permissions:
   contents: read
 
 jobs:
   probe:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4

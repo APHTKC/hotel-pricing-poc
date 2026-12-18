@@ -2,18 +2,13 @@ name: Probe Hotel Resonance Taipei rates
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "scripts/probe_hilton_taipei.py"
-      - ".github/workflows/probe-hilton-taipei.yml"
 
 permissions:
   contents: read
 
 jobs:
   probe:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4

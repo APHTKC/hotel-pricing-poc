@@ -2,18 +2,13 @@ name: Probe Tango Hotel Taipei Fuhsing rates
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "scripts/run_tango_fuhsing_once.py"
-      - "config/hotels.tango-fuhsing-only.yaml"
 
 permissions:
   contents: read
 
 jobs:
   probe:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
