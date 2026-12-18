@@ -222,6 +222,11 @@ async def goto_when_content_ready(page, url: str, ready_locator, timeout_ms: int
             raise navigation_timeout
         response = None
 
+    # Playwright returns a response for HTTP errors. Preserve the status for
+    # the daily collector's immediate stop and cooldown before reading the DOM.
+    if response is not None and response.status in (403, 429):
+        raise RuntimeError(f"GoBooking HTTP {response.status}")
+
     # The previous room's .amount can remain attached after a navigation timeout.
     expected = urlsplit(url)
     if expected.path.endswith("/Reservations/Reserve"):

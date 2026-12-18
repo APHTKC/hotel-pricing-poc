@@ -8,6 +8,7 @@ import pytest
 import yaml
 from playwright.async_api import TimeoutError as PlaywrightTimeoutError
 
+from services.adapter_health import status_code_from_exception
 from scrapers.adapters.gobooking import (
     PROPERTIES,
     goto_when_content_ready,
@@ -609,3 +610,17 @@ def test_reservation_accepts_reordered_query_but_rejects_redirect_to_other_prope
     page.url = url.replace("/A/", "/B/")
     with pytest.raises(ValueError, match="reservation does not match"):
         asyncio.run(goto_when_content_ready(page, url, AsyncMock(), 45000))
+
+
+@pytest.mark.parametrize("status", [403, 429])
+@pytest.mark.parametrize("path", ["package", "Reservations/Reserve?arrival=2027-01-01"])
+def test_gobooking_http_block_reaches_collector_before_redirect_or_markup_checks(status, path):
+    page = AsyncMock()
+    page.goto.return_value.status = status
+    page.url = "https://example.test/access-denied"
+    ready = AsyncMock()
+    with pytest.raises(RuntimeError) as error:
+        asyncio.run(goto_when_content_ready(page, f"https://example.test/{path}", ready, 45000))
+    assert status_code_from_exception(error.value) == status
+    page.goto.assert_awaited_once()
+    ready.wait_for.assert_not_awaited()
