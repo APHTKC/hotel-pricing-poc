@@ -74,7 +74,7 @@ class OkuraScraper(CapellaScraper):
         queried_at = datetime.now(UTC)
         page = await self._page()
         try:
-            await page.goto(source_url, wait_until="domcontentloaded", timeout=self.timeout_ms)
+            await self._open_booking_page(page, source_url)
             await page.locator("h1").filter(has_text="Select a Room").wait_for()
             await page.locator("div[id^='auto-parent-card-']").first.wait_for()
             await self._dismiss_cookie_banner(page)

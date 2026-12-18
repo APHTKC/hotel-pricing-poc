@@ -1,3 +1,13 @@
+import asyncio
+from types import SimpleNamespace
+from unittest.mock import AsyncMock, MagicMock
+
+import pytest
+
+from scrapers.adapters.mandarin_oriental import MandarinOrientalScraper
+from scrapers.adapters.okura import OkuraScraper
+from scrapers.adapters.shangrila import ShangriLaScraper
+from services.adapter_health import status_code_from_exception
 from decimal import Decimal
 from datetime import date
 
@@ -57,3 +67,26 @@ def test_synxis_size_prefers_explicit_metric_area():
 def test_synxis_size_does_not_guess_metric_area():
     for label in ("517 sq ft", "2 guests", "48–55 m²", "0 sqm", "unknown"):
         assert parse_room_size(label) is None
+
+
+@pytest.mark.parametrize("status", [403, 429])
+@pytest.mark.parametrize("cls, hotel_id", [
+    (CapellaScraper, "capella_taipei"),
+    (MandarinOrientalScraper, "mo_taipei"),
+    (OkuraScraper, "okura_prestige_taipei"),
+    (ShangriLaScraper, "shangrila_taipei"),
+])
+def test_blocked_navigation_stops_before_rate_lookup(cls, hotel_id, status):
+    scraper = cls()
+    page = MagicMock()
+    page.goto = AsyncMock(return_value=SimpleNamespace(status=status))
+    page.close = AsyncMock()
+    scraper._page = AsyncMock(return_value=page)
+    with pytest.raises(RuntimeError) as caught:
+        asyncio.run(scraper.fetch_rates(
+            SimpleNamespace(id=hotel_id), date(2027, 1, 1), date(2027, 1, 2)
+        ))
+    assert status_code_from_exception(caught.value) == status
+    page.goto.assert_awaited_once()
+    page.locator.assert_not_called()
+    page.close.assert_awaited_once()

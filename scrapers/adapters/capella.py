@@ -63,6 +63,10 @@ def cancellation_text(features: list[str]) -> str | None:
     return next((item.strip() for item in features if any(term in item.lower() for term in terms)), None)
 
 
+class BookingAccessError(RuntimeError):
+    """Stop collection before any DOM queries on blocked navigation."""
+
+
 class CapellaScraper(HotelScraper):
     """Live adapter for Capella Taipei's official SynXis booking page.
 
@@ -88,6 +92,12 @@ class CapellaScraper(HotelScraper):
             "locale": "zh-TW", "level": "hotel", "productcurrency": "TWD",
         })
         return f"{SYNXIS_URL}?{query}"
+
+    async def _open_booking_page(self, page: Page, source_url: str):
+        response = await page.goto(source_url, wait_until="domcontentloaded", timeout=self.timeout_ms)
+        if response is not None and response.status in (403, 429):
+            raise BookingAccessError(f"{type(self).__name__} HTTP {response.status}")
+        return response
 
     async def _page(self) -> Page:
         if self._browser is None:
@@ -118,14 +128,14 @@ class CapellaScraper(HotelScraper):
         page = await self._page()
         response = None
         try:
-            response = await page.goto(
-                source_url, wait_until="domcontentloaded", timeout=self.timeout_ms
-            )
+            response = await self._open_booking_page(page, source_url)
             await page.locator("h1").filter(has_text=re.compile("選取房間|Select a Room", re.I)).wait_for()
             await page.locator("div[id^='auto-category-card-']").first.wait_for()
             return await self._collect_categories(
                 page, hotel, check_in, check_out, adults, queried_at, source_url
             )
+        except BookingAccessError:
+            raise
         except Exception:
             title = await page.title()
             raw_body = await page.locator("body").text_content(timeout=3_000) or ""
