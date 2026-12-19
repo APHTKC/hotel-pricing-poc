@@ -120,7 +120,8 @@ def test_ota_job_stops_provider_after_auth_failure(monkeypatch, tmp_path, status
     assert result.failures[0]["hotel_id"] == "a"
 
 
-def test_ota_job_uses_hotel_local_date_and_normalizes_lead_days(monkeypatch, tmp_path):
+@pytest.mark.parametrize("mode", ["valid", "mixed", "invalid"])
+def test_ota_job_uses_hotel_local_date_and_normalizes_lead_days(monkeypatch, tmp_path, mode):
     class SuccessfulProvider:
         instance = None
 
@@ -134,7 +135,7 @@ def test_ota_job_uses_hotel_local_date_and_normalizes_lead_days(monkeypatch, tmp
             from app.models import RateObservation, ScrapeStatus
 
             self.requests.append(check_in)
-            return [
+            rows = [
                 RateObservation(
                     observation_id=f"{hotel.id}-{check_in}",
                     queried_at=datetime(2026, 10, 6, 22, 0, tzinfo=UTC),
@@ -150,10 +151,19 @@ def test_ota_job_uses_hotel_local_date_and_normalizes_lead_days(monkeypatch, tmp
                     total_price=Decimal("10000"),
                     currency="TWD",
                     source_platform="booking_com",
+                    source_property_id=property_id,
                     source_url="https://example.com",
                     status=ScrapeStatus.LIVE,
                 )
             ]
+            if mode == "valid":
+                return rows
+            invalid = [rows[0].model_copy(update=change) for change in (
+                {"hotel_id": "b"}, {"source_property_id": "2"}, {"source_platform": "official"},
+                {"check_in": check_out}, {"check_out": check_in}, {"nights": 2},
+                {"rooms": 2}, {"adults": 1}, {"children": 1}, {"status": "demo"},
+            )]
+            return invalid + rows if mode == "mixed" else invalid
 
         async def close(self):
             return None
@@ -166,7 +176,7 @@ def test_ota_job_uses_hotel_local_date_and_normalizes_lead_days(monkeypatch, tmp
     monkeypatch.setattr(ota_rates, "BookingComProvider", SuccessfulProvider)
     monkeypatch.setattr(ota_rates, "get_store", lambda settings: store)
 
-    asyncio.run(
+    result = asyncio.run(
         ota_rates.run_ota_rates(
             _settings(tmp_path).model_copy(update={"lead_days": "1,7"}),
             started_at=datetime(2026, 10, 6, 22, 0, tzinfo=UTC),
@@ -177,6 +187,11 @@ def test_ota_job_uses_hotel_local_date_and_normalizes_lead_days(monkeypatch, tmp
         "2026-10-08",
         "2026-10-14",
     ]
+    if mode == "invalid":
+        assert not store.rows and len(result.failures) == 2
+        return
+    if mode == "mixed":
+        assert [f["error"] for f in result.failures] == ["Excluded 10 mismatched OTA rows"] * 2
     assert [row.lead_days for row in store.rows] == [1, 7]
     assert {row.run_id for row in store.rows} == {"workflow-ota-shared"}
 

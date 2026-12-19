@@ -83,8 +83,8 @@ async def run_ota_rates(
                             hotel, property_id, check_in, check_in + timedelta(days=1)
                         )
                         duration_ms = (perf_counter() - request_started) * 1000
-                        consecutive_failures = 0
                         if not rows:
+                            consecutive_failures = 0
                             health_store.record_empty(
                                 "booking_com", hotel_id, duration_ms,
                                 reason="No OTA rates returned",
@@ -97,6 +97,22 @@ async def run_ota_rates(
                                 }
                             )
                             continue
+                        matching = [
+                            row for row in rows
+                            if row.hotel_id == hotel_id and row.source_platform == "booking_com"
+                            and row.source_property_id == property_id
+                            and row.check_in == check_in and row.check_out == check_in + timedelta(days=1)
+                            and (row.nights, row.rooms, row.adults, row.children) == (1, 1, 2, 0)
+                            and row.status == "live"
+                        ]
+                        if not matching:
+                            raise ValueError("No live OTA rows matched the requested property, stay and occupancy")
+                        if len(matching) != len(rows):
+                            failures.append({
+                                "hotel_id": hotel_id, "lead_days": str(lead_days),
+                                "error": f"Excluded {len(rows) - len(matching)} mismatched OTA rows",
+                            })
+                        consecutive_failures = 0
                         observations.extend(
                             row.model_copy(
                                 update={
@@ -105,7 +121,7 @@ async def run_ota_rates(
                                     "lead_days": (row.check_in - hotel_today).days,
                                 }
                             )
-                            for row in rows
+                            for row in matching
                         )
                         health_store.record_success("booking_com", hotel_id, duration_ms)
                     except Exception as exc:
