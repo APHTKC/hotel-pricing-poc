@@ -9,6 +9,7 @@ from zoneinfo import ZoneInfo
 
 from config.loader import load_hotels
 from jobs.daily_rates import extra_stay_days, one_night_arrival, parse_lead_days, priority_nightly_price
+from services.pricing import nightly_adr_twd
 from services.timezones import utc_now
 from storage.local_jsonl import iter_jsonl_records, jsonl_partition_paths
 
@@ -27,7 +28,7 @@ FLOORS = (8000, 10000, 15000, 20000)
 def coverage(rows, now, run_id):
     today = now.astimezone(TAIPEI).date()
     week = {today - timedelta(days=i) for i in range(7)}
-    stats = {key: dict(missing_days=week.copy(), new=0, today_leads=set(), dates={}, prices=[], official=None, ota=None) for key in WATCH}
+    stats = {key: dict(missing_days=week.copy(), new=0, today_leads=set(), dates={}, prices=[], official=None, ota=None, ota_dates={}) for key in WATCH}
     for row in rows:
         item = stats.get(row.get("hotel_id"))
         if item is None or row.get("status") != "live":
@@ -43,6 +44,10 @@ def coverage(rows, now, run_id):
             continue
         source = row.get("source_platform")
         if source in {"booking_com", "hotels_com", "expedia_group", "expedia", "agoda", "rakuten_travel"}:
+            if nightly_adr_twd(row) is None:
+                continue
+            if stay > today and now - queried <= timedelta(hours=24):
+                item["ota_dates"].setdefault(source, set()).add(stay)
             if item["ota"] is None or queried > item["ota"]:
                 item["ota"] = queried
             continue
@@ -73,7 +78,7 @@ def report(stats, names, lead_days=()):
     lines = [
         "## 台北高端飯店追蹤（台北時間）",
         f"本批新增官網報價 {total} 筆。近 36 小時僅計未來入住、雙人一房一晚，含不同查價批次。",
-        "各價位欄為達門檻的官網報價筆數，可重疊。— 表示缺資料，不能推定售罄。OTA 僅列時間。",
+        "各價位欄為達門檻的官網報價筆數，可重疊。— 表示缺資料，不能推定售罄。本表 OTA 僅列時間。",
         "",
         "|飯店|本批新增|官網末次|入住日數|有效筆數|" + "".join(f"≥{n:,}|" for n in FLOORS) + "OTA 末次|",
         "|---|" + "---:|" * (5 + len(FLOORS)),
@@ -104,6 +109,19 @@ def report(stats, names, lead_days=()):
         gaps = sorted(item["missing_days"])
         dates = "、".join(day.isoformat() for day in gaps) or "已齊全"
         lines.append(f"|{names[key]}|{7 - len(gaps)}/7|{dates}|")
+    lines.extend([
+        "", "### 近 24 小時 OTA 報價涵蓋",
+        "按平台分列雙人一房一晚的未來入住日數，同日多房型只計一次。未比對商品條件，不計入官網指標或價差。",
+    ])
+    platforms = [
+        f"|{names[key]}|{source}|{len(days)}|"
+        for key, item in stats.items()
+        for source, days in sorted(item["ota_dates"].items())
+    ]
+    if platforms:
+        lines.extend(["", "|飯店|平台|有報價的入住日數|", "|---|---|---:|", *platforms])
+    else:
+        lines.append("追蹤名單內無符合條件的近期 OTA 報價。")
     if lead_days:
         targets = set(lead_days)
         lines.extend([

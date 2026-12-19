@@ -140,3 +140,21 @@ def test_luxury_floor_separates_no_quotes_from_no_qualifying_dates():
     for rows, expected in [([], "|MO|—|無資料|"), ([quote()], "|MO|0/1|無|")]:
         item = coverage(rows, NOW, None)[KEY]
         assert expected in report({KEY: item}, {KEY: "MO"})
+
+
+def test_recent_ota_dates_are_distinct_per_source_and_isolated():
+    ota = quote(source_platform="booking_com", queried_at="2026-12-16T16:30:00Z")
+    rows = [ota, ota, dict(ota, source_platform="expedia_group"),
+            quote(source_platform="agoda", queried_at="2026-12-16T16:29:59Z"),
+            quote(source_platform="agoda", check_in="2026-12-18")]
+    item = coverage(rows, NOW, "current")[KEY]
+    assert item["ota_dates"] == {s: {date(2026, 12, 19)} for s in ("booking_com", "expedia_group")}
+    assert not item["prices"] and not item["dates"] and item["new"] == 0
+    assert "|MO|booking_com|1|" in report({KEY: item}, {KEY: "MO"})
+
+
+def test_invalid_ota_prices_do_not_refresh_last_quote():
+    rows = [quote(source_platform="booking_com", total_price=p) for p in (None, 0, "NaN")]
+    item = coverage(rows, NOW, None)[KEY]
+    assert item["ota"] is None
+    assert "無符合條件的近期 OTA 報價" in report({KEY: item}, {KEY: "MO"})
