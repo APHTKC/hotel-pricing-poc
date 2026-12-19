@@ -263,7 +263,12 @@ class BookingComProvider(OtaRateProvider):
             response.raise_for_status()
             properties = response.json().get("data") or []
             rooms = properties[0].get("rooms") or [] if properties else []
-        except (httpx.HTTPError, KeyError, TypeError, ValueError):
+        except httpx.HTTPStatusError as exc:
+            # Access restrictions also apply to the following availability request.
+            if exc.response.status_code in {401, 403, 429}:
+                raise
+            rooms = []
+        except (httpx.RequestError, KeyError, TypeError, ValueError):
             rooms = []
         self._rooms[source_property_id] = rooms
         return rooms

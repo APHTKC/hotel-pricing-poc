@@ -5,6 +5,7 @@ from decimal import Decimal
 from pathlib import Path
 
 import httpx
+import pytest
 
 from app.models import Hotel
 from app.models import RateObservation, ScrapeStatus
@@ -1588,3 +1589,25 @@ def test_ota_mapping_loader_ignores_blank_property_ids(tmp_path):
     enabled, mappings = load_ota_property_mappings(config, "booking_com")
     assert enabled is True
     assert mappings == {"capella_taipei": "123456"}
+
+
+@pytest.mark.parametrize("status", [401, 403, 429])
+def test_room_details_access_error_stops_before_availability(status):
+    paths = []
+
+    def handler(request):
+        paths.append(request.url.path)
+        return httpx.Response(status)
+
+    async def run():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+            provider = BookingComProvider("secret", "affiliate", client=client)
+            with pytest.raises(httpx.HTTPStatusError) as caught:
+                await provider.fetch_rates(
+                    _hotel(), "123456", date(2027, 1, 1), date(2027, 1, 2)
+                )
+            assert caught.value.response.status_code == status
+            assert "123456" not in provider._rooms
+
+    asyncio.run(run())
+    assert paths == ["/3.2/accommodations/details"]
