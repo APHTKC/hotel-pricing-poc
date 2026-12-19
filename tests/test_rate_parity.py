@@ -1,5 +1,5 @@
 from copy import deepcopy
-from datetime import date
+from datetime import date, datetime
 from decimal import Decimal
 
 import pytest
@@ -428,3 +428,19 @@ def test_strict_parity_requires_explicit_official_source():
     ota = product(source_platform="expedia_group")
     assert calculate_rate_parity([legacy, ota]) == []
     assert len(calculate_rate_parity([product(source_platform=" Official "), ota])) == 1
+
+
+@pytest.mark.parametrize("stamp", ["2026-09-01", "2026-09-01T01:00:00", datetime(2026, 9, 1, 1)])
+def test_parity_ignores_unzoned_quotes_without_losing_valid_pairs(stamp):
+    invalid = product(source_platform="booking_com", queried_at=stamp)
+    assert calculate_rate_parity([product(queried_at=stamp), invalid]) == []
+    rows = [product(), invalid, product(source_platform="booking_com", queried_at="2026-09-01T09:00:00+08:00")]
+    assert calculate_rate_parity(rows)[0]["query_time_gap_hours"] == 0
+
+
+def test_parity_window_can_only_be_narrowed():
+    ota = product(source_platform="agoda", queried_at="2026-09-02T09:00:00+08:00")
+    assert calculate_rate_parity([product(), ota])[0]["query_time_gap_hours"] == 24
+    assert calculate_rate_parity([product(), ota], max_query_gap_hours=12) == []
+    ota["queried_at"] = "2026-09-02T09:00:01+08:00"
+    assert calculate_rate_parity([product(), ota], max_query_gap_hours=48) == []

@@ -433,14 +433,12 @@ def comparison_metadata(
 
 def _queried_at(row: Mapping[str, Any] | Any) -> datetime | None:
     value = _value(row, "queried_at")
-    if isinstance(value, datetime):
-        return value
-    if not value:
-        return None
-    try:
-        return datetime.fromisoformat(str(value).replace("Z", "+00:00"))
-    except ValueError:
-        return None
+    if not isinstance(value, datetime):
+        try:
+            value = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+        except ValueError:
+            return None
+    return value if value.utcoffset() is not None else None
 
 
 def _latest_valid_timestamp_pair(
@@ -464,7 +462,8 @@ def _latest_valid_timestamp_pair(
         if nearest is None:
             continue
         gap_hours = abs((nearest - ota_timestamp).total_seconds()) / 3600
-        if gap_hours <= max_query_gap_hours:
+        # Callers may narrow the strict comparison window, never extend it.
+        if gap_hours <= min(max_query_gap_hours, 24):
             return ota_timestamp, nearest, gap_hours
     return None
 
