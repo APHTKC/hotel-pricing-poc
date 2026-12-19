@@ -1,4 +1,5 @@
 import json
+from datetime import date, timedelta
 from pathlib import Path
 
 from services.taipei_events import build_taipei_events
@@ -6,6 +7,7 @@ from services.taipei_events import build_taipei_events
 
 def _rate(day, amount, **updates):
     return {
+        "check_out": (date.fromisoformat(day) + timedelta(days=1)).isoformat(),
         "city": "Taipei", "source_platform": "official", "nights": 1, "rooms": 1,
         "adults": 2, "children": 0, "hotel_id": "taipei-hotel", "hotel_name": "Taipei Hotel",
         "district": "Xinyi", "check_in": day, "comparison_key": "complete",
@@ -119,3 +121,13 @@ def test_history_links_to_separate_event_page_without_mounting_its_controls():
     assert 'href="./history.html" id="backToHistory"' in event_page
     assert 'id="eventSearch"' in event_page
     assert "history-events-page.js" in event_page
+
+
+def test_event_and_baseline_both_require_a_verified_single_night():
+    events = [{"id": "game", "dates": ["2026-11-01"]}]
+    event = _rate("2026-11-01", 7000)
+    baseline = _rate("2026-10-25", 5000)
+    for invalid in ({"check_out": None}, {"check_in": "invalid"}, {"check_out": "2026-11-03"},
+                    {"check_out": "2026-10-25"}, {"nights": 2}):
+        for rows in ([event | invalid, baseline], [event, baseline | invalid]):
+            assert not build_taipei_events(events, rows)["events"][0]["hotels"]

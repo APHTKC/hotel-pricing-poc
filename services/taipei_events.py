@@ -5,6 +5,8 @@ from datetime import date, timedelta
 from math import asin, cos, isfinite, radians, sin, sqrt
 from statistics import median
 
+from services.pricing import one_night_arrival
+
 NEARBY_DISTANCE_KM = 2
 BASELINE_WEEKS = (-4, -3, -2, -1, 1, 2, 3, 4)
 
@@ -69,11 +71,12 @@ def build_taipei_events(events, rows, *, venue_areas=None, hotel_locations=()):
     observations = defaultdict(Counter)
     hotels = {}
     for row in rows:
-        if row["city"] != "Taipei" or row["source_platform"] != "official" or row["nights"] != 1:
+        if row["city"] != "Taipei" or row["source_platform"] != "official":
             continue
         if (row["rooms"], row["adults"], row["children"]) != (1, 2, 0):
             continue
-        if not row["check_in"] or not (day := date.fromisoformat(row["check_in"])) in needed:
+        day = one_night_arrival(row)
+        if day not in needed:
             continue
         hotel_id = row["hotel_id"]
         hotels[hotel_id] = {"name": row["hotel_name"], "district": row["district"]}

@@ -12,6 +12,18 @@ def field(row: object, name: str, default: Any = None) -> Any:
     return getattr(row, name, default)
 
 
+def one_night_arrival(row: dict) -> date | None:
+    """Require dated JSONL evidence for a one-night coverage claim."""
+    if row.get("nights") != 1:
+        return None
+    try:
+        stay = date.fromisoformat(row["check_in"])
+        departure = date.fromisoformat(row["check_out"])
+    except (KeyError, TypeError, ValueError):
+        return None
+    return stay if (departure - stay).days == 1 else None
+
+
 def stay_nights(row: object) -> int | None:
     """Return the actual positive stay length, preferring the date interval."""
     check_in = field(row, "check_in")

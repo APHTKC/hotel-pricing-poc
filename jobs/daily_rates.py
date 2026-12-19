@@ -14,7 +14,7 @@ from app.settings import Settings, get_settings
 from config.loader import load_hotels
 from scrapers.registry import get_scraper
 from services.adapter_health import AdapterHealthStore, BackoffPolicy, status_code_from_exception
-from services.pricing import field, nightly_adr_twd
+from services.pricing import field, nightly_adr_twd, one_night_arrival
 from services.timezones import local_date_at, utc_now
 from storage.factory import get_store
 from storage.local_jsonl import iter_jsonl_records, jsonl_partition_paths
@@ -42,18 +42,6 @@ def priority_nightly_price(row: object):
             or field(row, "rooms") != 1):
         return None
     return nightly_adr_twd(row)
-
-
-def one_night_arrival(row: dict) -> date | None:
-    """Require dated JSONL evidence for a one-night coverage claim."""
-    if row.get("nights") != 1:
-        return None
-    try:
-        stay = date.fromisoformat(row["check_in"])
-        departure = date.fromisoformat(row["check_out"])
-    except (KeyError, TypeError, ValueError):
-        return None
-    return stay if (departure - stay).days == 1 else None
 
 
 def priority_hotel_coverage(
