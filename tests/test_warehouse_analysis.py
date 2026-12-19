@@ -10,6 +10,7 @@ from scripts.build_warehouse_analysis import (
     build_warehouse_analysis,
     classify_cancellation_blocker,
     public_quality_payload,
+    review_diagnostics,
 )
 
 
@@ -541,3 +542,20 @@ def test_build_warehouse_analysis_rejects_manifest_row_mismatch(tmp_path):
 
     with pytest.raises(ValueError, match="row mismatch"):
         build_warehouse_analysis(rates / "*.parquet", manifest, warehouse / "analysis.json")
+
+
+def test_review_diagnostics_keep_exact_source_and_distinct_signatures():
+    review = dict(hotel_id="a", source_platform="official", missing_fields=["tax"], note="private")
+    latest = dict(review, missing_fields={"tax": 2, "breakfast": 1})
+    other = dict(review, source_platform="agoda")
+    result = review_diagnostics({
+        "strict_metadata_stale_review_entries": [review, other],
+        "latest_strict_metadata_gap_hotels": [latest],
+        "actionable_latest_strict_metadata_gap_hotels": [latest],
+    })
+    assert result[0] == dict(category="stale", hotel_id="a", source_platform="official",
+                             missing_fields=["tax"], latest_gap_fields=["breakfast", "tax"])
+    assert result[1]["latest_gap_fields"] is None
+    assert result[2]["category"] == "actionable_latest"
+    assert result[2]["missing_fields"] == ["breakfast", "tax"]
+    assert "private" not in json.dumps(result)

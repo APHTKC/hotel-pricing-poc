@@ -623,8 +623,33 @@ def build_warehouse_analysis(
     return payload
 
 
+def review_diagnostics(payload: dict) -> list[dict]:
+    """Compare review signatures without treating absent gaps as proof of resolution."""
+    latest = {
+        _strict_metadata_review_key(row)[:2]: sorted(row["missing_fields"])
+        for row in payload["latest_strict_metadata_gap_hotels"]
+    }
+    diagnostics = []
+    for category, key in (
+        ("stale", "strict_metadata_stale_review_entries"),
+        ("actionable_latest", "actionable_latest_strict_metadata_gap_hotels"),
+    ):
+        for row in payload[key]:
+            hotel, source, fields = _strict_metadata_review_key(row)
+            diagnostics.append({
+                "category": category,
+                "hotel_id": hotel,
+                "source_platform": source,
+                "missing_fields": list(fields),
+                "latest_gap_fields": latest.get((hotel, source)),
+            })
+    return diagnostics
+
+
 def main() -> None:
     payload = build_warehouse_analysis()
+    for diagnostic in review_diagnostics(payload):
+        print(json.dumps({"strict_metadata_review": diagnostic}, sort_keys=True))
     PUBLIC_TARGET.parent.mkdir(parents=True, exist_ok=True)
     PUBLIC_TARGET.write_text(
         json.dumps(public_quality_payload(payload), ensure_ascii=False, indent=2)
