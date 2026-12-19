@@ -56,14 +56,14 @@ def coverage(rows, now, run_id):
             continue
         if item["official"] is None or queried > item["official"]:
             item["official"] = queried
-        if run_id and row.get("run_id") == run_id:
-            item["new"] += 1
         query_day = queried.astimezone(TAIPEI).date()
         if stay > query_day:
             item["missing_days"].discard(query_day)
         if query_day == today and stay > today:
             item["today_leads"].add((stay - today).days)
         if now - queried <= timedelta(hours=36) and stay > today:
+            if run_id and row.get("run_id") == run_id:
+                item["new"] += 1
             minimums = item["dates"]
             minimums[stay] = min(price, minimums.get(stay, price))
             item["prices"].append(price)
@@ -77,7 +77,7 @@ def report(stats, names, lead_days=()):
     total = sum(item["new"] for item in stats.values())
     lines = [
         "## 台北高端飯店追蹤（台北時間）",
-        f"本批新增官網報價 {total} 筆。近 36 小時僅計未來入住、雙人一房一晚，含不同查價批次。",
+        f"本批新增有效官網報價 {total} 筆。近 36 小時僅計未來入住、雙人一房一晚，含不同查價批次。",
         "各價位欄為達門檻的官網報價筆數，可重疊。— 表示缺資料，不能推定售罄。本表 OTA 僅列時間。",
         "",
         "|飯店|本批新增|官網末次|入住日數|有效筆數|" + "".join(f"≥{n:,}|" for n in FLOORS) + "OTA 末次|",
@@ -205,7 +205,7 @@ if __name__ == "__main__":
     now = utc_now()
     stats = coverage(rows, now, run_id)
     if run_id and not any(item["new"] for item in stats.values()):
-        print("::warning::台北高端追蹤名單本批無新增官網報價，請核對既有涵蓋與冷卻狀態。", file=sys.stderr)
+        print("::warning::台北高端追蹤名單本批無新增有效官網報價，請核對既有涵蓋與冷卻狀態。", file=sys.stderr)
     regular = parse_lead_days(os.environ["LEAD_DAYS"]) if os.getenv("LEAD_DAYS") else ()
     print(report(stats, names, regular))
     hotels = load_hotels()

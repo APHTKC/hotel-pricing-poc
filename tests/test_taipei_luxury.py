@@ -183,3 +183,14 @@ def test_failed_source_retains_last_success_in_taipei_time():
     for invalid in (None, "2026-12-17T10:00:00", "2026-12-19T00:00:00Z"):
         record["last_success_at"] = invalid
         assert "|MO|失敗|—|—|—|" in source_report({KEY: {}}, {KEY: "MO"}, [hotel], adapters, NOW)
+
+
+def test_current_run_cannot_mask_missing_fresh_future_rates_at_taipei_midnight():
+    rows = [quote(check_in="2026-12-18", queried_at="2026-12-17T15:59:00Z"),
+            quote(queried_at="2026-12-16T04:29:59Z"), quote(run_id="previous")]
+    item = coverage(rows, NOW, "current")[KEY]
+    assert item["new"] == 0
+    assert item["prices"] == [8000]
+    assert date(2026, 12, 17) not in item["missing_days"]
+    rows.append(quote(queried_at="2026-12-16T04:30:00Z"))
+    assert coverage(rows, NOW, "current")[KEY]["new"] == 1
