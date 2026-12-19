@@ -100,6 +100,22 @@ def report(stats, names, lead_days=()):
         ratio = f"{len(above)}/{len(minimums)}" if minimums else "—"
         dates = "、".join(day.isoformat() for day in above) or ("無" if minimums else "無資料")
         lines.append(f"|{names[key]}|{ratio}|{dates}|")
+    by_stay = {}
+    for key, item in stats.items():
+        for stay, minimum in item["dates"].items():
+            by_stay.setdefault(stay, {})[key] = minimum
+    lines.extend([
+        "", "### 同一入住日的台北高端官網樣本",
+        "近 36 小時每館只計一次。各日樣本可能不同，房型及方案未配對，不能據此判斷調價。",
+    ])
+    if by_stay:
+        lines.extend(["", "|入住日|最低價逾 NT$8,000 的館數／有報價館數|逾門檻飯店|", "|---|---:|---|"])
+        for stay, observed in sorted(by_stay.items()):
+            above = [names[key] for key, price in observed.items() if price > 8000]
+            hotels = "、".join(above) or "無"
+            lines.append(f"|{stay}|{len(above)}/{len(observed)}|{hotels}|")
+    else:
+        lines.append("無符合條件的官網入住日樣本。")
     lines.extend([
         "", "### 近七日官網查價紀錄（台北時間）",
         "含今日截至本批。每天至少有一筆當時可供未來入住的官網報價即計一天，缺報不代表售罄。",

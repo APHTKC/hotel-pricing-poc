@@ -194,3 +194,20 @@ def test_current_run_cannot_mask_missing_fresh_future_rates_at_taipei_midnight()
     assert date(2026, 12, 17) not in item["missing_days"]
     rows.append(quote(queried_at="2026-12-16T04:30:00Z"))
     assert coverage(rows, NOW, "current")[KEY]["new"] == 1
+
+
+def test_same_stay_sample_counts_each_observed_hotel_once():
+    names = {KEY: "MO", "capella_taipei": "嘉佩樂", "regent_taipei": "晶華"}
+
+    def summary(rows):
+        stats = coverage(rows, NOW, None)
+        return report({key: stats[key] for key in names}, names)
+
+    rows = [quote(total_price=9000), quote(total_price=8000),
+            quote(hotel_id="capella_taipei", total_price=8001),
+            quote(hotel_id="regent_taipei", source_platform="agoda"),
+            quote(check_in="2026-12-20")]
+    result = summary(rows)
+    assert "|2026-12-19|1/2|嘉佩樂|" in result
+    assert "|2026-12-20|0/1|無|" in result
+    assert "無符合條件的官網入住日樣本。" in summary([])
