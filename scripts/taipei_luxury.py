@@ -173,7 +173,7 @@ def source_report(stats, names, hotels, adapters, now):
             return None
         return value.astimezone(TAIPEI) if value.tzinfo else None
 
-    for key in stats:
+    def source_line(key):
         adapter = enabled.get(key)
         record = adapters.get(f"{adapter}:{key}", {}) if adapter else {}
         status = labels.get(record.get("last_status"), "無紀錄") if adapter else "未納入每日排程"
@@ -181,7 +181,15 @@ def source_report(stats, names, hotels, adapters, now):
         until = timestamp(record.get("cooldown_until"))
         last = attempt.strftime("%Y-%m-%d %H:%M") if attempt else "—"
         cooldown = until.strftime("%Y-%m-%d %H:%M") if until and until > now else "—"
-        lines.append(f"|{names[key]}|{status}|{last}|{cooldown}|")
+        name = names.get(key) or "名稱待確認"
+        return f"|{name}|{status}|{last}|{cooldown}|"
+
+    lines.extend(source_line(key) for key in stats)
+    others = sorted(h.id for h in hotels if h.id in enabled and h.city == "Taipei"
+                    and h.market_scope == "core" and h.id not in stats)
+    if others:
+        lines.extend(["", "### 其他台北每日核心查價來源（台北時間）", "", *lines[3:5]])
+        lines.extend(source_line(key) for key in others)
     return "\n".join(lines)
 
 

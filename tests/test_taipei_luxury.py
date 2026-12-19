@@ -158,3 +158,17 @@ def test_invalid_ota_prices_do_not_refresh_last_quote():
     item = coverage(rows, NOW, None)[KEY]
     assert item["ota"] is None
     assert "無符合條件的近期 OTA 報價" in report({KEY: item}, {KEY: "MO"})
+
+
+def test_source_report_includes_other_daily_core_without_expanding_luxury_stats():
+    hotels = load_hotels()
+    names = {h.id: h.id for h in hotels}
+    stats = {KEY: {}}
+    state = {"gobooking:solaria_nishitetsu_taipei": {
+        "last_status": "failed", "cooldown_until": "2026-12-18T01:35:00Z"}}
+    result = source_report(stats, names, hotels, state, NOW)
+    assert "|solaria_nishitetsu_taipei|失敗|—|2026-12-18 09:35|" in result
+    assert result.count(f"|{KEY}|") == 1
+    assert "united_hotel_taipei" not in result
+    assert "windsor_taichung" not in result
+    assert stats == {KEY: {}}
