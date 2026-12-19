@@ -3,7 +3,6 @@ from datetime import UTC, datetime, timedelta
 from time import perf_counter
 from uuid import uuid4
 
-import httpx
 
 from app.models import JobResult
 from app.settings import Settings, get_settings
@@ -112,28 +111,22 @@ async def run_ota_rates(
                     except Exception as exc:
                         duration_ms = (perf_counter() - request_started) * 1000
                         status_code = status_code_from_exception(exc)
-                        health_store.record_failure("booking_com", hotel_id, exc, duration_ms, status_code)
+                        cooldown = health_store.record_failure("booking_com", hotel_id, exc, duration_ms, status_code)
                         logger.exception("Booking.com fetch failed for %s +%s", hotel_id, lead_days)
                         failures.append(
                             {"hotel_id": hotel_id, "lead_days": str(lead_days), "error": str(exc)}
                         )
                         consecutive_failures += 1
-                        if isinstance(exc, httpx.HTTPStatusError):
-                            status = exc.response.status_code
-                            if status in {401, 403, 429}:
-                                logger.error(
-                                    "Booking.com provider stopped after HTTP %s to avoid repeated requests",
-                                    status,
-                                )
-                                stop_provider = True
-                                break
-                            if status in {400, 404, 422}:
-                                logger.info(
-                                    "Booking.com skipped remaining dates for %s after HTTP %s",
-                                    hotel_id,
-                                    status,
-                                )
-                                break
+                        if status_code in {401, 403, 429}:
+                            logger.error("Booking.com provider stopped after HTTP %s", status_code)
+                            stop_provider = True
+                            break
+                        if status_code in {400, 404, 422} or cooldown is not None:
+                            logger.info(
+                                "Booking.com skipped remaining dates for %s (HTTP %s, cooldown until %s)",
+                                hotel_id, status_code, cooldown,
+                            )
+                            break
                         if consecutive_failures >= 2:
                             logger.info(
                                 "Booking.com skipped remaining dates for %s after two failures",

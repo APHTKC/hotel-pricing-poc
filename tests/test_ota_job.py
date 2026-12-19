@@ -2,6 +2,7 @@ import asyncio
 from datetime import UTC, datetime
 
 import httpx
+import pytest
 
 from app.models import Hotel
 from app.settings import Settings
@@ -80,7 +81,8 @@ def test_ota_job_checks_all_dates_without_cooling_down_on_empty_availability(
     assert record["cooldown_until"] is None
 
 
-def test_ota_job_stops_provider_after_auth_failure(monkeypatch, tmp_path):
+@pytest.mark.parametrize("status", [401, 403, 429])
+def test_ota_job_stops_provider_after_auth_failure(monkeypatch, tmp_path, status):
     class UnauthorizedProvider:
         instance = None
 
@@ -91,6 +93,8 @@ def test_ota_job_stops_provider_after_auth_failure(monkeypatch, tmp_path):
 
         async def fetch_rates(self, *args):
             self.calls += 1
+            if status != 401:
+                raise RuntimeError(f"Provider returned HTTP {status}")
             request = httpx.Request("POST", "https://demandapi.booking.com/test")
             response = httpx.Response(401, request=request)
             raise httpx.HTTPStatusError("Unauthorized", request=request, response=response)
@@ -175,3 +179,18 @@ def test_ota_job_uses_hotel_local_date_and_normalizes_lead_days(monkeypatch, tmp
     ]
     assert [row.lead_days for row in store.rows] == [1, 7]
     assert {row.run_id for row in store.rows} == {"workflow-ota-shared"}
+
+
+def test_ota_job_respects_new_property_cooldown_without_stopping_other_hotels(monkeypatch, tmp_path):
+    from unittest.mock import AsyncMock
+
+    provider = AsyncMock()
+    provider.fetch_rates.side_effect = TimeoutError("timeout")
+    monkeypatch.setattr(ota_rates, "BookingComProvider", lambda *args: provider)
+    monkeypatch.setattr(ota_rates, "load_hotels", lambda: [_hotel("a"), _hotel("b")])
+    monkeypatch.setattr(ota_rates, "load_ota_property_mappings", lambda *args: (True, {"a": "1", "b": "2"}))
+    monkeypatch.setattr(ota_rates, "get_store", lambda settings: MemoryStore())
+    settings = _settings(tmp_path).model_copy(update={"backoff_failure_threshold": 1})
+    asyncio.run(ota_rates.run_ota_rates(settings))
+    assert [call.args[1] for call in provider.fetch_rates.await_args_list] == ["1", "2"]
+    provider.close.assert_awaited_once()
