@@ -67,3 +67,16 @@ def test_nonfinite_area_or_legacy_unit_does_not_distort_market_median():
             result = calculate_market_summary(rows)
             assert result["median_adr_twd"] == 14000
             assert result["median_per_sqm_twd"] == 400
+
+
+def test_explicit_unknown_sources_never_become_official_in_exports_or_kpis():
+    from scripts.build_static_data import _dashboard_row, _verified_market_rows
+
+    legacy = {"hotel_id": "legacy", "total_twd": 9000}
+    rows = [legacy] + [dict(legacy, source_platform=value, total_twd=30000)
+                       for value in (None, "", "  ", False, "unknown")]
+    published = [_dashboard_row(row) for row in rows]
+    assert [row["source_platform"] for row in published] == ["official"] + ["unknown"] * 5
+    for batch in (rows, published):
+        assert _verified_market_rows(batch) == batch[:1]
+        assert calculate_market_summary(batch)["observations"] == 1

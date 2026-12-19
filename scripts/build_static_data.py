@@ -11,7 +11,7 @@ from app.models import RateObservation
 from services.deduplication import deduplicate_observations
 from services.asset_manifest import build_asset_manifest
 from services.taipei_events import build_taipei_events
-from services.market_metrics import calculate_market_summary
+from services.market_metrics import calculate_market_summary, market_source
 from services.hotel_profile_quality import build_hotel_profile_quality
 from services.pricing import nightly_adr_twd, nightly_price_per_sqm_twd, stay_nights
 from services.rate_parity import (
@@ -104,7 +104,7 @@ def _dashboard_row(row: dict, room_type_lookup=None) -> dict:
     # Observations written before schema 1.1 are all official-site records.
     # Backfill them so source filtering and exports remain consistent across
     # the full history after OTA records are introduced.
-    published["source_platform"] = row.get("source_platform") or "official"
+    published["source_platform"] = market_source(row)
     published["source_method"] = row.get("source_method") or "public_booking_page"
     published["breakfast_included"] = _explicit_breakfast_from_rate_plan(row)
     published["nights"] = stay_nights(row)
@@ -127,7 +127,7 @@ def _room_review_key(row: dict) -> tuple[str, str, str, str, str]:
         normalized_size = str(size or "")
     return (
         str(row.get("hotel_id") or ""),
-        str(row.get("source_platform") or "official"),
+        market_source(row),
         str(row.get("room_type_code") or ""),
         str(row.get("room_type_name") or ""),
         normalized_size,
@@ -259,7 +259,7 @@ def _room_type_match_quality(
                     not row.get("strict_parity_eligible") for row in hotel_rows
                 ),
                 "source_platforms": sorted({
-                    str(row.get("source_platform") or "official")
+                    market_source(row)
                     for row in hotel_rows
                 }),
                 "missing_fields": dict(
@@ -282,7 +282,7 @@ def _room_type_match_quality(
                 row.get("room_match_status") or "not_evaluated",
                 row.get("room_type_name"),
                 row.get("room_type_code"),
-                row.get("source_platform") or "official",
+                market_source(row),
                 row.get("room_size_sqm"),
             )
             candidate_groups[key].append(row)
@@ -500,12 +500,12 @@ def _latest_batches_by_platform(rows: list[dict]) -> list[dict]:
     independent stream so partial coverage work cannot regress the public
     latest snapshot.
     """
-    platforms = sorted({str(row.get("source_platform") or "official") for row in rows})
+    platforms = sorted({market_source(row) for row in rows})
     latest: list[dict] = []
     for platform in platforms:
         platform_rows = [
             row for row in rows
-            if str(row.get("source_platform") or "official") == platform
+            if market_source(row) == platform
         ]
         hotel_ids = sorted({str(row.get("hotel_id") or "") for row in platform_rows})
         for hotel_id in hotel_ids:
@@ -619,8 +619,7 @@ def _verified_market_rows(rows: list[dict]) -> list[dict]:
     """Return official-site observations eligible for verified market KPIs."""
     return [
         row for row in rows
-        if str(row.get("source_platform") or "official").strip().lower()
-        == "official"
+        if market_source(row) == "official"
     ]
 
 
@@ -1271,7 +1270,7 @@ def main() -> None:
     ]
     latest_official_source_rows = [
         row for row in latest_source_rows
-        if (row.get("source_platform") or "official") == "official"
+        if market_source(row) == "official"
     ]
     latest_summary = calculate_market_summary(latest_official_source_rows)
     # OTA checks are asynchronous and the daily official lead dates roll

@@ -25,6 +25,14 @@ def _number(row: object, name: str) -> float | None:
     return number if number > 0 else None
 
 
+def market_source(row: object) -> str:
+    """Only legacy records without the field default to official."""
+    raw = row.get("source_platform", "official") if isinstance(row, Mapping) else getattr(
+        row, "source_platform", "official"
+    )
+    return (raw.strip().lower() or "unknown") if isinstance(raw, str) else "unknown"
+
+
 def calculate_market_summary(rows: Iterable[object]) -> dict[str, int | float | None]:
     """Calculate hotel-equal-weighted market indicators.
 
@@ -34,14 +42,7 @@ def calculate_market_summary(rows: Iterable[object]) -> dict[str, int | float | 
     so the API and static-data build use exactly the same implementation.
     """
 
-    # Market KPIs intentionally describe direct public hotel rates only.
-    # Legacy observations predate ``source_platform`` and are known to be
-    # official-site records, so a missing value remains backward compatible.
-    observations = [
-        row for row in rows
-        if str(_field(row, "source_platform") or "official").strip().lower()
-        == "official"
-    ]
+    observations = [row for row in rows if market_source(row) == "official"]
     grouped: dict[str, list[object]] = defaultdict(list)
     for row in observations:
         hotel_id = _field(row, "hotel_id")
