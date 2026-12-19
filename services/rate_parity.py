@@ -354,12 +354,28 @@ class CanonicalComparisonKey:
         values = (self.hotel_id, self.check_in, self.check_out, self.occupancy, room_key, "breakfast" if self.breakfast_included else "room_only", self.cancellation_class, self.cancellation_deadline, self.tax_inclusion)
         return "|".join(str(value) for value in values)
 
+def _stay_dates(row: Mapping[str, Any] | Any) -> tuple[date | None, date | None]:
+    """Require calendar dates and a positive stay before matching products."""
+    def parse(value: Any) -> date | None:
+        try:
+            return date.fromisoformat(str(value))
+        except ValueError:
+            return None
+
+    arrival = parse(_value(row, "check_in"))
+    departure = parse(_value(row, "check_out"))
+    if arrival and departure and departure <= arrival:
+        departure = None
+    return arrival, departure
+
+
 def canonical_comparison_key(
     row: Mapping[str, Any] | Any,
     *,
     require_stable_room_type: bool = False,
 ) -> CanonicalComparisonKey | None:
-    hotel_id, check_in, check_out = _value(row, "hotel_id"), _value(row, "check_in"), _value(row, "check_out")
+    hotel_id = _value(row, "hotel_id")
+    check_in, check_out = _stay_dates(row)
     breakfast = _value(row, "breakfast_included")
     occupancy = occupancy_key(row)
     size_band = normalize_size_band(row)
@@ -395,9 +411,10 @@ def comparison_key_missing_fields(
     missing = []
     if not _value(row, "hotel_id"):
         missing.append("hotel_id")
-    if not _value(row, "check_in"):
+    check_in, check_out = _stay_dates(row)
+    if not check_in:
         missing.append("check_in")
-    if not _value(row, "check_out"):
+    if not check_out:
         missing.append("check_out")
     if occupancy_key(row) == UNKNOWN:
         missing.append("occupancy")

@@ -163,11 +163,11 @@ def test_different_conditional_refund_deadlines_are_not_compared():
 
 def test_relative_and_absolute_matching_refund_deadlines_are_compared():
     official = product(
-        check_in=date(2026, 12, 20),
+        check_in=date(2026, 12, 20), check_out=date(2026, 12, 21),
         cancellation_policy="入住 3 天前取消可全額退款",
     )
     ota = product(
-        check_in=date(2026, 12, 20),
+        check_in=date(2026, 12, 20), check_out=date(2026, 12, 21),
         source_platform="booking_com",
         cancellation_policy="2026年12月17日前可全額退款",
     )
@@ -461,3 +461,14 @@ def test_invalid_occupancy_cannot_be_coerced_into_a_matching_product(field, valu
     ota = product(source_platform="agoda", **{field: value})
     assert comparison_key_missing_fields(ota) == ["occupancy"]
     assert calculate_rate_parity([product(), ota]) == []
+
+
+@pytest.mark.parametrize("field,value", [
+    ("check_in", "2026-09-31"), ("check_out", "2026-10-02-invalid"),
+    ("check_out", "2026-10-01"), ("check_out", date(2026, 9, 30)),
+])
+def test_identical_invalid_stays_cannot_form_parity_pairs(field, value):
+    row = product(**{field: value})
+    assert comparison_key_missing_fields(row) == [field]
+    assert canonical_comparison_key(row) is None
+    assert calculate_rate_parity([row, dict(row, source_platform="agoda")]) == []
