@@ -84,10 +84,12 @@ def priority_hotel_coverage(
             price = priority_nightly_price(row)
             if price is None:
                 continue
+            stay = one_night_arrival(row)
+            if stay is None or stay <= day:
+                continue
             if day == today:
-                # A one-off event or expired stay must not suppress scheduled recovery.
-                stay = one_night_arrival(row)
-                if stay is not None and (stay - today).days in scheduled_leads:
+                # An event-only observation must not suppress scheduled recovery.
+                if (stay - today).days in scheduled_leads:
                     covered_today.add(hotel_id)
             else:
                 prices[hotel_id][day].append(price)

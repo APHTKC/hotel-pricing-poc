@@ -85,6 +85,7 @@ def test_priority_recovers_only_uncovered_taipei_core_hotels(monkeypatch, tmp_pa
     path = tmp_path / "history.jsonl"
     base = {
         "queried_at": "2026-12-09T07:00:00Z", "status": "live", "source_platform": "official",
+        "check_in": "2026-12-12", "check_out": "2026-12-13",
         "rooms": 1, "adults": 2, "children": 0, "nights": 1, "currency": "TWD",
     }
     rows = [
@@ -539,3 +540,24 @@ def test_nangang_post_show_pilot_skips_holidays_and_limits_each_weekday():
     )]
     assert selected == [date(2027, 2, day) for day in range(11, 15)]
     assert not daily_rates.extra_stay_days(hotel, regular, True, date(2027, 1, 21))
+
+
+def test_historical_priority_requires_future_stay_on_taipei_query_day(tmp_path):
+    hotel = next(h for h in load_hotels() if h.enabled and not h.priority_track
+                 and h.collection_frequency == "daily" and h.market_scope == "core")
+    path = tmp_path / "history.jsonl"
+    settings = Settings(local_data_path=path, demo_mode=False, storage_backend="local")
+    now = datetime(2026, 12, 14, 1, tzinfo=UTC)
+    row = dict(hotel_id=hotel.id, queried_at="2026-12-10T16:01:00Z", status="live",
+               source_platform="official", rooms=1, adults=2, children=0, nights=1, total_twd=9000)
+    for arrival, departure, valid in [
+        (None, None, False),
+        ("2026-12-11", "2026-12-12", False),
+        ("2026-12-12", "2026-12-14", False),
+        ("2026-12-12", "2026-12-13", True),
+    ]:
+        path.write_text(json.dumps(dict(row, check_in=arrival, check_out=departure)), encoding="utf8")
+        gaps = {}
+        qualified, _ = daily_rates.priority_hotel_coverage([hotel], settings, now, missing_dates=gaps)
+        assert (hotel.id in qualified) == valid
+        assert (now.date().replace(day=11) not in gaps[hotel.id]) == valid
