@@ -415,7 +415,8 @@ def test_okura_three_day_pilot_is_bounded_and_skips_recovery():
     assert extra(okura.model_copy(update={"extra_lead_day": None}), regular, False) == ()
 
 
-def test_extra_date_requires_valid_matching_offers_on_every_regular_date(monkeypatch, tmp_path):
+@pytest.mark.parametrize("mixed", [False, True])
+def test_extra_date_requires_valid_matching_offers_on_every_regular_date(monkeypatch, tmp_path, mixed):
     from app.models import RateObservation
 
     hotel = next(h for h in load_hotels(Path("config/hotels.daily.yaml")) if h.adapter == "okura")
@@ -435,15 +436,26 @@ def test_extra_date_requires_valid_matching_offers_on_every_regular_date(monkeyp
                 room_type_name="Room", rate_plan_code="BAR", rate_plan_name="BAR",
                 total_price=8000, currency="TWD", source_url="https://example.com", status="live",
             )
-            return [offer.model_copy(update=override)] if lead == 1 else [offer]
+            if lead != 1 or not override:
+                return [offer]
+            altered = offer.model_copy(update=override)
+            return [altered, offer] if mixed else [altered]
 
     monkeypatch.setattr(daily_rates, "get_scraper", lambda *args: Recorder())
     for override in ({}, {"source_platform": "booking_com"}, {"check_in": started.date()},
-                     {"hotel_id": "other"}, {"status": "unavailable"}, {"total_price": 0}):
+                     {"hotel_id": "other"}, {"status": "unavailable"}, {"total_price": 0},
+                     {"adults": 1}, {"children": 1}, {"rooms": 2}, {"nights": 2}):
+        mismatch = override.keys() & {"check_in", "hotel_id", "adults", "children", "rooms", "nights"}
+        if mixed and not mismatch:
+            continue
         calls = []
         store = MemoryStore()
         result = asyncio.run(daily_rates.run_daily_rates(settings, started_at=started))
-        if "check_in" in override or "hotel_id" in override:
+        if mixed:
+            assert [row.lead_days for row in store.rows] == [1, 7]
+            assert store.rows[0].adults == 2 and store.rows[0].rooms == 1
+            assert "Excluded 1" in result.failures[0]["error"]
+        elif mismatch:
             assert [row.lead_days for row in store.rows] == [7]
             assert "requested hotel" in result.failures[0]["error"]
         assert calls == ([1, 7] if override else [1, 7, 3])

@@ -258,13 +258,14 @@ async def run_daily_rates(
                         rate for rate in rates
                         if rate.hotel_id == hotel.id and rate.check_in == check_in
                         and rate.check_out == check_in + timedelta(days=1)
+                        and (rate.nights, rate.rooms, rate.adults, rate.children) == (1, 1, 2, 0)
                     ]
                     if not matching:
-                        raise ValueError("No rates matched the requested hotel and stay dates")
+                        raise ValueError("No rates matched the requested hotel, stay dates and occupancy")
                     if len(matching) != len(rates):
                         failures.append({
                             "hotel_id": hotel.id, "lead_days": str(lead_days),
-                            "error": f"Excluded {len(rates) - len(matching)} mismatched hotel or stay rows",
+                            "error": f"Excluded {len(rates) - len(matching)} mismatched hotel, stay or occupancy rows",
                         })
                     rates = matching
                     if extra and not any(priority_nightly_price(rate) is not None for rate in rates):
