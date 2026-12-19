@@ -26,7 +26,8 @@ FLOORS = (8000, 10000, 15000, 20000)
 
 def coverage(rows, now, run_id):
     today = now.astimezone(TAIPEI).date()
-    stats = {key: dict(new=0, today_leads=set(), dates=set(), prices=[], official=None, ota=None) for key in WATCH}
+    week = {today - timedelta(days=i) for i in range(7)}
+    stats = {key: dict(missing_days=week.copy(), new=0, today_leads=set(), dates=set(), prices=[], official=None, ota=None) for key in WATCH}
     for row in rows:
         item = stats.get(row.get("hotel_id"))
         if item is None or row.get("status") != "live":
@@ -52,7 +53,10 @@ def coverage(rows, now, run_id):
             item["official"] = queried
         if run_id and row.get("run_id") == run_id:
             item["new"] += 1
-        if queried.astimezone(TAIPEI).date() == today and stay > today:
+        query_day = queried.astimezone(TAIPEI).date()
+        if stay > query_day:
+            item["missing_days"].discard(query_day)
+        if query_day == today and stay > today:
             item["today_leads"].add((stay - today).days)
         if now - queried <= timedelta(hours=36) and stay > today:
             item["dates"].add(stay)
@@ -79,6 +83,15 @@ def report(stats, names, lead_days=()):
         cells = [names[key], str(item["new"]), stamp(item["official"]), str(len(item["dates"])),
                  str(len(prices)), *counts, stamp(item["ota"])]
         lines.append("|" + "|".join(cells) + "|")
+    lines.extend([
+        "", "### 近七日官網查價紀錄（台北時間）",
+        "含今日截至本批。每天至少有一筆當時可供未來入住的官網報價即計一天，缺報不代表售罄。",
+        "", "|飯店|有效查價日數|缺報日期|", "|---|---:|---|",
+    ])
+    for key, item in stats.items():
+        gaps = sorted(item["missing_days"])
+        dates = "、".join(day.isoformat() for day in gaps) or "已齊全"
+        lines.append(f"|{names[key]}|{7 - len(gaps)}/7|{dates}|")
     if lead_days:
         targets = set(lead_days)
         lines.extend([

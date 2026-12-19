@@ -112,3 +112,14 @@ def test_source_report_does_not_mislabel_unscheduled_hotels_as_failures():
     old = {"old:regent_taipei": {"last_status": "failed"}}
     result = source_report({"regent_taipei": {}}, {"regent_taipei": "晶華"}, [], old, NOW)
     assert "|晶華|未納入每日排程|—|—|" in result
+
+
+def test_week_counts_distinct_taipei_query_days_with_future_stays_only():
+    first = quote(queried_at="2026-12-11T16:00:00Z", check_in="2026-12-13")
+    rows = [first, first, quote(), quote(queried_at="2026-12-11T15:59:59Z"),
+            quote(queried_at="2026-12-13T03:00:00Z", check_in="2026-12-13"),
+            quote(queried_at="2026-12-14T03:00:00Z", source_platform="agoda")]
+    stats = coverage(rows, NOW, None)
+    assert len(stats["capella_taipei"]["missing_days"]) == 7
+    assert stats[KEY]["missing_days"] == {date(2026, 12, n) for n in range(13, 18)}
+    assert "|MO|2/7|2026-12-13、2026-12-14" in report({KEY: stats[KEY]}, {KEY: "MO"})
