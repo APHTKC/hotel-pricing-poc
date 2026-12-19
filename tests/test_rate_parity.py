@@ -413,3 +413,18 @@ def test_localized_free_cancellation_before_day_resolves_year():
 def test_yearless_cutoff_keeps_clock_across_new_year(clock, expected):
     row = product(check_in=date(2027, 1, 2), cancellation_policy=f"12月31日 {clock} 之前可免費取消")
     assert normalize_cancellation_deadline(row) == expected
+
+
+@pytest.mark.parametrize("source", [None, "", "  ", "unknown", "unverified", False])
+def test_unverified_platform_cannot_fill_either_side_of_parity(source):
+    row = product(source_platform=source)
+    assert calculate_rate_parity([product(), row]) == []
+    assert calculate_rate_parity([row, product(source_platform="booking_com")]) == []
+
+
+def test_strict_parity_requires_explicit_official_source():
+    legacy = product()
+    del legacy["source_platform"]
+    ota = product(source_platform="expedia_group")
+    assert calculate_rate_parity([legacy, ota]) == []
+    assert len(calculate_rate_parity([product(source_platform=" Official "), ota])) == 1

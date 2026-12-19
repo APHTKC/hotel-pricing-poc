@@ -10,6 +10,7 @@ from zoneinfo import ZoneInfo
 from config.loader import load_hotels
 from jobs.daily_rates import extra_stay_days, parse_lead_days, priority_nightly_price
 from services.pricing import nightly_adr_twd, one_night_arrival
+from services.rate_parity import OTA_PLATFORMS
 from services.timezones import utc_now
 from storage.local_jsonl import iter_jsonl_records, jsonl_partition_paths
 
@@ -43,7 +44,7 @@ def coverage(rows, now, run_id):
         if stay is None or queried.tzinfo is None or queried > now:
             continue
         source = row.get("source_platform")
-        if source in {"booking_com", "hotels_com", "expedia_group", "expedia", "agoda", "rakuten_travel"}:
+        if isinstance(source, str) and source in OTA_PLATFORMS:
             if nightly_adr_twd(row) is None:
                 continue
             if stay > today and now - queried <= timedelta(hours=24):

@@ -14,6 +14,9 @@ from typing import Any
 from services.pricing import nightly_adr_twd
 
 UNKNOWN = "unknown"
+OTA_PLATFORMS = frozenset({
+    "booking_com", "hotels_com", "expedia_group", "expedia", "agoda", "rakuten_travel",
+})
 
 NUMBER_WORDS = {
     "one": 1,
@@ -476,13 +479,18 @@ def calculate_rate_parity(
     )
     examples: dict[str, CanonicalComparisonKey] = {}
     for row in rows:
+        platform = _value(row, "source_platform")
+        if not isinstance(platform, str):
+            continue
+        platform = platform.strip().lower()
+        if platform != "official" and platform not in OTA_PLATFORMS:
+            continue
         key = canonical_comparison_key(row, require_stable_room_type=True)
         if key is None:
             continue
         value = nightly_adr_twd(row)
         if value is None:
             continue
-        platform = str(_value(row, "source_platform", "official") or "official")
         serialized = key.serialize()
         groups[serialized][platform].append((value, _queried_at(row)))
         examples[serialized] = key
