@@ -48,13 +48,18 @@ def breakfast_included(features: list[str]) -> bool | None:
     for feature in features:
         # Mask exclusions before looking for positive substrings such as 含早.
         remaining, count = re.subn(
-            r"(?:不|未)(?:包)?含早(?:餐)?|無早餐|純住宿|"
-            r"\b(?:no breakfast(?: included)?|breakfast (?:is )?not included|room[ -]only|without breakfast)\b",
+            r"(?:不|未)(?:包)?含早(?!鳥)(?:餐)?|無早餐|純住宿|"
+            r"朝食(?:は含まれておりません|は含まれません)|(?:朝食なし|朝食無し|素泊まり)(?:プラン)?(?=$|[\s／/】）])|"
+            r"\b(?:no breakfast(?: included)?|breakfast (?:is )?not included|room[ -]only|"
+            r"without breakfast|does not come with breakfast)\b",
             " ",
             " ".join(feature.lower().split()),
         )
         excluded |= count > 0
-        included |= bool(re.search(r"含早|早餐專案|餐點[:：]\s*早餐|\b(?:breakfast included|with breakfast)\b", remaining))
+        included |= bool(re.search(
+            r"含早(?!鳥)|早餐專案|餐點[:：]\s*早餐|(?:朝食付き?|朝食込み)(?:プラン)?(?=$|[\s／/】）])|"
+            r"\b(?:breakfast included|with breakfast)\b", remaining,
+        ))
     return included if included != excluded else None
 
 

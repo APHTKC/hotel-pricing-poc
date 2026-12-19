@@ -107,3 +107,15 @@ def test_blocked_navigation_stops_before_rate_lookup(cls, hotel_id, status):
     page.title.assert_not_called()
     page.locator.assert_not_called()
     page.close.assert_awaited_once()
+
+
+@pytest.mark.parametrize("label, expected", [
+    ("朝食付きに変更可能", None), ("朝食付きではありません", None),
+    ("朝食付きプラン", True), ("朝食込み", True), ("朝食なし", False),
+    ("素泊まり", False), ("朝食は含まれておりません", False),
+    ("朝食付き／朝食なし", None), ("朝食は追加料金で利用可能", None),
+    ("含早鳥折扣", None), ("不含早鳥優惠", None),
+    ("This rate does not come with breakfast", False),
+])
+def test_official_breakfast_labels_across_languages(label, expected):
+    assert breakfast_included([label]) is expected
