@@ -86,9 +86,7 @@ class HoshinoyaScraper(CapellaScraper):
 
             observations: list[RateObservation] = []
             for room in room_data:
-                await page.goto(
-                    room["url"], wait_until="domcontentloaded", timeout=self.timeout_ms
-                )
+                await self._open_booking_page(page, room["url"])
                 plans = page.locator("section.hotel-plan-item")
                 try:
                     await plans.first.wait_for(state="visible", timeout=self.timeout_ms)
