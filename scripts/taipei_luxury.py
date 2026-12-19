@@ -162,8 +162,9 @@ def pilot_report(stats, names, hotels, regular, today):
 def source_report(stats, names, hotels, adapters, now):
     """Use the collector state even when a recovery did not rebuild public assets."""
     enabled = {h.id: h.adapter for h in hotels if h.enabled and h.collection_frequency == "daily"}
+    header = ["|飯店|最近一次結果|最近嘗試|冷卻至|最近成功|", "|---|---|---|---|---|"]
     lines = ["### 高端飯店查價來源（台北時間）", "最近一次結果與今天已取得的入住日分開統計。",
-             "", "|飯店|最近一次結果|最近嘗試|冷卻至|", "|---|---|---|---|"]
+             "", *header]
     labels = {"failed": "失敗", "blocked": "受阻", "empty": "無報價", "success": "成功"}
 
     def timestamp(raw):
@@ -182,13 +183,15 @@ def source_report(stats, names, hotels, adapters, now):
         last = attempt.strftime("%Y-%m-%d %H:%M") if attempt else "—"
         cooldown = until.strftime("%Y-%m-%d %H:%M") if until and until > now else "—"
         name = names.get(key) or "名稱待確認"
-        return f"|{name}|{status}|{last}|{cooldown}|"
+        success = timestamp(record.get("last_success_at"))
+        succeeded = success.strftime("%Y-%m-%d %H:%M") if success and success <= now else "—"
+        return f"|{name}|{status}|{last}|{cooldown}|{succeeded}|"
 
     lines.extend(source_line(key) for key in stats)
     others = sorted(h.id for h in hotels if h.id in enabled and h.city == "Taipei"
                     and h.market_scope == "core" and h.id not in stats)
     if others:
-        lines.extend(["", "### 其他台北每日核心查價來源（台北時間）", "", *lines[3:5]])
+        lines.extend(["", "### 其他台北每日核心查價來源（台北時間）", "", *header])
         lines.extend(source_line(key) for key in others)
     return "\n".join(lines)
 

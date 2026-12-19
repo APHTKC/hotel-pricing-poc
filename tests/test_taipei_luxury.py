@@ -172,3 +172,14 @@ def test_source_report_includes_other_daily_core_without_expanding_luxury_stats(
     assert "united_hotel_taipei" not in result
     assert "windsor_taichung" not in result
     assert stats == {KEY: {}}
+
+
+def test_failed_source_retains_last_success_in_taipei_time():
+    hotel = next(h for h in load_hotels() if h.id == KEY)
+    record = {"last_status": "failed", "last_success_at": "2026-12-16T18:50:00Z"}
+    adapters = {f"{hotel.adapter}:{KEY}": record}
+    result = source_report({KEY: {}}, {KEY: "MO"}, [hotel], adapters, NOW)
+    assert "|MO|失敗|—|—|2026-12-17 02:50|" in result
+    for invalid in (None, "2026-12-17T10:00:00", "2026-12-19T00:00:00Z"):
+        record["last_success_at"] = invalid
+        assert "|MO|失敗|—|—|—|" in source_report({KEY: {}}, {KEY: "MO"}, [hotel], adapters, NOW)
