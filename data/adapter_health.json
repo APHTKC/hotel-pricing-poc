@@ -6659,18 +6659,18 @@
     "gobooking:solaria_nishitetsu_taipei": {
       "adapter": "gobooking",
       "hotel_id": "solaria_nishitetsu_taipei",
-      "attempts": 470,
+      "attempts": 471,
       "successes": 436,
-      "failures": 34,
+      "failures": 35,
       "blocked_count": 0,
-      "consecutive_failures": 2,
-      "total_response_ms": 8261694.888721001,
-      "average_response_ms": 17578.07,
-      "success_rate": 0.9277,
+      "consecutive_failures": 3,
+      "total_response_ms": 8266595.890841002,
+      "average_response_ms": 17551.16,
+      "success_rate": 0.9257,
       "last_status": "failed",
-      "last_attempt_at": "2026-12-19T01:31:23.367464+00:00",
+      "last_attempt_at": "2026-12-19T13:35:07.365894+00:00",
       "last_success_at": "2026-12-18T01:37:08.205145+00:00",
-      "cooldown_until": "2026-12-19T07:31:23.367464+00:00",
+      "cooldown_until": "2026-12-20T01:35:07.365894+00:00",
       "daily": {
         "2026-09-24": {
           "attempts": 12,
@@ -7321,13 +7321,13 @@
           "average_response_ms": 16520.51
         },
         "2026-12-19": {
-          "attempts": 2,
+          "attempts": 3,
           "successes": 0,
-          "failures": 2,
+          "failures": 3,
           "blocked": 0,
-          "response_ms": 7049.66,
+          "response_ms": 11950.66,
           "success_rate": 0.0,
-          "average_response_ms": 3524.83
+          "average_response_ms": 3983.55
         }
       }
     },
