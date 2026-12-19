@@ -55,3 +55,15 @@ def test_market_summary_uses_nightly_adr_for_multinight_stays():
 
     assert result["median_adr_twd"] == 11000
     assert result["median_per_sqm_twd"] == 220
+
+
+def test_nonfinite_area_or_legacy_unit_does_not_distort_market_median():
+    for field in ("room_size_sqm", "price_per_sqm"):
+        for invalid in ("NaN", "Infinity", "-Infinity", "sNaN"):
+            rows = [
+                {"hotel_id": "a", "total_twd": 12000, field: invalid},
+                {"hotel_id": "b", "total_twd": 16000, "room_size_sqm": 40},
+            ]
+            result = calculate_market_summary(rows)
+            assert result["median_adr_twd"] == 14000
+            assert result["median_per_sqm_twd"] == 400

@@ -77,7 +77,9 @@ def nightly_price_per_sqm_twd(row: object) -> Decimal | None:
         except (TypeError, ValueError, InvalidOperation):
             return None
         nights = stay_nights(row)
-        return legacy_unit / Decimal(nights) if legacy_unit > 0 and nights else None
-    if nightly is None or size <= 0:
+        if not legacy_unit.is_finite() or legacy_unit <= 0 or not nights:
+            return None
+        return legacy_unit / Decimal(nights)
+    if nightly is None or not size.is_finite() or size <= 0:
         return None
     return nightly / size
