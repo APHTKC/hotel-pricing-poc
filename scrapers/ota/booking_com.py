@@ -66,10 +66,13 @@ def _breakfast_included(product: dict[str, Any]) -> bool | None:
     plan = meal_plan.get("plan") or meal_plan.get("type")
     if plan is None:
         return None
-    text = str(plan).lower()
-    if "breakfast" in text:
-        return not any(word in text for word in ("without", "excluded", "no_"))
-    if text in {"no_meal", "room_only"}:
+    # Optional and paid add-ons mention breakfast without promising inclusion.
+    text = "_".join(str(plan).lower().replace("-", " ").replace("_", " ").split())
+    if text in {"breakfast", "breakfast_included", "includes_breakfast", "with_breakfast",
+                "bed_and_breakfast", "free_breakfast", "complimentary_breakfast"}:
+        return True
+    if text in {"no_meal", "no_meals", "room_only", "no_breakfast", "without_breakfast",
+                "breakfast_excluded", "breakfast_not_included"}:
         return False
     return None
 

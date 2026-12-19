@@ -1611,3 +1611,23 @@ def test_room_details_access_error_stops_before_availability(status):
 
     asyncio.run(run())
     assert paths == ["/3.2/accommodations/details"]
+
+
+@pytest.mark.parametrize("plan, expected", [
+    ("Breakfast not included", False), ("no-breakfast", False), ("room_only", False),
+    ("breakfast_included", True), ("Bed and Breakfast", True),
+    ("breakfast_available", None), ("breakfast_optional", None),
+    ("breakfast_for_extra_charge", None), ("breakfast_included_for_one", None),
+    (None, None),
+])
+def test_booking_meal_plan_requires_explicit_breakfast_terms(plan, expected):
+    product = {"id": "BAR", "room": 55, "price": {"total": 9500},
+               "policies": {"meal_plan": {"plan": plan}}}
+    row, = parse_availability(
+        {"data": {"currency": "TWD", "products": [product]}}, _hotel(), "123456",
+        date(2027, 1, 1), date(2027, 1, 2), 2, datetime(2026, 12, 19, tzinfo=timezone.utc),
+    )
+    assert row.breakfast_included is expected
+    if expected is None:
+        assert row.rate_plan_name == "Booking.com"
+        assert canonical_comparison_key(row) is None
