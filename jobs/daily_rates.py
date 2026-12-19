@@ -2,7 +2,7 @@ import asyncio
 import logging
 import json
 from pathlib import Path
-from services.taipei_events import event_days
+from services.taipei_events import BASELINE_WEEKS, event_days
 from collections import defaultdict
 from datetime import UTC, date, datetime, timedelta
 from statistics import median
@@ -143,11 +143,24 @@ def extra_stay_days(hotel: Hotel, regular: tuple[int, ...], recovery: bool, toda
         targets = {d for e in events if e["id"] == hotel.extra_event_id for d in event_days(e)}
         stay = today + timedelta(days=day)
         if stay not in targets:
-            # Sample the same weekdays one and two weeks before the event.
-            if not any(stay + timedelta(weeks=n) in targets for n in (1, 2)):
+            excluded = {d for event in events for d in event_days(event)}
+            if stay in excluded:
                 return ()
-            if any(stay in event_days(e) for e in events):
-                return ()
+            # Keep the two pre-event weeks. Add only the first clean matching
+            # weekday after the event within the analysis baseline window.
+            before = any(stay + timedelta(weeks=n) in targets for n in (1, 2))
+            if not before:
+                if not targets or stay <= max(targets):
+                    return ()
+                after = min(
+                    (candidate for target in targets for week in BASELINE_WEEKS
+                     if week > 0 and target.weekday() == stay.weekday()
+                     and (candidate := target + timedelta(weeks=week)) > max(targets)
+                     and candidate not in excluded),
+                    default=None,
+                )
+                if stay != after:
+                    return ()
     return (day,)
 
 

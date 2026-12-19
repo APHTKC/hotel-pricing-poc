@@ -513,3 +513,17 @@ def test_long_range_pilot_requires_full_daily_sweep(hotel_id, lead):
     assert extra(hotel, regular + (lead,), False) == ()
     for omitted in regular:
         assert extra(hotel, tuple(d for d in regular if d != omitted), False) == ()
+
+
+def test_nangang_post_show_pilot_skips_holidays_and_limits_each_weekday():
+    from datetime import date, timedelta
+
+    hotel = next(h for h in load_hotels() if h.id == "grand_hilai_taipei")
+    regular = (1, 7, 14, 30, 60, 90)
+    start = date(2027, 1, 25)
+    stays = [start + timedelta(days=n) for n in range(35)]
+    selected = [stay for stay in stays if daily_rates.extra_stay_days(
+        hotel, regular, False, stay - timedelta(days=21)
+    )]
+    assert selected == [date(2027, 2, day) for day in range(11, 15)]
+    assert not daily_rates.extra_stay_days(hotel, regular, True, date(2027, 1, 21))
