@@ -123,3 +123,20 @@ def test_week_counts_distinct_taipei_query_days_with_future_stays_only():
     assert len(stats["capella_taipei"]["missing_days"]) == 7
     assert stats[KEY]["missing_days"] == {date(2026, 12, n) for n in range(13, 18)}
     assert "|MO|2/7|2026-12-13、2026-12-14" in report({KEY: stats[KEY]}, {KEY: "MO"})
+
+
+def test_luxury_floor_uses_lowest_fresh_direct_quote_per_stay():
+    later = "2026-12-20"
+    rows = [quote(total_price=17000), quote(run_id="prior", total_price=8000),
+            quote(check_in=later, total_price=8001), quote(check_in=later, total_price=9000),
+            quote(check_in=later, total_price=5000, source_platform="agoda"),
+            quote(check_in=later, total_price=4000, queried_at="2026-12-16T04:29:59Z")]
+    for batch in (rows, reversed(rows)):
+        item = coverage(batch, NOW, "current")[KEY]
+        assert "|MO|1/2|2026-12-20|" in report({KEY: item}, {KEY: "MO"})
+
+
+def test_luxury_floor_separates_no_quotes_from_no_qualifying_dates():
+    for rows, expected in [([], "|MO|—|無資料|"), ([quote()], "|MO|0/1|無|")]:
+        item = coverage(rows, NOW, None)[KEY]
+        assert expected in report({KEY: item}, {KEY: "MO"})
