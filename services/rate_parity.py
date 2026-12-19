@@ -323,11 +323,14 @@ def normalize_size_band(row: Mapping[str, Any] | Any) -> str:
 
 def occupancy_key(row: Mapping[str, Any] | Any) -> str:
     raw_values = tuple(_value(row, name) for name in ("rooms", "adults", "children"))
-    if any(value is None for value in raw_values):
+    if any(value is None or isinstance(value, bool) for value in raw_values):
         return UNKNOWN
     try:
         rooms, adults, children = (int(value) for value in raw_values)
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
+        return UNKNOWN
+    if any(not isinstance(value, str) and value != count
+           for value, count in zip(raw_values, (rooms, adults, children))):
         return UNKNOWN
     if rooms <= 0 or adults <= 0 or children < 0:
         return UNKNOWN
@@ -368,7 +371,7 @@ def canonical_comparison_key(
         not hotel_id
         or not check_in
         or not check_out
-        or breakfast is None
+        or not isinstance(breakfast, bool)
         or UNKNOWN in {
             occupancy, size_band, cancellation, cancellation_deadline, tax_inclusion
         }
@@ -378,7 +381,7 @@ def canonical_comparison_key(
     return CanonicalComparisonKey(
         str(hotel_id), str(check_in), str(check_out), occupancy, size_band,
         str(stable_room_type_id) if stable_room_type_id else None,
-        bool(breakfast), cancellation, cancellation_deadline, tax_inclusion,
+        breakfast, cancellation, cancellation_deadline, tax_inclusion,
     )
 
 
@@ -402,7 +405,7 @@ def comparison_key_missing_fields(
         missing.append("room_size")
     if require_stable_room_type and not _value(row, "stable_room_type_id"):
         missing.append("stable_room_type_id")
-    if _value(row, "breakfast_included") is None:
+    if not isinstance(_value(row, "breakfast_included"), bool):
         missing.append("breakfast_included")
     if normalize_cancellation_class(_value(row, "cancellation_policy")) == UNKNOWN:
         missing.append("cancellation_class")

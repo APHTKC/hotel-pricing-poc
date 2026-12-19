@@ -444,3 +444,20 @@ def test_parity_window_can_only_be_narrowed():
     assert calculate_rate_parity([product(), ota], max_query_gap_hours=12) == []
     ota["queried_at"] = "2026-09-02T09:00:01+08:00"
     assert calculate_rate_parity([product(), ota], max_query_gap_hours=48) == []
+
+
+@pytest.mark.parametrize("value", ["unknown", "false", "", 0, 1])
+def test_breakfast_requires_explicit_boolean_for_strict_matching(value):
+    ota = product(source_platform="agoda", breakfast_included=value)
+    assert comparison_key_missing_fields(ota) == ["breakfast_included"]
+    assert calculate_rate_parity([product(), product(breakfast_included=False), ota]) == []
+
+
+@pytest.mark.parametrize("field,value", [
+    ("rooms", True), ("adults", 2.5), ("children", False),
+    ("children", -0.5), ("rooms", float("inf")),
+])
+def test_invalid_occupancy_cannot_be_coerced_into_a_matching_product(field, value):
+    ota = product(source_platform="agoda", **{field: value})
+    assert comparison_key_missing_fields(ota) == ["occupancy"]
+    assert calculate_rate_parity([product(), ota]) == []
