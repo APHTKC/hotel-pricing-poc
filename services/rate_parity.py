@@ -486,7 +486,8 @@ def _latest_valid_timestamp_pair(
     for ota_timestamp in ota_timestamps:
         nearest = min(
             official_timestamps,
-            key=lambda timestamp: abs((timestamp - ota_timestamp).total_seconds()),
+            # At equal distance prefer the quote already known at OTA query time.
+            key=lambda timestamp: (abs(timestamp - ota_timestamp), timestamp),
             default=None,
         )
         if nearest is None:

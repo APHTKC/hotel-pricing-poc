@@ -480,3 +480,18 @@ def test_placeholder_identifiers_never_establish_product_identity(field, value):
     row = product(**{field: value})
     assert comparison_key_missing_fields(row, require_stable_room_type=True) == [field]
     assert calculate_rate_parity([row, dict(row, source_platform="booking_com")]) == []
+
+
+def test_equidistant_official_quotes_prefer_prior_instant_in_either_order():
+    earlier = product(queried_at="2026-10-08T19:00:00+08:00", total_price=Decimal("10000"))
+    later = product(queried_at="2026-10-08T13:00:00Z", total_price=Decimal("12000"))
+    ota = product(source_platform="booking_com", queried_at="2026-10-08T12:00:00Z",
+                  total_price=Decimal("11000"))
+    for rows in ([earlier, ota, later], [later, ota, earlier]):
+        comparison, = calculate_rate_parity(rows)
+        assert comparison["official_median_twd"] == 10000
+        assert comparison["query_time_gap_hours"] == 1
+        assert comparison["gap_percent"] == 0.1
+
+    closer = product(queried_at="2026-10-08T12:30:00Z", total_price=Decimal("10500"))
+    assert calculate_rate_parity([earlier, ota, closer])[0]["official_median_twd"] == 10500
