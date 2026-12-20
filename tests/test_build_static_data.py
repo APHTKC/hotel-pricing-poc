@@ -2025,3 +2025,17 @@ def test_digest_movers_use_only_next_thirty_arrivals_across_year_end():
     mover = _daily_market_digest(rows)["metrics"]["largest_increase"]
     assert mover["matched_products"] == 2
     assert mover["change_pct"] == 0.1
+
+
+def test_daily_digest_compares_taipei_midnight_with_local_week_prior():
+    row = {"hotel_id": "a", "room_size_sqm": 50, "total_twd": 5000,
+           "source_platform": "official", "check_in": "2027-01-10", "check_out": "2027-01-11",
+           "rooms": 1, "adults": 2, "children": 0}
+    digest = _daily_market_digest([
+        dict(row, queried_at="2026-12-25T00:00:00+08:00"),
+        dict(row, queried_at="2026-12-31T15:59:59Z", total_twd=9000),
+        dict(row, queried_at="2026-12-31T16:00:00Z", total_twd=5500),
+    ])
+    assert digest["latest_date"] == "2027-01-01"
+    assert digest["comparison_date"] == "2026-12-25"
+    assert digest["metrics"]["core_adr_change_pct"] == 0.1

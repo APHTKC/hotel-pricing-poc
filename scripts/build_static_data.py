@@ -4,7 +4,7 @@ import re
 import shutil
 import statistics
 from collections import Counter, defaultdict
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from app.models import RateObservation
@@ -754,11 +754,18 @@ def _weekly_digest(rows: list[dict]) -> dict:
     }
 
 
+def _digest_query_day(row: dict) -> date:
+    stamp = _parse_timestamp(row.get("queried_at") or "")
+    if stamp.tzinfo is None:
+        return stamp.date()
+    return stamp.astimezone(timezone(timedelta(hours=8))).date()
+
+
 def _rows_for_day(rows: list[dict], day) -> list[dict]:
     selected = []
     for row in rows:
         try:
-            observed = _parse_timestamp(row.get("queried_at", "")).date()
+            observed = _digest_query_day(row)
         except (TypeError, ValueError):
             continue
         if observed == day:
@@ -797,7 +804,7 @@ def _daily_market_digest(rows: list[dict], names_zh: dict[str, str] | None = Non
     valid_days = []
     for row in rows:
         try:
-            valid_days.append(_parse_timestamp(row.get("queried_at", "")).date())
+            valid_days.append(_digest_query_day(row))
         except (TypeError, ValueError):
             continue
     if not valid_days:
