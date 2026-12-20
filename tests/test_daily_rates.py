@@ -461,6 +461,9 @@ def test_extra_date_requires_valid_matching_offers_on_every_regular_date(monkeyp
         elif mismatch:
             assert [row.lead_days for row in store.rows] == [7]
             assert "requested hotel" in result.failures[0]["error"]
+        elif override:
+            assert [row.lead_days for row in store.rows] == [1, 7]
+            assert "No valid live official price" in result.failures[0]["error"]
         assert calls == ([1, 7] if override else [1, 7, 3])
 
 

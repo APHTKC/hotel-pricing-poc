@@ -271,7 +271,8 @@ async def run_daily_rates(
                             "error": f"Excluded {len(rates) - len(matching)} mismatched hotel, source, stay or occupancy rows",
                         })
                     rates = matching
-                    if extra and not any(priority_nightly_price(rate) is not None for rate in rates):
+                    live_count = sum(priority_nightly_price(rate) is not None for rate in rates)
+                    if extra and not live_count:
                         regular_covered = False
                     observations.extend(
                         rate.model_copy(
@@ -285,11 +286,13 @@ async def run_daily_rates(
                         for rate in rates
                     )
                     if hotel.id in priority_live_rows:
-                        priority_live_rows[hotel.id] += sum(
-                            rate.hotel_id == hotel.id and priority_nightly_price(rate) is not None
-                            for rate in rates
-                        )
-                    health_store.record_success(hotel.adapter, hotel.id, duration_ms)
+                        priority_live_rows[hotel.id] += live_count
+                    if live_count or settings.demo_mode:
+                        health_store.record_success(hotel.adapter, hotel.id, duration_ms)
+                    else:
+                        reason = "No valid live official price in matching rows"
+                        health_store.record_empty(hotel.adapter, hotel.id, duration_ms, reason=reason)
+                        failures.append({"hotel_id": hotel.id, "lead_days": str(lead_days), "error": reason})
                     consecutive_failures = 0
                 except Exception as exc:  # One date/hotel must not stop the daily run.
                     duration_ms = (perf_counter() - request_started) * 1000
