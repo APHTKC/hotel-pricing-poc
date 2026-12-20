@@ -780,7 +780,7 @@ def _forward_products(rows: list[dict], start, end) -> dict:
     grouped = defaultdict(list)
     for row in rows:
         key = canonical_comparison_key(row, require_stable_room_type=True)
-        if key is None or not row.get("rate_plan_name") or not start <= key.check_in <= end:
+        if key is None or not row.get("rate_plan_name") or not start < key.check_in <= end:
             continue
         value = _number(nightly_adr_twd(row))
         if value is not None:

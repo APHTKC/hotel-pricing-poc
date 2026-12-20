@@ -2003,3 +2003,25 @@ def test_digest_excludes_changed_hotel_mix_unmatched_dates_and_old_parity():
             assert one_hotel["largest_decrease"]["change_pct"] == -0.1
     assert metrics["rate_parity_comparable_products"] == 0
     assert _daily_market_digest([row, {**latest, "rate_plan_name": "Other"}])["metrics"]["largest_increase"] is None
+
+
+def test_digest_movers_use_only_next_thirty_arrivals_across_year_end():
+    from datetime import date, timedelta
+
+    today = date(2026, 12, 20)
+    rows = []
+    for lead in (0, 1, 30, 31):
+        stay = today + timedelta(days=lead)
+        for days_ago, price in [(7, 10000), (0, 11000 if lead in (1, 30) else 5000)]:
+            rows.append({
+                "hotel_id": "a", "source_platform": "official", "room_size_sqm": 50,
+                "queried_at": f"{today - timedelta(days=days_ago)}T01:00:00Z",
+                "check_in": stay.isoformat(), "check_out": (stay + timedelta(days=1)).isoformat(),
+                "total_twd": price, "rooms": 1, "adults": 2, "children": 0,
+                "stable_room_type_id": "room", "rate_plan_name": "Flexible",
+                "breakfast_included": True, "tax_inclusion": "included",
+                "cancellation_policy": "Free cancellation anytime",
+            })
+    mover = _daily_market_digest(rows)["metrics"]["largest_increase"]
+    assert mover["matched_products"] == 2
+    assert mover["change_pct"] == 0.1
