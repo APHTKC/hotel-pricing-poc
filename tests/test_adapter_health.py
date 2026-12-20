@@ -74,3 +74,21 @@ def test_403_creates_cooldown_and_redacted_diagnostic(tmp_path):
 
 def test_safe_reason_redacts_authorization():
     assert "abc123" not in safe_reason("Authorization: Bearer abc123")
+
+
+def test_health_only_run_retains_http_status_without_error_text(tmp_path):
+    health = store(tmp_path)
+    health.record_failure("stub", "a", RuntimeError("HTTP 503 token=private"), 10)
+    health = store(tmp_path)
+    record = health.data["adapters"]["stub:a"]
+    assert record["last_failure_http_status"] == 503
+    assert "private" not in json.dumps(health.data)
+    health.record_failure("stub", "a", TimeoutError(), 10)
+    assert record["last_failure_http_status"] is None
+    health.record_failure("stub", "a", "blocked", 10, status_code=403)
+    assert record["last_failure_http_status"] == 403
+    health.record_empty("stub", "a", 10)
+    assert "last_failure_http_status" not in record
+    health.record_failure("stub", "a", "limited", 10, status_code=429)
+    health.record_success("stub", "a", 10)
+    assert "last_failure_http_status" not in store(tmp_path).data["adapters"]["stub:a"]

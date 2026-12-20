@@ -99,6 +99,7 @@ class AdapterHealthStore:
     def record_success(self, adapter: str, hotel_id: str, duration_ms: float, now: datetime | None = None) -> None:
         now = now or datetime.now(UTC)
         record = self._update_common(self._record(adapter, hotel_id), now, duration_ms, True, False)
+        record.pop("last_failure_http_status", None)
         record.update({"consecutive_failures": 0, "last_status": "success", "last_success_at": now.isoformat(), "cooldown_until": None})
         self.save()
 
@@ -119,6 +120,7 @@ class AdapterHealthStore:
         now = now or datetime.now(UTC)
         record = self._record(adapter, hotel_id)
         record["attempts"] += 1
+        record.pop("last_failure_http_status", None)
         record["empty_responses"] = record.get("empty_responses", 0) + 1
         record["total_response_ms"] += max(0.0, duration_ms)
         record["average_response_ms"] = round(record["total_response_ms"] / record["attempts"], 2)
@@ -148,6 +150,10 @@ class AdapterHealthStore:
         status_code = status_code if status_code is not None else (status_code_from_exception(error) if isinstance(error, Exception) else None)
         blocked = status_code in {403, 429}
         record = self._update_common(self._record(adapter, hotel_id), now, duration_ms, False, blocked)
+        # Health-only recovery runs persist this file without diagnostic snapshots.
+        record["last_failure_http_status"] = (
+            status_code if isinstance(status_code, int) and 100 <= status_code <= 599 else None
+        )
         record["consecutive_failures"] += 1
         record["last_status"] = "blocked" if blocked else "failed"
         cooldown = None
