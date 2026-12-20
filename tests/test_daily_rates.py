@@ -443,15 +443,17 @@ def test_extra_date_requires_valid_matching_offers_on_every_regular_date(monkeyp
             return [altered, offer] if mixed else [altered]
 
     monkeypatch.setattr(daily_rates, "get_scraper", lambda *args: Recorder())
-    for override in ({}, {"source_platform": "booking_com"}, {"check_in": started.date()},
+    for override in ({}, {"source_platform": "booking_com"}, {"source_platform": "unknown"},
+                     {"check_in": started.date()},
                      {"hotel_id": "other"}, {"status": "unavailable"}, {"total_price": 0},
                      {"adults": 1}, {"children": 1}, {"rooms": 2}, {"nights": 2}):
-        mismatch = override.keys() & {"check_in", "hotel_id", "adults", "children", "rooms", "nights"}
+        mismatch = override.keys() & {"source_platform", "check_in", "hotel_id", "adults", "children", "rooms", "nights"}
         if mixed and not mismatch:
             continue
         calls = []
         store = MemoryStore()
         result = asyncio.run(daily_rates.run_daily_rates(settings, started_at=started))
+        assert all(row.source_platform == "official" for row in store.rows)
         if mixed:
             assert [row.lead_days for row in store.rows] == [1, 7]
             assert store.rows[0].adults == 2 and store.rows[0].rooms == 1
