@@ -2039,3 +2039,17 @@ def test_daily_digest_compares_taipei_midnight_with_local_week_prior():
     assert digest["latest_date"] == "2027-01-01"
     assert digest["comparison_date"] == "2026-12-25"
     assert digest["metrics"]["core_adr_change_pct"] == 0.1
+
+
+def test_weekly_digest_splits_weeks_at_taipei_midnight():
+    row = {"hotel_id": "a", "source_platform": "official", "lead_days": 7}
+    digest = _weekly_digest([
+        dict(row, queried_at="2026-12-31T15:59:59Z", total_twd=5000),
+        dict(row, queried_at="2026-12-31T16:00:00Z", total_twd=6000),
+        dict(row, queried_at="2027-01-06T16:00:00Z", total_twd=8000),
+    ])
+    assert digest["current_period"]["start"] == "2027-01-01"
+    assert digest["current_period"]["end"] == "2027-01-07"
+    assert digest["previous_period"]["market_median_twd"] == 5000
+    assert digest["current_period"]["market_median_twd"] == 7000
+    assert digest["change_pct"] == 0.4

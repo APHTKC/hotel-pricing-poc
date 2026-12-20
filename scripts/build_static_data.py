@@ -663,7 +663,7 @@ def _weekly_digest(rows: list[dict]) -> dict:
         if not row.get("queried_at") or _number(nightly_adr_twd(row)) is None:
             continue
         try:
-            day = _parse_timestamp(row["queried_at"]).date()
+            day = _digest_query_day(row)
         except (TypeError, ValueError):
             continue
         dated_rows.append((day, row))
