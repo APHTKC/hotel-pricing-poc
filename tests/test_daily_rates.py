@@ -606,3 +606,17 @@ def test_demo_run_isolated_from_live_health_and_cooldowns(monkeypatch, tmp_path)
     assert settings.adapter_health_path.read_bytes() == original
     demo = settings.diagnostic_snapshot_dir / "demo" / "adapter_health.json"
     assert json.loads(demo.read_bytes())["adapters"][key]["successes"] == 1
+
+
+def test_local_demo_reads_and_writes_outside_live_partitions(monkeypatch, tmp_path):
+    hotel = next(h for h in load_hotels() if h.id == "mo_taipei")
+    monkeypatch.setattr(daily_rates, "load_hotels", lambda: [hotel])
+    settings = Settings(demo_mode=True, storage_backend="local", lead_days="1",
+                        local_data_path=tmp_path / "rates", diagnostic_snapshot_dir=tmp_path / "diag")
+    live = settings.model_copy(update={"demo_mode": False})
+    result = asyncio.run(daily_rates.run_daily_rates(settings))
+    rows = daily_rates.get_store(settings).read_all()
+    assert result.observations == len(rows) > 0
+    assert all(row.status == "demo" for row in rows)
+    assert not live.local_data_path.exists()
+    assert daily_rates.get_store(live).read_all() == []

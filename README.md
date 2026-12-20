@@ -93,6 +93,7 @@ hotel_id + check_in/check_out + occupancy + stable_room_type_id
 
 `DEMO_MODE` 預設為 `false`。未明確設定時，系統不會讀取或寫入測試 Demo 房價。
 只有刻意設定 `DEMO_MODE=true` 才會啟用示範 adapter；正式排程固定使用 `false`。
+本機 JSONL 模式下，示範房價另存於 `DIAGNOSTIC_SNAPSHOT_DIR` 下的 `demo/rates/`，預設為 `data/diagnostics/demo/rates/`。切換模式不會搬移既有紀錄。
 
 ## 本機啟動
 
