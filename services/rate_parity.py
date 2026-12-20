@@ -354,6 +354,16 @@ class CanonicalComparisonKey:
         values = (self.hotel_id, self.check_in, self.check_out, self.occupancy, room_key, "breakfast" if self.breakfast_included else "room_only", self.cancellation_class, self.cancellation_deadline, self.tax_inclusion)
         return "|".join(str(value) for value in values)
 
+def _comparison_id(row: Mapping[str, Any] | Any, field: str) -> str | None:
+    """Reject placeholders and values that could split the serialized key."""
+    value = _value(row, field)
+    if not isinstance(value, str) or "|" in value:
+        return None
+    if value.strip().casefold() in {"", UNKNOWN, "n/a", "null", "none"}:
+        return None
+    return value
+
+
 def _stay_dates(row: Mapping[str, Any] | Any) -> tuple[date | None, date | None]:
     """Require calendar dates and a positive stay before matching products."""
     def parse(value: Any) -> date | None:
@@ -374,7 +384,7 @@ def canonical_comparison_key(
     *,
     require_stable_room_type: bool = False,
 ) -> CanonicalComparisonKey | None:
-    hotel_id = _value(row, "hotel_id")
+    hotel_id = _comparison_id(row, "hotel_id")
     check_in, check_out = _stay_dates(row)
     breakfast = _value(row, "breakfast_included")
     occupancy = occupancy_key(row)
@@ -382,7 +392,7 @@ def canonical_comparison_key(
     cancellation = normalize_cancellation_class(_value(row, "cancellation_policy"))
     cancellation_deadline = normalize_cancellation_deadline(row)
     tax_inclusion = normalize_tax_inclusion(row)
-    stable_room_type_id = _value(row, "stable_room_type_id")
+    stable_room_type_id = _comparison_id(row, "stable_room_type_id")
     if (
         not hotel_id
         or not check_in
@@ -409,7 +419,7 @@ def comparison_key_missing_fields(
     """Return deterministic reasons a row cannot form a canonical key."""
 
     missing = []
-    if not _value(row, "hotel_id"):
+    if not _comparison_id(row, "hotel_id"):
         missing.append("hotel_id")
     check_in, check_out = _stay_dates(row)
     if not check_in:
@@ -420,7 +430,7 @@ def comparison_key_missing_fields(
         missing.append("occupancy")
     if normalize_size_band(row) == UNKNOWN:
         missing.append("room_size")
-    if require_stable_room_type and not _value(row, "stable_room_type_id"):
+    if require_stable_room_type and not _comparison_id(row, "stable_room_type_id"):
         missing.append("stable_room_type_id")
     if not isinstance(_value(row, "breakfast_included"), bool):
         missing.append("breakfast_included")

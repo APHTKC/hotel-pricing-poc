@@ -472,3 +472,11 @@ def test_identical_invalid_stays_cannot_form_parity_pairs(field, value):
     assert comparison_key_missing_fields(row) == [field]
     assert canonical_comparison_key(row) is None
     assert calculate_rate_parity([row, dict(row, source_platform="agoda")]) == []
+
+
+@pytest.mark.parametrize("field", ["hotel_id", "stable_room_type_id"])
+@pytest.mark.parametrize("value", ["  ", " Unknown ", "n/a", "a|b", True])
+def test_placeholder_identifiers_never_establish_product_identity(field, value):
+    row = product(**{field: value})
+    assert comparison_key_missing_fields(row, require_stable_room_type=True) == [field]
+    assert calculate_rate_parity([row, dict(row, source_platform="booking_com")]) == []
