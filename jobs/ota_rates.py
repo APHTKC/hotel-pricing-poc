@@ -29,6 +29,12 @@ async def run_ota_rates(
     if started.tzinfo is None:
         raise ValueError("started_at must be timezone-aware")
     started = started.astimezone(UTC)
+    if settings.demo_mode:
+        logger.info("Skipping live OTA collection in demo mode")
+        return JobResult(
+            started_at=started, finished_at=utc_now(), observations=0,
+            failures=[], storage_backend=settings.storage_backend,
+        )
     run_id = settings.rate_run_id.strip() or str(uuid4())
     scheduled_for = started
     observations = []

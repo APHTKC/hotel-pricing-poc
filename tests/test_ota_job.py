@@ -209,3 +209,17 @@ def test_ota_job_respects_new_property_cooldown_without_stopping_other_hotels(mo
     asyncio.run(ota_rates.run_ota_rates(settings))
     assert [call.args[1] for call in provider.fetch_rates.await_args_list] == ["1", "2"]
     provider.close.assert_awaited_once()
+
+
+def test_demo_skips_live_ota_even_with_partner_credentials(monkeypatch, tmp_path):
+    settings = _settings(tmp_path).model_copy(update={"demo_mode": True})
+    monkeypatch.setattr(ota_rates, "load_ota_property_mappings", lambda *args: (True, {"h": "123"}))
+
+    def unexpected(*args, **kwargs):
+        pytest.fail("Demo must not open live OTA services or storage")
+
+    for name in ("BookingComProvider", "AdapterHealthStore", "get_store"):
+        monkeypatch.setattr(ota_rates, name, unexpected)
+    result = asyncio.run(ota_rates.run_ota_rates(settings))
+    assert result.observations == 0 and not result.failures
+    assert not list(tmp_path.iterdir())
