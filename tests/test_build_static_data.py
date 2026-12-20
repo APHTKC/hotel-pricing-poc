@@ -1705,10 +1705,15 @@ def test_static_build_deduplicates_and_embeds_shared_market_summary(
     )
     monkeypatch.setattr(build_static_data, "LEGACY_TARGET", legacy)
 
-    build_static_data.main()
+    from unittest.mock import patch
+
+    with patch.object(build_static_data, "_dashboard_row", wraps=build_static_data._dashboard_row) as project:
+        build_static_data.main()
+    assert project.call_count == 2
 
     hotel_a = json.loads((rates_dir / "2026-09" / "hotel-a.json").read_text(encoding="utf-8"))
     hotel_b = json.loads((rates_dir / "2026-09" / "hotel-b.json").read_text(encoding="utf-8"))
+    assert "rate_plan_code" not in hotel_a["rates"][0]
     assert len(hotel_a["rates"]) == 1
     assert len(hotel_b["rates"]) == 1
     assert {hotel_a["rates"][0]["total_twd"], hotel_b["rates"][0]["total_twd"]} == {"10000", "20000"}

@@ -1137,27 +1137,27 @@ def main() -> None:
             names_zh = json.loads(HOTEL_NAMES_SOURCE.read_text(encoding="utf-8")).get("names", {})
         except (json.JSONDecodeError, OSError):
             pass
-    # Preserve plan identity for movers without adding it to public rate shards.
-    rows = [_dashboard_row(row, room_type_lookup) for row in source_rows]
-    for row, source in zip(rows, source_rows, strict=True):
-        if source.get("rate_plan_code"):
-            row["rate_plan_code"] = source["rate_plan_code"]
-    rows.sort(key=lambda row: row.get("queried_at", ""), reverse=True)
-    digest = _daily_market_digest(rows, names_zh)
-    for row in rows:
-        row.pop("rate_plan_code", None)
-    RATES_DIR.mkdir(parents=True, exist_ok=True)
     partitions: dict[str, dict[str, list[dict]]] = defaultdict(lambda: defaultdict(list))
     source_partitions: dict[str, dict[str, list[dict]]] = defaultdict(lambda: defaultdict(list))
+    rows = []
     for source_row in source_rows:
+        row = _dashboard_row(source_row, room_type_lookup)
+        rows.append(row)
+        if source_row.get("rate_plan_code"):
+            row["rate_plan_code"] = source_row["rate_plan_code"]
         month = _month_key(source_row)
         hotel_id = source_row.get("hotel_id")
         if month and hotel_id:
             safe_hotel_id = _partition_id(str(hotel_id))
             source_partitions[month][safe_hotel_id].append(source_row)
-            partitions[month][safe_hotel_id].append(
-                _dashboard_row(source_row, room_type_lookup)
-            )
+            partitions[month][safe_hotel_id].append(row)
+
+    # Shards share these rows, so strip digest-only codes before serialization.
+    rows.sort(key=lambda row: row.get("queried_at", ""), reverse=True)
+    digest = _daily_market_digest(rows, names_zh)
+    for row in rows:
+        row.pop("rate_plan_code", None)
+    RATES_DIR.mkdir(parents=True, exist_ok=True)
 
     # The old month-wide JSON files were tens of megabytes. Publish only
     # month/hotel partitions and a small manifest used for lazy loading.
