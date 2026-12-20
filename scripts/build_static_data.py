@@ -663,7 +663,7 @@ def _weekly_digest(rows: list[dict]) -> dict:
         if not row.get("queried_at") or _number(nightly_adr_twd(row)) is None:
             continue
         try:
-            day = _digest_query_day(row)
+            day = _taipei_query_day(row)
         except (TypeError, ValueError):
             continue
         dated_rows.append((day, row))
@@ -754,7 +754,7 @@ def _weekly_digest(rows: list[dict]) -> dict:
     }
 
 
-def _digest_query_day(row: dict) -> date:
+def _taipei_query_day(row: dict) -> date:
     stamp = _parse_timestamp(row.get("queried_at") or "")
     if stamp.tzinfo is None:
         return stamp.date()
@@ -765,7 +765,7 @@ def _rows_for_day(rows: list[dict], day) -> list[dict]:
     selected = []
     for row in rows:
         try:
-            observed = _digest_query_day(row)
+            observed = _taipei_query_day(row)
         except (TypeError, ValueError):
             continue
         if observed == day:
@@ -804,7 +804,7 @@ def _daily_market_digest(rows: list[dict], names_zh: dict[str, str] | None = Non
     valid_days = []
     for row in rows:
         try:
-            valid_days.append(_digest_query_day(row))
+            valid_days.append(_taipei_query_day(row))
         except (TypeError, ValueError):
             continue
     if not valid_days:
@@ -899,7 +899,7 @@ def _data_quality_warnings(rows: list[dict]) -> dict:
         hotel_id = row.get("hotel_id")
         value = _number(nightly_adr_twd(row))
         try:
-            day = _parse_timestamp(row.get("queried_at", "")).date()
+            day = _taipei_query_day(row)
         except (TypeError, ValueError):
             continue
         if not hotel_id or value is None:

@@ -2053,3 +2053,18 @@ def test_weekly_digest_splits_weeks_at_taipei_midnight():
     assert digest["previous_period"]["market_median_twd"] == 5000
     assert digest["current_period"]["market_median_twd"] == 7000
     assert digest["change_pct"] == 0.4
+
+
+def test_quality_warnings_split_volume_and_prices_at_taipei_midnight():
+    row = {"hotel_id": "a", "source_platform": "official", "total_twd": 5000}
+    quality = _data_quality_warnings([
+        dict(row, queried_at="2026-12-31T15:59:59Z"),
+        dict(row, queried_at="2026-12-31T23:30:00+08:00"),
+        dict(row, queried_at="2026-12-31T15:00:00Z"),
+        dict(row, queried_at="2026-12-31T16:00:00Z", total_twd=9000),
+    ])
+    assert quality["as_of"] == "2027-01-01"
+    warnings = {w["code"]: w for w in quality["hotels"][0]["warnings"]}
+    assert warnings["low_volume"]["baseline_count"] == 3
+    assert warnings["low_volume"]["current_count"] == 1
+    assert warnings["price_spike"]["change_pct"] == 0.8
