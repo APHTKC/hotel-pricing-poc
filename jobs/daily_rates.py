@@ -170,9 +170,15 @@ async def run_daily_rates(
     scheduled_for = started
     observations = []
     failures: list[dict[str, str]] = []
+    health_path = settings.adapter_health_path
+    diagnostics = settings.diagnostic_snapshot_dir
+    if settings.demo_mode:
+        # Synthetic results must neither consume live cooldowns nor refresh live health.
+        diagnostics = diagnostics / "demo"
+        health_path = diagnostics / "adapter_health.json"
     health_store = health_store or AdapterHealthStore(
-        settings.adapter_health_path,
-        settings.diagnostic_snapshot_dir,
+        health_path,
+        diagnostics,
         BackoffPolicy(
             failure_threshold=settings.backoff_failure_threshold,
             base_minutes=settings.backoff_base_minutes,

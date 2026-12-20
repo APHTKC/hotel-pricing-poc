@@ -589,3 +589,20 @@ def test_weekly_fetch_error_stops_remaining_dates_and_preserves_diagnostics(monk
     state = json.loads(settings.adapter_health_path.read_bytes())["adapters"]
     assert state[f"{hotel.adapter}:{hotel.id}"]["failures"] == 1
     assert sum(len(p.read_bytes().splitlines()) for p in settings.diagnostic_snapshot_dir.glob("*.jsonl")) == 1
+
+
+def test_demo_run_isolated_from_live_health_and_cooldowns(monkeypatch, tmp_path):
+    hotel = next(h for h in load_hotels() if h.id == "mo_taipei")
+    monkeypatch.setattr(daily_rates, "load_hotels", lambda: [hotel])
+    monkeypatch.setattr(daily_rates, "get_store", lambda settings: MemoryStore())
+    settings = Settings(demo_mode=True, lead_days="1", adapter_health_path=tmp_path / "health.json",
+                        diagnostic_snapshot_dir=tmp_path / "diagnostics")
+    key = f"{hotel.adapter}:{hotel.id}"
+    original = json.dumps({"adapters": {key: {"cooldown_until": "2026-12-26T00:00:00Z"}}}).encode()
+    settings.adapter_health_path.write_bytes(original)
+    result = asyncio.run(daily_rates.run_daily_rates(
+        settings, started_at=datetime(2026, 12, 20, 1, tzinfo=UTC)))
+    assert result.observations > 0
+    assert settings.adapter_health_path.read_bytes() == original
+    demo = settings.diagnostic_snapshot_dir / "demo" / "adapter_health.json"
+    assert json.loads(demo.read_bytes())["adapters"][key]["successes"] == 1
