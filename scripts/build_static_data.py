@@ -751,23 +751,18 @@ def _weekly_digest(rows: list[dict]) -> dict:
     }
 
 
-def _taipei_query_day(row: dict) -> date:
-    stamp = _parse_timestamp(row.get("queried_at") or "")
+TAIPEI_TZ = timezone(timedelta(hours=8))
+
+
+def _taipei_timestamp(value: str) -> datetime:
+    stamp = _parse_timestamp(value)
     if stamp.tzinfo is None:
-        return stamp.date()
-    return stamp.astimezone(timezone(timedelta(hours=8))).date()
+        return stamp.replace(tzinfo=TAIPEI_TZ)
+    return stamp.astimezone(TAIPEI_TZ)
 
 
-def _rows_for_day(rows: list[dict], day) -> list[dict]:
-    selected = []
-    for row in rows:
-        try:
-            observed = _taipei_query_day(row)
-        except (TypeError, ValueError):
-            continue
-        if observed == day:
-            selected.append(row)
-    return selected
+def _taipei_query_day(row: dict) -> date:
+    return _taipei_timestamp(row.get("queried_at") or "").date()
 
 
 def _core_medians(rows: list[dict]) -> dict[str, float]:
@@ -797,20 +792,21 @@ def _forward_products(rows: list[dict], start, end) -> dict:
 
 def _daily_market_digest(rows: list[dict], names_zh: dict[str, str] | None = None) -> dict:
     """Build concise, traceable insights for the latest observation day."""
-    comparison_rows = rows
-    rows = _verified_market_rows(rows)
-    valid_days = []
+    by_day: dict[date, list[dict]] = defaultdict(list)
+    latest_day = None
     for row in rows:
         try:
-            valid_days.append(_taipei_query_day(row))
+            day = _taipei_query_day(row)
         except (TypeError, ValueError):
             continue
-    if not valid_days:
+        by_day[day].append(row)
+        if (latest_day is None or day > latest_day) and market_source(row) == "official":
+            latest_day = day
+    if latest_day is None:
         return {"updated_at": None, "insights": [], "available": False, "reason": "no_history"}
-    latest_day = max(valid_days)
     comparison_day = latest_day - timedelta(days=7)
-    current = _rows_for_day(rows, latest_day)
-    previous = _rows_for_day(rows, comparison_day)
+    current = _verified_market_rows(by_day[latest_day])
+    previous = _verified_market_rows(by_day.get(comparison_day, []))
     current_core = _core_medians(current)
     previous_core = _core_medians(previous)
     shared = current_core.keys() & previous_core.keys()
@@ -848,7 +844,7 @@ def _daily_market_digest(rows: list[dict], names_zh: dict[str, str] | None = Non
     # Rate parity is a separate source-comparison metric. It may use OTA rows,
     # but those rows never enter the market ADR/mover calculations above.
     # The historical parity dataset remains available independently of today's digest.
-    parity = calculate_rate_parity(_rows_for_day(comparison_rows, latest_day))
+    parity = calculate_rate_parity(by_day[latest_day])
     comparable = [item for item in parity if item.get("gap_percent") is not None]
     normal = [item for item in comparable if abs(item["gap_percent"]) <= .05]
     parity_rate = len(normal) / len(comparable) if comparable else None
@@ -869,7 +865,10 @@ def _daily_market_digest(rows: list[dict], names_zh: dict[str, str] | None = Non
     else:
         insights.append("目前沒有條件完整一致的官網與 OTA 商品可計算價差正常率。")
     return {
-        "updated_at": max(row.get("queried_at") for row in current if row.get("queried_at")),
+        "updated_at": max(
+            (row["queried_at"] for row in current),
+            key=_taipei_timestamp,
+        ),
         "latest_date": latest_day.isoformat(),
         "comparison_date": comparison_day.isoformat(),
         "available": bool(insights),

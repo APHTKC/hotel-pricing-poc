@@ -2120,3 +2120,16 @@ def test_latest_batches_classify_once_and_keep_stable_ties(monkeypatch):
     ]
     assert [row["index"] for row in _latest_batches_by_platform(rows)] == [2, 1, 3, 0]
     assert calls == ["b", "a", "b", "a"]
+
+
+def test_daily_digest_uses_latest_official_instant_despite_newer_ota_day():
+    row = {"hotel_id": "a", "source_platform": "official", "total_twd": 5000}
+    rows = [
+        dict(row, queried_at="2026-12-21T08:00:00+08:00"),
+        dict(row, queried_at="2026-12-21T01:00:00Z"),
+        dict(row, queried_at="2026-12-21T16:00:00Z", source_platform="booking_com"),
+    ]
+    for batch in (rows, rows[::-1]):
+        digest = _daily_market_digest(batch)
+        assert digest["latest_date"] == "2026-12-21"
+        assert digest["updated_at"] == "2026-12-21T01:00:00Z"
