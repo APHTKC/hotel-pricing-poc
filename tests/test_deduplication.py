@@ -118,3 +118,21 @@ def test_local_jsonl_store_partitions_production_history_by_query_day(tmp_path):
         "2026-10/2026-10-01.jsonl",
     ]
     assert {row.observation_id for row in store.read_all()} == {"september", "october"}
+
+
+def test_latest_compares_instants_across_offsets_and_fractional_seconds():
+    early = {"queried_at": "2026-12-20T09:00:00+08:00"}
+    middle = {"queried_at": "2026-12-20T01:30:00Z"}
+    latest = {"queried_at": "2026-12-20T01:30:00.100Z"}
+    broken = {"queried_at": "2026-12-20Tunknown"}
+    rows = [early, middle, latest, broken]
+    assert deduplicate_observations(rows) == [latest]
+    assert deduplicate_observations(reversed(rows)) == [latest]
+    assert deduplicate_observations(rows, keep="first") == [early]
+
+
+def test_equivalent_timestamp_encodings_keep_last_input_on_tie():
+    utc = {"queried_at": datetime(2026, 12, 20, 1, tzinfo=UTC)}
+    local = {"queried_at": "2026-12-20T09:00:00+08:00"}
+    assert deduplicate_observations([local, utc]) == [utc]
+    assert deduplicate_observations([utc, local]) == [local]
