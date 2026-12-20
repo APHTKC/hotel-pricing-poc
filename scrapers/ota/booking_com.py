@@ -15,7 +15,8 @@ def _decimal(value: Any) -> Decimal | None:
     if isinstance(value, dict):
         value = value.get("booker_currency", value.get("accommodation_currency"))
     try:
-        return Decimal(str(value))
+        number = Decimal(str(value))
+        return number if number.is_finite() else None
     except (InvalidOperation, TypeError, ValueError):
         return None
 
@@ -111,7 +112,7 @@ def parse_availability(
     for product in products:
         price = product.get("price") or {}
         total = _decimal(price.get("total"))
-        if total is None:
+        if total is None or total <= 0:
             continue
         excluded_charges = (price.get("extra_charges") or {}).get("excluded") or []
         # Calculated charges outside the display price are included in price.total.

@@ -1631,3 +1631,16 @@ def test_booking_meal_plan_requires_explicit_breakfast_terms(plan, expected):
     if expected is None:
         assert row.rate_plan_name == "Booking.com"
         assert canonical_comparison_key(row) is None
+
+
+def test_booking_com_invalid_amounts_do_not_discard_valid_sibling_offers():
+    products = [{"id": str(i), "room": 1, "price": {"total": amount}}
+                for i, amount in enumerate(["NaN", "Infinity", "-Infinity", "sNaN", 0, -1, 9200])]
+    rows = parse_availability(
+        {"data": {"currency": "TWD", "products": products}},
+        _hotel(), "123456", date(2026, 10, 2), date(2026, 10, 3), 2,
+        datetime(2026, 9, 21, tzinfo=timezone.utc),
+    )
+    assert [row.total_price for row in rows] == [Decimal("9200")]
+    for invalid in ("NaN", "Infinity", "sNaN"):
+        assert _room_size_sqm({"value": invalid, "unit": "SQM"}) is None
