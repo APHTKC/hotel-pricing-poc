@@ -2068,3 +2068,16 @@ def test_quality_warnings_split_volume_and_prices_at_taipei_midnight():
     assert warnings["low_volume"]["baseline_count"] == 3
     assert warnings["low_volume"]["current_count"] == 1
     assert warnings["price_spike"]["change_pct"] == 0.8
+
+
+def test_weekly_change_uses_shared_hotels_even_when_market_mix_changes():
+    old = {"hotel_id": "a", "queried_at": "2026-12-10T00:00:00Z", "total_twd": 5000}
+    new = dict(old, queried_at="2026-12-17T00:00:00Z", total_twd=5500)
+    entrant = dict(new, hotel_id="b", total_twd=20000)
+    digest = _weekly_digest([old, new, entrant])
+    assert digest["current_period"]["market_median_twd"] == 12750
+    assert digest["matched_previous_median_twd"] == 5000
+    assert digest["matched_current_median_twd"] == 5500
+    assert digest["comparable_hotels"] == 1
+    assert digest["change_pct"] == 0.1
+    assert _weekly_digest([old, entrant])["change_pct"] is None

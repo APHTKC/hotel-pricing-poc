@@ -682,12 +682,7 @@ def _weekly_digest(rows: list[dict]) -> dict:
     previous_rows = [row for day, row in dated_rows if previous_start <= day <= previous_end]
     current = _period_market(current_rows)
     previous = _period_market(previous_rows)
-    previous_value = previous["market_median_twd"]
     current_value = current["market_median_twd"]
-    change_pct = None
-    if current_value is not None and previous_value:
-        change_pct = (current_value - previous_value) / previous_value
-
     current_by_hotel = {
         item["hotel_id"]: item for item in current["hotel_medians"]
     }
@@ -708,6 +703,12 @@ def _weekly_digest(rows: list[dict]) -> dict:
             "previous_median_twd": baseline,
             "change_pct": (current_item["median_twd"] - baseline) / baseline,
         })
+    matched_current = _median([item["current_median_twd"] for item in movers])
+    matched_previous = _median([item["previous_median_twd"] for item in movers])
+    change_pct = (
+        (matched_current - matched_previous) / matched_previous
+        if matched_previous and matched_current is not None else None
+    )
     movers.sort(key=lambda item: abs(item["change_pct"]), reverse=True)
 
     lead_hotel_values: dict[int, dict[str, list[float]]] = defaultdict(
@@ -749,6 +750,8 @@ def _weekly_digest(rows: list[dict]) -> dict:
         },
         "change_pct": change_pct,
         "comparable_hotels": len(movers),
+        "matched_current_median_twd": matched_current,
+        "matched_previous_median_twd": matched_previous,
         "movers": movers[:5],
         "lead_time_curve": lead_time_curve,
     }
