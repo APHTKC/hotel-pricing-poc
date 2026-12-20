@@ -561,3 +561,26 @@ def test_historical_priority_requires_future_stay_on_taipei_query_day(tmp_path):
         qualified, _ = daily_rates.priority_hotel_coverage([hotel], settings, now, missing_dates=gaps)
         assert (hotel.id in qualified) == valid
         assert (now.date().replace(day=11) not in gaps[hotel.id]) == valid
+
+
+def test_weekly_fetch_error_stops_remaining_dates_and_preserves_diagnostics(monkeypatch, tmp_path):
+    class BrokenScraper(EmptyScraper):
+        async def fetch_rates(self, *args, **kwargs):
+            self.calls += 1
+            raise TimeoutError("weekly source unavailable")
+
+    hotel = next(h for h in load_hotels() if h.id == "united_hotel_taipei")
+    scraper = BrokenScraper()
+    monkeypatch.setattr(daily_rates, "load_hotels", lambda: [hotel])
+    monkeypatch.setattr(daily_rates, "get_scraper", lambda *args: scraper)
+    monkeypatch.setattr(daily_rates, "get_store", lambda settings: MemoryStore())
+    settings = Settings(demo_mode=False, lead_days="14,60", backoff_failure_threshold=2,
+                        adapter_health_path=tmp_path / "health.json",
+                        diagnostic_snapshot_dir=tmp_path / "diagnostics")
+    result = asyncio.run(daily_rates.run_daily_rates(
+        settings, started_at=datetime(2026, 12, 20, 1, tzinfo=UTC)))
+    assert scraper.calls == 1 and scraper.closed
+    assert [failure["lead_days"] for failure in result.failures] == ["14"]
+    state = json.loads(settings.adapter_health_path.read_bytes())["adapters"]
+    assert state[f"{hotel.adapter}:{hotel.id}"]["failures"] == 1
+    assert sum(len(p.read_bytes().splitlines()) for p in settings.diagnostic_snapshot_dir.glob("*.jsonl")) == 1

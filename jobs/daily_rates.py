@@ -303,6 +303,9 @@ async def run_daily_rates(
                     if cooldown is not None:
                         logger.info("Stopping %s during adapter cooldown until %s", hotel.id, cooldown)
                         break
+                    if hotel.collection_frequency == "weekly" and hotel.market_scope == "supplemental":
+                        logger.info("Stopping weekly supplemental collection for %s after fetch failure", hotel.id)
+                        break
                     if consecutive_failures >= MAX_CONSECUTIVE_FAILURES:
                         logger.warning(
                             "Skipping remaining dates for %s after %s consecutive failures",
