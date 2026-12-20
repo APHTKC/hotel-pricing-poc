@@ -1644,3 +1644,23 @@ def test_booking_com_invalid_amounts_do_not_discard_valid_sibling_offers():
     assert [row.total_price for row in rows] == [Decimal("9200")]
     for invalid in ("NaN", "Infinity", "sNaN"):
         assert _room_size_sqm({"value": invalid, "unit": "SQM"}) is None
+
+
+def test_booking_com_does_not_mix_accommodation_and_booker_amounts():
+    products = [
+        {"id": "a", "price": {"total": {"accommodation_currency": 300}}},
+        {"id": "b", "price": {"total": {"booker_currency": 9500, "accommodation_currency": 300},
+                              "base": {"accommodation_currency": 260}}},
+    ]
+
+    def parse(currency):
+        return parse_availability(
+            {"data": {"currency": currency, "products": products}}, _hotel(), "123456",
+            date(2026, 10, 2), date(2026, 10, 3), 2, datetime(2026, 9, 21, tzinfo=timezone.utc),
+        )
+
+    for currency in (None, "", "unknown", "123"):
+        assert parse(currency) == []
+    row, = parse(" twd ")
+    assert row.currency == "TWD" and row.total_price == Decimal("9500")
+    assert row.price_before_tax is None

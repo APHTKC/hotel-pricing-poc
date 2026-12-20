@@ -12,13 +12,16 @@ from scrapers.ota.base import OtaRateProvider
 def _decimal(value: Any) -> Decimal | None:
     if value is None:
         return None
-    if isinstance(value, dict):
-        value = value.get("booker_currency", value.get("accommodation_currency"))
     try:
         number = Decimal(str(value))
         return number if number.is_finite() else None
     except (InvalidOperation, TypeError, ValueError):
         return None
+
+
+def _booker_amount(value: Any) -> Decimal | None:
+    # Accommodation amounts can be denominated in a different currency.
+    return _decimal(value.get("booker_currency") if isinstance(value, dict) else value)
 
 
 def _room_size_sqm(size: Any) -> Decimal | None:
@@ -91,7 +94,12 @@ def parse_availability(
     """Convert Booking.com Demand API 3.1/3.2 availability to our schema."""
     data = payload.get("data") or {}
     products = data.get("products") or []
-    currency = data.get("currency") or hotel.currency
+    currency = data.get("currency")
+    if not isinstance(currency, str):
+        return []
+    currency = currency.strip().upper()
+    if len(currency) != 3 or not currency.isascii() or not currency.isalpha():
+        return []
     source_url = data.get("url") or data.get("deep_link_url") or "https://www.booking.com/"
     rooms = room_details if room_details is not None else (data.get("rooms") or [])
     room_names = {
@@ -111,7 +119,7 @@ def parse_availability(
     observations: list[RateObservation] = []
     for product in products:
         price = product.get("price") or {}
-        total = _decimal(price.get("total"))
+        total = _booker_amount(price.get("total"))
         if total is None or total <= 0:
             continue
         excluded_charges = (price.get("extra_charges") or {}).get("excluded") or []
@@ -167,7 +175,7 @@ def parse_availability(
                 rate_plan_name=" · ".join(plan_bits),
                 breakfast_included=breakfast,
                 cancellation_policy=cancellation,
-                price_before_tax=_decimal(price.get("base")),
+                price_before_tax=_booker_amount(price.get("base")),
                 service_charge=None,
                 tax=None,
                 total_price=total,
