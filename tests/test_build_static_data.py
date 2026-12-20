@@ -2081,3 +2081,17 @@ def test_weekly_change_uses_shared_hotels_even_when_market_mix_changes():
     assert digest["comparable_hotels"] == 1
     assert digest["change_pct"] == 0.1
     assert _weekly_digest([old, entrant])["change_pct"] is None
+
+
+def test_digest_does_not_pair_same_label_with_different_plan_codes():
+    row = {"hotel_id": "a", "room_size_sqm": 50, "total_twd": 5000,
+           "queried_at": "2026-12-08T01:00:00Z", "check_in": "2026-12-22",
+           "check_out": "2026-12-23", "stable_room_type_id": "room",
+           "rooms": 1, "adults": 2, "children": 0, "breakfast_included": True,
+           "rate_plan_name": "Flexible", "rate_plan_code": "A", "tax_inclusion": "included",
+           "cancellation_policy": "Free cancellation anytime"}
+    latest = dict(row, queried_at="2026-12-15T01:00:00Z", total_twd=5500)
+    for code in ("B", None):
+        digest = _daily_market_digest([row, dict(latest, rate_plan_code=code)])
+        assert digest["metrics"]["largest_increase"] is None
+    assert _daily_market_digest([row, latest])["metrics"]["largest_increase"]["change_pct"] == 0.1

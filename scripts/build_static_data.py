@@ -795,7 +795,8 @@ def _forward_products(rows: list[dict], start, end) -> dict:
         value = _number(nightly_adr_twd(row))
         if value is not None:
             product = (key.hotel_id, key.serialize(), row.get("source_method"),
-                       row.get("source_property_id"), row["rate_plan_name"])
+                       row.get("source_property_id"), row["rate_plan_name"],
+                       row.get("rate_plan_code") or None)
             grouped[product].append(value)
     return {product: _median(values) for product, values in grouped.items()}
 
@@ -1136,8 +1137,21 @@ def main() -> None:
         if _publishable_live_rate(row)
     )
     source_rows = deduplicate_observations(source_rows, keep="latest")
+    names_zh = {}
+    if HOTEL_NAMES_SOURCE.exists():
+        try:
+            names_zh = json.loads(HOTEL_NAMES_SOURCE.read_text(encoding="utf-8")).get("names", {})
+        except (json.JSONDecodeError, OSError):
+            pass
+    # Preserve plan identity for movers without adding it to public rate shards.
     rows = [_dashboard_row(row, room_type_lookup) for row in source_rows]
+    for row, source in zip(rows, source_rows, strict=True):
+        if source.get("rate_plan_code"):
+            row["rate_plan_code"] = source["rate_plan_code"]
     rows.sort(key=lambda row: row.get("queried_at", ""), reverse=True)
+    digest = _daily_market_digest(rows, names_zh)
+    for row in rows:
+        row.pop("rate_plan_code", None)
     RATES_DIR.mkdir(parents=True, exist_ok=True)
     partitions: dict[str, dict[str, list[dict]]] = defaultdict(lambda: defaultdict(list))
     source_partitions: dict[str, dict[str, list[dict]]] = defaultdict(lambda: defaultdict(list))
@@ -1248,14 +1262,8 @@ def main() -> None:
         json.dumps(_public_adapter_health(health_payload, _data_quality_warnings(source_rows)), ensure_ascii=False),
         encoding="utf-8",
     )
-    names_zh = {}
-    if HOTEL_NAMES_SOURCE.exists():
-        try:
-            names_zh = json.loads(HOTEL_NAMES_SOURCE.read_text(encoding="utf-8")).get("names", {})
-        except (json.JSONDecodeError, OSError):
-            pass
     DIGEST_TARGET.write_text(
-        json.dumps(_daily_market_digest(rows, names_zh), ensure_ascii=False),
+        json.dumps(digest, ensure_ascii=False),
         encoding="utf-8",
     )
     if LEGACY_TARGET.exists():
