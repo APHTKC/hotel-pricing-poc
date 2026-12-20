@@ -1993,5 +1993,13 @@ def test_digest_excludes_changed_hotel_mix_unmatched_dates_and_old_parity():
     assert metrics["core_comparable_hotels"] == 1
     assert metrics["core_adr_change_pct"] == 0.1
     assert metrics["largest_increase"]["matched_products"] == 1
+    assert metrics["largest_decrease"] is None
+    for price in (5000, 4500):
+        one_hotel = _daily_market_digest([row, {**latest, "total_twd": price}])["metrics"]
+        assert one_hotel["largest_increase"] is None
+        if price == 5000:
+            assert one_hotel["largest_decrease"] is None
+        else:
+            assert one_hotel["largest_decrease"]["change_pct"] == -0.1
     assert metrics["rate_parity_comparable_products"] == 0
     assert _daily_market_digest([row, {**latest, "rate_plan_name": "Other"}])["metrics"]["largest_increase"] is None

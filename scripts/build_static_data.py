@@ -835,8 +835,10 @@ def _daily_market_digest(rows: list[dict], names_zh: dict[str, str] | None = Non
             "current_median_twd": present,
             "previous_median_twd": past,
         })
-    largest_increase = max(movers, key=lambda item: item["change_pct"], default=None)
-    largest_decrease = min(movers, key=lambda item: item["change_pct"], default=None)
+    largest_increase = max((item for item in movers if item["change_pct"] > 0),
+                           key=lambda item: item["change_pct"], default=None)
+    largest_decrease = min((item for item in movers if item["change_pct"] < 0),
+                           key=lambda item: item["change_pct"], default=None)
 
     # Rate parity is a separate source-comparison metric. It may use OTA rows,
     # but those rows never enter the market ADR/mover calculations above.
@@ -853,9 +855,9 @@ def _daily_market_digest(rows: list[dict], names_zh: dict[str, str] | None = Non
     if core_change is not None:
         direction = "上漲" if core_change > 0 else "下降" if core_change < 0 else "持平"
         insights.append(f"相同 {len(shared)} 家飯店的 45–59㎡ 核心客房中位價較 7 天前{direction} {abs(core_change):.1%}。")
-    if largest_increase and largest_increase["change_pct"] > 0:
+    if largest_increase:
         insights.append(f"未來 30 天同入住日同商品漲幅最大為 {display_name(largest_increase)}（{percent(largest_increase['change_pct'])}）。")
-    if largest_decrease and largest_decrease["change_pct"] < 0:
+    if largest_decrease:
         insights.append(f"未來 30 天同入住日同商品降價最多為 {display_name(largest_decrease)}（{percent(largest_decrease['change_pct'])}）。")
     if parity_rate is not None:
         insights.append(f"官網與 OTA 嚴格同商品價差在 ±5% 內的比例為 {parity_rate:.0%}（{len(normal)}/{len(comparable)} 組）。")
