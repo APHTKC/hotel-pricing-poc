@@ -211,3 +211,15 @@ def test_same_stay_sample_counts_each_observed_hotel_once():
     assert "|2026-12-19|1/2|嘉佩樂|" in result
     assert "|2026-12-20|0/1|無|" in result
     assert "無符合條件的官網入住日樣本。" in summary([])
+
+
+def test_source_failures_keep_partial_success_and_separate_weekly_utc_buckets():
+    hotels = [h for h in load_hotels() if h.id in {KEY, "united_hotel_taipei"}]
+    names = {KEY: "MO", "united_hotel_taipei": "國聯"}
+    adapters = {f"{h.adapter}:{h.id}": {"daily": {
+        "2026-12-17": {"failures": 1, "successes": 6 if h.id == KEY else 0},
+        "2026-12-18": {"failures": 9, "successes": 0},
+    }} for h in hotels}
+    result = source_report({}, names, hotels, adapters, NOW)
+    assert "|daily|mandarin_oriental|1|1|6|MO|" in result
+    assert "|weekly|gobooking|1|1|0|國聯|" in result

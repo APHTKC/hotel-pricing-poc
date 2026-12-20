@@ -210,6 +210,27 @@ def source_report(stats, names, hotels, adapters, now):
     if others:
         lines.extend(["", "### 其他台北每日核心查價來源（台北時間）", "", *header])
         lines.extend(source_line(key) for key in others)
+    # Collector buckets use UTC. Keep weekly failures separate from core runs.
+    day = now.astimezone(ZoneInfo("UTC")).date().isoformat()
+    failures = {}
+    for hotel in hotels:
+        if not hotel.enabled:
+            continue
+        record = adapters.get(f"{hotel.adapter}:{hotel.id}", {})
+        counts = record.get("daily", {}).get(day, {})
+        if not counts.get("failures"):
+            continue
+        group = (hotel.collection_frequency, hotel.adapter)
+        failures.setdefault(group, []).append((hotel.id, counts))
+    if failures:
+        lines.extend(["", f"### 全台有失敗紀錄的來源（UTC {day}）",
+                      "僅統計發生失敗的飯店，成功次數不等於報價筆數。",
+                      "", "|頻率|來源|受影響館數|失敗次數|成功次數|飯店|", "|---|---|---:|---:|---:|---|"])
+        for (frequency, adapter), entries in sorted(failures.items()):
+            failed = sum(c["failures"] for _, c in entries)
+            successes = sum(c["successes"] for _, c in entries)
+            affected = "、".join(names.get(key) or "名稱待確認" for key, _ in entries)
+            lines.append(f"|{frequency}|{adapter}|{len(entries)}|{failed}|{successes}|{affected}|")
     return "\n".join(lines)
 
 
