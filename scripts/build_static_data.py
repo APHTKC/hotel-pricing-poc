@@ -500,20 +500,14 @@ def _latest_batches_by_platform(rows: list[dict]) -> list[dict]:
     independent stream so partial coverage work cannot regress the public
     latest snapshot.
     """
-    platforms = sorted({market_source(row) for row in rows})
-    latest: list[dict] = []
-    for platform in platforms:
-        platform_rows = [
-            row for row in rows
-            if market_source(row) == platform
-        ]
-        hotel_ids = sorted({str(row.get("hotel_id") or "") for row in platform_rows})
-        for hotel_id in hotel_ids:
-            latest.extend(
-                _latest_batch(
-                    [row for row in platform_rows if str(row.get("hotel_id") or "") == hotel_id]
-                )
-            )
+    streams: dict[tuple[str, str], list[dict]] = defaultdict(list)
+    for row in rows:
+        streams[(market_source(row), str(row.get("hotel_id") or ""))].append(row)
+
+    # Keep platform/hotel tie ordering without rescanning the history per hotel.
+    latest = []
+    for key in sorted(streams):
+        latest.extend(_latest_batch(streams[key]))
     return sorted(latest, key=lambda row: row.get("queried_at", ""), reverse=True)
 
 

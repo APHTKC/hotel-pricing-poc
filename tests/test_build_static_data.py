@@ -2095,3 +2095,23 @@ def test_digest_does_not_pair_same_label_with_different_plan_codes():
         digest = _daily_market_digest([row, dict(latest, rate_plan_code=code)])
         assert digest["metrics"]["largest_increase"] is None
     assert _daily_market_digest([row, latest])["metrics"]["largest_increase"]["change_pct"] == 0.1
+
+
+def test_latest_batches_classify_once_and_keep_stable_ties(monkeypatch):
+    from scripts import build_static_data as builder
+
+    calls = []
+    def classify(row):
+        calls.append(row["hotel_id"])
+        return row["source_platform"]
+
+    monkeypatch.setattr(builder, "market_source", classify)
+    rows = [
+        {"hotel_id": hotel, "source_platform": source, "queried_at": "2026-12-20T01:00:00Z",
+         "run_id": "same", "index": i}
+        for i, (hotel, source) in enumerate([
+            ("b", "official"), ("a", "official"), ("b", "booking_com"), ("a", "official")
+        ])
+    ]
+    assert [row["index"] for row in _latest_batches_by_platform(rows)] == [2, 1, 3, 0]
+    assert calls == ["b", "a", "b", "a"]
