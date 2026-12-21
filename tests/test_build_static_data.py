@@ -2133,3 +2133,13 @@ def test_daily_digest_uses_latest_official_instant_despite_newer_ota_day():
         digest = _daily_market_digest(batch)
         assert digest["latest_date"] == "2026-12-21"
         assert digest["updated_at"] == "2026-12-21T01:00:00Z"
+
+
+def test_latest_batches_sort_by_instant_with_legacy_taipei_window():
+    local = {"hotel_id": "a", "queried_at": "2026-12-21T08:00:00"}
+    outside = {"hotel_id": "a", "queried_at": "2026-12-20T23:59:59Z"}
+    boundary = {"hotel_id": "a", "queried_at": "2026-12-21T00:30:00Z"}
+    other = {"hotel_id": "b", "queried_at": "2026-12-21T08:15:00+08:00"}
+    rows = [local, outside, boundary, other]
+    assert _latest_batches_by_platform(rows) == [boundary, other, local]
+    assert _latest_batches_by_platform([]) == []

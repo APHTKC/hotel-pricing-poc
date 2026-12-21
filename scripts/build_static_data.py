@@ -476,17 +476,17 @@ def _latest_batch(rows: list[dict]) -> list[dict]:
     timestamped = [row for row in rows if row.get("queried_at")]
     if not timestamped:
         return []
-    latest_row = max(timestamped, key=lambda row: _parse_timestamp(row["queried_at"]))
+    latest_row = max(timestamped, key=lambda row: _taipei_timestamp(row["queried_at"]))
     latest_run_id = latest_row.get("run_id")
     if latest_run_id:
         return [row for row in timestamped if row.get("run_id") == latest_run_id]
 
-    latest = _parse_timestamp(latest_row["queried_at"])
+    latest = _taipei_timestamp(latest_row["queried_at"])
     cutoff = latest - timedelta(minutes=30)
     return [
         row
         for row in timestamped
-        if not row.get("run_id") and _parse_timestamp(row["queried_at"]) >= cutoff
+        if not row.get("run_id") and _taipei_timestamp(row["queried_at"]) >= cutoff
     ]
 
 
@@ -508,7 +508,7 @@ def _latest_batches_by_platform(rows: list[dict]) -> list[dict]:
     latest = []
     for key in sorted(streams):
         latest.extend(_latest_batch(streams[key]))
-    return sorted(latest, key=lambda row: row.get("queried_at", ""), reverse=True)
+    return sorted(latest, key=lambda row: _taipei_timestamp(row["queried_at"]), reverse=True)
 
 
 def _load_browser_snapshot_rows(path: Path) -> list[dict]:
@@ -1291,7 +1291,7 @@ def main() -> None:
     # product with the closest official observation (within 24 hours) from the
     # complete deduplicated history, not only today's latest official batch.
     latest_parity = calculate_rate_parity(rows)
-    latest_queried_at = max((row.get("queried_at") or "" for row in latest_rows), default=None)
+    latest_queried_at = latest_rows[0]["queried_at"] if latest_rows else None
     LATEST_SUMMARY_TARGET.write_text(
         json.dumps(
             {
