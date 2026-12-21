@@ -188,3 +188,19 @@ def test_collection_timing_uses_actual_daily_slots(cron, observed, expected, sec
     result = collection_timing(cron, datetime.fromisoformat(observed))
     assert result["latest_slot_taipei"] == expected
     assert result["seconds_since_slot"] == seconds
+
+
+def test_shangrila_probe_reports_install_stage_and_only_uploads_existing_output():
+    path = WORKFLOW.parent / "probe-shangrila-taipei.yml"
+    workflow = yaml.load(path.read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
+    steps = workflow["jobs"]["probe"]["steps"]
+    runs = [step.get("run") for step in steps]
+    pip = runs.index("python -m pip install -r requirements.txt")
+    chromium = runs.index("python -m playwright install --with-deps chromium")
+    probe = runs.index("python -m scripts.run_shangrila_once")
+    assert pip < chromium < probe
+    output = steps[probe]["env"]["LOCAL_DATA_PATH"]
+    upload = next(step for step in steps if step.get("uses", "").startswith("actions/upload-artifact@"))
+    assert upload["with"]["path"] == output
+    assert f"hashFiles('{output}') != ''" in upload["if"]
+    assert "!cancelled()" in upload["if"]
