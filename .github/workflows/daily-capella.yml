@@ -52,6 +52,13 @@ jobs:
           python-version: "3.12"
           cache: pip
 
+      - name: Record scheduled collection timing
+        if: github.event_name == 'schedule' && github.run_attempt == '1'
+        continue-on-error: true
+        env:
+          COLLECTION_CRON: ${{ github.event.schedule }}
+        run: python -m scripts.collection_timing
+
       - name: Install project
         run: |
           pip install -r requirements.txt

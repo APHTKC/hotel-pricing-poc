@@ -169,3 +169,22 @@ def test_live_probe_requires_manual_dispatch_and_compatible_runner(path):
     assert set(workflow["on"]) == {"workflow_dispatch"}
     for job in workflow["jobs"].values():
         assert job["runs-on"] == "ubuntu-24.04"
+
+
+@pytest.mark.parametrize("cron, observed, expected, seconds", [
+    ("17 22 * * *", "2027-01-01T01:17:00Z", "2027-01-01T06:17:00+08:00", 10800),
+    ("43 7 * * *", "2026-12-21T15:43:00+08:00", "2026-12-21T15:43:00+08:00", 0),
+])
+def test_collection_timing_uses_actual_daily_slots(cron, observed, expected, seconds):
+    from datetime import datetime
+    from scripts.collection_timing import collection_timing
+
+    workflow = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))
+    assert {"cron": cron} in workflow[True]["schedule"]
+    steps = workflow["jobs"]["collect"]["steps"]
+    step = next(s for s in steps if s.get("run") == "python -m scripts.collection_timing")
+    assert step["continue-on-error"] is True
+    assert step["if"] == "github.event_name == 'schedule' && github.run_attempt == '1'"
+    result = collection_timing(cron, datetime.fromisoformat(observed))
+    assert result["latest_slot_taipei"] == expected
+    assert result["seconds_since_slot"] == seconds
