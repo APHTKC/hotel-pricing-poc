@@ -110,6 +110,9 @@ class AdapterHealthStore:
         duration_ms: float,
         now: datetime | None = None,
         reason: str = "No public rates returned",
+        *,
+        lead_days: int | None = None,
+        returned_rows: bool = False,
     ) -> None:
         """Record a completed request with no available public products.
 
@@ -138,6 +141,11 @@ class AdapterHealthStore:
         )
         day["attempts"] += 1
         day["empty"] = day.get("empty", 0) + 1
+        if lead_days is not None:
+            metric = "no_live_price_by_lead_days" if returned_rows else "empty_by_lead_days"
+            counts = day.setdefault(metric, {})
+            key = str(lead_days)
+            counts[key] = counts.get(key, 0) + 1
         day["response_ms"] = round(day["response_ms"] + max(0.0, duration_ms), 2)
         completed_today = day["successes"] + day["failures"]
         day["success_rate"] = round(day["successes"] / completed_today, 4) if completed_today else None

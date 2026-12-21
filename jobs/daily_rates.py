@@ -252,7 +252,7 @@ async def run_daily_rates(
                     rates = await scraper.fetch_rates(hotel, check_in, check_in + timedelta(days=1))
                     duration_ms = (perf_counter() - request_started) * 1000
                     if not rates:
-                        health_store.record_empty(hotel.adapter, hotel.id, duration_ms)
+                        health_store.record_empty(hotel.adapter, hotel.id, duration_ms, lead_days=lead_days)
                         failures.append(
                             {
                                 "hotel_id": hotel.id,
@@ -297,7 +297,10 @@ async def run_daily_rates(
                         health_store.record_success(hotel.adapter, hotel.id, duration_ms)
                     else:
                         reason = "No valid live official price in matching rows"
-                        health_store.record_empty(hotel.adapter, hotel.id, duration_ms, reason=reason)
+                        health_store.record_empty(
+                            hotel.adapter, hotel.id, duration_ms, reason=reason,
+                            lead_days=lead_days, returned_rows=True,
+                        )
                         failures.append({"hotel_id": hotel.id, "lead_days": str(lead_days), "error": reason})
                     consecutive_failures = 0
                 except Exception as exc:  # One date/hotel must not stop the daily run.

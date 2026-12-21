@@ -105,3 +105,17 @@ def test_daily_failures_keep_lead_counts_after_success_without_guessing_missing_
     day = record["daily"]["2026-12-21"]
     assert day["failures"] == 4
     assert day["failures_by_lead_days"] == {"90": 2, "120": 1}
+
+
+def test_empty_and_unpriced_results_are_distinct_after_recovery(tmp_path):
+    health = store(tmp_path)
+    now = datetime(2026, 12, 21, 1, tzinfo=UTC)
+    health.record_empty("stub", "a", 10, now, lead_days=7)
+    health.record_empty("stub", "a", 10, now, reason="No live price", lead_days=7, returned_rows=True)
+    health.record_success("stub", "a", 10, now)
+    day = store(tmp_path).data["adapters"]["stub:a"]["daily"]["2026-12-21"]
+    assert day["empty_by_lead_days"] == {"7": 1}
+    assert day["no_live_price_by_lead_days"] == {"7": 1}
+    assert day["empty"] == 2
+    assert day["failures"] == 0
+    assert day["success_rate"] == 1

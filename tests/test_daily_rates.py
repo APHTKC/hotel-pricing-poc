@@ -175,6 +175,9 @@ def test_daily_job_checks_all_dates_without_cooling_down_on_empty_availability(m
     health = __import__("json").loads((tmp_path / "health.json").read_text(encoding="utf-8"))
     record = health["adapters"]["empty:empty_hotel"]
     assert record["empty_responses"] == 6
+    assert {lead for day in record["daily"].values() for lead in day["empty_by_lead_days"]} == {
+        "1", "7", "14", "30", "60", "90"
+    }
     assert record["failures"] == 0
     assert record["cooldown_until"] is None
 
