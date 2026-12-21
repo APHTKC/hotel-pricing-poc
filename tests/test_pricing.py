@@ -1,6 +1,6 @@
 import pytest
 
-from services.pricing import nightly_adr_twd, nightly_price_per_sqm_twd, stay_nights
+from services.pricing import nightly_adr_twd, nightly_price_per_sqm_twd, one_night_arrival, stay_nights
 
 
 @pytest.mark.parametrize("departure", ["2026-12-21", "2026-12-20"])
@@ -16,3 +16,17 @@ def test_valid_interval_precedes_legacy_count_and_undated_totals_keep_fallback()
     row = {"total_twd": 12000, "nights": 3}
     assert nightly_adr_twd(row) == 4000
     assert nightly_adr_twd(dict(row, check_in="2026-12-31", check_out="2027-01-02")) == 6000
+
+
+@pytest.mark.parametrize("nights", [True, 1.5, float("inf"), float("nan")])
+def test_invalid_legacy_night_counts_do_not_produce_prices(nights):
+    row = {"nights": nights, "total_twd": 8000, "price_per_sqm": 200}
+    assert nightly_adr_twd(row) is None
+    assert nightly_price_per_sqm_twd(row) is None
+    assert one_night_arrival(dict(row, check_in="2026-12-20", check_out="2026-12-21")) is None
+
+
+def test_malformed_date_pair_is_not_an_undated_legacy_total():
+    row = {"total_twd": 8000, "nights": "2"}
+    assert nightly_adr_twd(row) == 4000
+    assert nightly_adr_twd(dict(row, check_in="2026-02-30", check_out="2026-03-02")) is None

@@ -14,7 +14,7 @@ def field(row: object, name: str, default: Any = None) -> Any:
 
 def one_night_arrival(row: dict) -> date | None:
     """Require dated JSONL evidence for a one-night coverage claim."""
-    if row.get("nights") != 1:
+    if isinstance(row.get("nights"), bool) or row.get("nights") != 1:
         return None
     try:
         stay = date.fromisoformat(row["check_in"])
@@ -35,13 +35,18 @@ def stay_nights(row: object) -> int | None:
         # Explicit dates override a conflicting legacy night count.
         return interval if interval > 0 else None
     except (TypeError, ValueError):
-        pass
+        if check_in is not None and check_out is not None:
+            return None
     raw_nights = field(row, "nights", 1)
     if raw_nights is None:
         raw_nights = 1
+    if isinstance(raw_nights, bool):
+        return None
     try:
         nights = int(raw_nights)
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
+        return None
+    if not isinstance(raw_nights, str) and nights != raw_nights:
         return None
     return nights if nights > 0 else None
 
