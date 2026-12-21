@@ -235,3 +235,13 @@ def test_boolean_counts_do_not_close_official_or_ota_coverage_gaps():
         item = coverage([official, ota], NOW, "current")[KEY]
         assert item["official"] is None and item["ota"] is None
         assert item["new"] == 0 and len(item["missing_days"]) == 7
+
+
+def test_priority_floor_counts_distinct_stays_strictly_above_5000():
+    rows = [quote(total_price=5000), quote(total_price=9500),
+            quote(check_in="2026-12-20", total_price=5001),
+            quote(check_in="2026-12-20", total_price=4500, source_platform="agoda")]
+    item = coverage(rows, NOW, None)[KEY]
+    assert "|MO|0/2|無|1/2|2026-12-20|" in report({KEY: item}, {KEY: "MO"})
+    empty = coverage([], NOW, None)[KEY]
+    assert "|MO|—|無資料|—|無資料|" in report({KEY: empty}, {KEY: "MO"})

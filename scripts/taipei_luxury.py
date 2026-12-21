@@ -8,7 +8,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from config.loader import load_hotels
-from jobs.daily_rates import extra_stay_days, parse_lead_days, priority_nightly_price
+from jobs.daily_rates import PRIORITY_MIN_ADR_TWD, extra_stay_days, parse_lead_days, priority_nightly_price
 from services.pricing import nightly_adr_twd, one_night_arrival, standard_occupancy
 from services.rate_parity import OTA_PLATFORMS
 from services.timezones import utc_now
@@ -91,16 +91,20 @@ def report(stats, names, lead_days=()):
                  str(len(prices)), *counts, stamp(item["ota"])]
         lines.append("|" + "|".join(cells) + "|")
     lines.extend([
-        "", "### 哪些入住日的官網最低報價超過 NT$8,000？",
-        "近 36 小時內，每館每個未來入住日只計一次，取所有批次、房型及方案中最低的觀測價。僅反映已取得的樣本。",
-        "", "|飯店|超過門檻日數／有報價日數|超過門檻的入住日|", "|---|---:|---|",
+        "", "### 各館官網最低報價超過門檻的入住日",
+        "近 36 小時內，每館每個未來入住日只計一次，取所有批次、房型及方案中最低的觀測價。兩個門檻分別計算，分母為有報價的入住日數。",
+        "", f"|飯店|逾 NT$8,000 日數／總日數|逾 NT$8,000 入住日|逾 NT${PRIORITY_MIN_ADR_TWD:,} 日數／總日數|逾 NT${PRIORITY_MIN_ADR_TWD:,} 入住日|",
+        "|---|---:|---|---:|---|",
     ])
     for key, item in stats.items():
         minimums = item["dates"]
-        above = sorted(day for day, price in minimums.items() if price > 8000)
-        ratio = f"{len(above)}/{len(minimums)}" if minimums else "—"
-        dates = "、".join(day.isoformat() for day in above) or ("無" if minimums else "無資料")
-        lines.append(f"|{names[key]}|{ratio}|{dates}|")
+        cells = [names[key]]
+        for threshold in (8000, PRIORITY_MIN_ADR_TWD):
+            above = sorted(day for day, price in minimums.items() if price > threshold)
+            ratio = f"{len(above)}/{len(minimums)}" if minimums else "—"
+            dates = "、".join(day.isoformat() for day in above) or ("無" if minimums else "無資料")
+            cells.extend([ratio, dates])
+        lines.append("|" + "|".join(cells) + "|")
     by_stay = {}
     for key, item in stats.items():
         for stay, minimum in item["dates"].items():
