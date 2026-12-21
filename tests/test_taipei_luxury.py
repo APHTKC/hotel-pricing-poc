@@ -223,3 +223,15 @@ def test_source_failures_keep_partial_success_and_separate_weekly_utc_buckets():
     result = source_report({}, names, hotels, adapters, NOW)
     assert "|daily|mandarin_oriental|1|1|6|MO|" in result
     assert "|weekly|gobooking|1|1|0|國聯|" in result
+
+
+def test_boolean_counts_do_not_close_official_or_ota_coverage_gaps():
+    from jobs.daily_rates import priority_nightly_price
+
+    for invalid in ({"rooms": True}, {"children": False}):
+        official = quote(**invalid)
+        ota = quote(source_platform="booking_com", **invalid)
+        assert priority_nightly_price(official) is None
+        item = coverage([official, ota], NOW, "current")[KEY]
+        assert item["official"] is None and item["ota"] is None
+        assert item["new"] == 0 and len(item["missing_days"]) == 7

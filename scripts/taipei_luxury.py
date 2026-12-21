@@ -9,7 +9,7 @@ from zoneinfo import ZoneInfo
 
 from config.loader import load_hotels
 from jobs.daily_rates import extra_stay_days, parse_lead_days, priority_nightly_price
-from services.pricing import nightly_adr_twd, one_night_arrival
+from services.pricing import nightly_adr_twd, one_night_arrival, standard_occupancy
 from services.rate_parity import OTA_PLATFORMS
 from services.timezones import utc_now
 from storage.local_jsonl import iter_jsonl_records, jsonl_partition_paths
@@ -34,7 +34,7 @@ def coverage(rows, now, run_id):
         item = stats.get(row.get("hotel_id"))
         if item is None or row.get("status") != "live":
             continue
-        if (row.get("rooms"), row.get("adults"), row.get("children")) != (1, 2, 0):
+        if not standard_occupancy(row):
             continue
         try:
             queried = datetime.fromisoformat(row["queried_at"])

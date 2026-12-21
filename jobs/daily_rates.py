@@ -14,7 +14,7 @@ from app.settings import Settings, get_settings
 from config.loader import load_hotels
 from scrapers.registry import get_scraper
 from services.adapter_health import AdapterHealthStore, BackoffPolicy, status_code_from_exception
-from services.pricing import field, nightly_adr_twd, one_night_arrival
+from services.pricing import field, nightly_adr_twd, one_night_arrival, standard_occupancy
 from services.timezones import local_date_at, utc_now
 from storage.factory import get_store
 from storage.local_jsonl import iter_jsonl_records, jsonl_partition_paths
@@ -38,8 +38,7 @@ def parse_lead_days(value: str) -> tuple[int, ...]:
 def priority_nightly_price(row: object):
     """Apply the same eligibility rules to live responses and saved observations."""
     if (field(row, "status") != "live" or field(row, "source_platform") != "official"
-            or field(row, "adults") != 2 or field(row, "children") != 0
-            or field(row, "rooms") != 1):
+            or not standard_occupancy(row)):
         return None
     return nightly_adr_twd(row)
 
@@ -267,7 +266,7 @@ async def run_daily_rates(
                         if rate.source_platform == "official"
                         and rate.hotel_id == hotel.id and rate.check_in == check_in
                         and rate.check_out == check_in + timedelta(days=1)
-                        and (rate.nights, rate.rooms, rate.adults, rate.children) == (1, 1, 2, 0)
+                        and rate.nights == 1 and standard_occupancy(rate)
                     ]
                     if not matching:
                         raise ValueError("No rates matched the requested hotel, official source, stay dates and occupancy")

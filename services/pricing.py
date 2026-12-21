@@ -12,6 +12,12 @@ def field(row: object, name: str, default: Any = None) -> Any:
     return getattr(row, name, default)
 
 
+def standard_occupancy(row: object) -> bool:
+    """Require explicit counts for the one-room, two-adult coverage sample."""
+    counts = (field(row, "rooms"), field(row, "adults"), field(row, "children"))
+    return counts == (1, 2, 0) and not any(isinstance(value, bool) for value in counts)
+
+
 def one_night_arrival(row: dict) -> date | None:
     """Require dated JSONL evidence for a one-night coverage claim."""
     if isinstance(row.get("nights"), bool) or row.get("nights") != 1:
