@@ -32,8 +32,8 @@ def stay_nights(row: object) -> int | None:
         arrival = check_in if isinstance(check_in, date) else date.fromisoformat(str(check_in))
         departure = check_out if isinstance(check_out, date) else date.fromisoformat(str(check_out))
         interval = (departure - arrival).days
-        if interval > 0:
-            return interval
+        # Explicit dates override a conflicting legacy night count.
+        return interval if interval > 0 else None
     except (TypeError, ValueError):
         pass
     raw_nights = field(row, "nights", 1)
