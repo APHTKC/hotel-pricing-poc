@@ -92,3 +92,16 @@ def test_health_only_run_retains_http_status_without_error_text(tmp_path):
     health.record_failure("stub", "a", "limited", 10, status_code=429)
     health.record_success("stub", "a", 10)
     assert "last_failure_http_status" not in store(tmp_path).data["adapters"]["stub:a"]
+
+
+def test_daily_failures_keep_lead_counts_after_success_without_guessing_missing_leads(tmp_path):
+    health = store(tmp_path, failure_threshold=10)
+    now = datetime(2026, 12, 21, 1, tzinfo=UTC)
+    for lead in (90, 120, 90, None):
+        health.record_failure("stub", "a", TimeoutError(), 10, now=now, lead_days=lead)
+    health.record_success("stub", "a", 10, now)
+    record = store(tmp_path).data["adapters"]["stub:a"]
+    assert record["last_status"] == "success"
+    day = record["daily"]["2026-12-21"]
+    assert day["failures"] == 4
+    assert day["failures_by_lead_days"] == {"90": 2, "120": 1}

@@ -145,7 +145,7 @@ class AdapterHealthStore:
         self._snapshot(adapter, hotel_id, reason, None, now, duration_ms, None)
         self.save()
 
-    def record_failure(self, adapter: str, hotel_id: str, error: Exception | str, duration_ms: float, status_code: int | None = None, now: datetime | None = None) -> datetime | None:
+    def record_failure(self, adapter: str, hotel_id: str, error: Exception | str, duration_ms: float, status_code: int | None = None, now: datetime | None = None, *, lead_days: int | None = None) -> datetime | None:
         now = now or datetime.now(UTC)
         status_code = status_code if status_code is not None else (status_code_from_exception(error) if isinstance(error, Exception) else None)
         blocked = status_code in {403, 429}
@@ -154,6 +154,12 @@ class AdapterHealthStore:
         record["last_failure_http_status"] = (
             status_code if isinstance(status_code, int) and 100 <= status_code <= 599 else None
         )
+        if lead_days is not None:
+            # Keep partial failures visible even when a later stay date succeeds.
+            day = record["daily"][now.date().isoformat()]
+            counts = day.setdefault("failures_by_lead_days", {})
+            key = str(lead_days)
+            counts[key] = counts.get(key, 0) + 1
         record["consecutive_failures"] += 1
         record["last_status"] = "blocked" if blocked else "failed"
         cooldown = None

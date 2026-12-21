@@ -303,7 +303,9 @@ async def run_daily_rates(
                 except Exception as exc:  # One date/hotel must not stop the daily run.
                     duration_ms = (perf_counter() - request_started) * 1000
                     status_code = status_code_from_exception(exc)
-                    cooldown = health_store.record_failure(hotel.adapter, hotel.id, exc, duration_ms, status_code)
+                    cooldown = health_store.record_failure(
+                        hotel.adapter, hotel.id, exc, duration_ms, status_code, lead_days=lead_days
+                    )
                     logger.exception("Rate fetch failed for %s +%s", hotel.id, lead_days)
                     failures.append({"hotel_id": hotel.id, "lead_days": str(lead_days), "error": str(exc)})
                     consecutive_failures += 1
