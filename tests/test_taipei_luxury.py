@@ -245,3 +245,19 @@ def test_priority_floor_counts_distinct_stays_strictly_above_5000():
     assert "|MO|0/2|無|1/2|2026-12-20|" in report({KEY: item}, {KEY: "MO"})
     empty = coverage([], NOW, None)[KEY]
     assert "|MO|—|無資料|—|無資料|" in report({KEY: empty}, {KEY: "MO"})
+
+
+def test_ota_overlap_uses_distinct_stays_and_24_hours_on_both_sides():
+    booking = quote(source_platform="booking_com")
+    later = "2026-12-20"
+    rows = [
+        booking, booking, quote(source_platform="booking_com", check_in=later),
+        quote(source_platform="expedia_group", check_in=later),
+        quote(queried_at="2026-12-16T16:30:00Z"),
+        quote(check_in=later, queried_at="2026-12-16T16:29:59Z"),
+    ]
+    item = coverage(rows, NOW, "current")[KEY]
+    assert len(item["dates"]) == 2
+    output = report({KEY: item}, {KEY: "MO"})
+    assert "|MO|booking_com|2|1|" in output
+    assert "|MO|expedia_group|1|0|" in output

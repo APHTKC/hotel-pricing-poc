@@ -29,7 +29,7 @@ FLOORS = (8000, 10000, 15000, 20000)
 def coverage(rows, now, run_id):
     today = now.astimezone(TAIPEI).date()
     week = {today - timedelta(days=i) for i in range(7)}
-    stats = {key: dict(missing_days=week.copy(), new=0, today_leads=set(), dates={}, prices=[], official=None, ota=None, ota_dates={}) for key in WATCH}
+    stats = {key: dict(missing_days=week.copy(), new=0, today_leads=set(), dates={}, prices=[], official=None, ota=None, ota_dates={}, official_dates_24h=set()) for key in WATCH}
     for row in rows:
         item = stats.get(row.get("hotel_id"))
         if item is None or row.get("status") != "live":
@@ -65,6 +65,8 @@ def coverage(rows, now, run_id):
         if now - queried <= timedelta(hours=36) and stay > today:
             if run_id and row.get("run_id") == run_id:
                 item["new"] += 1
+            if now - queried <= timedelta(hours=24):
+                item["official_dates_24h"].add(stay)
             minimums = item["dates"]
             minimums[stay] = min(price, minimums.get(stay, price))
             item["prices"].append(price)
@@ -135,12 +137,12 @@ def report(stats, names, lead_days=()):
         "按平台分列雙人一房一晚的未來入住日數，同日多房型只計一次。未比對商品條件，不計入官網指標或價差。",
     ])
     platforms = [
-        f"|{names[key]}|{source}|{len(days)}|"
+        f"|{names[key]}|{source}|{len(days)}|{len(days & item['official_dates_24h'])}|"
         for key, item in stats.items()
         for source, days in sorted(item["ota_dates"].items())
     ]
     if platforms:
-        lines.extend(["", "|飯店|平台|有報價的入住日數|", "|---|---|---:|", *platforms])
+        lines.extend(["", "|飯店|平台|有報價的入住日數|近 24 小時官網也有報價的入住日數|", "|---|---|---:|---:|", *platforms])
     else:
         lines.append("追蹤名單內無符合條件的近期 OTA 報價。")
     if lead_days:
