@@ -554,8 +554,22 @@ def test_review_diagnostics_keep_exact_source_and_distinct_signatures():
         "actionable_latest_strict_metadata_gap_hotels": [latest],
     })
     assert result[0] == dict(category="stale", hotel_id="a", source_platform="official",
-                             missing_fields=["tax"], latest_gap_fields=["breakfast", "tax"])
+                             missing_fields=["tax"], latest_gap_fields=["breakfast", "tax"], latest_gap_actionable=True)
     assert result[1]["latest_gap_fields"] is None
+    assert result[1]["latest_gap_actionable"] is None
     assert result[2]["category"] == "actionable_latest"
     assert result[2]["missing_fields"] == ["breakfast", "tax"]
     assert "private" not in json.dumps(result)
+
+
+def test_stale_review_with_another_registered_signature_is_not_actionable():
+    old = dict(hotel_id="garden", source_platform="official", missing_fields=["tax"])
+    current = dict(old, missing_fields={"tax": 6, "room_size": 2})
+    other = dict(current, source_platform="agoda")
+    result = review_diagnostics({
+        "strict_metadata_stale_review_entries": [old],
+        "latest_strict_metadata_gap_hotels": [current, other],
+        "actionable_latest_strict_metadata_gap_hotels": [other],
+    })
+    assert result[0]["latest_gap_actionable"] is False
+    assert result[1]["latest_gap_actionable"] is True

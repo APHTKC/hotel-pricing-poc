@@ -629,6 +629,10 @@ def review_diagnostics(payload: dict) -> list[dict]:
         _strict_metadata_review_key(row)[:2]: sorted(row["missing_fields"])
         for row in payload["latest_strict_metadata_gap_hotels"]
     }
+    actionable = {
+        _strict_metadata_review_key(row)
+        for row in payload["actionable_latest_strict_metadata_gap_hotels"]
+    }
     diagnostics = []
     for category, key in (
         ("stale", "strict_metadata_stale_review_entries"),
@@ -636,12 +640,16 @@ def review_diagnostics(payload: dict) -> list[dict]:
     ):
         for row in payload[key]:
             hotel, source, fields = _strict_metadata_review_key(row)
+            current = latest.get((hotel, source))
             diagnostics.append({
                 "category": category,
                 "hotel_id": hotel,
                 "source_platform": source,
                 "missing_fields": list(fields),
-                "latest_gap_fields": latest.get((hotel, source)),
+                "latest_gap_fields": current,
+                "latest_gap_actionable": (
+                    (hotel, source, tuple(current)) in actionable if current is not None else None
+                ),
             })
     return diagnostics
 
