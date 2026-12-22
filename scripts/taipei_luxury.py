@@ -219,15 +219,23 @@ def source_report(stats, names, hotels, adapters, now):
     # Collector buckets use UTC. Keep weekly failures separate from core runs.
     day = now.astimezone(ZoneInfo("UTC")).date().isoformat()
     failures = {}
+    all_empty = []
     for hotel in hotels:
         if not hotel.enabled:
             continue
         record = adapters.get(f"{hotel.adapter}:{hotel.id}", {})
         counts = record.get("daily", {}).get(day, {})
+        if counts.get("attempts", 0) > 0 and counts.get("empty") == counts["attempts"]:
+            name = names.get(hotel.id) or "名稱待確認"
+            all_empty.append(f"|{hotel.collection_frequency}|{hotel.adapter}|{name}|{counts['empty']}|")
         if not counts.get("failures"):
             continue
         group = (hotel.collection_frequency, hotel.adapter)
         failures.setdefault(group, []).append((hotel.id, counts))
+    if all_empty:
+        lines.extend(["", f"### 全台查價結果全為空的飯店（UTC {day}）",
+                      "每次查詢都未取得報價，無法據此判定售罄或來源故障。",
+                      "", "|頻率|來源|飯店|無報價次數|", "|---|---|---|---:|", *sorted(all_empty)])
     if failures:
         lines.extend(["", f"### 全台有失敗紀錄的來源（UTC {day}）",
                       "僅統計發生失敗的飯店，成功次數不等於報價筆數。",

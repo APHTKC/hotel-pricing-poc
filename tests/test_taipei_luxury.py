@@ -261,3 +261,19 @@ def test_ota_overlap_uses_distinct_stays_and_24_hours_on_both_sides():
     output = report({KEY: item}, {KEY: "MO"})
     assert "|MO|booking_com|2|1|" in output
     assert "|MO|expedia_group|1|0|" in output
+
+
+def test_empty_only_day_excludes_partial_success_and_unattempted_sources():
+    hotel = next(h for h in load_hotels() if h.id == KEY)
+    counts = {"attempts": 6, "empty": 6, "successes": 0}
+    adapters = {f"{hotel.adapter}:{KEY}": {"daily": {"2026-12-17": counts}}}
+
+    def summary():
+        return source_report({}, {KEY: "MO"}, [hotel], adapters, NOW)
+
+    assert "|daily|mandarin_oriental|MO|6|" in summary()
+    assert "全台有失敗紀錄" not in summary()
+    counts.update(empty=2, successes=4)
+    assert "全為空" not in summary()
+    counts.update(attempts=0, empty=0, successes=0)
+    assert "全為空" not in summary()
