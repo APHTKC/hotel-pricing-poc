@@ -307,3 +307,13 @@ def test_pilot_week_counts_distinct_query_days_for_exact_lead():
     stats = coverage([row, row, prior, dict(prior, source_platform="agoda")], NOW, "current")
     output = pilot_report({KEY: stats[KEY]}, {KEY: "MO"}, load_hotels(), (1, 7, 30, 60), NOW.date())
     assert "|已有官網報價|2/7|2026-12-12、2026-12-13、2026-12-14、2026-12-15、2026-12-16|" in output
+
+
+def test_event_week_survives_an_inactive_day_without_showing_a_false_arrival():
+    key = "grand_hilai_taipei"
+    now = NOW + timedelta(days=4)
+    row = quote(hotel_id=key, check_in="2027-01-08")
+    item = coverage([row], now, "current")[key]
+    output = pilot_report({key: item}, {key: "H"}, load_hotels(), (1, 7, 14, 30, 60, 90), now.date())
+    assert "|H|+21|—|今日不適用|1/3|2026-12-19、2026-12-20|" in output
+    assert "2027-01-12" not in output

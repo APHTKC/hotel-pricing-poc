@@ -176,27 +176,35 @@ def pilot_report(stats, names, hotels, regular, today):
     for hotel in hotels:
         if not hotel.enabled or hotel.id not in stats:
             continue
-        for day in extra_stay_days(hotel, regular, False, today):
+        weekly = stats[hotel.id]["weekly_leads"]
+        eligible_by_lead = {}
+        for offset in range(6, -1, -1):
+            query_day = today - timedelta(days=offset)
+            if query_day in weekly:
+                for lead in extra_stay_days(hotel, regular, False, query_day):
+                    eligible_by_lead.setdefault(lead, []).append(query_day)
+        for day, eligible in eligible_by_lead.items():
             covered = stats[hotel.id]["today_leads"]
-            if day in covered:
+            arrival = (today + timedelta(days=day)).isoformat() if today in eligible else "—"
+            if today not in eligible:
+                status = "今日不適用"
+            elif day in covered:
                 status = "已有官網報價"
             elif set(regular) - covered:
                 status = "常規日期未齊"
             else:
                 status = "未取得試行報價"
-            weekly = stats[hotel.id]["weekly_leads"]
-            eligible = sorted(d for d in weekly if day in extra_stay_days(hotel, regular, False, d))
             missing = [d.isoformat() for d in eligible if day not in weekly[d]]
             sample = f"{len(eligible) - len(missing)}/{len(eligible)}" if eligible else "無樣本"
             gaps = "、".join(missing) or "—"
-            lines.append(f"|{names[hotel.id]}|+{day}|{today + timedelta(days=day)}|{status}|{sample}|{gaps}|")
+            lines.append(f"|{names[hotel.id]}|+{day}|{arrival}|{status}|{sample}|{gaps}|")
     if not lines:
         return ""
     return "\n".join([
-        "### 今日額外入住日試行",
+        "### 近七日額外入住日試行",
         "依台北查價日彙整，補查批次不另加查。未取得報價不代表售罄。",
         "近七日依現行試行規則回看，只計符合條件的查價日，含今日。缺報不代表當天曾執行查詢。",
-        "", "|飯店|提前天數|入住日|今日涵蓋|有報價日數／符合日數|缺報查價日|",
+        "", "|飯店|提前天數|今日對應入住日|今日涵蓋|有報價日數／符合日數|缺報查價日|",
         "|---|---:|---|---|---:|---|", *lines,
     ])
 
