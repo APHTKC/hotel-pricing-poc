@@ -184,13 +184,20 @@ def pilot_report(stats, names, hotels, regular, today):
                 status = "常規日期未齊"
             else:
                 status = "未取得試行報價"
-            lines.append(f"|{names[hotel.id]}|+{day}|{today + timedelta(days=day)}|{status}|")
+            weekly = stats[hotel.id]["weekly_leads"]
+            eligible = sorted(d for d in weekly if day in extra_stay_days(hotel, regular, False, d))
+            missing = [d.isoformat() for d in eligible if day not in weekly[d]]
+            sample = f"{len(eligible) - len(missing)}/{len(eligible)}" if eligible else "無樣本"
+            gaps = "、".join(missing) or "—"
+            lines.append(f"|{names[hotel.id]}|+{day}|{today + timedelta(days=day)}|{status}|{sample}|{gaps}|")
     if not lines:
         return ""
     return "\n".join([
         "### 今日額外入住日試行",
         "依台北查價日彙整，補查批次不另加查。未取得報價不代表售罄。",
-        "", "|飯店|提前天數|入住日|今日涵蓋|", "|---|---:|---|---|", *lines,
+        "近七日依現行試行規則回看，只計符合條件的查價日，含今日。缺報不代表當天曾執行查詢。",
+        "", "|飯店|提前天數|入住日|今日涵蓋|有報價日數／符合日數|缺報查價日|",
+        "|---|---:|---|---|---:|---|", *lines,
     ])
 
 

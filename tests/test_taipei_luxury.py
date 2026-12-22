@@ -90,7 +90,7 @@ def test_all_taipei_pilots_are_monitored_and_inactive_event_dates_are_omitted():
     assert all(h.id in stats for h in pilots)
     result = pilot_report(stats, {k: k for k in stats}, pilots, (1, 7, 14, 30, 60, 90), NOW.date())
     assert "|palais_de_chine|+180|" in result
-    assert "|grand_hilai_taipei|+21|2027-01-08|" in result
+    assert "|grand_hilai_taipei|+21|2027-01-08|常規日期未齊|0/1|2026-12-18|" in result
     inactive = pilot_report(stats, {k: k for k in stats}, pilots, (1, 7, 14, 30, 60, 90), date(2026, 9, 1))
     assert "grand_hilai_taipei" not in inactive
 
@@ -299,3 +299,11 @@ def test_failed_leads_are_numeric_and_scoped_to_current_utc_day():
     output = source_report({}, {KEY: "MO"}, [hotel], adapters, NOW)
     assert "|daily|mandarin_oriental|MO|+7 天 × 2、+30 天 × 1|" in output
     assert "+60 天" not in output
+
+
+def test_pilot_week_counts_distinct_query_days_for_exact_lead():
+    row = quote(check_in="2027-02-01")
+    prior = quote(queried_at="2026-12-17T15:59:59Z", check_in="2027-01-31")
+    stats = coverage([row, row, prior, dict(prior, source_platform="agoda")], NOW, "current")
+    output = pilot_report({KEY: stats[KEY]}, {KEY: "MO"}, load_hotels(), (1, 7, 30, 60), NOW.date())
+    assert "|已有官網報價|2/7|2026-12-12、2026-12-13、2026-12-14、2026-12-15、2026-12-16|" in output
