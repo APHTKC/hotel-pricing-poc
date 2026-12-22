@@ -277,3 +277,14 @@ def test_empty_only_day_excludes_partial_success_and_unattempted_sources():
     assert "全為空" not in summary()
     counts.update(attempts=0, empty=0, successes=0)
     assert "全為空" not in summary()
+
+
+def test_weekly_standard_leads_combine_runs_by_taipei_day_and_exclude_extras():
+    rows = [
+        quote(), quote(), quote(check_in="2026-12-25", run_id="prior"),
+        quote(queried_at="2026-12-17T15:59:59Z", check_in="2026-12-18"),
+        quote(queried_at="2026-12-16T01:00:00Z", check_in="2026-12-19"),
+        quote(queried_at="2026-12-17T15:59:59Z", check_in="2026-12-24", source_platform="agoda"),
+    ]
+    item = coverage(rows, NOW, "current")[KEY]
+    assert "|MO|1|1|5|" in report({KEY: item}, {KEY: "MO"}, (1, 7))

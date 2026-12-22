@@ -29,7 +29,7 @@ FLOORS = (8000, 10000, 15000, 20000)
 def coverage(rows, now, run_id):
     today = now.astimezone(TAIPEI).date()
     week = {today - timedelta(days=i) for i in range(7)}
-    stats = {key: dict(missing_days=week.copy(), new=0, today_leads=set(), dates={}, prices=[], official=None, ota=None, ota_dates={}, official_dates_24h=set()) for key in WATCH}
+    stats = {key: dict(missing_days=week.copy(), weekly_leads={d: set() for d in week}, new=0, today_leads=set(), dates={}, prices=[], official=None, ota=None, ota_dates={}, official_dates_24h=set()) for key in WATCH}
     for row in rows:
         item = stats.get(row.get("hotel_id"))
         if item is None or row.get("status") != "live":
@@ -60,6 +60,8 @@ def coverage(rows, now, run_id):
         query_day = queried.astimezone(TAIPEI).date()
         if stay > query_day:
             item["missing_days"].discard(query_day)
+            if query_day in week:
+                item["weekly_leads"][query_day].add((stay - query_day).days)
         if query_day == today and stay > today:
             item["today_leads"].add((stay - today).days)
         if now - queried <= timedelta(hours=36) and stay > today:
@@ -156,6 +158,16 @@ def report(stats, names, lead_days=()):
             missing = targets - item["today_leads"]
             gaps = "、".join(f"+{day}" for day in sorted(missing)) or "已齊全"
             lines.append(f"|{names[key]}|{len(targets) - len(missing)}/{len(targets)}|{gaps}|")
+        lines.extend([
+            "", "### 近七日標準入住日涵蓋（台北時間）",
+            "以目前標準提前天數回看，含今日截至本批。各查價日合併多次查詢，未涵蓋不代表排程失敗。",
+            "", "|飯店|全數涵蓋日數|部分涵蓋日數|未涵蓋日數|", "|---|---:|---:|---:|",
+        ])
+        for key, item in stats.items():
+            samples = [targets & leads for leads in item["weekly_leads"].values()]
+            full = samples.count(targets)
+            absent = samples.count(set())
+            lines.append(f"|{names[key]}|{full}|{len(samples) - full - absent}|{absent}|")
     return "\n".join(lines) + "\n"
 
 
