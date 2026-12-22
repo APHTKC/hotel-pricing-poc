@@ -232,6 +232,7 @@ def source_report(stats, names, hotels, adapters, now):
     day = now.astimezone(ZoneInfo("UTC")).date().isoformat()
     failures = {}
     all_empty = []
+    lead_failures = []
     for hotel in hotels:
         if not hotel.enabled:
             continue
@@ -242,6 +243,11 @@ def source_report(stats, names, hotels, adapters, now):
             all_empty.append(f"|{hotel.collection_frequency}|{hotel.adapter}|{name}|{counts['empty']}|")
         if not counts.get("failures"):
             continue
+        by_lead = counts.get("failures_by_lead_days", {})
+        if by_lead:
+            name = names.get(hotel.id) or "名稱待確認"
+            detail = "、".join(f"+{lead} 天 × {by_lead[lead]}" for lead in sorted(by_lead, key=int))
+            lead_failures.append(f"|{hotel.collection_frequency}|{hotel.adapter}|{name}|{detail}|")
         group = (hotel.collection_frequency, hotel.adapter)
         failures.setdefault(group, []).append((hotel.id, counts))
     if all_empty:
@@ -257,6 +263,10 @@ def source_report(stats, names, hotels, adapters, now):
             successes = sum(c["successes"] for _, c in entries)
             affected = "、".join(names.get(key) or "名稱待確認" for key, _ in entries)
             lines.append(f"|{frequency}|{adapter}|{len(entries)}|{failed}|{successes}|{affected}|")
+    if lead_failures:
+        lines.extend(["", f"### 查價失敗的提前天數（UTC {day}）",
+                      "僅列已記錄提前天數的失敗次數。同日其他批次仍可能取得報價。",
+                      "", "|頻率|來源|飯店|提前天數與失敗次數|", "|---|---|---|---|", *sorted(lead_failures)])
     return "\n".join(lines)
 
 

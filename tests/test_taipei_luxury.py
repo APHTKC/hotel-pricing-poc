@@ -288,3 +288,14 @@ def test_weekly_standard_leads_combine_runs_by_taipei_day_and_exclude_extras():
     ]
     item = coverage(rows, NOW, "current")[KEY]
     assert "|MO|1|1|5|" in report({KEY: item}, {KEY: "MO"}, (1, 7))
+
+
+def test_failed_leads_are_numeric_and_scoped_to_current_utc_day():
+    hotel = next(h for h in load_hotels() if h.id == KEY)
+    adapters = {f"{hotel.adapter}:{KEY}": {"daily": {
+        "2026-12-17": {"failures": 3, "successes": 2, "failures_by_lead_days": {"30": 1, "7": 2}},
+        "2026-12-18": {"failures": 1, "successes": 0, "failures_by_lead_days": {"60": 1}},
+    }}}
+    output = source_report({}, {KEY: "MO"}, [hotel], adapters, NOW)
+    assert "|daily|mandarin_oriental|MO|+7 天 × 2、+30 天 × 1|" in output
+    assert "+60 天" not in output
