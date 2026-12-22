@@ -45,3 +45,18 @@ def test_foreign_stay_converts_before_nightly_and_area_normalization():
     row = dict(total_price="200", currency="USD", fx_rate_to_twd="32.4", nights=2, room_size_sqm=40)
     assert nightly_adr_twd(row) == 3240
     assert nightly_price_per_sqm_twd(row) == 81
+
+
+@pytest.mark.parametrize("invalid", [
+    dict(total_price=-100, currency="USD", fx_rate_to_twd=-32),
+    dict(total_twd=0), dict(total_twd="NaN"),
+    dict(total_twd=8000, room_size_sqm="invalid"),
+])
+def test_legacy_unit_cannot_mask_rejected_total_or_invalid_area(invalid):
+    assert nightly_price_per_sqm_twd(dict(invalid, price_per_sqm=200)) is None
+
+
+def test_missing_area_preserves_valid_legacy_stay_unit():
+    row = dict(price_per_sqm=200, nights=2, room_size_sqm=None)
+    assert nightly_price_per_sqm_twd(row) == 100
+    assert nightly_price_per_sqm_twd(dict(row, total_twd=8000)) == 100

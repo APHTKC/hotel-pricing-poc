@@ -84,9 +84,11 @@ def nightly_adr_twd(row: object) -> Decimal | None:
 
 def nightly_price_per_sqm_twd(row: object) -> Decimal | None:
     nightly = nightly_adr_twd(row)
-    try:
-        size = Decimal(str(field(row, "room_size_sqm")))
-    except (TypeError, ValueError, InvalidOperation):
+    raw_size = field(row, "room_size_sqm")
+    if raw_size is None:
+        # A legacy unit can fill missing area, but cannot rescue a rejected total.
+        if nightly is None and any(field(row, k) is not None for k in ("total_twd", "total_price")):
+            return None
         try:
             legacy_unit = Decimal(str(field(row, "price_per_sqm")))
         except (TypeError, ValueError, InvalidOperation):
@@ -95,6 +97,10 @@ def nightly_price_per_sqm_twd(row: object) -> Decimal | None:
         if not legacy_unit.is_finite() or legacy_unit <= 0 or not nights:
             return None
         return legacy_unit / Decimal(nights)
+    try:
+        size = Decimal(str(raw_size))
+    except (TypeError, ValueError, InvalidOperation):
+        return None
     if nightly is None or not size.is_finite() or size <= 0:
         return None
     return nightly / size
