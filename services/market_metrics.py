@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 from collections.abc import Iterable, Mapping
+from math import isfinite
 from statistics import mean, median
 from typing import Any
 
@@ -16,13 +17,13 @@ def _field(row: object, name: str) -> Any:
 
 def _number(row: object, name: str) -> float | None:
     value = _field(row, name)
-    if value is None:
+    if value is None or isinstance(value, bool):
         return None
     try:
         number = float(value)
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         return None
-    return number if number > 0 else None
+    return number if isfinite(number) and number > 0 else None
 
 
 def market_source(row: object) -> str:
@@ -62,7 +63,9 @@ def calculate_market_summary(rows: Iterable[object]) -> dict[str, int | float | 
             index = _number(row, "cpi_index")
             base = _number(row, "cpi_base_index")
             if nightly is not None and index and base:
-                cpi.append(float(nightly) * base / index)
+                adjusted = float(nightly) * base / index
+                if isfinite(adjusted) and adjusted > 0:
+                    cpi.append(adjusted)
                 continue
             adjusted = _number(row, "cpi_adjusted_twd")
             nights = stay_nights(row)

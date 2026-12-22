@@ -80,3 +80,20 @@ def test_explicit_unknown_sources_never_become_official_in_exports_or_kpis():
     for batch in (rows, published):
         assert _verified_market_rows(batch) == batch[:1]
         assert calculate_market_summary(batch)["observations"] == 1
+
+
+def test_invalid_cpi_values_do_not_distort_official_market_or_json():
+    import json
+
+    valid = dict(hotel_id="a", total_twd=8000, cpi_index=125, cpi_base_index=100)
+    for fields in (
+        {"cpi_index": "Infinity"}, {"cpi_base_index": True},
+        {"cpi_base_index": 1e308}, {"cpi_index": 10**400},
+        {"cpi_index": None, "cpi_adjusted_twd": "Infinity"},
+    ):
+        invalid = dict(valid, hotel_id="b", **fields)
+        result = calculate_market_summary([valid, invalid])
+        assert result["median_cpi_adjusted_twd"] == 6400
+        assert result["median_adr_twd"] == 8000
+        assert calculate_market_summary([invalid])["median_cpi_adjusted_twd"] is None
+        json.dumps(result, allow_nan=False)
