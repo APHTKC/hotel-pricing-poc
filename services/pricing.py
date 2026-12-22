@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from datetime import date
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal, DecimalException, InvalidOperation
 from typing import Any
 
 
@@ -65,8 +65,12 @@ def nightly_adr_twd(row: object) -> Decimal | None:
         currency = str(field(row, "currency", "TWD") or "TWD").upper()
         if currency not in {"TWD", "NTD"}:
             try:
-                total = Decimal(str(total)) * Decimal(str(field(row, "fx_rate_to_twd")))
-            except (TypeError, ValueError, InvalidOperation):
+                amount = Decimal(str(total))
+                rate = Decimal(str(field(row, "fx_rate_to_twd")))
+                if not amount.is_finite() or amount <= 0 or not rate.is_finite() or rate <= 0:
+                    return None
+                total = amount * rate
+            except (TypeError, ValueError, DecimalException):
                 return None
     nights = stay_nights(row)
     try:
