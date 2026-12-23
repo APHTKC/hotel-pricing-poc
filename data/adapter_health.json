@@ -3714,18 +3714,18 @@
     "royal_nikko:royal_nikko_taipei": {
       "adapter": "royal_nikko",
       "hotel_id": "royal_nikko_taipei",
-      "attempts": 198,
+      "attempts": 199,
       "successes": 127,
-      "failures": 71,
+      "failures": 72,
       "blocked_count": 0,
-      "consecutive_failures": 9,
-      "total_response_ms": 5028086.791263994,
-      "average_response_ms": 25394.38,
-      "success_rate": 0.6414,
+      "consecutive_failures": 10,
+      "total_response_ms": 5091867.163053994,
+      "average_response_ms": 25587.27,
+      "success_rate": 0.6382,
       "last_status": "failed",
-      "last_attempt_at": "2026-12-16T10:00:49.429993+00:00",
+      "last_attempt_at": "2026-12-23T15:13:09.505929+00:00",
       "last_success_at": "2026-12-02T17:41:05.576891+00:00",
-      "cooldown_until": "2026-12-23T10:00:49.429993+00:00",
+      "cooldown_until": "2026-12-30T15:13:09.505929+00:00",
       "daily": {
         "2026-09-24": {
           "attempts": 12,
@@ -4131,8 +4131,21 @@
           "response_ms": 62266.89,
           "success_rate": 0.0,
           "average_response_ms": 62266.89
+        },
+        "2026-12-23": {
+          "attempts": 1,
+          "successes": 0,
+          "failures": 1,
+          "blocked": 0,
+          "response_ms": 63780.37,
+          "success_rate": 0.0,
+          "average_response_ms": 63780.37,
+          "failures_by_lead_days": {
+            "1": 1
+          }
         }
-      }
+      },
+      "last_failure_http_status": null
     },
     "hoshinoya:hoshinoya_guguan": {
       "adapter": "hoshinoya",
