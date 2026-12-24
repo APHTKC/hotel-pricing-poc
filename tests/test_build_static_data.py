@@ -2143,3 +2143,20 @@ def test_latest_batches_sort_by_instant_with_legacy_taipei_window():
     rows = [local, outside, boundary, other]
     assert _latest_batches_by_platform(rows) == [boundary, other, local]
     assert _latest_batches_by_platform([]) == []
+
+
+def test_digest_repricing_requires_matching_area_band_even_with_same_room_id():
+    prior = {
+        "hotel_id": "a", "source_platform": "official", "room_size_sqm": 50,
+        "queried_at": "2026-12-13T01:00:00Z", "check_in": "2026-12-25",
+        "check_out": "2026-12-26", "total_twd": 10000, "rooms": 1,
+        "adults": 2, "children": 0, "stable_room_type_id": "room",
+        "rate_plan_name": "Flexible", "breakfast_included": True,
+        "tax_inclusion": "included", "cancellation_policy": "Free cancellation anytime",
+    }
+    current = dict(prior, queried_at="2026-12-20T01:00:00Z", total_twd=11000)
+    conflict = dict(current, room_size_sqm=90, total_twd=22000)
+    assert _daily_market_digest([prior, conflict])["metrics"]["largest_increase"] is None
+    result = _daily_market_digest([prior, current, conflict])["metrics"]["largest_increase"]
+    assert result["matched_products"] == 1
+    assert result["change_pct"] == 0.1

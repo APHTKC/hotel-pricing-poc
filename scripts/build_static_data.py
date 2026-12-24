@@ -783,7 +783,7 @@ def _forward_products(rows: list[dict], start, end) -> dict:
             continue
         value = _number(nightly_adr_twd(row))
         if value is not None:
-            product = (key.hotel_id, key.serialize(), row.get("source_method"),
+            product = (key.hotel_id, key, row.get("source_method"),
                        row.get("source_property_id"), row["rate_plan_name"],
                        row.get("rate_plan_code") or None)
             grouped[product].append(value)
