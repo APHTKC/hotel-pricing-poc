@@ -516,10 +516,9 @@ def calculate_rate_parity(
     *,
     max_query_gap_hours: float = 24,
 ) -> list[dict[str, Any]]:
-    groups: dict[str, dict[str, list[tuple[Decimal, datetime | None]]]] = defaultdict(
+    groups: dict[CanonicalComparisonKey, dict[str, list[tuple[Decimal, datetime | None]]]] = defaultdict(
         lambda: defaultdict(list)
     )
-    examples: dict[str, CanonicalComparisonKey] = {}
     for row in rows:
         platform = _value(row, "source_platform")
         if not isinstance(platform, str):
@@ -533,11 +532,10 @@ def calculate_rate_parity(
         value = nightly_adr_twd(row)
         if value is None:
             continue
-        serialized = key.serialize()
-        groups[serialized][platform].append((value, _queried_at(row)))
-        examples[serialized] = key
+        # The legacy export string omits size band when a stable room ID exists.
+        groups[key][platform].append((value, _queried_at(row)))
     comparisons = []
-    for serialized, sources in groups.items():
+    for key, sources in groups.items():
         official_entries = sources.get("official", [])
         if not official_entries:
             continue
@@ -562,9 +560,8 @@ def calculate_rate_parity(
                 str(statistics.median(value for value, _ in selected_official))
             )
             ota = Decimal(str(statistics.median(value for value, _ in selected_ota)))
-            key = examples[serialized]
             comparisons.append({
-                "comparison_key": serialized,
+                "comparison_key": key.serialize(),
                 "hotel_id": key.hotel_id,
                 "check_in": key.check_in,
                 "check_out": key.check_out,

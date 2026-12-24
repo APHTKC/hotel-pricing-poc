@@ -521,3 +521,16 @@ def test_invalid_tax_components_never_imply_inclusion_or_interrupt_matching(fiel
     assert normalize_tax_inclusion(row) == "unknown"
     assert "tax_inclusion" in comparison_key_missing_fields(row)
     assert canonical_comparison_key(row) is None
+
+
+def test_same_room_id_cannot_override_conflicting_official_and_ota_size_bands():
+    ota = product(source_platform="agoda", room_size_sqm=100)
+    assert calculate_rate_parity([product(), ota]) == []
+
+
+def test_wrong_size_band_cannot_change_matched_median_or_displayed_band():
+    official = product(total_price=8000)
+    ota = product(source_platform="agoda", total_price=9000)
+    conflict = product(room_size_sqm=100, total_price=20000)
+    for rows in ([official, ota, conflict], [conflict, official, ota]):
+        assert calculate_rate_parity(rows) == calculate_rate_parity([official, ota])
