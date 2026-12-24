@@ -495,3 +495,19 @@ def test_equidistant_official_quotes_prefer_prior_instant_in_either_order():
 
     closer = product(queried_at="2026-10-08T12:30:00Z", total_price=Decimal("10500"))
     assert calculate_rate_parity([earlier, ota, closer])[0]["official_median_twd"] == 10500
+
+
+@pytest.mark.parametrize("area, band", [
+    ("NaN", None), ("Infinity", "80㎡+"), (True, None), (10**400, None),
+    (None, "UNKNOWN"), (None, " "), (55, "80㎡+"),
+])
+def test_invalid_or_conflicting_size_cannot_form_strict_pair(area, band):
+    row = product(room_size_sqm=area, size_band=band)
+    assert "room_size" in comparison_key_missing_fields(row)
+    assert canonical_comparison_key(row) is None
+    assert calculate_rate_parity([row, dict(row, source_platform="booking_com")]) == []
+
+
+def test_verified_band_without_exact_area_matches_consistent_measured_area():
+    row = product(room_size_sqm=None, size_band="45–59㎡")
+    assert len(calculate_rate_parity([row, product(source_platform="booking_com")])) == 1

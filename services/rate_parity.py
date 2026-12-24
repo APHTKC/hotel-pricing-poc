@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 import re
 import statistics
 from collections import defaultdict
@@ -311,15 +312,21 @@ def normalize_tax_inclusion(row: Mapping[str, Any] | Any) -> str:
 
 def normalize_size_band(row: Mapping[str, Any] | Any) -> str:
     band = _value(row, "size_band")
-    if band and band != UNKNOWN:
-        return str(band)
+    raw = _value(row, "room_size_sqm")
+    bands = ("<45㎡", "45–59㎡", "60–79㎡", "80㎡+")
+    if raw is None:
+        return band if band in bands else UNKNOWN
+    if isinstance(raw, bool):
+        return UNKNOWN
     try:
-        number = float(_value(row, "room_size_sqm"))
-    except (TypeError, ValueError):
+        number = float(raw)
+    except (TypeError, ValueError, OverflowError):
         return UNKNOWN
-    if number <= 0:
+    if not math.isfinite(number) or number <= 0:
         return UNKNOWN
-    return "<45㎡" if number < 45 else "45–59㎡" if number < 60 else "60–79㎡" if number < 80 else "80㎡+"
+    derived = bands[0] if number < 45 else bands[1] if number < 60 else bands[2] if number < 80 else bands[3]
+    return derived if band in (None, "", UNKNOWN, derived) else UNKNOWN
+
 
 def occupancy_key(row: Mapping[str, Any] | Any) -> str:
     raw_values = tuple(_value(row, name) for name in ("rooms", "adults", "children"))
