@@ -2160,3 +2160,20 @@ def test_digest_repricing_requires_matching_area_band_even_with_same_room_id():
     result = _daily_market_digest([prior, current, conflict])["metrics"]["largest_increase"]
     assert result["matched_products"] == 1
     assert result["change_pct"] == 0.1
+
+
+def test_digest_parity_excludes_past_and_same_day_arrivals_at_taipei_midnight():
+    rows = []
+    for day in (23, 24, 25):
+        official = {
+            "hotel_id": "a", "source_platform": "official", "room_size_sqm": 50,
+            "queried_at": "2026-12-23T16:00:00Z", "check_in": f"2026-12-{day}",
+            "check_out": f"2026-12-{day + 1}", "rooms": 1, "adults": 2, "children": 0,
+            "stable_room_type_id": "room", "total_twd": 10000, "breakfast_included": True,
+            "tax_inclusion": "included", "cancellation_policy": "Free cancellation anytime",
+        }
+        rows.extend([official, dict(official, source_platform="agoda", total_twd=10000 if day == 25 else 15000)])
+    metrics = _daily_market_digest(rows)["metrics"]
+    assert metrics["rate_parity_comparable_products"] == 1
+    assert metrics["rate_parity_normal_rate"] == 1
+    assert _daily_market_digest(rows[:-2])["metrics"]["rate_parity_normal_rate"] is None

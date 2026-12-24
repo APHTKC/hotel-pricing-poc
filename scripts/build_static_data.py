@@ -844,7 +844,10 @@ def _daily_market_digest(rows: list[dict], names_zh: dict[str, str] | None = Non
     # Rate parity is a separate source-comparison metric. It may use OTA rows,
     # but those rows never enter the market ADR/mover calculations above.
     # The historical parity dataset remains available independently of today's digest.
-    parity = calculate_rate_parity(by_day[latest_day])
+    parity = [
+        pair for pair in calculate_rate_parity(by_day[latest_day])
+        if pair["check_in"] > today
+    ]
     comparable = [item for item in parity if item.get("gap_percent") is not None]
     normal = [item for item in comparable if abs(item["gap_percent"]) <= .05]
     parity_rate = len(normal) / len(comparable) if comparable else None
