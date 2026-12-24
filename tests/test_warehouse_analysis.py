@@ -77,7 +77,10 @@ def test_repository_metadata_reviews_preserve_known_source_blockers():
     assert statuses["grand_hotel_taipei"] == "blocked_source_unavailable"
     assert statuses["the_gaia_taipei"] == "blocked_source_unavailable"
     assert statuses["grand_mayfull_taipei"] == "blocked_source_unavailable"
-    assert statuses["mo_taipei"] == "blocked_source_unavailable"
+    assert ("mo_taipei", "official", frozenset({"breakfast_included"}),
+            "blocked_no_explicit_label") in signature_statuses
+    assert ("mo_taipei", "official", frozenset({"breakfast_included", "cancellation_deadline"}),
+            "blocked_source_unavailable") in signature_statuses
     assert statuses["renaissance_taipei_shihlin"] == "blocked_source_unavailable"
     assert statuses["radium_kagaya_taipei"] == "blocked_source_unavailable"
     assert statuses["taipei_garden_hotel"] == "blocked_source_unavailable"

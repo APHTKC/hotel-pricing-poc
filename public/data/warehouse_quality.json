@@ -668,20 +668,10 @@
       }
     }
   ],
-  "actionable_latest_strict_metadata_gaps": [
-    {
-      "hotel_id": "mo_taipei",
-      "source_platform": "official",
-      "rows": 65,
-      "latest_queried_at": "2026-12-24 02:48:37.201264",
-      "missing_fields": {
-        "breakfast_included": 65
-      }
-    }
-  ],
+  "actionable_latest_strict_metadata_gaps": [],
   "strict_metadata_review_coverage": {
-    "registry_entries": 55,
-    "matched_entries": 53,
+    "registry_entries": 56,
+    "matched_entries": 54,
     "stale_entries": 2
   },
   "reviewed_strict_metadata_gaps": [
@@ -1446,6 +1436,25 @@
         "https://hoshinoresorts.com/CH/hotels/0000000503/rooms/0000000006"
       ],
       "review_note": "官方訂房結果頁無法由既有讀取工具存取；最新 77 筆未提供商品層級稅費標示，其中 50 筆為 13–4／3–1／當天的分段訂金罰則，沒有單一免費取消期限，不得壓成虛構日期。來源流程或精確缺欄組合變更前不重試。"
+    },
+    {
+      "hotel_id": "mo_taipei",
+      "source_platform": "official",
+      "rows": 65,
+      "latest_queried_at": "2026-12-24 02:48:37.201264",
+      "missing_fields": {
+        "breakfast_included": 65
+      },
+      "review_status": "blocked_no_explicit_label",
+      "reviewed_at": "2026-12-24",
+      "review_evidence_urls": [
+        "https://be.synxis.com/?Hotel=59555&Chain=507&arrive=2026-12-31&depart=2027-01-01&adult=2&child=0&rooms=1&currency=TWD&productcurrency=TWD&locale=en-US&level=hotel",
+        "https://be.synxis.com/?Hotel=59555&Chain=507&arrive=2027-01-07&depart=2027-01-08&adult=2&child=0&rooms=1&currency=TWD&productcurrency=TWD&locale=en-US&level=hotel",
+        "https://be.synxis.com/?Hotel=59555&Chain=507&arrive=2027-01-23&depart=2027-01-24&adult=2&child=0&rooms=1&currency=TWD&productcurrency=TWD&locale=en-US&level=hotel",
+        "https://be.synxis.com/?Hotel=59555&Chain=507&arrive=2027-02-22&depart=2027-02-23&adult=2&child=0&rooms=1&currency=TWD&productcurrency=TWD&locale=en-US&level=hotel",
+        "https://be.synxis.com/?Hotel=59555&Chain=507&arrive=2027-03-24&depart=2027-03-25&adult=2&child=0&rooms=1&currency=TWD&productcurrency=TWD&locale=en-US&level=hotel"
+      ],
+      "review_note": "2026-12-24 批次 github-51493987371-1 的官網 JSONL 中，5 個入住日共 65 筆 10BAR0 未記錄明確早餐條件，僅缺 breakfast_included。另 18 筆 Bed and Breakfast 為不同方案，不跨用。保留歷史取消期限缺欄紀錄，未重試受限頁面。"
     },
     {
       "hotel_id": "silks_place_yilan",

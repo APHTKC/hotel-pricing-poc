@@ -1987,17 +1987,7 @@
       }
     }
   ],
-  "actionable_latest_strict_metadata_gap_hotels": [
-    {
-      "hotel_id": "mo_taipei",
-      "source_platform": "official",
-      "rows": 65,
-      "latest_queried_at": "2026-12-24 02:48:37.201264",
-      "missing_fields": {
-        "breakfast_included": 65
-      }
-    }
-  ],
+  "actionable_latest_strict_metadata_gap_hotels": [],
   "reviewed_strict_metadata_gaps": [
     {
       "hotel_id": "grand_hilai_kaohsiung",
@@ -2762,6 +2752,25 @@
       "review_note": "官方訂房結果頁無法由既有讀取工具存取；最新 77 筆未提供商品層級稅費標示，其中 50 筆為 13–4／3–1／當天的分段訂金罰則，沒有單一免費取消期限，不得壓成虛構日期。來源流程或精確缺欄組合變更前不重試。"
     },
     {
+      "hotel_id": "mo_taipei",
+      "source_platform": "official",
+      "rows": 65,
+      "latest_queried_at": "2026-12-24 02:48:37.201264",
+      "missing_fields": {
+        "breakfast_included": 65
+      },
+      "review_status": "blocked_no_explicit_label",
+      "reviewed_at": "2026-12-24",
+      "review_evidence_urls": [
+        "https://be.synxis.com/?Hotel=59555&Chain=507&arrive=2026-12-31&depart=2027-01-01&adult=2&child=0&rooms=1&currency=TWD&productcurrency=TWD&locale=en-US&level=hotel",
+        "https://be.synxis.com/?Hotel=59555&Chain=507&arrive=2027-01-07&depart=2027-01-08&adult=2&child=0&rooms=1&currency=TWD&productcurrency=TWD&locale=en-US&level=hotel",
+        "https://be.synxis.com/?Hotel=59555&Chain=507&arrive=2027-01-23&depart=2027-01-24&adult=2&child=0&rooms=1&currency=TWD&productcurrency=TWD&locale=en-US&level=hotel",
+        "https://be.synxis.com/?Hotel=59555&Chain=507&arrive=2027-02-22&depart=2027-02-23&adult=2&child=0&rooms=1&currency=TWD&productcurrency=TWD&locale=en-US&level=hotel",
+        "https://be.synxis.com/?Hotel=59555&Chain=507&arrive=2027-03-24&depart=2027-03-25&adult=2&child=0&rooms=1&currency=TWD&productcurrency=TWD&locale=en-US&level=hotel"
+      ],
+      "review_note": "2026-12-24 批次 github-51493987371-1 的官網 JSONL 中，5 個入住日共 65 筆 10BAR0 未記錄明確早餐條件，僅缺 breakfast_included。另 18 筆 Bed and Breakfast 為不同方案，不跨用。保留歷史取消期限缺欄紀錄，未重試受限頁面。"
+    },
+    {
       "hotel_id": "silks_place_yilan",
       "source_platform": "official",
       "rows": 18,
@@ -2796,8 +2805,8 @@
       "review_note": "官方 EC Hotel 結果頁無法由既有讀取工具存取；最新 15 筆均無商品層級取消文字，不能推定取消類別或精確期限。方案名稱已安全辨識明確的一泊一食、無早餐與「含2早」商品，剩餘 6 筆泛稱方案早餐仍維持 unknown。來源流程或精確缺欄組合變更前不重試。"
     }
   ],
-  "strict_metadata_review_registry_entries": 55,
-  "strict_metadata_matched_review_entries": 53,
+  "strict_metadata_review_registry_entries": 56,
+  "strict_metadata_matched_review_entries": 54,
   "strict_metadata_stale_review_entries": [
     {
       "hotel_id": "taipei_garden_hotel",
