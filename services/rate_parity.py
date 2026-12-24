@@ -285,7 +285,7 @@ def normalize_cancellation_deadline(row: Mapping[str, Any] | Any) -> str:
 
 def normalize_tax_inclusion(row: Mapping[str, Any] | Any) -> str:
     explicit = _value(row, "tax_inclusion")
-    if explicit in {"included", "excluded"}:
+    if explicit in ("included", "excluded"):
         return str(explicit)
 
     try:
@@ -303,12 +303,17 @@ def normalize_tax_inclusion(row: Mapping[str, Any] | Any) -> str:
         )
     except (TypeError, ValueError, ArithmeticError):
         return UNKNOWN
-    if min(total, before_tax, service_charge, tax) < 0:
+    amounts = (total, before_tax, service_charge, tax)
+    if not all(value.is_finite() and value >= 0 for value in amounts):
         return UNKNOWN
-    tolerance = max(Decimal("1"), abs(total) * Decimal("0.0001"))
-    if abs(total - (before_tax + service_charge + tax)) <= tolerance:
-        return "included"
+    try:
+        tolerance = max(Decimal("1"), abs(total) * Decimal("0.0001"))
+        if abs(total - (before_tax + service_charge + tax)) <= tolerance:
+            return "included"
+    except ArithmeticError:
+        return UNKNOWN
     return UNKNOWN
+
 
 def normalize_size_band(row: Mapping[str, Any] | Any) -> str:
     band = _value(row, "size_band")

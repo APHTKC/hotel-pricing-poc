@@ -511,3 +511,13 @@ def test_invalid_or_conflicting_size_cannot_form_strict_pair(area, band):
 def test_verified_band_without_exact_area_matches_consistent_measured_area():
     row = product(room_size_sqm=None, size_band="45–59㎡")
     assert len(calculate_rate_parity([row, product(source_platform="booking_com")])) == 1
+
+
+@pytest.mark.parametrize("field", ["total_price", "price_before_tax", "service_charge", "tax"])
+@pytest.mark.parametrize("invalid", ["NaN", "sNaN", "Infinity", "1e1000000"])
+def test_invalid_tax_components_never_imply_inclusion_or_interrupt_matching(field, invalid):
+    row = product(tax_inclusion="unknown", price_before_tax=9000, service_charge=500, tax=500)
+    row[field] = invalid
+    assert normalize_tax_inclusion(row) == "unknown"
+    assert "tax_inclusion" in comparison_key_missing_fields(row)
+    assert canonical_comparison_key(row) is None
