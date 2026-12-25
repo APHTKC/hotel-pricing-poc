@@ -1445,18 +1445,18 @@
     "mandarin_oriental:mo_taipei": {
       "adapter": "mandarin_oriental",
       "hotel_id": "mo_taipei",
-      "attempts": 491,
+      "attempts": 492,
       "successes": 450,
-      "failures": 41,
+      "failures": 42,
       "blocked_count": 0,
-      "consecutive_failures": 2,
-      "total_response_ms": 8251853.772123994,
-      "average_response_ms": 16806.22,
-      "success_rate": 0.9165,
+      "consecutive_failures": 3,
+      "total_response_ms": 8302081.658454995,
+      "average_response_ms": 16874.15,
+      "success_rate": 0.9146,
       "last_status": "failed",
-      "last_attempt_at": "2026-12-25T02:42:50.043260+00:00",
+      "last_attempt_at": "2026-12-25T15:12:16.598674+00:00",
       "last_success_at": "2026-12-24T02:48:42.825050+00:00",
-      "cooldown_until": "2026-12-25T08:42:50.043260+00:00",
+      "cooldown_until": "2026-12-26T03:12:16.598674+00:00",
       "daily": {
         "2026-09-24": {
           "attempts": 12,
@@ -2155,15 +2155,15 @@
           }
         },
         "2026-12-25": {
-          "attempts": 2,
+          "attempts": 3,
           "successes": 0,
-          "failures": 2,
+          "failures": 3,
           "blocked": 0,
-          "response_ms": 120034.55,
+          "response_ms": 170262.44,
           "success_rate": 0.0,
-          "average_response_ms": 60017.28,
+          "average_response_ms": 56754.15,
           "failures_by_lead_days": {
-            "1": 1,
+            "1": 2,
             "7": 1
           }
         }
@@ -3418,18 +3418,18 @@
     "grand_mayfull:grand_mayfull_taipei": {
       "adapter": "grand_mayfull",
       "hotel_id": "grand_mayfull_taipei",
-      "attempts": 193,
+      "attempts": 194,
       "successes": 172,
-      "failures": 21,
+      "failures": 22,
       "blocked_count": 0,
-      "consecutive_failures": 19,
-      "total_response_ms": 1590121.2058380002,
-      "average_response_ms": 8238.97,
-      "success_rate": 0.8912,
+      "consecutive_failures": 20,
+      "total_response_ms": 1636004.6730040002,
+      "average_response_ms": 8433.01,
+      "success_rate": 0.8866,
       "last_status": "failed",
-      "last_attempt_at": "2026-12-18T14:24:06.249449+00:00",
+      "last_attempt_at": "2026-12-25T15:13:02.529514+00:00",
       "last_success_at": "2026-10-26T00:34:44.381213+00:00",
-      "cooldown_until": "2026-12-25T14:24:06.249449+00:00",
+      "cooldown_until": "2027-01-01T15:13:02.529514+00:00",
       "daily": {
         "2026-09-24": {
           "attempts": 12,
@@ -3772,8 +3772,21 @@
           "response_ms": 45847.49,
           "success_rate": 0.0,
           "average_response_ms": 45847.49
+        },
+        "2026-12-25": {
+          "attempts": 1,
+          "successes": 0,
+          "failures": 1,
+          "blocked": 0,
+          "response_ms": 45883.47,
+          "success_rate": 0.0,
+          "average_response_ms": 45883.47,
+          "failures_by_lead_days": {
+            "1": 1
+          }
         }
-      }
+      },
+      "last_failure_http_status": null
     },
     "royal_nikko:royal_nikko_taipei": {
       "adapter": "royal_nikko",
@@ -7750,18 +7763,18 @@
     "synxis:hotel_metropolitan_premier_taipei": {
       "adapter": "synxis",
       "hotel_id": "hotel_metropolitan_premier_taipei",
-      "attempts": 261,
+      "attempts": 262,
       "successes": 136,
-      "failures": 125,
+      "failures": 126,
       "blocked_count": 0,
-      "consecutive_failures": 3,
-      "total_response_ms": 6272940.549753005,
-      "average_response_ms": 24034.25,
-      "success_rate": 0.5211,
+      "consecutive_failures": 4,
+      "total_response_ms": 6319623.643268005,
+      "average_response_ms": 24120.7,
+      "success_rate": 0.5191,
       "last_status": "failed",
-      "last_attempt_at": "2026-12-25T02:45:34.913978+00:00",
+      "last_attempt_at": "2026-12-25T15:13:49.268715+00:00",
       "last_success_at": "2026-12-24T02:51:23.516301+00:00",
-      "cooldown_until": "2026-12-25T14:45:34.913978+00:00",
+      "cooldown_until": "2026-12-26T15:13:49.268715+00:00",
       "daily": {
         "2026-09-24": {
           "attempts": 9,
@@ -8280,15 +8293,15 @@
           }
         },
         "2026-12-25": {
-          "attempts": 1,
+          "attempts": 2,
           "successes": 0,
-          "failures": 1,
+          "failures": 2,
           "blocked": 0,
-          "response_ms": 46459.95,
+          "response_ms": 93143.04,
           "success_rate": 0.0,
-          "average_response_ms": 46459.95,
+          "average_response_ms": 46571.52,
           "failures_by_lead_days": {
-            "1": 1
+            "1": 2
           }
         }
       },
