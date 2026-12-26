@@ -4,18 +4,18 @@
     "capella:capella_taipei": {
       "adapter": "capella",
       "hotel_id": "capella_taipei",
-      "attempts": 489,
-      "successes": 438,
+      "attempts": 497,
+      "successes": 446,
       "failures": 51,
       "blocked_count": 0,
-      "consecutive_failures": 5,
-      "total_response_ms": 5626545.056984999,
-      "average_response_ms": 11506.23,
-      "success_rate": 0.8957,
-      "last_status": "failed",
-      "last_attempt_at": "2026-12-24T02:45:18.847000+00:00",
-      "last_success_at": "2026-12-21T01:21:29.470649+00:00",
-      "cooldown_until": "2026-12-26T02:45:18.847000+00:00",
+      "consecutive_failures": 0,
+      "total_response_ms": 5682025.742585999,
+      "average_response_ms": 11432.65,
+      "success_rate": 0.8974,
+      "last_status": "success",
+      "last_attempt_at": "2026-12-26T14:28:22.653269+00:00",
+      "last_success_at": "2026-12-26T14:28:22.653269+00:00",
+      "cooldown_until": null,
       "daily": {
         "2026-09-24": {
           "attempts": 12,
@@ -718,9 +718,17 @@
           "failures_by_lead_days": {
             "1": 1
           }
+        },
+        "2026-12-26": {
+          "attempts": 8,
+          "successes": 8,
+          "failures": 0,
+          "blocked": 0,
+          "response_ms": 55480.68,
+          "success_rate": 1.0,
+          "average_response_ms": 6935.09
         }
-      },
-      "last_failure_http_status": null
+      }
     },
     "okura:okura_prestige_taipei": {
       "adapter": "okura",
@@ -1456,18 +1464,18 @@
     "mandarin_oriental:mo_taipei": {
       "adapter": "mandarin_oriental",
       "hotel_id": "mo_taipei",
-      "attempts": 492,
+      "attempts": 493,
       "successes": 450,
-      "failures": 42,
+      "failures": 43,
       "blocked_count": 0,
-      "consecutive_failures": 3,
-      "total_response_ms": 8302081.658454995,
-      "average_response_ms": 16874.15,
-      "success_rate": 0.9146,
+      "consecutive_failures": 4,
+      "total_response_ms": 8349930.356147994,
+      "average_response_ms": 16936.98,
+      "success_rate": 0.9128,
       "last_status": "failed",
-      "last_attempt_at": "2026-12-25T15:12:16.598674+00:00",
+      "last_attempt_at": "2026-12-26T14:29:10.555286+00:00",
       "last_success_at": "2026-12-24T02:48:42.825050+00:00",
-      "cooldown_until": "2026-12-26T03:12:16.598674+00:00",
+      "cooldown_until": "2026-12-27T14:29:10.555286+00:00",
       "daily": {
         "2026-09-24": {
           "attempts": 12,
@@ -2176,6 +2184,18 @@
           "failures_by_lead_days": {
             "1": 2,
             "7": 1
+          }
+        },
+        "2026-12-26": {
+          "attempts": 1,
+          "successes": 0,
+          "failures": 1,
+          "blocked": 0,
+          "response_ms": 47848.7,
+          "success_rate": 0.0,
+          "average_response_ms": 47848.7,
+          "failures_by_lead_days": {
+            "1": 1
           }
         }
       },
