@@ -1,8 +1,10 @@
-from decimal import Decimal
-from datetime import date
+import asyncio
+from datetime import UTC, date, datetime
+from unittest.mock import AsyncMock, MagicMock
 from decimal import Decimal
 
 from scrapers.adapters.synxis import (
+    SynxisScraper,
     booking_url,
     room_size,
     split_tax_inclusive_total,
@@ -62,3 +64,43 @@ def test_mitsui_connecting_room_does_not_inherit_one_component_area():
     assert room_size(hotel, package) is None
     assert room_size(hotel, package, "61.5 m²") == Decimal("61.5")
     assert room_size(hotel, "豪華雙床房（禁菸）") == Decimal("30.0")
+
+
+def test_synxis_sibling_offer_cannot_supply_breakfast_or_cancellation():
+    from config.loader import load_hotels
+
+    hotel = next(h for h in load_hotels() if h.id == "mitsui_garden_taipei_zhongxiao")
+    page = MagicMock()
+    rooms = page.locator.return_value
+    rooms.count = AsyncMock(return_value=1)
+    room = rooms.nth.return_value
+    room.inner_text = AsyncMock(return_value="基本房價 其他方案含早餐 抵達前 3 天可免費取消")
+
+    def node(text, code=None):
+        item = MagicMock()
+        item.first = item
+        item.inner_text = AsyncMock(return_value=text)
+        item.get_attribute = AsyncMock(return_value=code)
+        item.count = AsyncMock(return_value=1)
+        return item
+
+    rate = node("基本房價", "BAR")
+    rate.locator.side_effect = {"h3": node("基本房價"), "[data-testid='regular-price']": node("5000")}.__getitem__
+    room.locator.side_effect = {
+        "[data-room-code]": node("", "TW"), "h2": node("精緻雙床房"),
+        "[class*='roomsize_size']": node("25.1 m²"), "[data-rate-code]": rate,
+    }.__getitem__
+
+    def collect():
+        return asyncio.run(SynxisScraper()._collect(
+            page, hotel, date(2027, 1, 3), date(2027, 1, 4), 2,
+            datetime(2026, 12, 27, tzinfo=UTC), "https://be.synxis.com/",
+        ))[0]
+
+    offer = collect()
+    assert offer.breakfast_included is None
+    assert offer.cancellation_policy is None
+    rate.inner_text.return_value = "基本房價 不含早餐 抵達前 2 天可免費取消"
+    offer = collect()
+    assert offer.breakfast_included is False
+    assert offer.cancellation_policy == "抵達前 2 天可免費取消"

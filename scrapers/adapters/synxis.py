@@ -165,7 +165,8 @@ class SynxisScraper(CapellaScraper):
                 total = displayed_price
                 base = service = tax = None
                 tax_inclusion = TaxInclusion.UNKNOWN
-            text = " ".join((await room.inner_text()).split())
+            # Sibling plans on the same room card may have different terms.
+            text = " ".join((await rate.inner_text()).split())
             cancellation_match = re.search(r"抵達前\s*\d+\s*天可免費取消", text)
             cancellation = cancellation_match.group(0) if cancellation_match else None
             key = ":".join((hotel.id, check_in.isoformat(), room_code or room_name, rate_code or plan_name, queried_at.isoformat()))
