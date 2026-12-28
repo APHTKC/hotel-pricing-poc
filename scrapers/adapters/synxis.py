@@ -68,6 +68,16 @@ def room_size(hotel_id: str, room_name: str, size_text: str = "") -> Decimal | N
     if match:
         return Decimal(match.group(1))
     known = ROOM_SIZES.get(hotel_id, {})
+    if hotel_id == "mitsui_garden_taipei_zhongxiao":
+        # source_type: official_room
+        # source_url: https://www.gardenhotels.co.jp/taipei-zhongxiao/tw/room/
+        # A connecting package names a component room, not the package area.
+        if "連通" in room_name:
+            return None
+        room_name = {
+            "好饗甜甜 ～Sweets～": "好饗甜甜主題房",
+            "露臺大床房 - Queen（禁菸）": "露台大床房",
+        }.get(room_name, room_name)
     exact = known.get(room_name)
     if exact is not None:
         return exact
