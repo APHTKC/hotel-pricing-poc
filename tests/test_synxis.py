@@ -104,3 +104,12 @@ def test_synxis_sibling_offer_cannot_supply_breakfast_or_cancellation():
     offer = collect()
     assert offer.breakfast_included is False
     assert offer.cancellation_policy == "抵達前 2 天可免費取消"
+
+
+def test_synxis_requires_metric_evidence_before_overriding_profile():
+    hotel = "mitsui_garden_taipei_zhongxiao"
+    name = "精緻雙床房（禁菸）"
+    assert room_size(hotel, name, "2 beds • 350 sq ft / 32.5 m²") == Decimal("32.5")
+    assert room_size(hotel, name, "270 sq ft") == Decimal("25.1")
+    for label in ("350 sq ft", "2 beds", "30–35 ㎡", "0 平方公尺", "12 坪"):
+        assert room_size(hotel, "Unknown room", label) is None

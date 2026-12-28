@@ -5,7 +5,7 @@ from decimal import Decimal, ROUND_HALF_UP
 from urllib.parse import urlencode
 
 from app.models import Hotel, RateObservation, ScrapeStatus, TaxInclusion
-from scrapers.adapters.capella import CapellaScraper, breakfast_included, parse_money
+from scrapers.adapters.capella import CapellaScraper, breakfast_included, parse_money, parse_room_size
 
 
 PROPERTIES = {
@@ -64,9 +64,9 @@ ROOM_SIZES = {
 
 
 def room_size(hotel_id: str, room_name: str, size_text: str = "") -> Decimal | None:
-    match = re.search(r"(\d+(?:\.\d+)?)", size_text)
-    if match:
-        return Decimal(match.group(1))
+    measured = parse_room_size(size_text)
+    if measured is not None:
+        return measured
     known = ROOM_SIZES.get(hotel_id, {})
     if hotel_id == "mitsui_garden_taipei_zhongxiao":
         # source_type: official_room
