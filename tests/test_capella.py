@@ -127,3 +127,11 @@ def test_price_labels_never_concatenate_quantities_or_competing_amounts():
     for label in ("$9,000 $8,000", "8,000 + 10%", "2 rooms 8,000", "8,00", "10%"):
         with pytest.raises(ValueError):
             parse_money(label)
+
+
+def test_booking_counts_are_not_prices():
+    for label in ("Only 2 rooms left", "1 night", "3 adults", "剩 2 間", "2晚", "大人2名", "1泊"):
+        with pytest.raises(ValueError):
+            parse_money(label)
+    assert parse_money("8,000 / night") == Decimal("8000")
+    assert parse_money("每晚 8,000 元") == Decimal("8000")

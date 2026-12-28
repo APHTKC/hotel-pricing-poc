@@ -30,7 +30,11 @@ def parse_money(text: str) -> Decimal:
         r"[^0-9.,%−-]*(-?(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)(?:\.[0-9]+)?)[^0-9.,%−-]*",
         label,
     )
-    if not match:
+    if not match or re.match(
+        r"\s*(?:rooms?\b|nights?\b|adults?\b|guests?\b|children\b|child\b|間|晚|人|位|泊|名|室)",
+        label[match.end(1):],
+        re.IGNORECASE,
+    ):
         raise ValueError(f"Could not parse money value: {text!r}")
     return Decimal(match.group(1).replace(",", ""))
 
