@@ -283,7 +283,7 @@ async def run_daily_rates(
                         rate.model_copy(
                             update={
                                 "district": rate.district or hotel.district,
-                                "lead_days": (rate.check_in - hotel_today).days,
+                                "lead_days": (rate.check_in - local_date_at(rate.queried_at, hotel.timezone)).days,
                                 "run_id": run_id,
                                 "scheduled_for": scheduled_for,
                             }

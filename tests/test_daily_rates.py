@@ -228,10 +228,11 @@ def test_capella_revisits_two_check_in_dates_on_consecutive_days(monkeypatch, tm
     assert [failure["lead_days"] for failure in limited.failures] == ["7", "8"]
 
 
-def test_daily_job_assigns_one_run_id_and_schedule_to_all_rows(monkeypatch, tmp_path):
+@pytest.mark.parametrize("hour, expected", [(15, [1, 7]), (16, [0, 6])])
+def test_daily_job_assigns_one_run_id_and_schedule_to_all_rows(monkeypatch, tmp_path, hour, expected):
+    queried = datetime(2026, 10, 7, hour, tzinfo=UTC)
     class SuccessfulScraper:
         async def fetch_rates(self, hotel, check_in, check_out, adults=2):
-            from datetime import UTC, datetime
             from decimal import Decimal
 
             from app.models import RateObservation, ScrapeStatus
@@ -239,10 +240,10 @@ def test_daily_job_assigns_one_run_id_and_schedule_to_all_rows(monkeypatch, tmp_
             return [
                 RateObservation(
                     observation_id=f"{hotel.id}-{check_in}",
-                    queried_at=datetime.now(UTC),
+                    queried_at=queried,
                     check_in=check_in,
                     check_out=check_out,
-                    lead_days=(check_in - datetime.now(UTC).date()).days,
+                    lead_days=(check_in - queried.date()).days,
                     hotel_id=hotel.id,
                     hotel_name=hotel.name,
                     room_type_code="ROOM",
@@ -281,14 +282,14 @@ def test_daily_job_assigns_one_run_id_and_schedule_to_all_rows(monkeypatch, tmp_
             adapter_health_path=tmp_path / "health.json",
             diagnostic_snapshot_dir=tmp_path / "diagnostics",
         ),
-        started_at=datetime(2026, 10, 6, 22, 0, tzinfo=UTC),
+        started_at=datetime(2026, 10, 7, 15, 0, tzinfo=UTC),
     ))
 
     assert len(store.rows) == 2
     assert {row.run_id for row in store.rows} == {"workflow-123"}
     assert all(row.scheduled_for is not None for row in store.rows)
     assert [row.check_in.isoformat() for row in store.rows] == ["2026-10-08", "2026-10-14"]
-    assert [row.lead_days for row in store.rows] == [1, 7]
+    assert [row.lead_days for row in store.rows] == expected
 
 
 def test_daily_job_skips_supplemental_weekly_hotels_outside_sunday(monkeypatch, tmp_path):
