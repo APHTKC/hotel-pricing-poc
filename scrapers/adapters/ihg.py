@@ -6,6 +6,7 @@ from decimal import Decimal
 from pathlib import Path
 from urllib.parse import quote, urlencode
 
+from services.timezones import booking_lead_days
 from app.models import Hotel, RateObservation, ScrapeStatus, TaxInclusion
 from scrapers.adapters.capella import CapellaScraper, breakfast_included, parse_money
 
@@ -217,7 +218,7 @@ class IHGScraper(CapellaScraper):
                 key = f"{hotel.id}:{check_in}:{room_name}:{plan_name}:{queried_at.isoformat()}"
                 observations.append(RateObservation(
                     observation_id=hashlib.sha256(key.encode()).hexdigest()[:24], queried_at=queried_at,
-                    check_in=check_in, check_out=check_out, lead_days=(check_in - queried_at.date()).days,
+                    check_in=check_in, check_out=check_out, lead_days=booking_lead_days(check_in, queried_at, hotel.timezone),
                     nights=1, adults=adults, hotel_id=hotel.id, hotel_name=hotel.name, city=hotel.city,
                     room_type_code=re.sub(r"[^A-Z0-9]+", "-", room_name.upper()).strip("-"),
                     room_type_name=room_name, room_size_sqm=size, rate_plan_code=None,

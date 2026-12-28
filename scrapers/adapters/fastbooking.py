@@ -4,6 +4,7 @@ from datetime import UTC, date, datetime
 from decimal import Decimal
 from urllib.parse import parse_qs, urlencode
 
+from services.timezones import booking_lead_days
 from app.models import Hotel, RateObservation, ScrapeStatus, TaxInclusion
 from scrapers.adapters.capella import CapellaScraper
 
@@ -188,7 +189,7 @@ class FastBookingScraper(CapellaScraper):
                     queried_at=queried_at,
                     check_in=check_in,
                     check_out=check_out,
-                    lead_days=(check_in - queried_at.date()).days,
+                    lead_days=booking_lead_days(check_in, queried_at, hotel.timezone),
                     nights=(check_out - check_in).days,
                     adults=int(row.get("adults") or adults),
                     hotel_id=hotel.id,

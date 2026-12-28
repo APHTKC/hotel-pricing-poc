@@ -4,6 +4,7 @@ from datetime import UTC, date, datetime
 from decimal import Decimal, ROUND_HALF_UP
 from urllib.parse import urlencode
 
+from services.timezones import booking_lead_days
 from app.models import Hotel, RateObservation, ScrapeStatus, TaxInclusion
 from scrapers.adapters.capella import CapellaScraper, breakfast_included, parse_money, parse_room_size
 
@@ -187,7 +188,7 @@ class SynxisScraper(CapellaScraper):
             key = ":".join((hotel.id, check_in.isoformat(), room_code or room_name, rate_code or plan_name, queried_at.isoformat()))
             observations.append(RateObservation(
                 observation_id=hashlib.sha256(key.encode()).hexdigest()[:24], queried_at=queried_at,
-                check_in=check_in, check_out=check_out, lead_days=(check_in-queried_at.date()).days,
+                check_in=check_in, check_out=check_out, lead_days=booking_lead_days(check_in, queried_at, hotel.timezone),
                 nights=(check_out-check_in).days, adults=adults, hotel_id=hotel.id,
                 hotel_name=hotel.name, city=hotel.city, room_type_code=room_code,
                 room_type_name=room_name, room_size_sqm=size, rate_plan_code=rate_code,

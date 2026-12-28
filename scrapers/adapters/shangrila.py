@@ -5,6 +5,7 @@ from datetime import UTC, date, datetime
 from decimal import Decimal
 from urllib.parse import urlencode
 
+from services.timezones import booking_lead_days
 from app.models import Hotel, RateObservation, ScrapeStatus
 from scrapers.adapters.capella import CapellaScraper, breakfast_included, parse_room_size
 from services.fx import published_rate_to_twd
@@ -177,7 +178,7 @@ class ShangriLaScraper(CapellaScraper):
                 observations.append(RateObservation(
                     observation_id=hashlib.sha256(key.encode()).hexdigest()[:24],
                     queried_at=queried_at, check_in=check_in, check_out=check_out,
-                    lead_days=(check_in - queried_at.date()).days,
+                    lead_days=booking_lead_days(check_in, queried_at, hotel.timezone),
                     nights=(check_out - check_in).days, adults=adults,
                     hotel_id=hotel.id, hotel_name=hotel.name, city=hotel.city,
                     room_type_code=rate_room_code or room_code,

@@ -68,7 +68,8 @@ def test_mitsui_connecting_room_does_not_inherit_one_component_area():
     assert room_size(hotel, "豪華雙床房（禁菸）") == Decimal("30.0")
 
 
-def test_synxis_sibling_offer_cannot_supply_breakfast_or_cancellation():
+@pytest.mark.parametrize("hour, lead", [(15, 7), (16, 6)])
+def test_synxis_sibling_offer_cannot_supply_breakfast_or_cancellation(hour, lead):
     from config.loader import load_hotels
 
     hotel = next(h for h in load_hotels() if h.id == "mitsui_garden_taipei_zhongxiao")
@@ -96,10 +97,11 @@ def test_synxis_sibling_offer_cannot_supply_breakfast_or_cancellation():
     def collect():
         return asyncio.run(SynxisScraper()._collect(
             page, hotel, date(2027, 1, 3), date(2027, 1, 4), 2,
-            datetime(2026, 12, 27, tzinfo=UTC), "https://be.synxis.com/",
+            datetime(2026, 12, 27, hour, tzinfo=UTC), "https://be.synxis.com/",
         ))[0]
 
     offer = collect()
+    assert offer.lead_days == lead
     assert offer.breakfast_included is None
     assert offer.cancellation_policy is None
     rate.inner_text.return_value = "基本房價 不含早餐 抵達前 2 天可免費取消"

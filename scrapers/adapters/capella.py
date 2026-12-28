@@ -8,6 +8,7 @@ from urllib.parse import urlencode
 
 from playwright.async_api import Locator, Page, async_playwright
 
+from services.timezones import booking_lead_days
 from app.models import Hotel, RateObservation, ScrapeStatus, TaxInclusion
 from scrapers.base import HotelScraper
 
@@ -216,7 +217,7 @@ class CapellaScraper(HotelScraper):
             results.append(RateObservation(
                 observation_id=hashlib.sha256(key.encode()).hexdigest()[:24],
                 queried_at=queried_at, check_in=check_in, check_out=check_out,
-                lead_days=(check_in - queried_at.date()).days,
+                lead_days=booking_lead_days(check_in, queried_at, hotel.timezone),
                 nights=(check_out - check_in).days, adults=adults,
                 hotel_id=hotel.id, hotel_name=hotel.name, city=hotel.city,
                 room_type_code=room_code, room_type_name=room_name,

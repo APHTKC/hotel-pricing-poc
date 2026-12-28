@@ -15,7 +15,7 @@ from config.loader import load_hotels
 from scrapers.registry import get_scraper
 from services.adapter_health import AdapterHealthStore, BackoffPolicy, status_code_from_exception
 from services.pricing import field, nightly_adr_twd, one_night_arrival, standard_occupancy
-from services.timezones import local_date_at, utc_now
+from services.timezones import booking_lead_days, local_date_at, utc_now
 from storage.factory import get_store
 from storage.local_jsonl import iter_jsonl_records, jsonl_partition_paths
 
@@ -283,7 +283,7 @@ async def run_daily_rates(
                         rate.model_copy(
                             update={
                                 "district": rate.district or hotel.district,
-                                "lead_days": (rate.check_in - local_date_at(rate.queried_at, hotel.timezone)).days,
+                                "lead_days": booking_lead_days(rate.check_in, rate.queried_at, hotel.timezone),
                                 "run_id": run_id,
                                 "scheduled_for": scheduled_for,
                             }

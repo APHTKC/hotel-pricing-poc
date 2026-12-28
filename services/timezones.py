@@ -13,5 +13,9 @@ def local_date_at(moment: datetime, timezone_name: str) -> date:
     return moment.astimezone(timezone).date()
 
 
+def booking_lead_days(check_in: date, queried_at: datetime, timezone_name: str) -> int:
+    return (check_in - local_date_at(queried_at, timezone_name)).days
+
+
 def utc_now() -> datetime:
     return datetime.now(UTC)
