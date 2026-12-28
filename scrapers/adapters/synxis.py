@@ -121,16 +121,27 @@ class SynxisScraper(CapellaScraper):
             raise ValueError(f"SynxisScraper does not support {hotel.id}")
         queried_at = datetime.now(UTC)
         source_url = booking_url(hotel.id, check_in, check_out, adults)
-        page = await self._page()
+        page = None
+        stage = "browser"
         try:
+            page = await self._page()
+            stage = "navigation"
             response = await page.goto(source_url, wait_until="domcontentloaded", timeout=self.timeout_ms)
             if response is not None and response.status >= 400:
                 raise RuntimeError(f"SynXis returned HTTP {response.status}")
+            stage = "room_cards"
             rooms = page.locator("[id^='auto-parent-card-']")
             await rooms.first.wait_for(state="visible", timeout=self.timeout_ms)
+            stage = "offer_details"
             return await self._collect(page, hotel, check_in, check_out, adults, queried_at, source_url)
+        except Exception as exc:
+            # Preserve the original exception and HTTP status for backoff.
+            if not hasattr(exc, "collection_stage"):
+                exc.collection_stage = stage
+            raise
         finally:
-            await page.close()
+            if page is not None:
+                await page.close()
 
     async def _collect(self, page, hotel, check_in, check_out, adults, queried_at, source_url):
         observations = []
@@ -151,7 +162,11 @@ class SynxisScraper(CapellaScraper):
                 continue
             rate_code = await rate.get_attribute("data-rate-code")
             plan_name = " ".join((await rate.locator("h3").first.inner_text()).split())
-            displayed_price = parse_money(await rate.locator("[data-testid='regular-price']").first.inner_text())
+            try:
+                displayed_price = parse_money(await rate.locator("[data-testid='regular-price']").first.inner_text())
+            except Exception as exc:
+                exc.collection_stage = "price"
+                raise
             prop = PROPERTIES[hotel.id]
             if prop["price_includes_tax"] is True:
                 total = displayed_price

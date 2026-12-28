@@ -165,6 +165,10 @@ class AdapterHealthStore:
         if lead_days is not None:
             # Keep partial failures visible even when a later stay date succeeds.
             day = record["daily"][now.date().isoformat()]
+            stage = getattr(error, "collection_stage", None)
+            if adapter == "synxis" and stage in ("browser", "navigation", "room_cards", "offer_details", "price"):
+                stages = day.setdefault("failure_stages_by_lead_days", {}).setdefault(str(lead_days), {})
+                stages[stage] = stages.get(stage, 0) + 1
             counts = day.setdefault("failures_by_lead_days", {})
             key = str(lead_days)
             counts[key] = counts.get(key, 0) + 1

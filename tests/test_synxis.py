@@ -3,6 +3,8 @@ from datetime import UTC, date, datetime
 from unittest.mock import AsyncMock, MagicMock
 from decimal import Decimal
 
+import pytest
+
 from scrapers.adapters.synxis import (
     SynxisScraper,
     booking_url,
@@ -113,3 +115,43 @@ def test_synxis_requires_metric_evidence_before_overriding_profile():
     assert room_size(hotel, name, "270 sq ft") == Decimal("25.1")
     for label in ("350 sq ft", "2 beds", "30–35 ㎡", "0 平方公尺", "12 坪"):
         assert room_size(hotel, "Unknown room", label) is None
+
+@pytest.mark.parametrize("stage", ["browser", "navigation", "room_cards", "offer_details", "price"])
+def test_synxis_failure_stage_survives_health_reload(tmp_path, stage):
+    from config.loader import load_hotels
+    from services.adapter_health import AdapterHealthStore
+
+    hotel = next(h for h in load_hotels() if h.id == "mitsui_garden_taipei_zhongxiao")
+    scraper = SynxisScraper()
+    page = MagicMock()
+    page.close = AsyncMock()
+    scraper._page = AsyncMock(return_value=page)
+    page.goto = AsyncMock(return_value=MagicMock(status=403 if stage == "navigation" else 200))
+    rooms = page.locator.return_value
+    rooms.first.wait_for = AsyncMock()
+    if stage == "browser":
+        scraper._page.side_effect = TimeoutError("browser")
+    elif stage == "room_cards":
+        rooms.first.wait_for.side_effect = TimeoutError("rooms")
+    elif stage == "offer_details":
+        scraper._collect = AsyncMock(side_effect=TimeoutError("offer"))
+    elif stage == "price":
+        rooms.count = AsyncMock(return_value=1)
+        node = rooms.nth.return_value.locator.return_value.first
+        node.get_attribute = AsyncMock(return_value="code")
+        node.inner_text = AsyncMock(return_value="room")
+        node.count = AsyncMock(return_value=1)
+        node.locator.return_value.first.inner_text = AsyncMock(side_effect=["BAR", "2 rooms"])
+
+    with pytest.raises((TimeoutError, RuntimeError, ValueError)) as caught:
+        asyncio.run(scraper.fetch_rates(hotel, date(2027, 1, 3), date(2027, 1, 4)))
+    assert page.goto.await_count == page.close.await_count == int(stage != "browser")
+    path = tmp_path / "health.json"
+    health = AdapterHealthStore(path, tmp_path)
+    now = datetime(2027, 1, 2, tzinfo=UTC)
+    cooldown = health.record_failure("synxis", hotel.id, caught.value, 100, now=now, lead_days=1)
+    assert (cooldown is not None) == (stage == "navigation")
+    health.save()
+    record = AdapterHealthStore(path, tmp_path).data["adapters"]["synxis:" + hotel.id]
+    assert record["daily"]["2027-01-02"]["failure_stages_by_lead_days"] == {"1": {stage: 1}}
+    assert record["last_failure_http_status"] == (403 if stage == "navigation" else None)
