@@ -423,19 +423,7 @@
       }
     }
   ],
-  "actionable_strict_metadata_gaps": [
-    {
-      "hotel_id": "mitsui_garden_taipei_zhongxiao",
-      "source_platform": "official",
-      "rows": 112,
-      "missing_fields": {
-        "cancellation_class": 112,
-        "cancellation_deadline": 112,
-        "tax_inclusion": 112,
-        "room_size": 12
-      }
-    }
-  ],
+  "actionable_strict_metadata_gaps": [],
   "latest_strict_metadata_gap_hotels": [
     {
       "hotel_id": "grand_hilai_kaohsiung",
@@ -687,23 +675,10 @@
       }
     }
   ],
-  "actionable_latest_strict_metadata_gaps": [
-    {
-      "hotel_id": "mitsui_garden_taipei_zhongxiao",
-      "source_platform": "official",
-      "rows": 64,
-      "latest_queried_at": "2026-12-27 14:49:19.574787",
-      "missing_fields": {
-        "cancellation_class": 64,
-        "cancellation_deadline": 64,
-        "tax_inclusion": 64,
-        "room_size": 6
-      }
-    }
-  ],
+  "actionable_latest_strict_metadata_gaps": [],
   "strict_metadata_review_coverage": {
-    "registry_entries": 56,
-    "matched_entries": 54,
+    "registry_entries": 57,
+    "matched_entries": 55,
     "stale_entries": 2
   },
   "reviewed_strict_metadata_gaps": [
@@ -1044,6 +1019,28 @@
         "https://tlathena.ec-hotel.net/webhotel-v4/0232/index?_rand=af6j6rh8rsa"
       ],
       "review_note": "官方 EC Hotel 結果頁無法由既有讀取工具存取；最新 18 筆的早餐與稅費狀態完整，但全數沒有商品層級取消文字，不能從「國人住房專案」方案名稱推定取消類別或精確期限。來源流程或精確缺欄組合變更前不重試。"
+    },
+    {
+      "hotel_id": "mitsui_garden_taipei_zhongxiao",
+      "source_platform": "official",
+      "rows": 112,
+      "missing_fields": {
+        "cancellation_class": 112,
+        "cancellation_deadline": 112,
+        "tax_inclusion": 112,
+        "room_size": 12
+      },
+      "review_status": "blocked_no_explicit_label",
+      "reviewed_at": "2026-12-28",
+      "review_evidence_urls": [
+        "https://be.synxis.com/?adult=2&arrive=2026-12-28&chain=26262&child=0&currency=TWD&depart=2026-12-29&hotel=31000&level=hotel&locale=zh-TW&productcurrency=TWD&rooms=1",
+        "https://be.synxis.com/?adult=2&arrive=2027-01-03&chain=26262&child=0&currency=TWD&depart=2027-01-04&hotel=31000&level=hotel&locale=zh-TW&productcurrency=TWD&rooms=1",
+        "https://be.synxis.com/?adult=2&arrive=2027-01-10&chain=26262&child=0&currency=TWD&depart=2027-01-11&hotel=31000&level=hotel&locale=zh-TW&productcurrency=TWD&rooms=1",
+        "https://be.synxis.com/?adult=2&arrive=2027-01-26&chain=26262&child=0&currency=TWD&depart=2027-01-27&hotel=31000&level=hotel&locale=zh-TW&productcurrency=TWD&rooms=1",
+        "https://be.synxis.com/?adult=2&arrive=2027-02-25&chain=26262&child=0&currency=TWD&depart=2027-02-26&hotel=31000&level=hotel&locale=zh-TW&productcurrency=TWD&rooms=1",
+        "https://be.synxis.com/?adult=2&arrive=2027-03-27&chain=26262&child=0&currency=TWD&depart=2027-03-28&hotel=31000&level=hotel&locale=zh-TW&productcurrency=TWD&rooms=1"
+      ],
+      "review_note": "2026-12-27 官網批次 github-52125094041-1 涵蓋 6 個入住日。HPMSP 37 筆與 HPMRO 27 筆皆為會員專屬、不含早餐。64 筆均未記錄取消類別、精確期限及稅費標示，另好饗甜甜 5 筆、露臺大床房 1 筆缺面積。依原始 JSONL 核對，不跨用 OTA 或其他房型條件，不納入嚴格比價。"
     },
     {
       "hotel_id": "taipei_marriott",

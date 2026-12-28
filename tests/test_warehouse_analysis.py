@@ -576,3 +576,12 @@ def test_stale_review_with_another_registered_signature_is_not_actionable():
     })
     assert result[0]["latest_gap_actionable"] is False
     assert result[1]["latest_gap_actionable"] is True
+
+
+def test_mitsui_official_review_does_not_cover_ota_or_other_gap_sets():
+    reviews = _load_strict_metadata_reviews(STRICT_METADATA_REVIEWS_SOURCE)
+    keys = {(row["source_platform"], frozenset(row["missing_fields"])): row["status"]
+            for row in reviews if row["hotel_id"] == "mitsui_garden_taipei_zhongxiao"}
+    fields = frozenset({"cancellation_class", "cancellation_deadline", "room_size", "tax_inclusion"})
+    assert keys["official", fields] == "blocked_no_explicit_label"
+    assert keys["booking_com", frozenset({"tax_inclusion"})] == "blocked_source_unavailable"
