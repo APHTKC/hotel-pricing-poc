@@ -209,6 +209,25 @@ def pilot_report(stats, names, hotels, regular, today):
     ])
 
 
+def failed_lead_detail(counts):
+    labels = {"browser": "啟動瀏覽器", "navigation": "載入訂房頁", "room_cards": "等待房型",
+              "offer_details": "讀取方案", "price": "讀取價格"}
+    totals = counts["failures_by_lead_days"]
+    stages = counts.get("failure_stages_by_lead_days", {})
+    parts = []
+    for lead in sorted(totals, key=int):
+        detail = f"+{lead} 天 × {totals[lead]}"
+        known = stages.get(lead, {})
+        breakdown = [f"{label} × {known[key]}" for key, label in labels.items() if known.get(key)]
+        if breakdown:
+            missing = totals[lead] - sum(known.get(key, 0) for key in labels)
+            if missing > 0:
+                breakdown.append(f"階段未記錄 × {missing}")
+            detail += "（" + "、".join(breakdown) + "）"
+        parts.append(detail)
+    return "、".join(parts)
+
+
 def source_report(stats, names, hotels, adapters, now):
     """Use the collector state even when a recovery did not rebuild public assets."""
     enabled = {h.id: h.adapter for h in hotels if h.enabled and h.collection_frequency == "daily"}
@@ -261,7 +280,7 @@ def source_report(stats, names, hotels, adapters, now):
         by_lead = counts.get("failures_by_lead_days", {})
         if by_lead:
             name = names.get(hotel.id) or "名稱待確認"
-            detail = "、".join(f"+{lead} 天 × {by_lead[lead]}" for lead in sorted(by_lead, key=int))
+            detail = failed_lead_detail(counts)
             lead_failures.append(f"|{hotel.collection_frequency}|{hotel.adapter}|{name}|{detail}|")
         group = (hotel.collection_frequency, hotel.adapter)
         failures.setdefault(group, []).append((hotel.id, counts))

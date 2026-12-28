@@ -317,3 +317,14 @@ def test_event_week_survives_an_inactive_day_without_showing_a_false_arrival():
     output = pilot_report({key: item}, {key: "H"}, load_hotels(), (1, 7, 14, 30, 60, 90), now.date())
     assert "|H|+21|—|今日不適用|1/3|2026-12-19、2026-12-20|" in output
     assert "2027-01-12" not in output
+
+
+def test_synxis_summary_keeps_partial_stage_evidence_by_stay_lead():
+    hotel = next(h for h in load_hotels() if h.id == "mitsui_garden_taipei_zhongxiao")
+    counts = {
+        "failures": 4, "successes": 1, "failures_by_lead_days": {"7": 3, "1": 1},
+        "failure_stages_by_lead_days": {"7": {"price": 1, "room_cards": 1}, "1": {"navigation": 1}},
+    }
+    adapters = {f"synxis:{hotel.id}": {"daily": {"2026-12-17": counts}}}
+    output = source_report({}, {hotel.id: "三井"}, [hotel], adapters, NOW)
+    assert "|三井|+1 天 × 1（載入訂房頁 × 1）、+7 天 × 3（等待房型 × 1、讀取價格 × 1、階段未記錄 × 1）|" in output
