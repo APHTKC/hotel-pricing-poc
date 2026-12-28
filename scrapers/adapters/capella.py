@@ -24,10 +24,15 @@ logger = logging.getLogger(__name__)
 
 
 def parse_money(text: str) -> Decimal:
-    normalized = re.sub(r"[^0-9.-]", "", text)
-    if not normalized:
+    """Read one amount without joining prices, quantities or percentages."""
+    label = re.sub(r"/\s*1\s*(?:night\b|晚)\s*$", "", text.strip(), flags=re.IGNORECASE)
+    match = re.fullmatch(
+        r"[^0-9.,%−-]*(-?(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)(?:\.[0-9]+)?)[^0-9.,%−-]*",
+        label,
+    )
+    if not match:
         raise ValueError(f"Could not parse money value: {text!r}")
-    return Decimal(normalized)
+    return Decimal(match.group(1).replace(",", ""))
 
 
 def parse_room_size(text: str) -> Decimal | None:

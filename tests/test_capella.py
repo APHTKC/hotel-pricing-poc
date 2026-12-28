@@ -119,3 +119,11 @@ def test_blocked_navigation_stops_before_rate_lookup(cls, hotel_id, status):
 ])
 def test_official_breakfast_labels_across_languages(label, expected):
     assert breakfast_included([label]) is expected
+
+
+def test_price_labels_never_concatenate_quantities_or_competing_amounts():
+    assert parse_money("TWD 8,000 / 1 night") == Decimal("8000")
+    assert parse_money("NT$ 8,000.50 / 1 晚") == Decimal("8000.50")
+    for label in ("$9,000 $8,000", "8,000 + 10%", "2 rooms 8,000", "8,00", "10%"):
+        with pytest.raises(ValueError):
+            parse_money(label)
