@@ -4267,12 +4267,12 @@ def test_home_shows_sanitized_adapter_health_summary():
 
     assert "./data/adapter_health.json" in html
     assert "collectionHealth" in html
-    assert "排程來源 36 小時內成功" in html
-    assert "Scheduled sources fresh within 36 hours" in html
-    assert "定期取得ソースの36時間以内成功" in html
-    assert "scheduled=catalog.filter(h=>h.enabled)" in html
+    assert "每日查價，36 小時內成功" in html
+    assert "Daily checks successful within 36 hours" in html
+    assert "毎日取得・36時間以内に成功" in html
+    assert "scheduled=catalog.filter(h=>h.enabled" in html
     assert "scheduledFresh.length}/${scheduled.length}" in html
-    assert "排程來源已逾 36 小時" in html
+    assert "每日查價逾期明細" in html
     assert "冷卻中" in html
 
 
@@ -4313,7 +4313,7 @@ assert.match(block.innerHTML, /<strong>4<.strong> 家有公開房價/);
 assert.match(block.innerHTML, /<strong>1<.strong> 家目前無公開房價/);
 assert.match(block.innerHTML, /<strong>1<.strong> 家在最近 36 小時有查價紀錄.*2026.12.14/);
 assert.match(block.innerHTML, /booking_com.*已超過 36 小時/);
-assert.match(block.innerHTML, /<strong>1.2<.strong> 排程來源 36 小時內成功/);
+assert.match(block.innerHTML, /<strong>1.2<.strong> 每日查價，36 小時內成功/);
 assert.match(block.innerHTML, /freshness-fresh[^<]*>最新 · 最近查價/);
 assert.match(block.innerHTML, /freshness-stale[^<]*>已超過 72 小時 · 最近查價/);
 assert.match(block.innerHTML, /unknown<.strong>.*查價時間未提供/);
@@ -4324,6 +4324,23 @@ assert.match(block.innerHTML, /4<.strong> hotels with published rates/);
 lang = 'ja';
 renderCoverage();
 assert.match(block.innerHTML, /4<.strong> 軒の料金を掲載/);
+lang = 'zh';
+catalog.push({id:'weekly', enabled:true, collection_frequency:'weekly'},
+             {id:'late', enabled:true}, {id:'invalid', enabled:true});
+collectionHealth.push(
+  {hotel_id:'weekly', last_success_at:'2026-12-07T02:00:00Z'},
+  {hotel_id:'old', last_success_at:'2026-12-11T02:00:00Z'},
+  {hotel_id:'late', last_success_at:'2026-12-11T01:59:59Z', cooldown_until:'2026-12-15T00:00:00Z'},
+  {hotel_id:'invalid', last_success_at:'2026-12-15T00:00:00Z'});
+latestRows.push({hotel_id:'late', source_platform:'booking_com', queried_at:'2026-12-14T01:59:00Z'});
+renderCoverage();
+assert.match(block.innerHTML, /1.4<.strong> 每日查價，36 小時內成功/);
+assert.match(block.innerHTML, /1<.strong> 家介於 36 至 72 小時/);
+assert.match(block.innerHTML, /1<.strong> 家超過 72 小時 .冷卻中 1./);
+assert.match(block.innerHTML, /1<.strong> 無有效成功時間/);
+assert.match(block.innerHTML, /1.1<.strong> 每週查價，7 天內成功/);
+assert.match(block.innerHTML, /<li>late · 最近成功 .*冷卻至 .*<.li>/);
+assert.doesNotMatch(block.innerHTML, /<li>weekly/);
 """
     subprocess.run(
         [node], input="function latestOtaQuotesBySource(" + functions + checks,
