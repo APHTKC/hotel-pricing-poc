@@ -1,4 +1,5 @@
 import hashlib
+import logging
 import re
 from urllib.parse import parse_qs, urlsplit
 from datetime import UTC, date, datetime
@@ -295,6 +296,9 @@ class GobookingScraper(CapellaScraper):
             room_size = resolve_room_size(hotel.id, room_code, room_name, await room.inner_text())
             room_details.append((room_code, room_name, room_size))
 
+        if room_details and not any(code for code, _, _ in room_details):
+            raise ValueError("GoBooking calendar controls lack package room IDs")
+
         arrival = check_in.isoformat()
         for room_code, room_name, room_size in room_details:
             if not room_code:
@@ -314,57 +318,66 @@ class GobookingScraper(CapellaScraper):
             )
             try:
                 await price.wait_for(state="visible", timeout=8_000)
-                if await price.count():
-                    total = parse_money(await price.inner_text())
-                    if prop.get("tax_components_verified", True):
-                        base, service, tax = split_tax_inclusive_total(total)
-                    else:
-                        base = service = tax = None
-                    key = ":".join(
-                        (
-                            hotel.id,
-                            check_in.isoformat(),
-                            room_code or room_name,
-                            prop["plan_code"],
-                            queried_at.isoformat(),
-                        )
-                    )
-                    observations.append(
-                        RateObservation(
-                            observation_id=hashlib.sha256(
-                                key.encode()
-                            ).hexdigest()[:24],
-                            queried_at=queried_at,
-                            check_in=check_in,
-                            check_out=check_out,
-                            lead_days=booking_lead_days(check_in, queried_at, hotel.timezone),
-                            nights=(check_out - check_in).days,
-                            adults=adults,
-                            hotel_id=hotel.id,
-                            hotel_name=hotel.name,
-                            city=hotel.city,
-                            room_type_code=room_code,
-                            room_type_name=room_name,
-                            room_size_sqm=room_size,
-                            rate_plan_code=prop["plan_code"],
-                            rate_plan_name=prop["plan_name"],
-                            breakfast_included=prop.get("breakfast_included", False),
-                            cancellation_policy=prop["cancellation"],
-                            price_before_tax=base,
-                            service_charge=service,
-                            tax=tax,
-                            tax_inclusion=prop.get(
-                                "tax_inclusion", TaxInclusion.UNKNOWN
-                            ),
-                            total_price=total,
-                            currency="TWD",
-                            source_url=reserve_url,
-                            status=ScrapeStatus.LIVE,
-                            fx_rate_to_twd=Decimal("1"),
-                        )
-                    )
-            except Exception:
-                # A room may be sold out for this date while other rooms remain.
+            except PlaywrightTimeoutError:
+                # An individual room may have no visible offer for this arrival.
                 continue
+            try:
+                total = parse_money(await price.inner_text())
+                if total <= 0:
+                    raise ValueError("Non-positive total")
+                if prop.get("tax_components_verified", True):
+                    base, service, tax = split_tax_inclusive_total(total)
+                else:
+                    base = service = tax = None
+                key = ":".join(
+                    (
+                        hotel.id,
+                        check_in.isoformat(),
+                        room_code or room_name,
+                        prop["plan_code"],
+                        queried_at.isoformat(),
+                    )
+                )
+                observations.append(
+                    RateObservation(
+                        observation_id=hashlib.sha256(
+                            key.encode()
+                        ).hexdigest()[:24],
+                        queried_at=queried_at,
+                        check_in=check_in,
+                        check_out=check_out,
+                        lead_days=booking_lead_days(check_in, queried_at, hotel.timezone),
+                        nights=(check_out - check_in).days,
+                        adults=adults,
+                        hotel_id=hotel.id,
+                        hotel_name=hotel.name,
+                        city=hotel.city,
+                        room_type_code=room_code,
+                        room_type_name=room_name,
+                        room_size_sqm=room_size,
+                        rate_plan_code=prop["plan_code"],
+                        rate_plan_name=prop["plan_name"],
+                        breakfast_included=prop.get("breakfast_included", False),
+                        cancellation_policy=prop["cancellation"],
+                        price_before_tax=base,
+                        service_charge=service,
+                        tax=tax,
+                        tax_inclusion=prop.get(
+                            "tax_inclusion", TaxInclusion.UNKNOWN
+                        ),
+                        total_price=total,
+                        currency="TWD",
+                        source_url=reserve_url,
+                        status=ScrapeStatus.LIVE,
+                        fx_rate_to_twd=Decimal("1"),
+                    )
+                )
+            except ValueError as error:
+                # Stop at the first malformed offer without discarding earlier live rooms.
+                message = f"GoBooking invalid offer for {hotel.id} room {room_code} on {arrival}"
+                if not observations:
+                    raise ValueError(message) from error
+                logging.getLogger(__name__).warning("%s; keeping earlier offers", message)
+                break
 
         return observations

@@ -1,8 +1,9 @@
 import asyncio
 import json
+from datetime import UTC, date, datetime
 from decimal import Decimal
 from pathlib import Path
-from unittest.mock import AsyncMock
+from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 import yaml
@@ -10,6 +11,7 @@ from playwright.async_api import TimeoutError as PlaywrightTimeoutError
 
 from services.adapter_health import status_code_from_exception
 from scrapers.adapters.gobooking import (
+    GobookingScraper,
     PROPERTIES,
     goto_when_content_ready,
     parse_room_size,
@@ -627,3 +629,53 @@ def test_gobooking_http_block_reaches_collector_before_redirect_or_markup_checks
     assert status_code_from_exception(error.value) == status
     page.goto.assert_awaited_once()
     ready.wait_for.assert_not_awaited()
+
+
+def _collect_fleur(monkeypatch, amounts, room_id="room"):
+    from app.models import Hotel
+
+    hotel = Hotel(**next(h for h in yaml.safe_load(Path("config/hotels.daily.yaml").read_bytes())["hotels"]
+                         if h["id"] == "fleur_de_chine"))
+    page = MagicMock()
+    rooms = page.locator.return_value
+    rooms.count = AsyncMock(return_value=len(amounts))
+    room = rooms.nth.return_value
+    room.inner_text = AsyncMock(return_value="37平方米")
+    button = room.locator.return_value
+    button.count = AsyncMock(return_value=1)
+    button.first.get_attribute = AsyncMock(return_value=room_id)
+    button.first.inner_text = AsyncMock(return_value="Lake View")
+    price = rooms.first
+    price.wait_for = AsyncMock(side_effect=[v if isinstance(v, Exception) else None for v in amounts])
+    price.inner_text = AsyncMock(side_effect=[v for v in amounts if not isinstance(v, Exception)])
+    goto = AsyncMock()
+    monkeypatch.setattr("scrapers.adapters.gobooking.goto_when_content_ready", goto)
+    rows = asyncio.run(GobookingScraper._collect(
+        MagicMock(), page, hotel, date(2027, 1, 8), date(2027, 1, 9), 2,
+        datetime(2026, 12, 29, tzinfo=UTC), PROPERTIES[hotel.id],
+    ))
+    return rows, goto.await_count
+
+
+@pytest.mark.parametrize("amount", ["TWD 9,800 11,800", "0", "-100"])
+def test_invalid_gobooking_price_is_not_empty_inventory(monkeypatch, amount):
+    with pytest.raises(ValueError, match="invalid offer for fleur_de_chine"):
+        _collect_fleur(monkeypatch, [amount])
+
+
+def test_gobooking_missing_room_ids_are_not_empty_inventory(monkeypatch):
+    with pytest.raises(ValueError, match="lack package room IDs"):
+        _collect_fleur(monkeypatch, ["9800"], room_id=None)
+
+
+def test_gobooking_keeps_valid_rooms_then_stops_on_bad_amount(monkeypatch, caplog):
+    rows, calls = _collect_fleur(monkeypatch, [PlaywrightTimeoutError("hidden"), "9,800", "?", "12000"])
+    assert calls == 3
+    assert [r.total_price for r in rows] == [Decimal("9800")]
+    assert "keeping earlier offers" in caplog.text
+
+
+def test_gobooking_hidden_room_remains_empty_but_browser_errors_propagate(monkeypatch):
+    assert _collect_fleur(monkeypatch, [PlaywrightTimeoutError("hidden")]) == ([], 1)
+    with pytest.raises(RuntimeError, match="page closed"):
+        _collect_fleur(monkeypatch, [RuntimeError("page closed")])
