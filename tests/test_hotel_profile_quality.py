@@ -537,3 +537,27 @@ def test_w_taipei_banquet_capacity_keeps_table_units():
     assert evidence["area_sqm_greater_than"] == 1038
     assert evidence["chinese_banquet_round_tables"] == 66
     assert all("66" in note for note in hotel["facility_notes"].values())
+
+
+
+def test_ic_taipei_local_dining_hours_and_ballroom_sources():
+    path = Path(__file__).resolve().parents[1] / "public/data/hotel_profiles.json"
+    profiles = json.loads(path.read_bytes())["profiles"]
+    ic = next(row for row in profiles if row["hotel_id"] == "intercontinental_taipei")
+    venues = {v["name"]: v for v in ic["restaurants"]}
+    assert len(venues) == 7
+    for v in venues.values():
+        assert v["source_url"] == "https://ictaipei.com/dining/"
+        assert v["source_url"] in ic["source_urls"]
+        assert v["source_type"] == "official"
+    for name, day in (("Akira Back", "11"), ("DOSA", "12")):
+        assert venues[name]["announced_opening_date"] == f"2026-11-{day}"
+        assert venues[name]["announcement_url"] == "https://ictaipei.com/news/"
+    for lang, guest, booking in zip(("zh", "en", "ja"), ("僅限住客", "hotel guests only", "宿泊者限定"),
+                                    ("僅接受預約", "reservation only", "完全予約制")):
+        assert guest in venues["逸匯 Yi Social"][f"type_{lang}"]
+        assert booking in venues["DOSA"][f"type_{lang}"]
+        assert "08:00–00:00" in venues["NTD Eatery"][f"type_{lang}"]
+    assert "Walk-ins only" in venues["Simple Sips"]["type_en"]
+    assert ic["banquet_evidence"]["source_url"] == "https://ictaipei.com/meetings/"
+    assert ic["banquet_evidence"]["pillar_free_grand_ballroom"] is True
