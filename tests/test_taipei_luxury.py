@@ -413,3 +413,20 @@ def test_kagaya_nonconsecutive_tariffs_never_fill_the_peak_dates():
     assert "入住 2027-02-05、2027-02-06、2027-02-07|園景雅緻，人數未明，1 晚|每晚 TWD 31,800 起|一泊二食" in output
     assert "31,800" not in package_report(offers, {}, date(2027, 2, 8))
     assert not package_report(offers, {}, date(2027, 2, 11))
+
+
+def test_completed_days_detect_hotel_turnover_even_when_total_is_flat():
+    other = "regent_taipei"
+    rows = [
+        quote(queried_at="2026-12-16T15:59:59Z"),
+        quote(queried_at="2026-12-16T16:00:00Z", hotel_id=other),
+        quote(queried_at="2026-12-17T01:00:00Z", hotel_id=other),
+        quote(queried_at="2026-12-17T01:00:00Z", source_platform="agoda"),
+        quote(),
+    ]
+    stats = coverage(rows, NOW, "current")
+    output = report({key: stats[key] for key in (KEY, other)}, {KEY: "文華", other: "晶華"})
+    assert "2026-12-16 → 2026-12-17，有" in output
+    assert "官網報價 1 → 1 館（共 2 館）" in output
+    assert "前日無報價、昨日有（1 館）：晶華" in output
+    assert "前日有報價、昨日無（1 館）：文華" in output

@@ -88,6 +88,19 @@ def report(stats, names, lead_days=()):
         "|飯店|本批新增|官網末次|入住日數|有效筆數|" + "".join(f"≥{n:,}|" for n in FLOORS) + "OTA 末次|",
         "|---|" + "---:|" * (5 + len(FLOORS)),
     ]
+    # Compare complete Taipei calendar days so a partial run cannot imply a loss.
+    days = sorted(next(iter(stats.values()))["weekly_leads"]) if stats else []
+    if len(days) >= 3:
+        prior, last = days[-3:-1]
+        previous = {key for key, item in stats.items() if item["weekly_leads"][prior]}
+        latest = {key for key, item in stats.items() if item["weekly_leads"][last]}
+        changes = [
+            f"完整查價日 {prior} → {last}，有未來入住官網報價 {len(previous)} → {len(latest)} 館（共 {len(stats)} 館）。"
+        ]
+        for label, keys in (("前日無報價、昨日有", latest - previous), ("前日有報價、昨日無", previous - latest)):
+            hotels = "、".join(names[key] for key in sorted(keys)) or "無"
+            changes.append(f"{label}（{len(keys)} 館）：{hotels}")
+        lines[3:3] = ["", *changes]
     for key, item in stats.items():
         prices = item["prices"]
         counts = [str(sum(p >= floor for p in prices)) if prices else "—" for floor in FLOORS]
