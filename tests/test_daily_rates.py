@@ -624,3 +624,10 @@ def test_local_demo_reads_and_writes_outside_live_partitions(monkeypatch, tmp_pa
     assert all(row.status == "demo" for row in rows)
     assert not live.local_data_path.exists()
     assert daily_rates.get_store(live).read_all() == []
+
+
+def test_priority_recovery_retains_taipei_hotels_without_recent_prices(tmp_path):
+    settings = Settings(local_data_path=tmp_path, demo_mode=False, storage_backend="local", priority_only=True)
+    priority, covered = daily_rates.priority_hotel_coverage(load_hotels(), settings, datetime.now(UTC))
+    assert {"grand_mayfull_taipei", "hotel_metropolitan_premier_taipei",
+            "mitsui_garden_taipei_zhongxiao"} <= priority - covered

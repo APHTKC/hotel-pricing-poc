@@ -1,0 +1,47 @@
+{
+  "source_type": "ota",
+  "source_platform": "expedia_group",
+  "observed_on": "2026-12-29",
+  "published_as_of": "2026-12-29",
+  "currency": "TWD",
+  "adults": 2,
+  "nights": 1,
+  "price_basis": "public minimum excluding tax and fees, previous 24h search window",
+  "verified_quote_rows": 0,
+  "strict_parity": false,
+  "missing": [
+    "precise_queried_at",
+    "room_type",
+    "room_count",
+    "breakfast",
+    "cancellation_class",
+    "cancellation_deadline"
+  ],
+  "observations": [
+    {
+      "hotel_id": "intercontinental_taipei",
+      "check_in": "2027-01-03",
+      "from_price": 11700,
+      "source_url": "https://www.expedia.com.tw/Taipei-Hotels-Intercontinental-Taipei-By-Ihg.h132904191.Hotel-Information"
+    },
+    {
+      "hotel_id": "w_taipei",
+      "check_in": "2027-01-04",
+      "from_price": 9000,
+      "source_url": "https://www.expedia.com.tw/en/Taipei-Hotels-W-Taipei.h4071588.Hotel-Information"
+    }
+  ],
+  "official_checks": {
+    "w_taipei": {
+      "source_url": "https://www.marriott.com/en-us/destinations/china/taiwan/taipei-city.mi",
+      "property_code": "TPEWH",
+      "probe_count": 1,
+      "status": "rate_link_inaccessible",
+      "reason": "Link targeted Dec 28 for one adult. No future double occupancy verified. Do not repeat unchanged route."
+    },
+    "intercontinental_taipei": {
+      "probe_count": 0,
+      "status": "unchanged_ihg_blocker"
+    }
+  }
+}

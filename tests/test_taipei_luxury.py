@@ -170,7 +170,9 @@ def test_source_report_includes_other_daily_core_without_expanding_luxury_stats(
     assert "|solaria_nishitetsu_taipei|失敗|—|2026-12-18 09:35|" in result
     assert result.count(f"|{KEY}|") == 1
     assert "united_hotel_taipei" not in result
-    assert "windsor_taichung" not in result
+    taipei, national = result.split("### 全台每日來源最近成功時間")
+    assert "windsor_taichung" not in taipei
+    assert "windsor_taichung" in national
     assert stats == {KEY: {}}
 
 
@@ -449,3 +451,19 @@ def test_jr_east_annual_floor_expires_independently_of_dated_meal_plans():
     assert "5,580" not in later
     assert "5,500 起|不含早餐" in later and "7,100 起|含早餐" in later
     assert not package_report(offers, {}, date(2027, 3, 30))
+
+
+def test_daily_staleness_separates_unknown_cooldown_and_weekly():
+    hotels = [h for h in load_hotels() if h.collection_frequency == "daily"][:4]
+    weekly = next(h for h in load_hotels() if h.collection_frequency == "weekly")
+    adapters = {}
+    for i, hotel in enumerate(hotels[:3]):
+        adapters[f"{hotel.adapter}:{hotel.id}"] = {
+            "last_success_at": (NOW - timedelta(hours=72, seconds=i)).isoformat(),
+            "cooldown_until": (NOW + timedelta(seconds=i - 1)).isoformat(),
+        }
+    names = {h.id: str(i) for i, h in enumerate(hotels)}
+    output = source_report({}, names, hotels + [weekly], adapters, NOW)
+    assert "每日 4 館，超過 72 小時 2 館（其中冷卻中 1 館），無有效成功時間 1 館" in output
+    assert "逾時且冷卻中：2" in output and "逾時且未冷卻：1" in output
+    assert "無有效成功時間：3" in output

@@ -48,6 +48,7 @@ hotels:
     extra_lead_day: 21
     extra_event_id: taipei-game-show-2027
   - id: grand_mayfull_taipei
+    priority_track: true
     name: Grand Mayfull Hotel Taipei
     short_name: Grand Mayfull
     city: Taipei
@@ -121,6 +122,7 @@ hotels:
     booking_url: https://hotel.gobooking.com.tw/zh-TW/SOLARIA-TPXM
     adapter: gobooking
   - id: hotel_metropolitan_premier_taipei
+    priority_track: true
     name: Hotel Metropolitan Premier Taipei
     short_name: JR East Taipei
     city: Taipei
@@ -181,6 +183,7 @@ hotels:
     booking_url: https://tlathena.ec-hotel.net/webhotel-v5/1071
     adapter: grand_hilai
   - id: mitsui_garden_taipei_zhongxiao
+    priority_track: true
     name: MGH Mitsui Garden Hotel Taipei Zhongxiao
     short_name: Mitsui Garden
     city: Taipei

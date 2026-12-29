@@ -275,6 +275,24 @@ def source_report(stats, names, hotels, adapters, now):
     if others:
         lines.extend(["", "### 其他台北每日核心查價來源（台北時間）", "", *header])
         lines.extend(source_line(key) for key in others)
+    overdue, unknown, cooling = [], [], []
+    for key, adapter in enabled.items():
+        record = adapters.get(f"{adapter}:{key}", {})
+        success = timestamp(record.get("last_success_at"))
+        until = timestamp(record.get("cooldown_until"))
+        if not success or success > now:
+            unknown.append(key)
+        elif now - success > timedelta(hours=72):
+            overdue.append(key)
+            if until and until > now:
+                cooling.append(key)
+    lines.extend(["", "### 全台每日來源最近成功時間",
+                  f"每日 {len(enabled)} 館，超過 72 小時 {len(overdue)} 館（其中冷卻中 {len(cooling)} 館），"
+                  f"無有效成功時間 {len(unknown)} 館。週查與未啟用來源另計。"])
+    for label, keys in (("逾時且冷卻中", cooling), ("逾時且未冷卻", sorted(set(overdue) - set(cooling))),
+                        ("無有效成功時間", unknown)):
+        if keys:
+            lines.append("- " + label + "：" + "、".join(names.get(key) or "名稱待確認" for key in sorted(keys)))
     # Collector buckets use UTC. Keep weekly failures separate from core runs.
     day = now.astimezone(ZoneInfo("UTC")).date().isoformat()
     failures = {}
