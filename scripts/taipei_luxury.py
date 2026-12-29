@@ -316,14 +316,23 @@ def package_report(offers, names, today, stats=None):
         ):
             continue
         name = names.get(offer["hotel_id"]) or "名稱待確認"
-        period = (f"入住 {offer['stay_from']} 至 {offer['stay_through']}" if offer.get("stay_from")
-                  else f"活動至 {offer['campaign_through']}，入住日未確認")
+        if "stay_dates" in offer:
+            remaining = sorted({d for d in offer["stay_dates"] if d >= day})
+            if not remaining:
+                continue
+            period = "入住 " + "、".join(remaining)
+        elif offer.get("stay_from"):
+            period = f"入住 {offer['stay_from']} 至 {offer['stay_through']}"
+        else:
+            period = f"活動至 {offer['campaign_through']}，入住日未確認"
         for price in offer["prices"]:
             advertised.add(offer["hotel_id"])
             guests = f"{price['guests']} 人" if price["guests"] else "人數未明"
             nights = f"{price['nights']} 晚" if price["nights"] else "晚數未明"
             amount = f"{price['unit']} {offer['currency']} {price['amount']:,}" + (" 起" if price.get("starting") else "")
             terms = offer["terms"]
+            if price.get("meal_plan"):
+                terms = f"{price['meal_plan']}，{terms}"
             if price.get("breakfast_count"):
                 terms += f"，含早餐 {price['breakfast_count']} 客"
             if price.get("linked_night_amount"):

@@ -194,5 +194,110 @@
         "amount": 10000
       }
     ]
+  },
+  {
+    "hotel_id": "radium_kagaya_taipei",
+    "source_type": "official",
+    "source_url": "https://www.kagaya.com.tw/news/%E8%BE%B2%E6%9B%86%E6%98%A5%E7%AF%80%E5%B0%88%E6%A1%88/",
+    "observed_at": "2026-12-29",
+    "name": "農曆春節專案",
+    "stay_dates": [
+      "2027-02-05",
+      "2027-02-06",
+      "2027-02-07"
+    ],
+    "currency": "TWD",
+    "terms": "另加 10% 服務費，稅金未確認",
+    "prices": [
+      {
+        "room": "溫馨標準",
+        "meal_plan": "一泊一食",
+        "guests": null,
+        "unit": "每晚",
+        "nights": 1,
+        "amount": 22000,
+        "starting": true
+      },
+      {
+        "room": "園景雅緻",
+        "meal_plan": "一泊一食",
+        "guests": null,
+        "unit": "每晚",
+        "nights": 1,
+        "amount": 25000,
+        "starting": true
+      },
+      {
+        "room": "溫馨標準",
+        "meal_plan": "一泊二食",
+        "guests": null,
+        "unit": "每晚",
+        "nights": 1,
+        "amount": 28800,
+        "starting": true
+      },
+      {
+        "room": "園景雅緻",
+        "meal_plan": "一泊二食",
+        "guests": null,
+        "unit": "每晚",
+        "nights": 1,
+        "amount": 31800,
+        "starting": true
+      }
+    ]
+  },
+  {
+    "hotel_id": "radium_kagaya_taipei",
+    "source_type": "official",
+    "source_url": "https://www.kagaya.com.tw/news/%E8%BE%B2%E6%9B%86%E6%98%A5%E7%AF%80%E5%B0%88%E6%A1%88/",
+    "observed_at": "2026-12-29",
+    "name": "農曆春節專案",
+    "stay_dates": [
+      "2027-02-04",
+      "2027-02-08",
+      "2027-02-09",
+      "2027-02-10"
+    ],
+    "currency": "TWD",
+    "terms": "另加 10% 服務費，稅金未確認",
+    "prices": [
+      {
+        "room": "溫馨標準",
+        "meal_plan": "一泊一食",
+        "guests": null,
+        "unit": "每晚",
+        "nights": 1,
+        "amount": 16000,
+        "starting": true
+      },
+      {
+        "room": "園景雅緻",
+        "meal_plan": "一泊一食",
+        "guests": null,
+        "unit": "每晚",
+        "nights": 1,
+        "amount": 18000,
+        "starting": true
+      },
+      {
+        "room": "溫馨標準",
+        "meal_plan": "一泊二食",
+        "guests": null,
+        "unit": "每晚",
+        "nights": 1,
+        "amount": 21600,
+        "starting": true
+      },
+      {
+        "room": "園景雅緻",
+        "meal_plan": "一泊二食",
+        "guests": null,
+        "unit": "每晚",
+        "nights": 1,
+        "amount": 23600,
+        "starting": true
+      }
+    ]
   }
 ]

@@ -393,3 +393,23 @@ def test_new_year_rates_keep_linked_discounts_and_local_eligibility_separate():
     assert "跨年住房專案（跨年夜）" not in later
     assert "每房每晚 TWD 10,000|含稅及服務費，不含早餐" in later
     assert "限電話或電郵預訂" in later
+
+
+def test_kagaya_nonconsecutive_tariffs_never_fill_the_peak_dates():
+    import json
+    from datetime import date
+    from pathlib import Path
+    from scripts.taipei_luxury import package_report
+
+    key = "radium_kagaya_taipei"
+    offers = [o for o in json.loads(Path("config/official_package_prices.json").read_bytes())
+              if o["hotel_id"] == key]
+    stats = {key: {"dates": {}, "ota_dates": {}}}
+    output = package_report(offers, {}, date(2027, 2, 5), stats)
+    assert "未過期公告價 1 館" in output
+    assert output.count("另加 10% 服務費") == 8
+    assert "2027-02-04" not in output
+    assert "入住 2027-02-08、2027-02-09、2027-02-10|溫馨標準，人數未明，1 晚|每晚 TWD 16,000 起|一泊一食" in output
+    assert "入住 2027-02-05、2027-02-06、2027-02-07|園景雅緻，人數未明，1 晚|每晚 TWD 31,800 起|一泊二食" in output
+    assert "31,800" not in package_report(offers, {}, date(2027, 2, 8))
+    assert not package_report(offers, {}, date(2027, 2, 11))
