@@ -94,5 +94,26 @@
         "starting": true
       }
     ]
+  },
+  {
+    "hotel_id": "shangrila_taipei",
+    "source_type": "official",
+    "source_url": "https://www.shangri-la.com/taipei/fareasternplazashangrila/offer-detail/rooms-suites/2026/2027-new-year-101/",
+    "observed_at": "2026-12-29",
+    "name": "Spectacular 101 New Year Celebration",
+    "stay_from": "2026-12-30",
+    "stay_through": "2027-01-02",
+    "currency": "USD",
+    "terms": "台北 101 景觀，依登記成人人數提供每日早餐，稅費未確認",
+    "prices": [
+      {
+        "room": null,
+        "guests": null,
+        "unit": "兩晚合計",
+        "nights": 2,
+        "amount": 1586,
+        "starting": true
+      }
+    ]
   }
 ]

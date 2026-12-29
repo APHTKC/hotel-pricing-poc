@@ -357,3 +357,20 @@ def test_package_report_expires_campaign_without_assuming_stay_dates():
     assert package_report([offer], {}, date(2027, 1, 3))
     assert not package_report([offer], {}, date(2027, 1, 4))
     assert not package_report([offer], {}, date(2026, 12, 28))
+
+
+def test_package_coverage_deduplicates_properties_without_inflating_live_counts():
+    import json
+    from datetime import date
+    from pathlib import Path
+    from scripts.taipei_luxury import package_report
+
+    offers = json.loads(Path("config/official_package_prices.json").read_bytes())
+    stats = {o["hotel_id"]: {"dates": {}, "ota_dates": {}} for o in offers}
+    stats["grand_mayfull_taipei"]["dates"] = {date(2027, 1, 5): 8000}
+    stats["regent_taipei"]["ota_dates"] = {"agoda": {date(2027, 1, 6)}}
+    output = package_report(offers, {"shangrila_taipei": "香格里拉"}, date(2026, 12, 29), stats)
+    assert "（36 小時）1 館、OTA（24 小時）1 館、未過期公告價 3 館" in output
+    assert "僅有公告價 1 館：香格里拉" in output
+    assert "人數未明，2 晚|兩晚合計 USD 1,586 起" in output
+    assert "未過期公告價 0 館" in package_report(offers, {}, date(2027, 3, 1), stats)

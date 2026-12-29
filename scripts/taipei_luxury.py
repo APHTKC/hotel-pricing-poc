@@ -304,9 +304,10 @@ def source_report(stats, names, hotels, adapters, now):
     return "\n".join(lines)
 
 
-def package_report(offers, names, today):
+def package_report(offers, names, today, stats=None):
     """Keep published tariffs separate from live observations and parity."""
     rows = []
+    advertised = set()
     day = today.isoformat()
     for offer in offers:
         if day < offer["observed_at"] or any(
@@ -318,14 +319,27 @@ def package_report(offers, names, today):
         period = (f"入住 {offer['stay_from']} 至 {offer['stay_through']}" if offer.get("stay_from")
                   else f"活動至 {offer['campaign_through']}，入住日未確認")
         for price in offer["prices"]:
+            advertised.add(offer["hotel_id"])
+            guests = f"{price['guests']} 人" if price["guests"] else "人數未明"
             nights = f"{price['nights']} 晚" if price["nights"] else "晚數未明"
             amount = f"{price['unit']} {offer['currency']} {price['amount']:,}" + (" 起" if price.get("starting") else "")
             rows.append(f"|{name}｜[{offer['name']}]({offer['source_url']})|{period}|"
-                        f"{price['room'] or '房型未明'}，{price['guests']} 人，{nights}|{amount}|"
+                        f"{price['room'] or '房型未明'}，{guests}，{nights}|{amount}|"
                         f"{offer['terms']}|{offer['observed_at']}|")
+    summary = []
+    if stats:
+        direct = {key for key, item in stats.items() if item["dates"]}
+        ota = {key for key, item in stats.items() if any(item["ota_dates"].values())}
+        published = advertised.intersection(stats)
+        extra = published - direct - ota
+        summary = ["", "### 台北高端飯店涵蓋率",
+                   f"追蹤 {len(stats)} 館，未來入住官網報價（36 小時）{len(direct)} 館、"
+                   f"OTA（24 小時）{len(ota)} 館、未過期公告價 {len(published)} 館。各類可重疊。",
+                   f"僅有公告價 {len(extra)} 館：" + "、".join(names.get(k) or "名稱待確認" for k in sorted(extra))
+                   if extra else "僅有公告價 0 館。"]
     if not rows:
-        return ""
-    return "\n".join(["", "### 官網專案參考價",
+        return "\n".join(summary)
+    return "\n".join([*summary, "", "### 官網專案參考價",
                       "尚未確認指定日期空房與取消期限，不列入即時報價、市場統計或 OTA 比價。",
                       "", "|飯店與官網專案|期間|住宿條件|公告價|專案條件|查閱日|",
                       "|---|---|---|---|---|---|", *rows])
@@ -350,4 +364,4 @@ if __name__ == "__main__":
     print()
     print(source_report(stats, names, hotels, adapters, now))
     offers = json.loads(Path("config/official_package_prices.json").read_bytes())
-    print(package_report(offers, names, now.astimezone(TAIPEI).date()))
+    print(package_report(offers, names, now.astimezone(TAIPEI).date(), stats))
