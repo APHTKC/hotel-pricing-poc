@@ -1,4 +1,5 @@
 import logging
+from collections import Counter
 from datetime import UTC, datetime, timedelta
 from time import perf_counter
 from uuid import uuid4
@@ -56,6 +57,12 @@ async def run_ota_rates(
         logger.info("Booking.com OTA collection skipped: no property IDs are mapped")
     else:
         hotels = {hotel.id: hotel for hotel in load_hotels()}
+        # OTA opt-in comes from the partner mapping, independent of direct collection.
+        candidates = settings.ota_config_path.with_name("hotels.candidates.yaml")
+        missing = mappings.keys() - hotels.keys()
+        if missing and candidates.is_file():
+            hotels.update({h.id: h for h in load_hotels(candidates) if h.id in missing})
+        property_counts = Counter(mappings.values())
         provider = BookingComProvider(
             settings.booking_com_api_key,
             settings.booking_com_affiliate_id,
@@ -69,6 +76,13 @@ async def run_ota_rates(
                     failures.append(
                         {"hotel_id": hotel_id, "lead_days": "", "error": "Unknown hotel mapping"}
                     )
+                    continue
+                # Browser snapshot slugs cannot be used as Demand API identifiers.
+                if not (property_id.isascii() and property_id.isdecimal() and not property_id.startswith("0")):
+                    failures.append({"hotel_id": hotel_id, "lead_days": "", "error": "Invalid Booking.com property ID"})
+                    continue
+                if property_counts[property_id] != 1:
+                    failures.append({"hotel_id": hotel_id, "lead_days": "", "error": "Ambiguous Booking.com property ID"})
                     continue
                 try:
                     hotel_today = local_date_at(started, hotel.timezone)

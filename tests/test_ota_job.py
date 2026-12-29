@@ -223,3 +223,50 @@ def test_demo_skips_live_ota_even_with_partner_credentials(monkeypatch, tmp_path
     result = asyncio.run(ota_rates.run_ota_rates(settings))
     assert result.observations == 0 and not result.failures
     assert not list(tmp_path.iterdir())
+
+
+
+def test_partner_mappings_resolve_ic_and_w_without_enabling_direct_collection(monkeypatch, tmp_path):
+    from pathlib import Path
+    from unittest.mock import AsyncMock
+
+    settings = _settings(tmp_path).model_copy(update={"lead_days": "7"})
+    settings.ota_config_path.write_text(
+        "providers:\n  booking_com:\n    enabled: true\n    properties:\n"
+        "      intercontinental_taipei: '101'\n      w_taipei: '102'\n      unknown_hotel: '103'\n",
+        encoding="utf-8",
+    )
+    catalog = Path("config/hotels.candidates.yaml")
+    (tmp_path / catalog.name).write_bytes(catalog.read_bytes())
+    monkeypatch.setenv("HOTELS_CONFIG_PATH", "config/hotels.daily.yaml")
+    provider = AsyncMock()
+    provider.fetch_rates.return_value = []
+    monkeypatch.setattr(ota_rates, "BookingComProvider", lambda *args: provider)
+    monkeypatch.setattr(ota_rates, "get_store", lambda settings: MemoryStore())
+    result = asyncio.run(ota_rates.run_ota_rates(
+        settings, started_at=datetime(2026, 12, 29, 16, 30, tzinfo=UTC),
+    ))
+    calls = [c.args for c in provider.fetch_rates.await_args_list]
+    assert [(h.id, h.enabled, pid) for h, pid, *_ in calls] == [
+        ("intercontinental_taipei", False, "101"), ("w_taipei", False, "102"),
+    ]
+    assert all(str(arrival) == "2027-01-06" for _, _, arrival, _ in calls)
+    assert [f["hotel_id"] for f in result.failures if f["error"] == "Unknown hotel mapping"] == ["unknown_hotel"]
+    assert result.observations == 0
+
+
+def test_partner_ambiguous_ids_and_snapshot_slugs_never_reach_api(monkeypatch, tmp_path):
+    from unittest.mock import AsyncMock
+
+    settings = _settings(tmp_path)
+    mappings = {"a": "w-taipei", "b": "123", "c": "123", "d": "0", "e": "0123"}
+    monkeypatch.setattr(ota_rates, "load_hotels", lambda: [_hotel(k) for k in mappings])
+    monkeypatch.setattr(ota_rates, "load_ota_property_mappings", lambda *args: (True, mappings))
+    provider = AsyncMock()
+    monkeypatch.setattr(ota_rates, "BookingComProvider", lambda *args: provider)
+    monkeypatch.setattr(ota_rates, "get_store", lambda settings: MemoryStore())
+    result = asyncio.run(ota_rates.run_ota_rates(settings))
+    provider.fetch_rates.assert_not_awaited()
+    assert len(result.failures) == 5
+    assert {f["hotel_id"] for f in result.failures if "Ambiguous" in f["error"]} == {"b", "c"}
+    assert not settings.adapter_health_path.exists()
