@@ -70,9 +70,10 @@ function roomRows(id){
   const snapshot=profiles.get(id)?.room_snapshot;
   const dimensionRooms=roomTypesByHotel.get(id);
   const rooms=dimensionRooms?.size?[...dimensionRooms.values()]:(snapshot?.rooms||[]);
+  const byId=dimensionRooms?.size?dimensionRooms:new Map(rooms.filter(r=>r.stable_room_type_id).map(r=>[r.stable_room_type_id,r]));
   for(const rate of rates){
     if(rate.hotel_id!==id)continue;
-    const canonical=dimensionRooms?.get(rate.stable_room_type_id);
+    const canonical=byId.get(rate.stable_room_type_id);
     const sourceName=String(rate.room_type_name_zh||rate.room_type_name||rate.room_type_code||'');
     if(!canonical&&snapshot&&sourceName.includes('�'))continue;
     const size=Number(rate.room_size_sqm);
@@ -89,6 +90,8 @@ function roomRows(id){
     grouped.set(key,item);
   }
   for(const room of rooms){
+    // Retain historical category quotes above without adding placeholder products.
+    if(room.category_only)continue;
     const min=room.size_sqm_min??room.size_sqm??null;
     const max=room.size_sqm_max??room.size_sqm??min;
     const key=room.stable_room_type_id?`room|${room.stable_room_type_id}`:`snapshot|${room.name_en||room.name_zh}|${min??''}|${max??''}`;

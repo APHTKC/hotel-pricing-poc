@@ -2224,3 +2224,28 @@ def test_renamed_intercontinental_taipei_rooms_keep_published_identities():
                 "room_size_sqm": size,
             }, lookup)
             assert match["stable_room_type_id"] == stable_id
+
+
+def test_intercontinental_taipei_keeps_distinct_official_products_and_legacy_categories():
+    profiles = json.loads(Path("public/data/hotel_profiles.json").read_bytes())
+    hotel = next(h for h in profiles["profiles"] if h["hotel_id"] == "intercontinental_taipei")
+    dimension = build_room_type_dimension(profiles)
+    rooms = [r for r in dimension["room_types"] if r["hotel_id"] == hotel["hotel_id"]]
+    products = [r for r in rooms if not r.get("category_only")]
+    assert len(rooms) == 18 and len(products) == 15
+    assert sum(r["size_sqm"] == 38 for r in products) == 6
+    assert sum(r["size_sqm"] == 86 for r in products) == 2
+    lookup = build_room_type_lookup(dimension)
+    for room in products:
+        assert room["strict_parity_eligible"] is False
+        evidence = room["evidence"]
+        assert evidence["source_type"] == "official"
+        assert evidence["observed_at"] == "2026-12-29"
+        assert evidence["source_url"] in hotel["source_urls"]
+        for lang in ("zh", "en", "ja"):
+            assert evidence["name_sources"][lang] in hotel["source_urls"]
+            matched = match_room_type({
+                "hotel_id": hotel["hotel_id"], "room_type_name": room["name_" + lang],
+                "room_size_sqm": room["size_sqm_min"],
+            }, lookup)
+            assert matched["stable_room_type_id"] == room["stable_room_type_id"]

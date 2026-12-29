@@ -1,0 +1,11 @@
+{
+  "hotel_id": "intercontinental_taipei",
+  "observed_on": "2026-12-29",
+  "candidate_url": "https://ictaipei.com/",
+  "candidate_attempts": 1,
+  "booking_engine_requests": 0,
+  "booking_link_host": "www.ihg.com",
+  "outcome": "existing_blocked_booking_provider",
+  "decision": "Do not retry until the booking flow changes. Use room catalog evidence only.",
+  "verified_quote_rows": 0
+}

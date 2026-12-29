@@ -4989,8 +4989,9 @@ assert.equal(suites[0].sizeMin, 43);
 assert.equal(suites[0].sizeMax, 48);
 assert.deepEqual(suites[0].values, [21090,20000]);
 assert.deepEqual(rows.find(row => row.name === 'Different suite').values,[99999]);
+assert.deepEqual(rows.find(row => row.name === 'ジュニアスイート キング').values, []);
 roomTypesByHotel.clear();
-assert.ok(roomRows(id).some(row => row.name === 'ジュニア スイートルーム'));
+assert.deepEqual(roomRows(id).find(row => row.name === 'ジュニア スイートルーム').values,[21090,20000]);
 """
     result = subprocess.run(
         [node], input=room_rows + "\n" + script, encoding="utf-8",
