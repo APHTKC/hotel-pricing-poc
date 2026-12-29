@@ -430,3 +430,22 @@ def test_completed_days_detect_hotel_turnover_even_when_total_is_flat():
     assert "官網報價 1 → 1 館（共 2 館）" in output
     assert "前日無報價、昨日有（1 館）：晶華" in output
     assert "前日有報價、昨日無（1 館）：文華" in output
+
+
+def test_jr_east_annual_floor_expires_independently_of_dated_meal_plans():
+    import json
+    from pathlib import Path
+    from scripts.taipei_luxury import package_report
+
+    key = "hotel_metropolitan_premier_taipei"
+    offers = [o for o in json.loads(Path("config/official_package_prices.json").read_bytes())
+              if o["hotel_id"] == key]
+    stats = {key: {"dates": {}, "ota_dates": {}}}
+    output = package_report(offers, {}, date(2027, 1, 27), stats)
+    assert "未過期公告價 1 館" in output
+    assert "5,580 起|全房型適用" in output
+    assert "起價是否含早餐未確認" in output
+    later = package_report(offers, {}, date(2027, 1, 28))
+    assert "5,580" not in later
+    assert "5,500 起|不含早餐" in later and "7,100 起|含早餐" in later
+    assert not package_report(offers, {}, date(2027, 3, 30))

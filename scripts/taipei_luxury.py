@@ -329,7 +329,13 @@ def package_report(offers, names, today, stats=None):
         ):
             continue
         name = names.get(offer["hotel_id"]) or "名稱待確認"
-        if "stay_dates" in offer:
+        if offer.get("year_round"):
+            # No supplier end date. Require a fresh review after 30 calendar days.
+            observed = datetime.fromisoformat(offer["observed_at"]).date()
+            if (today - observed).days >= 30:
+                continue
+            period = "全年販售（僅列近 30 日查閱）"
+        elif "stay_dates" in offer:
             remaining = sorted({d for d in offer["stay_dates"] if d >= day})
             if not remaining:
                 continue

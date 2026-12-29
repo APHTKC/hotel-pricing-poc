@@ -1,0 +1,12 @@
+{
+  "hotel_id": "grand_hyatt_taipei",
+  "source_type": "ota",
+  "source_platform": "expedia_group",
+  "source_url": "https://tw.hotels.com/ho120725/tai-bei-jun-yue-jiu-dian-tai-bei-tai-wan/?chkin=2027-01-19&chkout=2027-01-20&rm1=a2&top_cur=TWD",
+  "checked_at": "2026-12-29T04:43:31.139175Z",
+  "status": "navigation_failed",
+  "reason": "net::ERR_HTTP2_PROTOCOL_ERROR",
+  "probe_count": 1,
+  "verified_quote_rows": 0,
+  "retry_policy": "Do not repeat unchanged flow. Availability unknown."
+}

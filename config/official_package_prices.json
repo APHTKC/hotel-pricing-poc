@@ -299,5 +299,58 @@
         "starting": true
       }
     ]
+  },
+  {
+    "hotel_id": "hotel_metropolitan_premier_taipei",
+    "source_type": "official",
+    "observed_at": "2026-12-29",
+    "currency": "TWD",
+    "source_url": "https://taipei.metropolitan.tw/stay/plan/flexible.html",
+    "name": "年度專案",
+    "year_round": true,
+    "terms": "全房型適用，含 10% 服務費及 5% 稅金，起價是否含早餐未確認",
+    "prices": [
+      {
+        "room": null,
+        "guests": null,
+        "unit": "每房每晚",
+        "nights": null,
+        "amount": 5580,
+        "starting": true,
+        "meal_plan": null
+      }
+    ]
+  },
+  {
+    "hotel_id": "hotel_metropolitan_premier_taipei",
+    "source_type": "official",
+    "observed_at": "2026-12-29",
+    "currency": "TWD",
+    "source_url": "https://taipei.metropolitan.tw/stay/plan/twgteateddystay_cn.html",
+    "name": "TWG TEA 泰迪甜旅",
+    "stay_from": "2027-01-03",
+    "stay_through": "2027-03-29",
+    "booking_through": "2027-03-31",
+    "terms": "含 10% 服務費及 5% 稅金，贈茶品及棉布袋，指定房型適用",
+    "prices": [
+      {
+        "room": null,
+        "guests": null,
+        "unit": "每房每晚",
+        "nights": 1,
+        "amount": 5500,
+        "starting": true,
+        "meal_plan": "不含早餐"
+      },
+      {
+        "room": null,
+        "guests": null,
+        "unit": "每房每晚",
+        "nights": 1,
+        "amount": 7100,
+        "starting": true,
+        "meal_plan": "含早餐"
+      }
+    ]
   }
 ]
