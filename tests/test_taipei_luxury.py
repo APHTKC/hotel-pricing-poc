@@ -366,7 +366,8 @@ def test_package_coverage_deduplicates_properties_without_inflating_live_counts(
     from scripts.taipei_luxury import package_report
 
     offers = json.loads(Path("config/official_package_prices.json").read_bytes())
-    stats = {o["hotel_id"]: {"dates": {}, "ota_dates": {}} for o in offers}
+    stats = {key: {"dates": {}, "ota_dates": {}} for key in
+             ("grand_mayfull_taipei", "regent_taipei", "shangrila_taipei")}
     stats["grand_mayfull_taipei"]["dates"] = {date(2027, 1, 5): 8000}
     stats["regent_taipei"]["ota_dates"] = {"agoda": {date(2027, 1, 6)}}
     output = package_report(offers, {"shangrila_taipei": "香格里拉"}, date(2026, 12, 29), stats)
@@ -374,3 +375,21 @@ def test_package_coverage_deduplicates_properties_without_inflating_live_counts(
     assert "僅有公告價 1 館：香格里拉" in output
     assert "人數未明，2 晚|兩晚合計 USD 1,586 起" in output
     assert "未過期公告價 0 館" in package_report(offers, {}, date(2027, 3, 1), stats)
+
+
+def test_new_year_rates_keep_linked_discounts_and_local_eligibility_separate():
+    import json
+    from datetime import date
+    from pathlib import Path
+    from scripts.taipei_luxury import package_report
+
+    offers = json.loads(Path("config/official_package_prices.json").read_bytes())
+    output = package_report(offers, {}, date(2026, 12, 31))
+    assert output.count("限連住含 12/31") == 5
+    assert "兩中床），人數未明，1 晚|每房每晚 TWD 19,000" in output
+    assert "含早餐 4 客。限連住含 12/31，12/30、1/1、1/2 每晚 TWD 14,500" in output
+    assert "|每房每晚 TWD 10,999|" not in output
+    later = package_report(offers, {}, date(2027, 1, 1))
+    assert "跨年住房專案（跨年夜）" not in later
+    assert "每房每晚 TWD 10,000|含稅及服務費，不含早餐" in later
+    assert "限電話或電郵預訂" in later

@@ -115,5 +115,84 @@
         "starting": true
       }
     ]
+  },
+  {
+    "hotel_id": "taipei_marriott",
+    "source_type": "official",
+    "source_url": "https://www.taipeimarriott.com.tw/websev?cat=news&id=1003",
+    "observed_at": "2026-12-29",
+    "name": "跨年住房專案（跨年夜）",
+    "stay_from": "2026-12-31",
+    "stay_through": "2026-12-31",
+    "currency": "TWD",
+    "terms": "另加 15.5% 稅及服務費，11/30 23:59 後取消收全額，售完為止",
+    "prices": [
+      {
+        "room": "經典客房（一大床或兩小床）",
+        "guests": null,
+        "unit": "每房每晚",
+        "nights": 1,
+        "amount": 13000,
+        "breakfast_count": 2,
+        "linked_night_amount": 10999
+      },
+      {
+        "room": "居家式客房或天際景觀客房（兩中床）",
+        "guests": null,
+        "unit": "每房每晚",
+        "nights": 1,
+        "amount": 19000,
+        "breakfast_count": 4,
+        "linked_night_amount": 14500
+      },
+      {
+        "room": "天際景觀客房（一大床）",
+        "guests": null,
+        "unit": "每房每晚",
+        "nights": 1,
+        "amount": 20000,
+        "breakfast_count": 2,
+        "linked_night_amount": 14500
+      },
+      {
+        "room": "豪華套房（一大床）",
+        "guests": null,
+        "unit": "每房每晚",
+        "nights": 1,
+        "amount": 23000,
+        "breakfast_count": 2,
+        "linked_night_amount": 19999
+      },
+      {
+        "room": "天際豪華套房（一大床）",
+        "guests": null,
+        "unit": "每房每晚",
+        "nights": 1,
+        "amount": 31000,
+        "breakfast_count": 2,
+        "linked_night_amount": 25000
+      }
+    ]
+  },
+  {
+    "hotel_id": "humble_house_taipei",
+    "source_type": "official",
+    "source_url": "https://www.humblehousehotels.com/zh-tw/websev?cat=annc&id=760",
+    "observed_at": "2026-12-29",
+    "name": "艾好年",
+    "stay_from": "2027-01-26",
+    "stay_through": "2027-02-28",
+    "booking_through": "2027-02-28",
+    "currency": "TWD",
+    "terms": "含稅及服務費，不含早餐。須出示臺灣身分證或居留證，限電話或電郵預訂，每日限 5 間。最多 2 大 2 小或 3 大 1 小（兒童 12 歲以下含 12 歲），免費加床須預約，不可併用優惠，不適用 8 間以上團體",
+    "prices": [
+      {
+        "room": "尊貴客房",
+        "guests": null,
+        "unit": "每房每晚",
+        "nights": null,
+        "amount": 10000
+      }
+    ]
   }
 ]

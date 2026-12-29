@@ -323,9 +323,15 @@ def package_report(offers, names, today, stats=None):
             guests = f"{price['guests']} 人" if price["guests"] else "人數未明"
             nights = f"{price['nights']} 晚" if price["nights"] else "晚數未明"
             amount = f"{price['unit']} {offer['currency']} {price['amount']:,}" + (" 起" if price.get("starting") else "")
+            terms = offer["terms"]
+            if price.get("breakfast_count"):
+                terms += f"，含早餐 {price['breakfast_count']} 客"
+            if price.get("linked_night_amount"):
+                terms += (f"。限連住含 12/31，12/30、1/1、1/2 每晚 {offer['currency']} "
+                          f"{price['linked_night_amount']:,}（另加稅及服務費）")
             rows.append(f"|{name}｜[{offer['name']}]({offer['source_url']})|{period}|"
                         f"{price['room'] or '房型未明'}，{guests}，{nights}|{amount}|"
-                        f"{offer['terms']}|{offer['observed_at']}|")
+                        f"{terms}|{offer['observed_at']}|")
     summary = []
     if stats:
         direct = {key for key, item in stats.items() if item["dates"]}
