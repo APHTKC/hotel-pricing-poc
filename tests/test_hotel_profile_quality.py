@@ -309,9 +309,9 @@ def test_committed_profile_quality_has_complete_sourced_stay_times():
     assert tai_urban["lounge"]["source_type"] == "official"
     assert tai_urban["room_snapshot"]["observed_at"] == "2026-11-21"
     assert report["profile_coverage"]["monthly_review_current"] == {
-        "count": 47,
+        "count": 15,
         "total": 72,
-        "percent": 65.28,
+        "percent": 20.83,
     }
     assert report["profile_coverage"]["all_rooms_have_area"] == {
         "count": 72,
@@ -517,3 +517,19 @@ def test_renaissance_shihlin_profile_review_preserves_verified_inventory_scope()
     )
     assert hotel["facilities"]["spa"] is None
     assert hotel["facilities"]["steam_room"] is None
+
+
+def test_w_taipei_banquet_capacity_keeps_table_units():
+    import json
+    from pathlib import Path
+
+    profiles = json.loads(Path("public/data/hotel_profiles.json").read_bytes())["profiles"]
+    hotel = next(row for row in profiles if row["hotel_id"] == "w_taipei")
+    evidence = hotel["banquet_evidence"]
+    assert evidence["source_type"] == "official"
+    assert evidence["source_url"] in hotel["source_urls"]
+    assert evidence["venue"] == "Mega Room"
+    assert evidence["pillar_free"] is True
+    assert evidence["area_sqm_greater_than"] == 1038
+    assert evidence["chinese_banquet_round_tables"] == 66
+    assert all("66" in note for note in hotel["facility_notes"].values())

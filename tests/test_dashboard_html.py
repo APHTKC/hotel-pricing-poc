@@ -1300,7 +1300,11 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     sauna = ic_taipei["facilities_evidence"]["sauna"]
     assert sauna["source_type"] == "dated_media"
     assert sauna["source_url"] in ic_taipei["source_urls"]
-    assert ic_taipei["facilities"]["steam_room"] is None
+    assert ic_taipei["facilities"]["steam_room"] is True
+    steam = ic_taipei["facilities_evidence"]["steam_room"]
+    assert steam["source_type"] == "dated_media"
+    assert steam["published_at"] == "2026-10-08"
+    assert steam["source_url"] in ic_taipei["source_urls"]
     assert {key: value for key, value in ic_taipei["stay_times"].items() if key != "notes"} == {
         "check_in": "15:00",
         "check_out": "12:00",
