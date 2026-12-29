@@ -413,6 +413,9 @@ def canonical_comparison_key(
         or UNKNOWN in {
             occupancy, size_band, cancellation, cancellation_deadline, tax_inclusion
         }
+        # A legacy category ID groups multiple beds/views. Never fall back to
+        # its area band, even when the caller accepts rows without room IDs.
+        or _value(row, "category_only")
         or (require_stable_room_type and not stable_room_type_id)
     ):
         return None
@@ -442,7 +445,9 @@ def comparison_key_missing_fields(
         missing.append("occupancy")
     if normalize_size_band(row) == UNKNOWN:
         missing.append("room_size")
-    if require_stable_room_type and not _comparison_id(row, "stable_room_type_id"):
+    if _value(row, "category_only") or (
+        require_stable_room_type and not _comparison_id(row, "stable_room_type_id")
+    ):
         missing.append("stable_room_type_id")
     if not isinstance(_value(row, "breakfast_included"), bool):
         missing.append("breakfast_included")

@@ -1,0 +1,10 @@
+{
+  "hotel_id": "w_taipei",
+  "source_type": "official",
+  "source_url": "https://www.marriott.com/offers/meet-us-here-OFF-180461/TPEWH-tpewh-w-taipei",
+  "observed_on": "2026-12-29",
+  "attempts": 1,
+  "status": "no_bookable_product",
+  "reason": "Offer title and navigation only. No dated product, occupancy, room, meal, cancellation terms, tax basis or price. Do not retry unchanged offer.",
+  "verified_quote_rows": 0
+}

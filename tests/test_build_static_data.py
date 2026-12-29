@@ -1440,6 +1440,30 @@ def test_latest_payload_keeps_hotels_com_intercontinental_taipei_snapshot():
     assert min(float(row["total_twd"]) for row in intercontinental) == 16262
     assert max(float(row["total_twd"]) for row in intercontinental) == 22107
     _assert_strict_comparison_contract(intercontinental)
+    assert all(row["category_only"] and row["stable_room_type_id"] for row in intercontinental)
+    assert all(not row["strict_parity_eligible"] and row["comparison_key"] is None
+               for row in intercontinental)
+
+
+def test_category_ids_preserve_history_without_pairing_beds_or_views():
+    from services.rate_parity import calculate_rate_parity, comparison_key_missing_fields
+
+    profiles = json.loads(Path("public/data/hotel_profiles.json").read_bytes())
+    lookup = build_static_data.build_room_type_lookup(build_static_data.build_room_type_dimension(profiles))
+    snapshot = next(r for r in _load_browser_snapshot_rows(Path("data/ota_browser_snapshots.jsonl"))
+                    if r["hotel_id"] == "intercontinental_taipei"
+                    and r["source_platform"] == "expedia_group" and float(r["room_size_sqm"]) == 38)
+    category = _dashboard_row(snapshot, lookup)
+    assert category["stable_room_type_id"] == "rt_e93edc9baa96f581"
+    assert category["category_only"]
+    assert comparison_key_missing_fields(category, require_stable_room_type=True) == ["stable_room_type_id"]
+    assert build_static_data.canonical_comparison_key(category) is None
+    assert calculate_rate_parity([category, dict(category, source_platform="official")]) == []
+
+    product = _dashboard_row(dict(snapshot, room_type_name="1 King Classic Taipei 101 View",
+                                  room_type_code="fixture-view"), lookup)
+    assert product["strict_parity_eligible"] and product["comparison_key"]
+    assert len(calculate_rate_parity([product, dict(product, source_platform="official")])) == 1
 
 
 def test_latest_payload_keeps_hotels_com_humble_house_snapshot():

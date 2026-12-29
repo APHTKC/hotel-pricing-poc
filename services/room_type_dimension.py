@@ -264,6 +264,7 @@ def match_room_type(row: dict, lookup: dict[tuple[str, str], tuple[dict, ...]]) 
         "normalized_room_family": matched["normalized_room_family"],
         "room_class": matched["room_class"],
         "room_match_status": match_status,
+        **({"category_only": True} if matched.get("category_only") else {}),
     }
 
 
