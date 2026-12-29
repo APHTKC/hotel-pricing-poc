@@ -674,3 +674,35 @@ def test_synxis_recovery_uses_recent_direct_fortnight_only(monkeypatch, tmp_path
         assert attempts == []
     else:
         assert attempts == [1, 7, 14, 30]
+
+
+@pytest.mark.parametrize("hours, expected", [
+    (0, (1, 7, 14, 30)),
+    (13, (14, 7, 30)),
+    (22, (14, 7, 30, 1)),
+    (36, (14, 7, 30, 1)),
+    (37, (1, 7, 14, 30)),
+])
+def test_delayed_recovery_preserves_new_taipei_stay(hours, expected):
+    from datetime import timedelta
+
+    attempt = datetime(2026, 12, 28, 18, 19, tzinfo=UTC)
+    record = {"last_status": "failed", "last_attempt_at": attempt.isoformat(),
+              "daily": {"2026-12-28": {"failure_stages_by_lead_days": {"1": {"room_cards": 1}}}}}
+    leads = (1, 7, 14, 30)
+    assert daily_rates.recovery_leads(leads, record, attempt + timedelta(hours=hours)) == expected
+
+
+def test_recovery_does_not_reuse_earlier_card_failure_after_navigation_error(tmp_path):
+    store = daily_rates.AdapterHealthStore(tmp_path / "health.json", tmp_path / "diag")
+    for lead, stage in [(1, "room_cards"), (7, "navigation")]:
+        error = RuntimeError("private browser details")
+        error.collection_stage = stage
+        store.record_failure("synxis", "hotel", error, 20,
+                             now=datetime(2026, 12, 28, 18, lead, tzinfo=UTC), lead_days=lead)
+    record = store.data["adapters"]["synxis:hotel"]
+    assert record["last_synxis_failure"] == {"lead_days": 7, "stage": "navigation"}
+    leads = (1, 7, 14)
+    assert daily_rates.recovery_leads(leads, record, datetime(2026, 12, 29, 9, tzinfo=UTC)) == leads
+    store.record_empty("synxis", "hotel", 20)
+    assert "last_synxis_failure" not in record

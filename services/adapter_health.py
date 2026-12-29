@@ -100,6 +100,7 @@ class AdapterHealthStore:
         now = now or datetime.now(UTC)
         record = self._update_common(self._record(adapter, hotel_id), now, duration_ms, True, False)
         record.pop("last_failure_http_status", None)
+        record.pop("last_synxis_failure", None)
         record.update({"consecutive_failures": 0, "last_status": "success", "last_success_at": now.isoformat(), "cooldown_until": None})
         self.save()
 
@@ -124,6 +125,7 @@ class AdapterHealthStore:
         record = self._record(adapter, hotel_id)
         record["attempts"] += 1
         record.pop("last_failure_http_status", None)
+        record.pop("last_synxis_failure", None)
         record["empty_responses"] = record.get("empty_responses", 0) + 1
         record["total_response_ms"] += max(0.0, duration_ms)
         record["average_response_ms"] = round(record["total_response_ms"] / record["attempts"], 2)
@@ -162,6 +164,13 @@ class AdapterHealthStore:
         record["last_failure_http_status"] = (
             status_code if isinstance(status_code, int) and 100 <= status_code <= 599 else None
         )
+        if adapter == "synxis":
+            # Keep only an allowlisted stage, never browser text or a booking URL.
+            stage = getattr(error, "collection_stage", None)
+            record["last_synxis_failure"] = {
+                "lead_days": lead_days,
+                "stage": stage if stage in ("browser", "navigation", "room_cards", "offer_details", "price") else None,
+            }
         if lead_days is not None:
             # Keep partial failures visible even when a later stay date succeeds.
             day = record["daily"][now.date().isoformat()]

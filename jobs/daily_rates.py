@@ -118,14 +118,31 @@ def recovery_leads(leads: tuple[int, ...], record: dict, started: datetime) -> t
         attempt = datetime.fromisoformat(record["last_attempt_at"])
     except (KeyError, TypeError, ValueError):
         return leads
-    if (attempt.tzinfo is None or attempt >= started
-            or local_date_at(attempt, TAIPEI_TIMEZONE) != local_date_at(started, TAIPEI_TIMEZONE)):
+    if attempt.tzinfo is None or not timedelta(0) < started - attempt <= timedelta(hours=36):
         return leads
-    day = record.get("daily", {}).get(attempt.astimezone(UTC).date().isoformat(), {})
-    failures = day.get("failure_stages_by_lead_days", {}).get("1", {})
-    if not failures.get("room_cards") or day.get("failures_by_lead_days", {}).get("14"):
-        return leads
-    return (14, *(lead for lead in leads if lead not in (1, 14)))
+    # Daily counters are UTC buckets. A delayed recovery may start on another
+    # Taipei day, and the most recent error may differ from an earlier +1 error.
+    days = record.get("daily", {})
+    first = attempt.astimezone(UTC).date()
+    last = started.astimezone(UTC).date()
+    for offset in range((last - first).days + 1):
+        day = days.get((first + timedelta(days=offset)).isoformat(), {})
+        if day.get("failures_by_lead_days", {}).get("14"):
+            return leads
+    if "last_synxis_failure" in record:
+        if record["last_synxis_failure"] != {"lead_days": 1, "stage": "room_cards"}:
+            return leads
+    else:
+        # Compatibility with health files predating per-attempt stage capture.
+        stages = days.get(first.isoformat(), {}).get("failure_stages_by_lead_days", {})
+        if not stages.get("1", {}).get("room_cards"):
+            return leads
+    remaining = tuple(lead for lead in leads if lead not in (1, 14))
+    if local_date_at(attempt, TAIPEI_TIMEZONE) != local_date_at(started, TAIPEI_TIMEZONE):
+        # Tomorrow is now a different stay. Retain it at the end of the budget.
+        return (14, *remaining, 1)
+    return (14, *remaining)
+
 
 
 def collection_priority(hotel: Hotel, priority_ids: set[str]) -> tuple:
