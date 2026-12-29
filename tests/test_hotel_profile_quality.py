@@ -285,6 +285,10 @@ def test_committed_profile_quality_has_complete_sourced_stay_times():
         for room in w_taipei["room_snapshot"]["rooms"]
     }
     assert w_room_names == {
+        "Wonderful Room, 1 King Bed, City View": "ワンダフルルーム・シティビュー・キング1台",
+        "Wonderful Room, 2 Double Beds, City View": "ワンダフルルーム・シティビュー・ダブル2台",
+        "Fabulous Room, 1 King Bed, City View": "ファビュラスルーム・シティビュー・キング1台",
+        "Fabulous Room, 2 Double Beds, City View": "ファビュラスルーム・シティビュー・ダブル2台",
         "Wonderful Room": "ワンダフルルーム",
         "Spectacular Room": "スペクタキュラールーム",
         "Fabulous Room": "ファビュラスルーム",

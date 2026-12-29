@@ -1301,7 +1301,7 @@ def test_w_taipei_dated_booking_codes_match_evidenced_rooms_and_leave_generic_vi
         if room["hotel_id"] == "w_taipei"
     }
     expected = {
-        ("市景絕佳房－附特大雙人床", "booking:33385911", 46): "Fabulous Room",
+        ("市景絕佳房－附特大雙人床", "booking:33385911", 46): "Fabulous Room, 1 King Bed, City View",
         ("市景非凡客房－單臥室套房－附 1 張特大雙人床", "booking:33385914", 95): "Marvelous Suite",
     }
 
@@ -2249,3 +2249,29 @@ def test_intercontinental_taipei_keeps_distinct_official_products_and_legacy_cat
                 "room_size_sqm": room["size_sqm_min"],
             }, lookup)
             assert matched["stable_room_type_id"] == room["stable_room_type_id"]
+
+
+def test_w_taipei_city_view_beds_have_distinct_ids_and_require_exact_labels():
+    profiles = json.loads(Path("public/data/hotel_profiles.json").read_bytes())
+    dimension = build_room_type_dimension(profiles)
+    lookup = build_room_type_lookup(dimension)
+    rates = json.loads(Path("public/data/latest_details/w_taipei.json").read_bytes())["rates"]
+    by_code = {r["room_type_code"]: r for r in rates}
+    products = set()
+    keys = set()
+    for family, start in (("wonderful", 16), ("fabulous", 11)):
+        for offset, bed in enumerate(("king", "double")):
+            expedia = by_code[f"expedia:4071588:{family}-{bed}"]
+            booking = by_code[f"booking:333859{start + offset}"]
+            matched = match_room_type(expedia, lookup)
+            assert matched["stable_room_type_id"] == match_room_type(booking, lookup)["stable_room_type_id"]
+            assert matched["stable_room_type_id"] and not matched.get("category_only")
+            assert expedia["stable_room_type_id"] == booking["stable_room_type_id"] == matched["stable_room_type_id"]
+            assert expedia["strict_parity_eligible"] and expedia["comparison_key"]
+            assert not booking["strict_parity_eligible"] and booking["comparison_key"] is None
+            keys.add(expedia["comparison_key"])
+            products.add(matched["stable_room_type_id"])
+            changed = dict(expedia, room_type_name=expedia["room_type_name"] + ", High Floor")
+            assert match_room_type(changed, lookup)["stable_room_type_id"] is None
+            assert match_room_type(dict(changed, room_type_code="other"), lookup)["category_only"]
+    assert len(products) == len(keys) == 4

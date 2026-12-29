@@ -178,6 +178,8 @@ def build_room_type_lookup(dimension_payload: dict) -> dict[tuple[str, str], tup
             normalized = normalize_room_label(label)
             if normalized and room not in candidates[(hotel_id, normalized)]:
                 candidates[(hotel_id, normalized)].append(room)
+                if room.get("exact_label_only"):
+                    continue
                 labeled_room = {**room, "_match_label": normalized}
                 if not any(
                     item["_match_label"] == normalized
@@ -212,6 +214,12 @@ def match_room_type(row: dict, lookup: dict[tuple[str, str], tuple[dict, ...]]) 
     candidates = []
     if source_platform and room_type_code:
         candidates = list(lookup.get((hotel_id, f"__code__{source_platform}:{room_type_code}"), ()))
+    # A reused OTA code must not override a changed bed or view description.
+    if candidates and any(item.get("exact_label_only") for item in candidates):
+        exact = lookup.get((hotel_id, normalized), ()) if normalized else ()
+        candidates = [item for item in candidates if item in exact]
+        if not candidates:
+            return empty
     match_status = "matched_evidenced_source_code" if candidates else "matched_exact_evidenced_label"
     if not candidates:
         candidates = list(lookup.get((hotel_id, normalized), ()))
@@ -335,6 +343,8 @@ def build_room_type_dimension(profiles_payload: dict) -> dict:
             }
             if room.get("room_evidence"):
                 row["evidence"] = room["room_evidence"]
+            if room.get("exact_label_only"):
+                row["exact_label_only"] = True
             if room.get("category_only"):
                 row["category_only"] = True
             if room.get("size_evidence"):

@@ -2536,7 +2536,8 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     w_rooms = by_id["w_taipei"]["room_snapshot"]["rooms"]
     assert by_id["w_taipei"]["room_snapshot"]["source_type"] == "ota"
     assert by_id["w_taipei"]["room_snapshot"]["observed_at"] == "2026-11-12"
-    assert len(w_rooms) == 8
+    assert len(w_rooms) == 12
+    assert sum(bool(room.get("category_only")) for room in w_rooms) == 2
     assert min(room["size_sqm"] for room in w_rooms) == 43
     assert max(room["size_sqm"] for room in w_rooms) == 365
     assert {room["name_zh"] for room in w_rooms} >= {"奇妙客房", "壯美客房", "絕佳客房", "酷角客房", "頂級驚喜套房"}
