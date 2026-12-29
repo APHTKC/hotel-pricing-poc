@@ -467,3 +467,26 @@ def test_daily_staleness_separates_unknown_cooldown_and_weekly():
     assert "每日 4 館，超過 72 小時 2 館（其中冷卻中 1 館），無有效成功時間 1 館" in output
     assert "逾時且冷卻中：2" in output and "逾時且未冷卻：1" in output
     assert "無有效成功時間：3" in output
+
+
+
+def test_daily_prewarning_deadlines_and_cooldowns_use_taipei_time():
+    from zoneinfo import ZoneInfo
+
+    hotels = [h for h in load_hotels() if h.collection_frequency == "daily"][:6]
+    names = {h.id: f"H{i}" for i, h in enumerate(hotels)}
+    adapters = {}
+    for h, hours in zip(hotels, (36, 37, 72, 73, 48, -1)):
+        adapters[f"{h.adapter}:{h.id}"] = {
+            "last_success_at": (NOW - timedelta(hours=hours)).isoformat(),
+            "last_status": "failed",
+            "cooldown_until": (NOW + timedelta(hours=25)).isoformat(),
+        }
+    adapters[f"{hotels[2].adapter}:{hotels[2].id}"]["cooldown_until"] = NOW.isoformat()
+    output = source_report({}, names, hotels, adapters, NOW.astimezone(ZoneInfo("UTC")))
+    table = output.split("尚未逾 72 小時（3 館）")[1]
+    assert table.index("|H2|") < table.index("|H4|") < table.index("|H1|")
+    assert "|失敗|2026-12-18 00:30:00|未冷卻|" in table
+    assert "|2026-12-19 00:30:00|冷卻超過期限，至 2026-12-19 01:30:00|" in table
+    assert "|2026-12-19 11:30:00|冷卻中，至 2026-12-19 01:30:00|" in table
+    assert all(name not in table for name in ("H0", "H3", "H5"))

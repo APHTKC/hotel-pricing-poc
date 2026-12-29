@@ -276,6 +276,7 @@ def source_report(stats, names, hotels, adapters, now):
         lines.extend(["", "### 其他台北每日核心查價來源（台北時間）", "", *header])
         lines.extend(source_line(key) for key in others)
     overdue, unknown, cooling = [], [], []
+    at_risk = []
     for key, adapter in enabled.items():
         record = adapters.get(f"{adapter}:{key}", {})
         success = timestamp(record.get("last_success_at"))
@@ -286,6 +287,15 @@ def source_report(stats, names, hotels, adapters, now):
             overdue.append(key)
             if until and until > now:
                 cooling.append(key)
+        elif now - success > timedelta(hours=36):
+            deadline = success + timedelta(hours=72)
+            if until and until > now:
+                action = "冷卻超過期限" if until > deadline else "冷卻中"
+                action += until.strftime("，至 %Y-%m-%d %H:%M:%S")
+            else:
+                action = "未冷卻"
+            status = labels.get(record.get("last_status"), "無紀錄")
+            at_risk.append((deadline, key, adapter, status, action))
     lines.extend(["", "### 全台每日來源最近成功時間",
                   f"每日 {len(enabled)} 館，超過 72 小時 {len(overdue)} 館（其中冷卻中 {len(cooling)} 館），"
                   f"無有效成功時間 {len(unknown)} 館。週查與未啟用來源另計。"])
@@ -293,6 +303,13 @@ def source_report(stats, names, hotels, adapters, now):
                         ("無有效成功時間", unknown)):
         if keys:
             lines.append("- " + label + "：" + "、".join(names.get(key) or "名稱待確認" for key in sorted(keys)))
+    if at_risk:
+        lines.extend(["", f"### 距上次成功已逾 36 小時、尚未逾 72 小時（{len(at_risk)} 館）",
+                      "依最近一次官網查價成功時間排序，列出台北時間的 72 小時期限。未冷卻仍須符合原排程及來源限制。",
+                      "", "|飯店|來源|最近一次結果|72 小時期限|冷卻狀態|", "|---|---|---|---|---|"])
+        for deadline, key, adapter, status, action in sorted(at_risk):
+            name = names.get(key) or "名稱待確認"
+            lines.append(f"|{name}|{adapter}|{status}|{deadline:%Y-%m-%d %H:%M:%S}|{action}|")
     # Collector buckets use UTC. Keep weekly failures separate from core runs.
     day = now.astimezone(ZoneInfo("UTC")).date().isoformat()
     failures = {}

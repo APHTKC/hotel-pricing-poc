@@ -1,0 +1,11 @@
+{
+  "hotel_id": "w_taipei",
+  "observed_on": "2026-12-29",
+  "source_type": "ota",
+  "source_url": "https://www.wingontravel.com/hotel/detail?Ages=&CheckInDate=2027-01-01&CheckOutDate=2027-01-02&HotelID=659925&Person=2&Room=1&from=list&tab=comment",
+  "attempts": 1,
+  "status": "tool_url_inaccessible",
+  "http_status": null,
+  "verified_quote_rows": 0,
+  "decision": "No response content. Inventory unknown. Do not retry this unchanged route or include in parity."
+}
