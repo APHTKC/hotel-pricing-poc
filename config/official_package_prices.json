@@ -352,5 +352,36 @@
         "meal_plan": "含早餐"
       }
     ]
+  },
+  {
+    "hotel_id": "grand_hotel_taipei",
+    "source_type": "official",
+    "observed_at": "2026-12-29",
+    "currency": "TWD",
+    "source_url": "https://grand-hotel.org/TW/official/news-detail.aspx?gh=TP&id=2888",
+    "name": "金龍雙享 名廚饗宴",
+    "stay_from": "2027-01-01",
+    "stay_through": "2027-03-31",
+    "terms": "官網標示 net，週日至週四平日價，週五、週六及國定例假日每房每晚加收 NT$1,000。限兩人，不可加人或加床",
+    "prices": [
+      {
+        "room": "金龍客房",
+        "guests": 2,
+        "unit": "每房每晚",
+        "nights": 1,
+        "amount": 11600,
+        "starting": false,
+        "meal_plan": "含松鶴廳早餐及金龍餐廳晚餐各兩客"
+      },
+      {
+        "room": "金龍天際套房",
+        "guests": 2,
+        "unit": "每房每晚",
+        "nights": 1,
+        "amount": 14600,
+        "starting": false,
+        "meal_plan": "含松鶴廳早餐及金龍餐廳晚餐各兩客"
+      }
+    ]
   }
 ]

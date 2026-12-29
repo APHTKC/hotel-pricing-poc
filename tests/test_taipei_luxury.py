@@ -490,3 +490,24 @@ def test_daily_prewarning_deadlines_and_cooldowns_use_taipei_time():
     assert "|2026-12-19 00:30:00|冷卻超過期限，至 2026-12-19 01:30:00|" in table
     assert "|2026-12-19 11:30:00|冷卻中，至 2026-12-19 01:30:00|" in table
     assert all(name not in table for name in ("H0", "H3", "H5"))
+
+
+def test_grand_hotel_dual_meal_tariffs_do_not_expand_fixed_live_sample():
+    import json
+    from pathlib import Path
+    from scripts.taipei_luxury import package_report
+
+    offers = json.loads(Path("config/official_package_prices.json").read_bytes())
+    grand = [o for o in offers if o["hotel_id"] == "grand_hotel_taipei"]
+    assert len(grand) == 1
+    assert grand[0]["source_url"] == "https://grand-hotel.org/TW/official/news-detail.aspx?gh=TP&id=2888"
+    names = {"grand_hotel_taipei": "台北圓山大飯店"}
+    stats = coverage([], NOW, None)
+    output = package_report(grand, names, date(2027, 3, 31), stats)
+    assert "追蹤名單外另有公告價 1 館（不計入上述涵蓋率）：台北圓山大飯店" in output
+    assert "未過期公告價 0 館" in output
+    assert "金龍客房，2 人，1 晚|每房每晚 TWD 11,600|" in output
+    assert "金龍天際套房，2 人，1 晚|每房每晚 TWD 14,600|" in output
+    assert "早餐及金龍餐廳晚餐各兩客" in output and "加收 NT$1,000" in output
+    assert "12,600" not in output and "15,600" not in output
+    assert not package_report(grand, names, date(2027, 4, 1))

@@ -406,6 +406,10 @@ def package_report(offers, names, today, stats=None):
                    f"OTA（24 小時）{len(ota)} 館、未過期公告價 {len(published)} 館。各類可重疊。",
                    f"僅有公告價 {len(extra)} 館：" + "、".join(names.get(k) or "名稱待確認" for k in sorted(extra))
                    if extra else "僅有公告價 0 館。"]
+        outside = advertised.difference(stats)
+        if outside:
+            hotels = "、".join(names.get(key) or "名稱待確認" for key in sorted(outside))
+            summary.append(f"追蹤名單外另有公告價 {len(outside)} 館（不計入上述涵蓋率）：{hotels}。")
     if not rows:
         return "\n".join(summary)
     return "\n".join([*summary, "", "### 官網專案參考價",
