@@ -46,6 +46,7 @@ def priority_nightly_price(row: object):
 def priority_hotel_coverage(
     hotels: list[Hotel], settings: Settings, started: datetime,
     *, missing_dates: dict[str, list[date]] | None = None,
+    recent_fortnight: set[str] | None = None,
 ) -> tuple[set[str], set[str]]:
     """Use the median of daily official, two-adult room-night medians."""
     eligible = {
@@ -92,6 +93,9 @@ def priority_hotel_coverage(
                     covered_today.add(hotel_id)
             else:
                 prices[hotel_id][day].append(price)
+                if (recent_fortnight is not None and (today - day).days <= 7
+                        and (stay - day).days == 14):
+                    recent_fortnight.add(hotel_id)
     if missing_dates is not None:
         # Count completed Taipei query days once, regardless of rooms or runs.
         days = [today - timedelta(days=n) for n in range(30, 0, -1)]
@@ -103,6 +107,25 @@ def priority_hotel_coverage(
         if median([median(values) for values in days.values()]) > PRIORITY_MIN_ADR_TWD
     }
     return pinned | qualified, covered_today
+
+
+def recovery_leads(leads: tuple[int, ...], record: dict, started: datetime) -> tuple[int, ...]:
+    """Avoid repeating a failed next-day SynXis search in the Taipei recovery run."""
+    if (not leads or leads[0] != 1 or 14 not in leads or record.get("last_status") != "failed"
+            or record.get("last_failure_http_status") is not None):
+        return leads
+    try:
+        attempt = datetime.fromisoformat(record["last_attempt_at"])
+    except (KeyError, TypeError, ValueError):
+        return leads
+    if (attempt.tzinfo is None or attempt >= started
+            or local_date_at(attempt, TAIPEI_TIMEZONE) != local_date_at(started, TAIPEI_TIMEZONE)):
+        return leads
+    day = record.get("daily", {}).get(attempt.astimezone(UTC).date().isoformat(), {})
+    failures = day.get("failure_stages_by_lead_days", {}).get("1", {})
+    if not failures.get("room_cards") or day.get("failures_by_lead_days", {}).get("14"):
+        return leads
+    return (14, *(lead for lead in leads if lead not in (1, 14)))
 
 
 def collection_priority(hotel: Hotel, priority_ids: set[str]) -> tuple:
@@ -188,8 +211,10 @@ async def run_daily_rates(
 
     hotels = load_hotels()
     missing_dates = {}
+    recent_fortnight = set()
     priority_ids, covered_today = priority_hotel_coverage(
-        hotels, settings, started, missing_dates=missing_dates
+        hotels, settings, started, missing_dates=missing_dates,
+        recent_fortnight=recent_fortnight if settings.priority_only else None,
     )
     already_covered = []
     if settings.priority_only:
@@ -239,6 +264,11 @@ async def run_daily_rates(
                     day + 1 for day in hotel.recheck_lead_days if day in lead_days_to_collect
                 )
                 lead_days_to_collect = tuple(dict.fromkeys((*lead_days_to_collect, *comparison_days)))
+            if settings.priority_only and hotel.adapter == "synxis" and hotel.id in recent_fortnight:
+                key = health_store.key(hotel.adapter, hotel.id)
+                lead_days_to_collect = recovery_leads(
+                    lead_days_to_collect, health_store.data["adapters"].get(key, {}), started
+                )
             extra = extra_stay_days(hotel, lead_days_to_collect, settings.priority_only, hotel_today)
             failures_before = len(failures)
             regular_covered = True
