@@ -9,8 +9,8 @@ from app.models import JobResult
 from app.settings import Settings, get_settings
 from config.loader import load_hotels
 from jobs.daily_rates import parse_lead_days
-from scrapers.ota.booking_com import BookingComProvider
-from scrapers.ota.config import load_ota_property_mappings
+from scrapers.ota.booking_com import BookingComProvider, PropertyIdentityError
+from scrapers.ota.config import load_ota_property_mappings, resolve_ota_hotels
 from services.adapter_health import AdapterHealthStore, BackoffPolicy, status_code_from_exception
 from services.timezones import local_date_at, utc_now
 from storage.factory import get_store
@@ -56,12 +56,7 @@ async def run_ota_rates(
     elif not mappings:
         logger.info("Booking.com OTA collection skipped: no property IDs are mapped")
     else:
-        hotels = {hotel.id: hotel for hotel in load_hotels()}
-        # OTA opt-in comes from the partner mapping, independent of direct collection.
-        candidates = settings.ota_config_path.with_name("hotels.candidates.yaml")
-        missing = mappings.keys() - hotels.keys()
-        if missing and candidates.is_file():
-            hotels.update({h.id: h for h in load_hotels(candidates) if h.id in missing})
+        hotels = resolve_ota_hotels(settings.ota_config_path, load_hotels(), set(mappings))
         property_counts = Counter(mappings.values())
         provider = BookingComProvider(
             settings.booking_com_api_key,
@@ -156,6 +151,8 @@ async def run_ota_rates(
                         if status_code in {401, 403, 429}:
                             logger.error("Booking.com provider stopped after HTTP %s", status_code)
                             stop_provider = True
+                            break
+                        if isinstance(exc, PropertyIdentityError):
                             break
                         if status_code in {400, 404, 422} or cooldown is not None:
                             logger.info(

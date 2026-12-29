@@ -192,6 +192,10 @@ def parse_availability(
     return observations
 
 
+class PropertyIdentityError(ValueError):
+    """The partner response cannot be attributed to the requested property."""
+
+
 class BookingComProvider(OtaRateProvider):
     platform = "booking_com"
     endpoint = "https://demandapi.booking.com/3.2/accommodations/availability"
@@ -262,26 +266,22 @@ class BookingComProvider(OtaRateProvider):
     async def _room_details(self, source_property_id: str) -> list[dict[str, Any]]:
         if source_property_id in self._rooms:
             return self._rooms[source_property_id]
-        try:
-            response = await self.client.post(
-                "https://demandapi.booking.com/3.2/accommodations/details",
-                headers=self.headers,
-                json={
-                    "accommodations": [int(source_property_id)],
-                    "extras": ["rooms"],
-                    "languages": ["zh-tw", "en-gb"],
-                },
-            )
-            response.raise_for_status()
-            properties = response.json().get("data") or []
-            rooms = properties[0].get("rooms") or [] if properties else []
-        except httpx.HTTPStatusError as exc:
-            # Access restrictions also apply to the following availability request.
-            if exc.response.status_code in {401, 403, 429}:
-                raise
-            rooms = []
-        except (httpx.RequestError, KeyError, TypeError, ValueError):
-            rooms = []
+        response = await self.client.post(
+            "https://demandapi.booking.com/3.2/accommodations/details",
+            headers=self.headers,
+            json={
+                "accommodations": [int(source_property_id)],
+                "extras": ["rooms"],
+                "languages": ["zh-tw", "en-gb"],
+            },
+        )
+        response.raise_for_status()
+        properties = response.json().get("data")
+        if (not isinstance(properties, list) or len(properties) != 1
+                or not isinstance(properties[0], dict)
+                or str(properties[0].get("id")) != source_property_id):
+            raise PropertyIdentityError("Booking.com details did not identify the requested property")
+        rooms = properties[0].get("rooms") or []
         self._rooms[source_property_id] = rooms
         return rooms
 
@@ -309,8 +309,12 @@ class BookingComProvider(OtaRateProvider):
             },
         )
         response.raise_for_status()
+        payload = response.json()
+        data = payload.get("data") or {}
+        if "id" in data and str(data["id"]) != source_property_id:
+            raise PropertyIdentityError("Booking.com availability property mismatch")
         return parse_availability(
-            response.json(),
+            payload,
             hotel,
             source_property_id,
             check_in,

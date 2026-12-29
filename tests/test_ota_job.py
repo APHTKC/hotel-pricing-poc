@@ -270,3 +270,38 @@ def test_partner_ambiguous_ids_and_snapshot_slugs_never_reach_api(monkeypatch, t
     assert len(result.failures) == 5
     assert {f["hotel_id"] for f in result.failures if "Ambiguous" in f["error"]} == {"b", "c"}
     assert not settings.adapter_health_path.exists()
+
+
+@pytest.mark.parametrize("key, name", [
+    ("intercontinental_taipei", "InterContinental Taipei"), ("w_taipei", "W Taipei"),
+])
+def test_single_candidate_lookup_avoids_guessing_ambiguous_ids(key, name, tmp_path, monkeypatch):
+    from pathlib import Path
+    from unittest.mock import AsyncMock
+    from scripts import discover_booking_property as lookup
+
+    settings = _settings(tmp_path).model_copy(update={"ota_config_path": Path("config/ota-properties.yaml")})
+    monkeypatch.setattr(lookup, "get_settings", lambda: settings)
+    monkeypatch.setenv("HOTELS_CONFIG_PATH", "config/hotels.daily.yaml")
+    provider = AsyncMock()
+    provider.discover_properties.return_value = [{"id": 1}, {"id": 2}]
+    monkeypatch.setattr(lookup, "BookingComProvider", lambda *args: provider)
+    result = asyncio.run(lookup.discover(key, None, "en-gb"))
+    provider.discover_properties.assert_awaited_once_with(name, country="TW", language="en-gb")
+    provider.close.assert_awaited_once()
+    assert result["mapping_hint"] is None
+    assert len(result["candidates"]) == 2
+
+
+def test_property_mismatch_skips_remaining_dates_for_that_hotel(monkeypatch, tmp_path):
+    from unittest.mock import AsyncMock
+
+    provider = AsyncMock()
+    provider.fetch_rates.side_effect = ota_rates.PropertyIdentityError("wrong property")
+    monkeypatch.setattr(ota_rates, "BookingComProvider", lambda *args: provider)
+    monkeypatch.setattr(ota_rates, "load_hotels", lambda: [_hotel("a"), _hotel("b")])
+    monkeypatch.setattr(ota_rates, "load_ota_property_mappings", lambda *args: (True, {"a": "1", "b": "2"}))
+    monkeypatch.setattr(ota_rates, "get_store", lambda settings: MemoryStore())
+    result = asyncio.run(ota_rates.run_ota_rates(_settings(tmp_path)))
+    assert [call.args[1] for call in provider.fetch_rates.await_args_list] == ["1", "2"]
+    assert not result.observations and len(result.failures) == 2

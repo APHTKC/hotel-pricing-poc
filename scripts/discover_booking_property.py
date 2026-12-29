@@ -10,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from app.settings import get_settings
 from config.loader import load_hotels
+from scrapers.ota.config import resolve_ota_hotels
 from scrapers.ota.booking_com import BookingComProvider
 
 
@@ -17,7 +18,7 @@ def _arguments() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Find ranked Booking.com property candidates for one catalog hotel."
     )
-    parser.add_argument("hotel_id", help="Internal hotel id from config/hotels.daily.yaml")
+    parser.add_argument("hotel_id", help="Internal hotel id from the daily or candidate catalog")
     parser.add_argument(
         "--language", default="en-gb", help="Booking.com response language"
     )
@@ -34,7 +35,7 @@ async def discover(hotel_id: str, query: str | None, language: str) -> dict:
             "Booking.com partner credentials are missing. Set "
             "BOOKING_COM_API_KEY and BOOKING_COM_AFFILIATE_ID first."
         )
-    hotels = {hotel.id: hotel for hotel in load_hotels()}
+    hotels = resolve_ota_hotels(settings.ota_config_path, load_hotels(), {hotel_id})
     if hotel_id not in hotels:
         raise SystemExit(f"Unknown hotel_id: {hotel_id}")
     hotel = hotels[hotel_id]
@@ -57,7 +58,7 @@ async def discover(hotel_id: str, query: str | None, language: str) -> dict:
         "query": query or hotel.name,
         "candidates": candidates,
         "mapping_hint": (
-            f'{hotel.id}: "{candidates[0]["id"]}"' if candidates else None
+            f'{hotel.id}: "{candidates[0]["id"]}"' if len(candidates) == 1 else None
         ),
     }
 

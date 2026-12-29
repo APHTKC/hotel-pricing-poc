@@ -2,6 +2,19 @@ from pathlib import Path
 
 import yaml
 
+from app.models import Hotel
+from config.loader import load_hotels
+
+
+def resolve_ota_hotels(path: Path, daily: list[Hotel], requested: set[str]) -> dict[str, Hotel]:
+    """Resolve only requested catalog IDs, keeping direct schedules independent."""
+    hotels = {h.id: h for h in daily if h.id in requested}
+    missing = requested - hotels.keys()
+    candidates = path.with_name("hotels.candidates.yaml")
+    if missing and candidates.is_file():
+        hotels.update({h.id: h for h in load_hotels(candidates) if h.id in missing})
+    return hotels
+
 
 def load_ota_property_mappings(
     path: Path, platform: str

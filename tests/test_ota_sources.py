@@ -210,7 +210,7 @@ def test_booking_com_provider_uses_partner_headers_and_expected_request():
         if request.url.path.endswith("/accommodations/details"):
             return httpx.Response(
                 200,
-                json={"data": [{"rooms": [{"id": "55", "name": {"en-gb": "Deluxe"}}]}]},
+                json={"data": [{"id": 123456, "rooms": [{"id": "55", "name": {"en-gb": "Deluxe"}}]}]},
             )
         captured["headers"] = request.headers
         captured["body"] = json.loads(request.content)
@@ -1664,3 +1664,40 @@ def test_booking_com_does_not_mix_accommodation_and_booker_amounts():
     row, = parse(" twd ")
     assert row.currency == "TWD" and row.total_price == Decimal("9500")
     assert row.price_before_tax is None
+
+
+@pytest.mark.parametrize("details", [[], [{}], [{"id": 7}], [{"id": 123456}, {"id": 7}], None])
+def test_unverified_details_stop_before_availability(details):
+    from scrapers.ota.booking_com import PropertyIdentityError
+
+    paths = []
+
+    def handler(request):
+        paths.append(request.url.path)
+        return httpx.Response(200, json={"data": details})
+
+    async def run():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+            provider = BookingComProvider("secret", "affiliate", client=client)
+            with pytest.raises(PropertyIdentityError):
+                await provider.fetch_rates(_hotel(), "123456", date(2027, 1, 1), date(2027, 1, 2))
+            assert not provider._rooms
+
+    asyncio.run(run())
+    assert paths == ["/3.2/accommodations/details"]
+
+
+def test_booking_availability_cannot_override_verified_property():
+    from scrapers.ota.booking_com import PropertyIdentityError
+
+    def handler(request):
+        data = [{"id": 123456}] if request.url.path.endswith("/details") else {"id": 654321}
+        return httpx.Response(200, json={"data": data})
+
+    async def run():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+            provider = BookingComProvider("secret", "affiliate", client=client)
+            with pytest.raises(PropertyIdentityError, match="availability"):
+                await provider.fetch_rates(_hotel(), "123456", date(2027, 1, 1), date(2027, 1, 2))
+
+    asyncio.run(run())
