@@ -1,0 +1,12 @@
+{
+  "hotel_id": "regent_taipei",
+  "source_type": "ota",
+  "source_platform": "booking_com",
+  "source_url": "https://www.booking.com/hotel/tw/the-regent-taipei.zh-tw.html?checkin=2027-01-19&checkout=2027-01-20&group_adults=2&group_children=0&no_rooms=1&selected_currency=TWD",
+  "checked_at": "2026-12-29T01:04:46.696847Z",
+  "http_status": 202,
+  "probe_count": 1,
+  "verified_quote_rows": 0,
+  "status": "unverified",
+  "retry_policy": "No repeat until flow changes. HTTP 202 did not establish availability or a priced product."
+}

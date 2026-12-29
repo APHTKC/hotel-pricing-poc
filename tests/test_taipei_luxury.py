@@ -328,3 +328,32 @@ def test_synxis_summary_keeps_partial_stage_evidence_by_stay_lead():
     adapters = {f"synxis:{hotel.id}": {"daily": {"2026-12-17": counts}}}
     output = source_report({}, {hotel.id: "三井"}, [hotel], adapters, NOW)
     assert "|三井|+1 天 × 1（載入訂房頁 × 1）、+7 天 × 3（等待房型 × 1、讀取價格 × 1、階段未記錄 × 1）|" in output
+
+
+def test_package_report_preserves_units_and_stay_conditions():
+    import json
+    from datetime import date
+    from pathlib import Path
+    from scripts.taipei_luxury import package_report
+
+    offers = json.loads(Path("config/official_package_prices.json").read_bytes())
+    names = json.loads(Path("public/data/hotel_names_zh.json").read_bytes())["names"]
+    assert all(o["source_type"] == "official" and o["hotel_id"] in names for o in offers)
+    output = package_report(offers, names, date(2026, 12, 29))
+    assert "行政客房，2 人，1 晚|每房每晚 TWD 9,000" in output
+    assert "行政客房，2 人，3 晚|每房每晚 TWD 7,700" in output
+    assert "菁英客房，4 人，2 晚|每房每晚 TWD 14,000" in output
+    assert "每人 TWD 3,130 起" in output and "每人每晚 TWD 6,839 起" in output
+    assert "入住日未確認" in output and "13,678" not in output
+
+
+def test_package_report_expires_campaign_without_assuming_stay_dates():
+    from datetime import date
+    from scripts.taipei_luxury import package_report
+
+    offer = dict(hotel_id="sample", observed_at="2026-12-29", campaign_through="2027-01-03",
+                 name="test", source_url="https://example.com", terms="", currency="TWD",
+                 prices=[dict(room=None, guests=2, nights=None, unit="每人", amount=100)])
+    assert package_report([offer], {}, date(2027, 1, 3))
+    assert not package_report([offer], {}, date(2027, 1, 4))
+    assert not package_report([offer], {}, date(2026, 12, 28))

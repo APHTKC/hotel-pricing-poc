@@ -304,6 +304,33 @@ def source_report(stats, names, hotels, adapters, now):
     return "\n".join(lines)
 
 
+def package_report(offers, names, today):
+    """Keep published tariffs separate from live observations and parity."""
+    rows = []
+    day = today.isoformat()
+    for offer in offers:
+        if day < offer["observed_at"] or any(
+            offer.get(field) and day > offer[field]
+            for field in ("booking_through", "stay_through", "campaign_through")
+        ):
+            continue
+        name = names.get(offer["hotel_id"]) or "名稱待確認"
+        period = (f"入住 {offer['stay_from']} 至 {offer['stay_through']}" if offer.get("stay_from")
+                  else f"活動至 {offer['campaign_through']}，入住日未確認")
+        for price in offer["prices"]:
+            nights = f"{price['nights']} 晚" if price["nights"] else "晚數未明"
+            amount = f"{price['unit']} {offer['currency']} {price['amount']:,}" + (" 起" if price.get("starting") else "")
+            rows.append(f"|{name}｜[{offer['name']}]({offer['source_url']})|{period}|"
+                        f"{price['room'] or '房型未明'}，{price['guests']} 人，{nights}|{amount}|"
+                        f"{offer['terms']}|{offer['observed_at']}|")
+    if not rows:
+        return ""
+    return "\n".join(["", "### 官網專案參考價",
+                      "尚未確認指定日期空房與取消期限，不列入即時報價、市場統計或 OTA 比價。",
+                      "", "|飯店與官網專案|期間|住宿條件|公告價|專案條件|查閱日|",
+                      "|---|---|---|---|---|---|", *rows])
+
+
 if __name__ == "__main__":
     paths = jsonl_partition_paths(Path("data/rates"))
     snapshots = Path("data/ota_browser_snapshots.jsonl")
@@ -322,3 +349,5 @@ if __name__ == "__main__":
     adapters = json.loads(health.read_bytes())["adapters"] if health.exists() else {}
     print()
     print(source_report(stats, names, hotels, adapters, now))
+    offers = json.loads(Path("config/official_package_prices.json").read_bytes())
+    print(package_report(offers, names, now.astimezone(TAIPEI).date()))
