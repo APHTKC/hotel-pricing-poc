@@ -4342,6 +4342,21 @@ assert.match(block.innerHTML, /1<.strong> 無有效成功時間/);
 assert.match(block.innerHTML, /1.1<.strong> 每週查價，7 天內成功/);
 assert.match(block.innerHTML, /<li>late · 最近成功 .*冷卻至 .*<.li>/);
 assert.doesNotMatch(block.innerHTML, /<li>weekly/);
+catalog.push({id:'otaOnly'}, {id:'boundary'});
+latestRows.push(
+  {hotel_id:'otaOnly',source_platform:'booking_com',queried_at:'2026-12-11T01:59:59Z'},
+  {hotel_id:'otaOnly',source_platform:'booking_com',queried_at:'2026-12-11T01:00:00Z'},
+  {hotel_id:'boundary',queried_at:'2026-12-11T02:00:00Z'});
+renderCoverage();
+const stale=block.innerHTML.split('class="stale-quotes"')[1].split('</details>')[0];
+assert.ok(stale.includes('最近一筆公開房價已逾 72 小時 (2/7)'));
+assert.ok(stale.includes('每日查價 (1)') && stale.includes('未啟用自動查價 (1)'));
+assert.ok(stale.includes('old · booking_com') && stale.includes('otaOnly · booking_com'));
+assert.doesNotMatch(stale,/boundary|future|unknown|late ·/);
+lang='en'; renderCoverage();
+assert.ok(block.innerHTML.includes('Automated collection off (1)'));
+lang='ja'; renderCoverage();
+assert.ok(block.innerHTML.includes('自動取得なし (1)'));
 """
     subprocess.run(
         [node], input="function latestOtaQuotesBySource(" + functions + checks,

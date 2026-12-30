@@ -57,14 +57,18 @@ function latestOtaQuotesBySource(rows){
 function renderCoverage(){
   const now=Date.now(),freshnessWindow=36*36e5;
   const isFresh=stamp=>Number.isFinite(stamp)&&stamp<=now&&now-stamp<=freshnessWindow;
-  const liveIds=new Set(),stampsByHotel=new Map();
+  const liveIds=new Set(),stampsByHotel=new Map(),latestSource=new Map();
   let latestOfficialStamp=-Infinity;
   for(const row of latestRows){
     liveIds.add(row.hotel_id);
     const stamp=Date.parse(row.queried_at);
     if(!Number.isFinite(stamp)||stamp>now)continue;
     if(sourceOf(row)==='official')latestOfficialStamp=Math.max(latestOfficialStamp,stamp);
-    if(stamp>(stampsByHotel.get(row.hotel_id)??-Infinity))stampsByHotel.set(row.hotel_id,stamp);
+    const previous=stampsByHotel.get(row.hotel_id)??-Infinity;
+    if(stamp>previous||(stamp===previous&&sourceOf(row)==='official')){
+      stampsByHotel.set(row.hotel_id,stamp);
+      latestSource.set(row.hotel_id,sourceOf(row));
+    }
   }
   const live=catalog.filter(h=>liveIds.has(h.id));
   const withoutRates=catalog.filter(h=>!liveIds.has(h.id));
@@ -96,6 +100,22 @@ function renderCoverage(){
   const unknownDaily=scheduled.length-scheduledFresh.length-agingDaily.length-overdue.length;
   const cooling=overdue.filter(h=>coolingUntil(h)>now);
   const weeklyFresh=weekly.filter(h=>within(h,168));
+  const staleQuotes=live.filter(h=>now-stampsByHotel.get(h.id)>2*freshnessWindow)
+    .sort((a,b)=>stampsByHotel.get(a.id)-stampsByHotel.get(b.id));
+  const freshnessLabels={
+    zh:['最近一筆公開房價已逾 72 小時','每日查價','每週查價','未啟用自動查價'],
+    en:['Latest published quote over 72 hours old','Daily','Weekly','Automated collection off'],
+    ja:['最新の掲載料金が取得から72時間超','毎日取得','毎週取得','自動取得なし']
+  }[lang];
+  const staleGroups=[scheduled,weekly,catalog.filter(h=>!h.enabled)].map((group,i)=>{
+    const members=new Set(group.map(h=>h.id));
+    const hotels=staleQuotes.filter(h=>members.has(h.id));
+    if(!hotels.length)return '';
+    return `<p><strong>${freshnessLabels[i+1]} (${hotels.length})</strong></p><ul>${hotels.map(h=>
+      `<li>${esc(hotelName(h.id,h.name))} · ${esc(sourceName(latestSource.get(h.id)))} · ${esc(formatStamp(stampsByHotel.get(h.id)))}</li>`
+    ).join('')}</ul>`;
+  }).join('');
+  const staleLine=staleQuotes.length?`<details class="stale-quotes"><summary>${freshnessLabels[0]} (${staleQuotes.length}/${live.length})</summary>${staleGroups}</details>`:'';
   const otaQuotes=latestOtaQuotesBySource(latestRows);
   const otaLine=otaQuotes.length?`<p class="ota-status"><strong>${L.ota}</strong> · ${otaQuotes.map(([source,stamp])=>`${esc(sourceName(source))} ${esc(formatStamp(stamp))}${isFresh(stamp)?'':` <span class="health-partial">(${L.pastWindow})</span>`}`).join(' · ')}</p>`:'';
   const item=(h,status)=>{
@@ -124,7 +144,7 @@ function renderCoverage(){
       </div>
     </div>
     ${catalog.length?`<p class="data-health rate-freshness"><strong>${freshCount}</strong> ${L.freshHotels}${Number.isFinite(latestOfficialStamp)?` · ${L.latestOfficial} ${esc(formatStamp(latestOfficialStamp))}`:''}</p>`:''}
-    ${collectionLine}${otaLine}
+    ${staleLine}${collectionLine}${otaLine}
     <details><summary>${L.viewAll} (${catalog.length})</summary><div class="hotel-catalog">${live.map(h=>item(h,'live')).join('')}${testing.map(h=>item(h,'testing')).join('')}${candidates.map(h=>item(h,'candidate')).join('')}${skipped.map(h=>item(h,'skipped')).join('')}</div></details>`;
 }
 function renderWarehouseQuality(){
