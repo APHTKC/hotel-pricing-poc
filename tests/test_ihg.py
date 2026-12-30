@@ -1,10 +1,13 @@
 from datetime import date
 
+import pytest
+
 from app.models import Hotel, TaxInclusion
 from decimal import Decimal
 
 from scrapers.adapters.ihg import (
     IHGScraper,
+    rate_details_pattern,
     blocked_status_code,
     ihg_month,
     included_total_fields,
@@ -76,3 +79,31 @@ def test_ihg_access_denied_is_classified_as_blocked_without_waiting_for_rates():
     assert blocked_status_code(403, "") == 403
     assert blocked_status_code(200, "Access Denied") == 403
     assert blocked_status_code(200, "Select your room") is None
+
+
+@pytest.mark.parametrize("price", ["NT$10,589", "10,589 TWD", "TWD 10589.00"])
+def test_ihg_localized_price_ignores_unrelated_numeric_line(price):
+    assert parse_rate_card(f"彈性房價\n含早餐\n2\n{price}\n每晚") == (
+        "彈性房價", Decimal("10589"), True, "含早餐 2",
+    )
+
+
+@pytest.mark.parametrize("price", [
+    "2\n新臺幣\n10589", "10,58\nTWD", "0 TWD", "$10589", "USD 300", "300 USD\n10589 TWD",
+    "12000 TWD\n10589 TWD", "NT$ 10589 起", "10589", "10,589.999 TWD",
+])
+def test_ihg_rejects_ambiguous_or_invalid_amounts(price):
+    assert parse_rate_card(f"彈性房價\n{price}\n每晚") is None
+
+
+def test_ihg_localized_details_match_only_current_room_or_generic_label():
+    pattern = rate_details_pattern("經典客房 (雙床)")
+    assert pattern.fullmatch("查看經典客房 (雙床) 的房價詳情")
+    assert pattern.fullmatch("房價詳細資訊")
+    assert pattern.fullmatch("Rate details for 經典客房 (雙床)")
+    assert not pattern.fullmatch("查看經典客房 (大床) 的房價詳情")
+    assert not pattern.fullmatch("查看房價")
+
+
+def test_ihg_currency_on_its_own_line_before_amount():
+    assert parse_rate_card("純住宿\n新臺幣\n10589\n每晚") == ("純住宿", Decimal("10589"), False, "")

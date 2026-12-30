@@ -8,7 +8,7 @@ from urllib.parse import quote, urlencode
 
 from services.timezones import booking_lead_days
 from app.models import Hotel, RateObservation, ScrapeStatus, TaxInclusion
-from scrapers.adapters.capella import CapellaScraper, breakfast_included, parse_money
+from scrapers.adapters.capella import CapellaScraper, breakfast_included
 
 
 IHG_HOTELS = {
@@ -57,18 +57,42 @@ def ihg_month(value: date) -> str:
     return f"{value.month - 1:02d}{value.year}"
 
 
+def rate_details_pattern(room_name: str) -> re.Pattern:
+    name = re.escape(room_name)
+    details = r"(?:房價|價格)(?:詳情|詳細資訊|明細)"
+    return re.compile(
+        rf"^(?:Rate details for {name}|(?:查看|檢視)?(?:{name}\s*的?\s*{details}|{details}(?:[：:\s]+{name})?))$",
+        re.I,
+    )
+
+
+_TWD = r"(?:TWD|NTD|NT\$|新臺幣|新台幣)"
+_AMOUNT = r"(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)(?:\.[0-9]{1,2})?"
+_PRICE = re.compile(rf"(?:{_TWD}\s*({_AMOUNT})|({_AMOUNT})\s*{_TWD})", re.I)
+
+
 def parse_rate_card(text: str) -> tuple[str, Decimal, bool | None, str] | None:
     lines = [line.strip() for line in text.splitlines() if line.strip()]
-    price_index = next(
-        (index for index, line in enumerate(lines) if re.fullmatch(r"[\d,]+", line)),
-        None,
-    )
-    if not lines or price_index is None or price_index + 1 >= len(lines):
+    # A discount, points balance or cancellation fee must not become the room price.
+    if len(lines) < 2 or len(re.findall(_TWD, text, re.I)) != 1:
         return None
-    if lines[price_index + 1].upper() != "TWD":
+    if re.search(r"\b(?:USD|JPY|EUR|CNY|HKD)\b|US\$|[¥€]", text, re.I):
         return None
+    candidates = []
+    for price_index in range(1, len(lines)):
+        line = lines[price_index]
+        if price_index + 1 < len(lines) and re.fullmatch(rf"{_TWD}|{_AMOUNT}", line, re.I):
+            line += " " + lines[price_index + 1]
+        match = _PRICE.fullmatch(line)
+        if match:
+            candidates.append((price_index, match))
+    if len(candidates) != 1:
+        return None
+    price_index, match = candidates[0]
     plan_name = lines[0]
-    displayed_price = parse_money(lines[price_index])
+    displayed_price = Decimal((match[1] or match[2]).replace(",", ""))
+    if displayed_price <= 0:
+        return None
     terms = " ".join(lines[1:price_index])
     return plan_name, displayed_price, breakfast_included([plan_name, terms]), terms
 
@@ -203,8 +227,8 @@ class IHGScraper(CapellaScraper):
                 continue
             size_match = re.search(r"(\d+(?:\.\d+)?)\s*(?:sqm|sqmt)", text, re.I)
             size = Decimal(size_match.group(1)) if size_match else None
-            rate_buttons = page.get_by_role(
-                "button", name=re.compile(rf"^Rate details for {re.escape(room_name)}$", re.I)
+            rate_buttons = button.locator("xpath=ancestor::app-room-rate-item[1]").get_by_role(
+                "button", name=rate_details_pattern(room_name)
             )
             for rate_index in range(await rate_buttons.count()):
                 plan_text = await rate_buttons.nth(rate_index).evaluate(
@@ -220,7 +244,8 @@ class IHGScraper(CapellaScraper):
                     observation_id=hashlib.sha256(key.encode()).hexdigest()[:24], queried_at=queried_at,
                     check_in=check_in, check_out=check_out, lead_days=booking_lead_days(check_in, queried_at, hotel.timezone),
                     nights=1, adults=adults, hotel_id=hotel.id, hotel_name=hotel.name, city=hotel.city,
-                    room_type_code=re.sub(r"[^A-Z0-9]+", "-", room_name.upper()).strip("-"),
+                    room_type_code=(re.sub(r"[^A-Z0-9]+", "-", room_name.upper()).strip("-") or None)
+                    if room_name.isascii() else None,
                     room_type_name=room_name, room_size_sqm=size, rate_plan_code=None,
                     rate_plan_name=plan_name, breakfast_included=includes_breakfast,
                     cancellation_policy=terms or None,
