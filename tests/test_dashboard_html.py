@@ -195,7 +195,7 @@ def test_latest_json_export_describes_its_filtered_batch_scope():
     assert "function latestExportScope(rows)" in html
     assert "scope:'latest_filtered_rows'" in html
     assert "filtered_rows:rows.length" in html
-    assert "latestDetailsIndex?.latest_queried_at||latestSummaryData?.latest_queried_at" in html
+    assert "latest_queried_at:latestFilteredQuery(rows)" in html
     assert "run_id_summary:{count:runIds.length,values:runIds}" in html
     assert "export_schema_version:'1.1'" in html
     assert "export_scope:latestExportScope(rows)" in html
@@ -222,8 +222,8 @@ def test_latest_page_shows_a_live_trilingual_export_scope():
     assert "Export scope: latest details not loaded; download will load them automatically" in html
     assert "出力範囲：最新明細は未読み込みです。ダウンロード時に自動で読み込みます" in html
     assert "匯出範圍：正在載入最新明細…" in html
-    assert "Export scope: latest batch {batch} · {count} rows" in html
-    assert "出力範囲：最新バッチ {batch} · {count}件" in html
+    assert "Export scope: last price check {batch} · {count} rows" in html
+    assert "出力範囲：最終料金確認日時 {batch} · {count}件" in html
     assert ".export-scope-status.is-ready" in Path("public/assets/css/header-tools.css").read_text(encoding="utf-8")
     assert "overflow-wrap:anywhere" in html
 
@@ -5150,3 +5150,26 @@ def test_hotel_profile_grid_keeps_wide_tables_inside_scroll_containers():
     assert ".detail-grid>*{min-width:0;overflow-wrap:anywhere}" in html
     assert ".room-table table{min-width:720px}" in html
     assert ".table-wrap{overflow" in html
+
+
+def test_filtered_export_time_matches_visible_rows_and_json():
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("Node.js is required to execute the dashboard JavaScript")
+    html = Path("public/index.html").read_text(encoding="utf-8")
+    helpers = html[html.index("function latestFilteredQuery("):html.index("function latestExportButtons(")]
+    checks = """
+const assert = require('node:assert/strict');
+const status = {classList:{toggle(){}}, dataset:{}};
+const document = {querySelector:()=>status};
+const lang='en', locale={en:'en-US'}, T={en:{exportScopeReady:'{batch}|{count}'}};
+const latestDetailsIndex={latest_queried_at:'2030-01-01T00:00:00Z'};
+const rows=[{queried_at:'2026-10-17T01:00:00+08:00'}, {queried_at:'2026-10-16T20:30:00Z'}, {queried_at:'bad'}];
+for(const [items,expected] of [[rows,rows[1].queried_at],[rows.slice(0,1),rows[0].queried_at],[[],null],[[{}],null]]){
+  assert.equal(latestExportScope(items).latest_queried_at,expected);
+  updateLatestExportScope(items,'ready');
+  const stamp=expected?new Date(expected).toLocaleString('en-US',{timeZone:'Asia/Taipei'}):'—';
+  assert.equal(status.textContent,stamp+'|'+items.length);
+}
+"""
+    subprocess.run([node], input=helpers + checks, text=True, encoding="utf-8", check=True)
