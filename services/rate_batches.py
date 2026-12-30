@@ -18,12 +18,20 @@ def linked_run_rows(rows: list[dict], latest: dict) -> list[dict]:
         value = datetime.fromisoformat(row["queried_at"])
         return value.astimezone(UTC) if value.tzinfo else value.replace(tzinfo=UTC)
 
+    def belongs_to_parent(row):
+        candidate = row.get("run_id") or ""
+        if candidate == parts[1]:
+            return True
+        # More than one supplemental collection can finish on the same Taipei day.
+        fields = candidate.split(":")
+        return len(fields) == 3 and fields[:2] == parts[:2] and bool(fields[2])
+
     end = timestamp(latest)
     start = (end + timedelta(hours=8)).replace(hour=0, minute=0, second=0, microsecond=0) - timedelta(hours=8)
     return [
         row for row in rows
-        if row.get("run_id") == run_id or (
-            row.get("run_id") == parts[1]
+        if (
+            belongs_to_parent(row)
             and row.get("source_platform") == "official"
             and row.get("hotel_id") == latest.get("hotel_id")
             and start <= timestamp(row) <= end

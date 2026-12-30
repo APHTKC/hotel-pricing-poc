@@ -31,3 +31,19 @@ def test_published_detail_timestamp_is_local_to_each_hotel():
         assert payload["latest_queried_at"] == max(
             (row["queried_at"] for row in payload["rates"]), key=_taipei_timestamp
         )
+
+
+def test_multiple_official_supplements_keep_only_valid_same_day_siblings():
+    from services.rate_batches import linked_run_rows
+
+    first = dict(hotel_id="a", source_platform="official", run_id="supplement:daily:1",
+                 queried_at="2026-12-29T16:00:00Z")
+    last = dict(first, run_id="supplement:daily:2", queried_at="2026-12-30T08:00:00Z")
+    rows = [
+        first, dict(first, run_id="supplement:other:1"), dict(first, run_id="supplement:daily:"),
+        dict(first, queried_at="2026-12-29T15:59:59Z"), last,
+    ]
+    for select in (_latest_batch, _latest_stream_rows):
+        assert select(rows) == [first, last]
+    mixed = rows + [dict(first, hotel_id="b"), dict(first, source_platform="booking_com")]
+    assert linked_run_rows(mixed, last) == [first, last]
