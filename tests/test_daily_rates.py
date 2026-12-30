@@ -706,3 +706,49 @@ def test_recovery_does_not_reuse_earlier_card_failure_after_navigation_error(tmp
     assert daily_rates.recovery_leads(leads, record, datetime(2026, 12, 29, 9, tzinfo=UTC)) == leads
     store.record_empty("synxis", "hotel", 20)
     assert "last_synxis_failure" not in record
+
+
+@pytest.mark.parametrize("case, expected", [
+    ("expired", [30]), ("cooling", []), ("blocked", []), ("missing_health", []),
+    ("empty30", [60]), ("all_attempted", []), ("previous_day", []),
+])
+def test_partial_synxis_recovery_only_samples_one_untouched_date(monkeypatch, tmp_path, case, expected):
+    hotel = next(h for h in load_hotels(Path("config/hotels.daily.yaml"))
+                 if h.id == "mitsui_garden_taipei_zhongxiao")
+    path = tmp_path / "rates.jsonl"
+    path.write_text(json.dumps(dict(
+        hotel_id=hotel.id, queried_at="2026-12-29T23:00:00Z", status="live",
+        source_platform="official", check_in="2026-12-31", check_out="2027-01-01",
+        nights=1, total_twd=12113, rooms=1, adults=2, children=0, currency="TWD",
+    )) + "\n", encoding="utf-8")
+    settings = Settings(local_data_path=path, lead_days="1,7,14,30,60", demo_mode=False,
+                        priority_only=True, storage_backend="local",
+                        adapter_health_path=tmp_path / "health.json", diagnostic_snapshot_dir=tmp_path / "diag")
+    health = daily_rates.AdapterHealthStore(settings.adapter_health_path, settings.diagnostic_snapshot_dir)
+    now = datetime(2026, 12, 30, 9, tzinfo=UTC)
+    last = datetime(2026, 12, 29 if case == "previous_day" else 30, 2, tzinfo=UTC)
+    for lead in (7, 14):
+        health.record_failure(hotel.adapter, hotel.id, "gateway", 10, 502, now=last, lead_days=lead)
+    record = health.data["adapters"][health.key(hotel.adapter, hotel.id)]
+    record["cooldown_until"] = "2026-12-30T10:00:00Z" if case == "cooling" else "2026-12-30T08:00:00Z"
+    if case == "blocked":
+        record["last_failure_http_status"] = 403
+    if case == "missing_health":
+        record["daily"] = {}
+    if case in {"empty30", "all_attempted"}:
+        record["daily"]["2026-12-29"] = {"empty_by_lead_days": {"30": 1}}
+    if case == "all_attempted":
+        record["daily"]["2026-12-30"]["no_live_price_by_lead_days"] = {"60": 1}
+    attempts = []
+
+    class Recorder(EmptyScraper):
+        async def fetch_rates(self, hotel, check_in, check_out, adults=2):
+            attempts.append((check_in - now.date()).days)
+            return []
+
+    monkeypatch.setattr(daily_rates, "load_hotels", lambda: [hotel])
+    monkeypatch.setattr(daily_rates, "get_scraper", lambda *args: Recorder())
+    monkeypatch.setattr(daily_rates, "get_store", lambda settings: MemoryStore())
+    result = asyncio.run(daily_rates.run_daily_rates(settings, health_store=health, started_at=now))
+    assert attempts == expected
+    assert result.priority_already_covered == ([] if expected else [hotel.id])

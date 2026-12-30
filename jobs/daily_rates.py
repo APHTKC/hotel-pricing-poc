@@ -47,6 +47,7 @@ def priority_hotel_coverage(
     hotels: list[Hotel], settings: Settings, started: datetime,
     *, missing_dates: dict[str, list[date]] | None = None,
     recent_fortnight: set[str] | None = None,
+    covered_leads: dict[str, set[int]] | None = None,
 ) -> tuple[set[str], set[str]]:
     """Use the median of daily official, two-adult room-night medians."""
     eligible = {
@@ -91,6 +92,8 @@ def priority_hotel_coverage(
                 # An event-only observation must not suppress scheduled recovery.
                 if (stay - today).days in scheduled_leads:
                     covered_today.add(hotel_id)
+                    if covered_leads is not None:
+                        covered_leads.setdefault(hotel_id, set()).add((stay - today).days)
             else:
                 prices[hotel_id][day].append(price)
                 if (recent_fortnight is not None and (today - day).days <= 7
@@ -107,6 +110,38 @@ def priority_hotel_coverage(
         if median([median(values) for values in days.values()]) > PRIORITY_MIN_ADR_TWD
     }
     return pinned | qualified, covered_today
+
+
+def interrupted_synxis_lead(
+    leads: tuple[int, ...], covered: set[int], record: dict, started: datetime,
+) -> int | None:
+    """After a gateway outage, sample one untouched date from a partial Taipei run."""
+    if (not covered or record.get("last_status") != "failed"
+            or record.get("last_failure_http_status") not in {502, 503, 504}):
+        return None
+    try:
+        last = datetime.fromisoformat(record["last_attempt_at"])
+        until = datetime.fromisoformat(record["cooldown_until"])
+    except (KeyError, TypeError, ValueError):
+        return None
+    if last.tzinfo is None or until.tzinfo is None or not last < until <= started:
+        return None
+    if local_date_at(last, TAIPEI_TIMEZONE) != local_date_at(started, TAIPEI_TIMEZONE):
+        return None
+
+    # Health shards use UTC. Conservatively exclude both shards touching today.
+    attempted = {str(day) for day in covered}
+    current = started.astimezone(UTC).date()
+    daily = record.get("daily", {})
+    if not daily.get(last.astimezone(UTC).date().isoformat(), {}).get("failures_by_lead_days"):
+        return None
+    for day in (current - timedelta(days=1), current):
+        metrics = daily.get(day.isoformat(), {})
+        if metrics.get("blocked"):
+            return None
+        for field_name in ("failures_by_lead_days", "empty_by_lead_days", "no_live_price_by_lead_days"):
+            attempted.update(metrics.get(field_name, {}))
+    return next((day for day in leads if str(day) not in attempted), None)
 
 
 def recovery_leads(leads: tuple[int, ...], record: dict, started: datetime) -> tuple[int, ...]:
@@ -229,13 +264,27 @@ async def run_daily_rates(
     hotels = load_hotels()
     missing_dates = {}
     recent_fortnight = set()
+    covered_leads = {}
+    partial = {}
     priority_ids, covered_today = priority_hotel_coverage(
         hotels, settings, started, missing_dates=missing_dates,
         recent_fortnight=recent_fortnight if settings.priority_only else None,
+        covered_leads=covered_leads if settings.priority_only else None,
     )
     already_covered = []
     if settings.priority_only:
         hotels = [hotel for hotel in hotels if hotel.city == "Taipei" and hotel.id in priority_ids]
+        for hotel in hotels:
+            if hotel.adapter != "synxis" or hotel.id not in covered_today:
+                continue
+            key = health_store.key(hotel.adapter, hotel.id)
+            day = interrupted_synxis_lead(
+                parse_lead_days(settings.lead_days), covered_leads.get(hotel.id, set()),
+                health_store.data["adapters"].get(key, {}), started,
+            )
+            if day is not None:
+                partial[hotel.id] = day
+                covered_today.remove(hotel.id)
         already_covered = sorted(hotel.id for hotel in hotels if hotel.id in covered_today)
         hotels = [hotel for hotel in hotels if hotel.id not in covered_today]
     priority_live_rows = {hotel.id: 0 for hotel in hotels if hotel.id in priority_ids}
@@ -281,7 +330,9 @@ async def run_daily_rates(
                     day + 1 for day in hotel.recheck_lead_days if day in lead_days_to_collect
                 )
                 lead_days_to_collect = tuple(dict.fromkeys((*lead_days_to_collect, *comparison_days)))
-            if settings.priority_only and hotel.adapter == "synxis" and hotel.id in recent_fortnight:
+            if hotel.id in partial:
+                lead_days_to_collect = (partial[hotel.id],)
+            elif settings.priority_only and hotel.adapter == "synxis" and hotel.id in recent_fortnight:
                 key = health_store.key(hotel.adapter, hotel.id)
                 lead_days_to_collect = recovery_leads(
                     lead_days_to_collect, health_store.data["adapters"].get(key, {}), started
