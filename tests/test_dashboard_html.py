@@ -4285,6 +4285,10 @@ def test_home_coverage_distinguishes_catalog_quote_counts_and_freshness():
     functions = html.split("function latestOtaQuotesBySource(", 1)[1].split(
         "function renderWarehouseQuality()", 1
     )[0]
+    detail = Path("public/hotels.html").read_text(encoding="utf-8")
+    functions += "function officialCollectionState(" + detail.split(
+        "function officialCollectionState(", 1
+    )[1].split("function renderOfficialCollection(", 1)[0]
     checks = """
 const assert = require('node:assert/strict');
 const block = {};
@@ -4359,8 +4363,9 @@ lang='ja'; renderCoverage();
 assert.ok(block.innerHTML.includes('自動取得なし (1)'));
 // A later unsuccessful request must not erase a valid recent quote.
 Object.assign(collectionHealth[0], {last_status:'failed',last_attempt_at:'2026-12-14T01:58:00Z'});
+Object.assign(collectionHealth.find(h=>h.hotel_id==='weekly'),
+  {last_status:'empty',last_attempt_at:'2026-12-14T01:59:00Z'});
 collectionHealth.push(
-  {hotel_id:'weekly', last_status:'empty',last_attempt_at:'2026-12-14T01:59:00Z'},
   {hotel_id:'otaOnly', last_status:'blocked',last_attempt_at:'2026-12-14T01:00:00Z'},
   {hotel_id:'invalid', last_status:'failed',last_attempt_at:'2027-01-01T00:00:00Z'});
 Object.assign(collectionHealth.find(h=>h.hotel_id==='late'),
@@ -4375,6 +4380,21 @@ lang='en'; renderCoverage();
 assert.ok(block.innerHTML.includes('No quote returned'));
 lang='ja'; renderCoverage();
 assert.ok(block.innerHTML.includes('アクセス制限'));
+// Both pages use an inclusive cutoff, independent of the browser time zone.
+lang='zh';
+for (const [id,hours] of [['weekly',168],['fresh',36]]) {
+  const hotel=catalog.find(h=>h.id===id);
+  const record=collectionHealth.find(h=>h.hotel_id===id);
+  for (const extra of [0,1]) {
+    record.last_success_at=new Date(Date.now()-hours*3600000-extra).toISOString();
+    renderCoverage();
+    const expected=extra===0?'fresh':'stale';
+    assert.equal(officialCollectionState(hotel,record,Date.now()).freshness,expected);
+    const label=id==='weekly'?'每週查價，7 天內成功':'每日查價，36 小時內成功';
+    const denominator=id==='weekly'?1:4;
+    assert.ok(block.innerHTML.includes(`<strong>${1-extra}/${denominator}</strong> ${label}`));
+  }
+}
 """
     subprocess.run(
         [node], input="function latestOtaQuotesBySource(" + functions + checks,
