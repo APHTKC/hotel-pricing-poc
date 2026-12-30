@@ -585,3 +585,7 @@ def test_mitsui_official_review_does_not_cover_ota_or_other_gap_sets():
     fields = frozenset({"cancellation_class", "cancellation_deadline", "room_size", "tax_inclusion"})
     assert keys["official", fields] == "blocked_no_explicit_label"
     assert keys["booking_com", frozenset({"tax_inclusion"})] == "blocked_source_unavailable"
+    current = fields - {"room_size"}
+    assert keys["official", current] == "blocked_no_explicit_label"
+    assert ("booking_com", current) not in keys
+    assert ("official", current - {"tax_inclusion"}) not in keys

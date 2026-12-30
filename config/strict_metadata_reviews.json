@@ -80,9 +80,7 @@
     {
       "hotel_id": "mo_taipei",
       "source_platform": "official",
-      "missing_fields": [
-        "breakfast_included"
-      ],
+      "missing_fields": ["breakfast_included"],
       "status": "blocked_no_explicit_label",
       "reviewed_at": "2026-12-24",
       "evidence_urls": [
@@ -212,9 +210,7 @@
     {
       "hotel_id": "shangrila_taipei",
       "source_platform": "official",
-      "missing_fields": [
-        "breakfast_included"
-      ],
+      "missing_fields": ["breakfast_included"],
       "status": "blocked_source_unavailable",
       "reviewed_at": "2026-10-25",
       "evidence_urls": [
@@ -342,6 +338,21 @@
     },
     {
       "hotel_id": "mitsui_garden_taipei_zhongxiao",
+      "source_platform": "official",
+      "missing_fields": [
+        "cancellation_class",
+        "cancellation_deadline",
+        "tax_inclusion"
+      ],
+      "status": "blocked_no_explicit_label",
+      "reviewed_at": "2026-12-30",
+      "evidence_urls": [
+        "https://be.synxis.com/?adult=2&arrive=2026-12-31&chain=26262&child=0&currency=TWD&depart=2027-01-01&hotel=31000&level=hotel&locale=zh-TW&productcurrency=TWD&rooms=1"
+      ],
+      "note": "官網批次 github-52665509501-1 僅 1 筆，觀測 5b652f9f88973b217fc22048。12/31 入住 DTB 豪華雙床房 30 平方公尺，HPMRO 會員專屬不含早餐。原始 JSONL 未記錄取消類別、精確期限及含稅狀態，維持未知，不納入嚴格比價。"
+    },
+    {
+      "hotel_id": "mitsui_garden_taipei_zhongxiao",
       "source_platform": "booking_com",
       "missing_fields": [
         "tax_inclusion"
@@ -356,9 +367,7 @@
     {
       "hotel_id": "shangrila_tainan",
       "source_platform": "official",
-      "missing_fields": [
-        "breakfast_included"
-      ],
+      "missing_fields": ["breakfast_included"],
       "status": "blocked_source_unavailable",
       "reviewed_at": "2026-10-25",
       "evidence_urls": [

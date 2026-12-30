@@ -2010,19 +2010,7 @@
       }
     }
   ],
-  "actionable_latest_strict_metadata_gap_hotels": [
-    {
-      "hotel_id": "mitsui_garden_taipei_zhongxiao",
-      "source_platform": "official",
-      "rows": 1,
-      "latest_queried_at": "2026-12-30 02:51:50.338667",
-      "missing_fields": {
-        "cancellation_class": 1,
-        "cancellation_deadline": 1,
-        "tax_inclusion": 1
-      }
-    }
-  ],
+  "actionable_latest_strict_metadata_gap_hotels": [],
   "reviewed_strict_metadata_gaps": [
     {
       "hotel_id": "grand_hilai_kaohsiung",
@@ -2843,10 +2831,27 @@
         "https://tlathena.ec-hotel.net/webhotel-v4/0839/index?_rand=su4qfc4dm1"
       ],
       "review_note": "官方 EC Hotel 結果頁無法由既有讀取工具存取；最新 15 筆均無商品層級取消文字，不能推定取消類別或精確期限。方案名稱已安全辨識明確的一泊一食、無早餐與「含2早」商品，剩餘 6 筆泛稱方案早餐仍維持 unknown。來源流程或精確缺欄組合變更前不重試。"
+    },
+    {
+      "hotel_id": "mitsui_garden_taipei_zhongxiao",
+      "source_platform": "official",
+      "rows": 1,
+      "latest_queried_at": "2026-12-30 02:51:50.338667",
+      "missing_fields": {
+        "cancellation_class": 1,
+        "cancellation_deadline": 1,
+        "tax_inclusion": 1
+      },
+      "review_status": "blocked_no_explicit_label",
+      "reviewed_at": "2026-12-30",
+      "review_evidence_urls": [
+        "https://be.synxis.com/?adult=2&arrive=2026-12-31&chain=26262&child=0&currency=TWD&depart=2027-01-01&hotel=31000&level=hotel&locale=zh-TW&productcurrency=TWD&rooms=1"
+      ],
+      "review_note": "官網批次 github-52665509501-1 僅 1 筆，觀測 5b652f9f88973b217fc22048。12/31 入住 DTB 豪華雙床房 30 平方公尺，HPMRO 會員專屬不含早餐。原始 JSONL 未記錄取消類別、精確期限及含稅狀態，維持未知，不納入嚴格比價。"
     }
   ],
-  "strict_metadata_review_registry_entries": 57,
-  "strict_metadata_matched_review_entries": 54,
+  "strict_metadata_review_registry_entries": 58,
+  "strict_metadata_matched_review_entries": 55,
   "strict_metadata_stale_review_entries": [
     {
       "hotel_id": "taipei_garden_hotel",
