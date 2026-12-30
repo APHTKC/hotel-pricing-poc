@@ -1,37 +1,37 @@
 {
   "schema_version": "1.6",
-  "rows": 232784,
+  "rows": 232868,
   "hotels": 62,
   "queried_at": {
     "min": "2026-09-04 02:48:48.293979",
-    "max": "2026-12-30 15:07:26.043372"
+    "max": "2026-12-30 15:34:56.224295"
   },
   "quality": {
-    "known_room_size_rows": 228865,
-    "known_room_size_ratio": 0.983165,
-    "known_tax_rows": 105806,
-    "known_tax_ratio": 0.454524,
-    "known_cancellation_policy_rows": 133954,
-    "known_cancellation_policy_ratio": 0.575443,
-    "known_cancellation_class_rows": 112330,
-    "known_cancellation_class_ratio": 0.48255,
-    "known_cancellation_deadline_rows": 98839,
-    "known_cancellation_deadline_ratio": 0.424595,
+    "known_room_size_rows": 228949,
+    "known_room_size_ratio": 0.983171,
+    "known_tax_rows": 105890,
+    "known_tax_ratio": 0.454721,
+    "known_cancellation_policy_rows": 134038,
+    "known_cancellation_policy_ratio": 0.575596,
+    "known_cancellation_class_rows": 112414,
+    "known_cancellation_class_ratio": 0.482737,
+    "known_cancellation_deadline_rows": 98923,
+    "known_cancellation_deadline_ratio": 0.424803,
     "known_cancellation_schedule_rows": 5200,
-    "known_cancellation_schedule_ratio": 0.022338,
-    "strict_metadata_ready_rows": 57002,
-    "strict_metadata_ready_ratio": 0.244871,
-    "latest_rows": 4147,
-    "latest_strict_metadata_ready_rows": 1157,
-    "latest_strict_metadata_ready_ratio": 0.278997,
+    "known_cancellation_schedule_ratio": 0.02233,
+    "strict_metadata_ready_rows": 57019,
+    "strict_metadata_ready_ratio": 0.244855,
+    "latest_rows": 4137,
+    "latest_strict_metadata_ready_rows": 1153,
+    "latest_strict_metadata_ready_ratio": 0.278704,
     "strict_metadata_missing_fields": {
       "cancellation_deadline": 133945,
       "tax_inclusion": 126978,
       "cancellation_class": 120454,
-      "breakfast_included": 68141,
+      "breakfast_included": 68208,
       "room_size": 3919
     },
-    "nightly_adr_rows": 232784,
+    "nightly_adr_rows": 232868,
     "nightly_adr_ratio": 1.0
   },
   "sources": [
@@ -67,21 +67,21 @@
     },
     {
       "source_platform": "official",
-      "rows": 232048,
+      "rows": 232132,
       "hotels": 33,
-      "known_room_size_rows": 228129,
-      "known_tax_rows": 105428,
-      "known_cancellation_policy_rows": 133218,
-      "known_cancellation_class_rows": 111594,
-      "known_cancellation_deadline_rows": 98103,
+      "known_room_size_rows": 228213,
+      "known_tax_rows": 105512,
+      "known_cancellation_policy_rows": 133302,
+      "known_cancellation_class_rows": 111678,
+      "known_cancellation_deadline_rows": 98187,
       "known_cancellation_schedule_rows": 5200,
-      "strict_metadata_ready_rows": 56624,
-      "strict_metadata_ready_ratio": 0.244018,
+      "strict_metadata_ready_rows": 56641,
+      "strict_metadata_ready_ratio": 0.244003,
       "strict_metadata_missing_fields": {
         "cancellation_deadline": 133945,
         "tax_inclusion": 126620,
         "cancellation_class": 120454,
-        "breakfast_included": 68141,
+        "breakfast_included": 68208,
         "room_size": 3919
       }
     }
@@ -238,9 +238,9 @@
     {
       "hotel_id": "mo_taipei",
       "source_platform": "official",
-      "rows": 8073,
+      "rows": 8140,
       "missing_fields": {
-        "breakfast_included": 8031,
+        "breakfast_included": 8098,
         "cancellation_deadline": 2925
       }
     },
@@ -511,15 +511,6 @@
       }
     },
     {
-      "hotel_id": "mo_taipei",
-      "source_platform": "official",
-      "rows": 73,
-      "latest_queried_at": "2026-12-30 08:58:11.776438",
-      "missing_fields": {
-        "breakfast_included": 73
-      }
-    },
-    {
       "hotel_id": "grand_hilai_taipei",
       "source_platform": "official",
       "rows": 72,
@@ -537,6 +528,15 @@
       "latest_queried_at": "2026-11-30 03:49:37.874931",
       "missing_fields": {
         "breakfast_included": 70
+      }
+    },
+    {
+      "hotel_id": "mo_taipei",
+      "source_platform": "official",
+      "rows": 67,
+      "latest_queried_at": "2026-12-30 15:34:56.224295",
+      "missing_fields": {
+        "breakfast_included": 67
       }
     },
     {
@@ -767,9 +767,9 @@
     {
       "hotel_id": "mo_taipei",
       "source_platform": "official",
-      "rows": 8073,
+      "rows": 8140,
       "missing_fields": {
-        "breakfast_included": 8031,
+        "breakfast_included": 8098,
         "cancellation_deadline": 2925
       },
       "review_status": "blocked_source_unavailable",
@@ -1469,10 +1469,10 @@
     {
       "hotel_id": "mo_taipei",
       "source_platform": "official",
-      "rows": 73,
-      "latest_queried_at": "2026-12-30 08:58:11.776438",
+      "rows": 67,
+      "latest_queried_at": "2026-12-30 15:34:56.224295",
       "missing_fields": {
-        "breakfast_included": 73
+        "breakfast_included": 67
       },
       "review_status": "blocked_no_explicit_label",
       "reviewed_at": "2026-12-24",
