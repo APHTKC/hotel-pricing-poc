@@ -14,6 +14,8 @@ from scrapers.adapters.gobooking import (
     GobookingScraper,
     PROPERTIES,
     goto_when_content_ready,
+    booking_base,
+    tango_stay_matches,
     parse_room_size,
     resolve_room_size,
     split_tax_inclusive_total,
@@ -351,7 +353,7 @@ def test_tango_linsen_uses_official_early_bird_plan_without_inferred_components(
     assert prop["breakfast_included"] is False
     assert prop["tax_inclusion"].value == "included"
     assert prop["tax_components_verified"] is False
-    assert prop["cancellation"] == "入住前至少14天取消可全額退款"
+    assert prop["cancellation"] == "入住14天前取消可全額退款"
 
 
 def test_tango_changan_uses_official_annual_plan_without_inferred_components():
@@ -362,7 +364,7 @@ def test_tango_changan_uses_official_annual_plan_without_inferred_components():
     assert prop["breakfast_included"] is True
     assert prop["tax_inclusion"].value == "included"
     assert prop["tax_components_verified"] is False
-    assert prop["cancellation"] == "入住前至少14天取消可全額退款"
+    assert prop["cancellation"] == "入住14天前取消可全額退款"
 
 
 def test_tango_changan_is_enabled_after_cross_environment_validation():
@@ -679,3 +681,22 @@ def test_gobooking_hidden_room_remains_empty_but_browser_errors_propagate(monkey
     assert _collect_fleur(monkeypatch, [PlaywrightTimeoutError("hidden")]) == ([], 1)
     with pytest.raises(RuntimeError, match="page closed"):
         _collect_fleur(monkeypatch, [RuntimeError("page closed")])
+
+
+def test_gobooking_uses_confirmed_tango_domains_only():
+    slugs = [p["slug"] for k, p in PROPERTIES.items() if k.startswith("tango_hotel_")]
+    assert len(slugs) == 8
+    for slug in slugs:
+        assert booking_base(slug) == f"https://tango.gobooking.com.tw/zh-TW/{slug}/"
+    for slug in ("TANGO-UNKNOWN", "UNITED-TP"):
+        assert booking_base(slug) == f"https://hotel.gobooking.com.tw/zh-TW/{slug}/"
+
+
+@pytest.mark.parametrize("index, value", [(0, "2027-01-15"), (1, "2"), (2, "3"), (3, "1"), (0, None)])
+def test_tango_reservation_requires_exact_stay_and_occupancy(index, value):
+    values = ["2027-01-13", "1", "2", "0"]
+    page = MagicMock()
+    page.evaluate = AsyncMock(return_value=values)
+    assert asyncio.run(tango_stay_matches(page, "2027-01-13", 2))
+    values[index] = value
+    assert not asyncio.run(tango_stay_matches(page, "2027-01-13", 2))

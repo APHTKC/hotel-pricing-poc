@@ -331,9 +331,13 @@ def test_daily_job_skips_supplemental_weekly_hotels_outside_sunday(monkeypatch, 
     assert store.rows == []
 
 
-def test_weekly_supplemental_hotels_collect_only_representative_lead_days(monkeypatch, tmp_path):
+@pytest.mark.parametrize("hotel_id, leads", [
+    ("supplemental_hotel", {"14", "60"}),
+    ("tango_hotel_taipei_linsen", {"60"}),
+])
+def test_weekly_supplemental_hotels_collect_only_representative_lead_days(monkeypatch, tmp_path, hotel_id, leads):
     hotel = Hotel(
-        id="supplemental_hotel",
+        id=hotel_id,
         name="Supplemental Hotel",
         short_name="Supplemental",
         city="Taipei",
@@ -362,9 +366,9 @@ def test_weekly_supplemental_hotels_collect_only_representative_lead_days(monkey
         )
     )
 
-    assert scraper.calls == 2
+    assert scraper.calls == len(leads)
     assert scraper.closed is True
-    assert {failure["lead_days"] for failure in result.failures} == {"14", "60"}
+    assert {failure["lead_days"] for failure in result.failures} == leads
 
 
 def test_invalid_prices_cannot_count_as_official_coverage():

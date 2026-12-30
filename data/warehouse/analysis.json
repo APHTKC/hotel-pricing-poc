@@ -16,34 +16,34 @@
     },
     {
       "month": "2026-12",
-      "sha256": "f36074c6d8f2897ec0f3d05274815a6e5892d4075ee99bc3a8b6a482af1f5401"
+      "sha256": "dee0137132ef7eb580a377a41abd2710d9af7579beba4b9eeb56566bdc7d08fe"
     }
   ],
-  "rows": 232441,
-  "natural_keys": 232441,
+  "rows": 232507,
+  "natural_keys": 232507,
   "hotels": 62,
   "queried_at": {
     "min": "2026-09-04 02:48:48.293979",
-    "max": "2026-12-30 07:58:07.105858"
+    "max": "2026-12-30 08:37:57.295121"
   },
   "quality": {
-    "known_room_size_rows": 228527,
-    "known_room_size_ratio": 0.983161,
-    "known_tax_rows": 105521,
-    "known_tax_ratio": 0.453969,
-    "known_cancellation_policy_rows": 133669,
-    "known_cancellation_policy_ratio": 0.575066,
-    "known_cancellation_class_rows": 112046,
-    "known_cancellation_class_ratio": 0.482041,
-    "known_cancellation_deadline_rows": 98555,
-    "known_cancellation_deadline_ratio": 0.424,
+    "known_room_size_rows": 228593,
+    "known_room_size_ratio": 0.983166,
+    "known_tax_rows": 105587,
+    "known_tax_ratio": 0.454124,
+    "known_cancellation_policy_rows": 133735,
+    "known_cancellation_policy_ratio": 0.575187,
+    "known_cancellation_class_rows": 112112,
+    "known_cancellation_class_ratio": 0.482188,
+    "known_cancellation_deadline_rows": 98621,
+    "known_cancellation_deadline_ratio": 0.424164,
     "known_cancellation_schedule_rows": 5200,
-    "known_cancellation_schedule_ratio": 0.022371,
-    "strict_metadata_ready_rows": 56791,
-    "strict_metadata_ready_ratio": 0.244324,
-    "latest_rows": 4036,
-    "latest_strict_metadata_ready_rows": 1107,
-    "latest_strict_metadata_ready_ratio": 0.274281,
+    "known_cancellation_schedule_ratio": 0.022365,
+    "strict_metadata_ready_rows": 56857,
+    "strict_metadata_ready_ratio": 0.244539,
+    "latest_rows": 3960,
+    "latest_strict_metadata_ready_rows": 1031,
+    "latest_strict_metadata_ready_ratio": 0.260354,
     "strict_metadata_missing_fields": {
       "cancellation_deadline": 133886,
       "tax_inclusion": 126920,
@@ -51,7 +51,7 @@
       "breakfast_included": 68068,
       "room_size": 3914
     },
-    "nightly_adr_rows": 232441,
+    "nightly_adr_rows": 232507,
     "nightly_adr_ratio": 1.0
   },
   "sources": [
@@ -87,16 +87,16 @@
     },
     {
       "source_platform": "official",
-      "rows": 231705,
+      "rows": 231771,
       "hotels": 33,
-      "known_room_size_rows": 227791,
-      "known_tax_rows": 105143,
-      "known_cancellation_policy_rows": 132933,
-      "known_cancellation_class_rows": 111310,
-      "known_cancellation_deadline_rows": 97819,
+      "known_room_size_rows": 227857,
+      "known_tax_rows": 105209,
+      "known_cancellation_policy_rows": 132999,
+      "known_cancellation_class_rows": 111376,
+      "known_cancellation_deadline_rows": 97885,
       "known_cancellation_schedule_rows": 5200,
-      "strict_metadata_ready_rows": 56413,
-      "strict_metadata_ready_ratio": 0.243469,
+      "strict_metadata_ready_rows": 56479,
+      "strict_metadata_ready_ratio": 0.243684,
       "strict_metadata_missing_fields": {
         "cancellation_deadline": 133886,
         "tax_inclusion": 126562,
@@ -445,58 +445,58 @@
     },
     {
       "hotel_id": "tango_hotel_taichung",
-      "rows": 737,
-      "known_room_size_rows": 737,
-      "known_tax_rows": 737,
+      "rows": 744,
+      "known_room_size_rows": 744,
+      "known_tax_rows": 744,
       "unknown_room_size_rows": 0
     },
     {
       "hotel_id": "tango_hotel_taipei_changan",
-      "rows": 780,
-      "known_room_size_rows": 780,
-      "known_tax_rows": 780,
+      "rows": 793,
+      "known_room_size_rows": 793,
+      "known_tax_rows": 793,
       "unknown_room_size_rows": 0
     },
     {
       "hotel_id": "tango_hotel_taipei_fuhsing",
-      "rows": 360,
-      "known_room_size_rows": 360,
-      "known_tax_rows": 360,
+      "rows": 370,
+      "known_room_size_rows": 370,
+      "known_tax_rows": 370,
       "unknown_room_size_rows": 0
     },
     {
       "hotel_id": "tango_hotel_taipei_jiantan",
-      "rows": 544,
-      "known_room_size_rows": 544,
-      "known_tax_rows": 544,
+      "rows": 551,
+      "known_room_size_rows": 551,
+      "known_tax_rows": 551,
       "unknown_room_size_rows": 0
     },
     {
       "hotel_id": "tango_hotel_taipei_linsen",
-      "rows": 240,
-      "known_room_size_rows": 240,
-      "known_tax_rows": 240,
+      "rows": 244,
+      "known_room_size_rows": 244,
+      "known_tax_rows": 244,
       "unknown_room_size_rows": 0
     },
     {
       "hotel_id": "tango_hotel_taipei_nanshi",
-      "rows": 56,
-      "known_room_size_rows": 56,
-      "known_tax_rows": 56,
+      "rows": 63,
+      "known_room_size_rows": 63,
+      "known_tax_rows": 63,
       "unknown_room_size_rows": 0
     },
     {
       "hotel_id": "tango_hotel_taipei_shilin",
-      "rows": 441,
-      "known_room_size_rows": 441,
-      "known_tax_rows": 441,
+      "rows": 448,
+      "known_room_size_rows": 448,
+      "known_tax_rows": 448,
       "unknown_room_size_rows": 0
     },
     {
       "hotel_id": "tango_hotel_taipei_xinyi",
-      "rows": 726,
-      "known_room_size_rows": 726,
-      "known_tax_rows": 726,
+      "rows": 737,
+      "known_room_size_rows": 737,
+      "known_tax_rows": 737,
       "unknown_room_size_rows": 0
     },
     {
@@ -953,65 +953,65 @@
     },
     {
       "hotel_id": "tango_hotel_taichung",
-      "rows": 737,
-      "known_room_size_rows": 737,
-      "known_tax_rows": 737,
+      "rows": 744,
+      "known_room_size_rows": 744,
+      "known_tax_rows": 744,
       "unknown_room_size_rows": 0,
       "unknown_tax_rows": 0
     },
     {
       "hotel_id": "tango_hotel_taipei_changan",
-      "rows": 780,
-      "known_room_size_rows": 780,
-      "known_tax_rows": 780,
+      "rows": 793,
+      "known_room_size_rows": 793,
+      "known_tax_rows": 793,
       "unknown_room_size_rows": 0,
       "unknown_tax_rows": 0
     },
     {
       "hotel_id": "tango_hotel_taipei_fuhsing",
-      "rows": 360,
-      "known_room_size_rows": 360,
-      "known_tax_rows": 360,
+      "rows": 370,
+      "known_room_size_rows": 370,
+      "known_tax_rows": 370,
       "unknown_room_size_rows": 0,
       "unknown_tax_rows": 0
     },
     {
       "hotel_id": "tango_hotel_taipei_jiantan",
-      "rows": 544,
-      "known_room_size_rows": 544,
-      "known_tax_rows": 544,
+      "rows": 551,
+      "known_room_size_rows": 551,
+      "known_tax_rows": 551,
       "unknown_room_size_rows": 0,
       "unknown_tax_rows": 0
     },
     {
       "hotel_id": "tango_hotel_taipei_linsen",
-      "rows": 240,
-      "known_room_size_rows": 240,
-      "known_tax_rows": 240,
+      "rows": 244,
+      "known_room_size_rows": 244,
+      "known_tax_rows": 244,
       "unknown_room_size_rows": 0,
       "unknown_tax_rows": 0
     },
     {
       "hotel_id": "tango_hotel_taipei_nanshi",
-      "rows": 56,
-      "known_room_size_rows": 56,
-      "known_tax_rows": 56,
+      "rows": 63,
+      "known_room_size_rows": 63,
+      "known_tax_rows": 63,
       "unknown_room_size_rows": 0,
       "unknown_tax_rows": 0
     },
     {
       "hotel_id": "tango_hotel_taipei_shilin",
-      "rows": 441,
-      "known_room_size_rows": 441,
-      "known_tax_rows": 441,
+      "rows": 448,
+      "known_room_size_rows": 448,
+      "known_tax_rows": 448,
       "unknown_room_size_rows": 0,
       "unknown_tax_rows": 0
     },
     {
       "hotel_id": "tango_hotel_taipei_xinyi",
-      "rows": 726,
-      "known_room_size_rows": 726,
-      "known_tax_rows": 726,
+      "rows": 737,
+      "known_room_size_rows": 737,
+      "known_tax_rows": 737,
       "unknown_room_size_rows": 0,
       "unknown_tax_rows": 0
     },

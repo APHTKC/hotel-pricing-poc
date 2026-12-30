@@ -15664,18 +15664,18 @@
     "gobooking:tango_hotel_taichung": {
       "adapter": "gobooking",
       "hotel_id": "tango_hotel_taichung",
-      "attempts": 71,
-      "successes": 67,
+      "attempts": 72,
+      "successes": 68,
       "failures": 4,
       "blocked_count": 0,
-      "consecutive_failures": 3,
-      "total_response_ms": 657498.5117890006,
-      "average_response_ms": 9260.54,
-      "success_rate": 0.9437,
-      "last_status": "failed",
-      "last_attempt_at": "2026-12-27T01:51:12.368730+00:00",
-      "last_success_at": "2026-12-13T09:56:21.489105+00:00",
-      "cooldown_until": "2026-12-27T13:51:12.368730+00:00",
+      "consecutive_failures": 0,
+      "total_response_ms": 661826.1027890006,
+      "average_response_ms": 9192.03,
+      "success_rate": 0.9444,
+      "last_status": "success",
+      "last_attempt_at": "2026-12-30T08:37:18.754951+00:00",
+      "last_success_at": "2026-12-30T08:37:18.754951+00:00",
+      "cooldown_until": null,
       "daily": {
         "2026-11-05": {
           "attempts": 6,
@@ -15814,25 +15814,33 @@
           "failures_by_lead_days": {
             "14": 1
           }
+        },
+        "2026-12-30": {
+          "attempts": 1,
+          "successes": 1,
+          "failures": 0,
+          "blocked": 0,
+          "response_ms": 4327.59,
+          "success_rate": 1.0,
+          "average_response_ms": 4327.59
         }
-      },
-      "last_failure_http_status": null
+      }
     },
     "gobooking:tango_hotel_taipei_jiantan": {
       "adapter": "gobooking",
       "hotel_id": "tango_hotel_taipei_jiantan",
-      "attempts": 71,
-      "successes": 68,
+      "attempts": 72,
+      "successes": 69,
       "failures": 3,
       "blocked_count": 0,
-      "consecutive_failures": 3,
-      "total_response_ms": 476297.2708679988,
-      "average_response_ms": 6708.41,
-      "success_rate": 0.9577,
-      "last_status": "failed",
-      "last_attempt_at": "2026-12-27T01:51:16.250400+00:00",
-      "last_success_at": "2026-12-13T09:56:36.510522+00:00",
-      "cooldown_until": "2026-12-27T13:51:16.250400+00:00",
+      "consecutive_failures": 0,
+      "total_response_ms": 480950.26986799884,
+      "average_response_ms": 6679.86,
+      "success_rate": 0.9583,
+      "last_status": "success",
+      "last_attempt_at": "2026-12-30T08:37:25.902867+00:00",
+      "last_success_at": "2026-12-30T08:37:25.902867+00:00",
+      "cooldown_until": null,
       "daily": {
         "2026-11-05": {
           "attempts": 6,
@@ -15971,25 +15979,33 @@
           "failures_by_lead_days": {
             "14": 1
           }
+        },
+        "2026-12-30": {
+          "attempts": 1,
+          "successes": 1,
+          "failures": 0,
+          "blocked": 0,
+          "response_ms": 4653.0,
+          "success_rate": 1.0,
+          "average_response_ms": 4653.0
         }
-      },
-      "last_failure_http_status": null
+      }
     },
     "gobooking:tango_hotel_taipei_xinyi": {
       "adapter": "gobooking",
       "hotel_id": "tango_hotel_taipei_xinyi",
-      "attempts": 71,
-      "successes": 66,
+      "attempts": 72,
+      "successes": 67,
       "failures": 5,
       "blocked_count": 0,
-      "consecutive_failures": 3,
-      "total_response_ms": 688273.9357189997,
-      "average_response_ms": 9694.0,
-      "success_rate": 0.9296,
-      "last_status": "failed",
-      "last_attempt_at": "2026-12-27T01:51:19.850715+00:00",
-      "last_success_at": "2026-12-13T09:56:55.397355+00:00",
-      "cooldown_until": "2026-12-27T13:51:19.850715+00:00",
+      "consecutive_failures": 0,
+      "total_response_ms": 694631.9357189997,
+      "average_response_ms": 9647.67,
+      "success_rate": 0.9306,
+      "last_status": "success",
+      "last_attempt_at": "2026-12-30T08:36:46.371315+00:00",
+      "last_success_at": "2026-12-30T08:36:46.371315+00:00",
+      "cooldown_until": null,
       "daily": {
         "2026-11-05": {
           "attempts": 6,
@@ -16128,25 +16144,33 @@
           "failures_by_lead_days": {
             "14": 1
           }
+        },
+        "2026-12-30": {
+          "attempts": 1,
+          "successes": 1,
+          "failures": 0,
+          "blocked": 0,
+          "response_ms": 6358.0,
+          "success_rate": 1.0,
+          "average_response_ms": 6358.0
         }
-      },
-      "last_failure_http_status": null
+      }
     },
     "gobooking:tango_hotel_taipei_shilin": {
       "adapter": "gobooking",
       "hotel_id": "tango_hotel_taipei_shilin",
-      "attempts": 71,
-      "successes": 66,
+      "attempts": 72,
+      "successes": 67,
       "failures": 5,
       "blocked_count": 0,
-      "consecutive_failures": 3,
-      "total_response_ms": 535585.1379650002,
-      "average_response_ms": 7543.45,
-      "success_rate": 0.9296,
-      "last_status": "failed",
-      "last_attempt_at": "2026-12-27T01:51:23.229792+00:00",
-      "last_success_at": "2026-12-13T09:57:09.606760+00:00",
-      "cooldown_until": "2026-12-27T13:51:23.229792+00:00",
+      "consecutive_failures": 0,
+      "total_response_ms": 539874.7199650003,
+      "average_response_ms": 7498.26,
+      "success_rate": 0.9306,
+      "last_status": "success",
+      "last_attempt_at": "2026-12-30T08:37:32.720786+00:00",
+      "last_success_at": "2026-12-30T08:37:32.720786+00:00",
+      "cooldown_until": null,
       "daily": {
         "2026-11-05": {
           "attempts": 6,
@@ -16285,25 +16309,33 @@
           "failures_by_lead_days": {
             "14": 1
           }
+        },
+        "2026-12-30": {
+          "attempts": 1,
+          "successes": 1,
+          "failures": 0,
+          "blocked": 0,
+          "response_ms": 4289.58,
+          "success_rate": 1.0,
+          "average_response_ms": 4289.58
         }
-      },
-      "last_failure_http_status": null
+      }
     },
     "gobooking:tango_hotel_taipei_linsen": {
       "adapter": "gobooking",
       "hotel_id": "tango_hotel_taipei_linsen",
-      "attempts": 71,
-      "successes": 64,
+      "attempts": 72,
+      "successes": 65,
       "failures": 5,
       "blocked_count": 0,
-      "consecutive_failures": 3,
-      "total_response_ms": 419194.02611200156,
-      "average_response_ms": 5904.14,
-      "success_rate": 0.9275,
-      "last_status": "failed",
-      "last_attempt_at": "2026-12-27T01:51:26.724441+00:00",
-      "last_success_at": "2026-12-13T09:57:19.586468+00:00",
-      "cooldown_until": "2026-12-27T13:51:26.724441+00:00",
+      "consecutive_failures": 0,
+      "total_response_ms": 422633.3281120016,
+      "average_response_ms": 5869.91,
+      "success_rate": 0.9286,
+      "last_status": "success",
+      "last_attempt_at": "2026-12-30T08:37:38.618223+00:00",
+      "last_success_at": "2026-12-30T08:37:38.618223+00:00",
+      "cooldown_until": null,
       "daily": {
         "2026-11-05": {
           "attempts": 6,
@@ -16443,26 +16475,34 @@
           "failures_by_lead_days": {
             "14": 1
           }
+        },
+        "2026-12-30": {
+          "attempts": 1,
+          "successes": 1,
+          "failures": 0,
+          "blocked": 0,
+          "response_ms": 3439.3,
+          "success_rate": 1.0,
+          "average_response_ms": 3439.3
         }
       },
-      "empty_responses": 2,
-      "last_failure_http_status": null
+      "empty_responses": 2
     },
     "gobooking:tango_hotel_taipei_changan": {
       "adapter": "gobooking",
       "hotel_id": "tango_hotel_taipei_changan",
-      "attempts": 71,
-      "successes": 65,
+      "attempts": 72,
+      "successes": 66,
       "failures": 6,
       "blocked_count": 0,
-      "consecutive_failures": 3,
-      "total_response_ms": 809104.8751809997,
-      "average_response_ms": 11395.84,
-      "success_rate": 0.9155,
-      "last_status": "failed",
-      "last_attempt_at": "2026-12-27T01:51:30.570324+00:00",
-      "last_success_at": "2026-12-13T09:57:41.622187+00:00",
-      "cooldown_until": "2026-12-27T13:51:30.570324+00:00",
+      "consecutive_failures": 0,
+      "total_response_ms": 814952.3521809997,
+      "average_response_ms": 11318.78,
+      "success_rate": 0.9167,
+      "last_status": "success",
+      "last_attempt_at": "2026-12-30T08:37:46.964505+00:00",
+      "last_success_at": "2026-12-30T08:37:46.964505+00:00",
+      "cooldown_until": null,
       "daily": {
         "2026-11-05": {
           "attempts": 6,
@@ -16601,9 +16641,17 @@
           "failures_by_lead_days": {
             "14": 1
           }
+        },
+        "2026-12-30": {
+          "attempts": 1,
+          "successes": 1,
+          "failures": 0,
+          "blocked": 0,
+          "response_ms": 5847.48,
+          "success_rate": 1.0,
+          "average_response_ms": 5847.48
         }
-      },
-      "last_failure_http_status": null
+      }
     },
     "gobooking:k_hotel_taipei_songjiang": {
       "adapter": "gobooking",
@@ -16635,18 +16683,18 @@
     "gobooking:tango_hotel_taipei_fuhsing": {
       "adapter": "gobooking",
       "hotel_id": "tango_hotel_taipei_fuhsing",
-      "attempts": 47,
-      "successes": 42,
+      "attempts": 48,
+      "successes": 43,
       "failures": 5,
       "blocked_count": 0,
-      "consecutive_failures": 3,
-      "total_response_ms": 463831.3180600002,
-      "average_response_ms": 9868.75,
-      "success_rate": 0.8936,
-      "last_status": "failed",
-      "last_attempt_at": "2026-12-27T01:51:34.154064+00:00",
-      "last_success_at": "2026-12-13T09:58:00.278799+00:00",
-      "cooldown_until": "2026-12-27T13:51:34.154064+00:00",
+      "consecutive_failures": 0,
+      "total_response_ms": 469119.38006000017,
+      "average_response_ms": 9773.32,
+      "success_rate": 0.8958,
+      "last_status": "success",
+      "last_attempt_at": "2026-12-30T08:37:54.730122+00:00",
+      "last_success_at": "2026-12-30T08:37:54.730122+00:00",
+      "cooldown_until": null,
       "daily": {
         "2026-11-09": {
           "attempts": 12,
@@ -16749,26 +16797,34 @@
           "failures_by_lead_days": {
             "14": 1
           }
+        },
+        "2026-12-30": {
+          "attempts": 1,
+          "successes": 1,
+          "failures": 0,
+          "blocked": 0,
+          "response_ms": 5288.06,
+          "success_rate": 1.0,
+          "average_response_ms": 5288.06
         }
-      },
-      "last_failure_http_status": null
+      }
     },
     "gobooking:tango_hotel_taipei_nanshi": {
       "adapter": "gobooking",
       "hotel_id": "tango_hotel_taipei_nanshi",
-      "attempts": 11,
-      "successes": 8,
+      "attempts": 12,
+      "successes": 9,
       "failures": 3,
       "empty_responses": 0,
       "blocked_count": 0,
-      "consecutive_failures": 3,
-      "total_response_ms": 124149.55081000028,
-      "average_response_ms": 11286.32,
-      "success_rate": 0.7273,
-      "last_status": "failed",
-      "last_attempt_at": "2026-12-27T01:52:29.503255+00:00",
-      "last_success_at": "2026-12-13T09:58:14.576687+00:00",
-      "cooldown_until": "2026-12-27T13:52:29.503255+00:00",
+      "consecutive_failures": 0,
+      "total_response_ms": 129583.32281000027,
+      "average_response_ms": 10798.61,
+      "success_rate": 0.75,
+      "last_status": "success",
+      "last_attempt_at": "2026-12-30T08:38:02.728893+00:00",
+      "last_success_at": "2026-12-30T08:38:02.728893+00:00",
+      "cooldown_until": null,
       "daily": {
         "2026-11-22": {
           "attempts": 2,
@@ -16826,9 +16882,17 @@
           "failures_by_lead_days": {
             "14": 1
           }
+        },
+        "2026-12-30": {
+          "attempts": 1,
+          "successes": 1,
+          "failures": 0,
+          "blocked": 0,
+          "response_ms": 5433.77,
+          "success_rate": 1.0,
+          "average_response_ms": 5433.77
         }
-      },
-      "last_failure_http_status": null
+      }
     }
   }
 }

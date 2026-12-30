@@ -134,9 +134,10 @@ PROPERTIES = {
     },
     "tango_hotel_taipei_linsen": {
         "slug": "TANGO-TPLS",
+        "minimum_lead_days": 30,
         "plan_code": "7ee53cc4-7955-482e-aafd-e9bfd3664a5d",
         "plan_name": "早鳥住房專案",
-        "cancellation": "入住前至少14天取消可全額退款",
+        "cancellation": "入住14天前取消可全額退款",
         "breakfast_included": False,
         # The official package confirms that prices include service charges
         # and tax, but does not publish their individual percentages.
@@ -147,7 +148,7 @@ PROPERTIES = {
         "slug": "TANGO-TPCA",
         "plan_code": "91eb7239-4c52-49ca-9527-86108843020d",
         "plan_name": "【年度住房】優惠專案",
-        "cancellation": "入住前至少14天取消可全額退款",
+        "cancellation": "入住14天前取消可全額退款",
         "breakfast_included": True,
         # The official package confirms that prices include service charges
         # and tax, but does not publish their individual percentages.
@@ -155,6 +156,24 @@ PROPERTIES = {
         "tax_components_verified": False,
     },
 }
+
+
+TANGO_SLUGS = {
+    "TANGO-TC", "TANGO-TPJT", "TANGO-TPXY", "TANGO-TPNS",
+    "TANGO-TPSL", "TANGO-TPFH", "TANGO-TPLS", "TANGO-TPCA",
+}
+
+
+def booking_base(slug: str) -> str:
+    host = "tango" if slug in TANGO_SLUGS else "hotel"
+    return f"https://{host}.gobooking.com.tw/zh-TW/{slug}/"
+
+
+async def tango_stay_matches(page, arrival: str, adults: int) -> bool:
+    values = await page.evaluate("""() => [
+        'ArrivalDate', 'StayNight', 'Rooms[0].StayAdult', 'Rooms[0].StayChild'
+    ].map(name => document.getElementsByName(name)[0]?.value)""")
+    return values == [arrival, "1", str(adults), "0"]
 
 
 def parse_room_size(text: str) -> Decimal | None:
@@ -251,10 +270,12 @@ class GobookingScraper(CapellaScraper):
 
         prop = PROPERTIES[hotel.id]
         package_url = (
-            f"https://hotel.gobooking.com.tw/zh-TW/{prop['slug']}/"
+            booking_base(prop["slug"]) +
             f"Packages/Details/{prop['plan_code']}"
         )
         queried_at = datetime.now(UTC)
+        if booking_lead_days(check_in, queried_at, hotel.timezone) < prop.get("minimum_lead_days", 0):
+            return []
         page = await self._page()
         try:
             rooms = page.locator(".js-package-room").first
@@ -304,7 +325,7 @@ class GobookingScraper(CapellaScraper):
             if not room_code:
                 continue
             reserve_url = (
-                f"https://hotel.gobooking.com.tw/zh-TW/{prop['slug']}/"
+                booking_base(prop["slug"]) +
                 "Reservations/Reserve?"
                 f"packageId={prop['plan_code']}&packageRoomId={room_code}"
                 f"&arrival={arrival}"
@@ -322,6 +343,8 @@ class GobookingScraper(CapellaScraper):
                 # An individual room may have no visible offer for this arrival.
                 continue
             try:
+                if prop["slug"] in TANGO_SLUGS and not await tango_stay_matches(page, arrival, adults):
+                    raise ValueError("Mismatched GoBooking occupancy or stay")
                 total = parse_money(await price.inner_text())
                 if total <= 0:
                     raise ValueError("Non-positive total")

@@ -12,6 +12,7 @@ from uuid import uuid4
 from app.models import Hotel, JobResult
 from app.settings import Settings, get_settings
 from config.loader import load_hotels
+from scrapers.adapters.gobooking import PROPERTIES as GOBOOKING_PROPERTIES
 from scrapers.registry import get_scraper
 from services.adapter_health import AdapterHealthStore, BackoffPolicy, status_code_from_exception
 from services.pricing import field, nightly_adr_twd, one_night_arrival, standard_occupancy
@@ -321,7 +322,9 @@ async def run_daily_rates(
             lead_days_to_collect = parse_lead_days(settings.lead_days)
             if hotel.market_scope == "supplemental":
                 lead_days_to_collect = tuple(
-                    day for day in lead_days_to_collect if day in SUPPLEMENTAL_LEAD_DAYS
+                    day for day in lead_days_to_collect
+                    if day in SUPPLEMENTAL_LEAD_DAYS
+                    and day >= GOBOOKING_PROPERTIES.get(hotel.id, {}).get("minimum_lead_days", 0)
                 )
             elif hotel.recheck_lead_days:
                 # Sample one day farther out so tomorrow's regular lead day
