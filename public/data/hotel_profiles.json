@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30",
+  "updated_at": "2026-12-31",
   "profiles": [
     {
       "hotel_id": "intercontinental_taipei",
@@ -249,9 +249,9 @@
       ],
       "facilities": {"pool": true, "fitness": true, "spa": true, "sauna": true, "steam_room": true},
       "facility_notes": {
-        "zh": "2026-11-20 依官方健身中心與 SPA 頁重新核實：健身中心使用 Technogym 設備，24 小時開放（07:00–20:00 有人員服務）；六樓花園戶外溫水泳池為 07:00–20:00；SPA 為 10:00–21:00，SPA、健身與康體設施最低使用年齡為 16 歲。三溫暖與蒸氣室依既有官方 SPA 設施資訊保留為有。",
-        "en": "Reverified on 2026-11-20 against the official Fitness Centre and Spa pages: the fitness center uses Technogym equipment and is open 24 hours with staff from 07:00–20:00; the landscaped outdoor heated pool on Level 6 is open 07:00–20:00; and the Spa is open 10:00–21:00. The minimum age for spa, fitness, and wellness facilities is 16. Sauna and steam-room availability remains supported by the existing official spa information.",
-        "ja": "2026-11-20に公式フィットネスセンターとスパページで再確認しました。Technogymを備えたフィットネスは24時間（スタッフ対応07:00～20:00）、6階の庭園型屋外温水プールは07:00～20:00、スパは10:00～21:00です。スパ、フィットネス、ウェルネス施設の利用は16歳以上です。サウナとスチームルームは既存の公式スパ情報に基づき「あり」としています。"
+        "zh": "2026-11-20 依官方健身中心與 SPA 頁重新核實：健身中心使用 Technogym 設備，24 小時開放（07:00–20:00 有人員服務）；六樓花園戶外溫水泳池為 07:00–20:00；SPA 為 10:00–21:00，SPA、健身與康體設施最低使用年齡為 16 歲。三溫暖與蒸氣室依既有官方 SPA 設施資訊保留為有。 宴會形式下，Grand Ballroom 面積 960 平方公尺，最多可容納 780 人。Mandarin Ballroom 面積 500 平方公尺，最多可容納 336 人。",
+        "en": "Reverified on 2026-11-20 against the official Fitness Centre and Spa pages: the fitness center uses Technogym equipment and is open 24 hours with staff from 07:00–20:00; the landscaped outdoor heated pool on Level 6 is open 07:00–20:00; and the Spa is open 10:00–21:00. The minimum age for spa, fitness, and wellness facilities is 16. Sauna and steam-room availability remains supported by the existing official spa information. The 960 m² Grand Ballroom seats up to 780 for banquets. The 500 m² Mandarin Ballroom seats up to 336.",
+        "ja": "2026-11-20に公式フィットネスセンターとスパページで再確認しました。Technogymを備えたフィットネスは24時間（スタッフ対応07:00～20:00）、6階の庭園型屋外温水プールは07:00～20:00、スパは10:00～21:00です。スパ、フィットネス、ウェルネス施設の利用は16歳以上です。サウナとスチームルームは既存の公式スパ情報に基づき「あり」としています。 宴会形式では、Grand Ballroom（960㎡）は最大780名、Mandarin Ballroom（500㎡）は最大336名まで利用できます。"
       },
       "lounge": {
         "available": true,
@@ -338,7 +338,25 @@
           "restaurant_url": "https://guide.michelin.com/tw/en/taipei-region/taipei/restaurant/tajimaya-shabu-shabu"
         }
       ],
+      "banquet_evidence": {
+        "source_type": "official",
+        "source_url": "https://www.mandarinoriental.com/en/taipei/songshan/celebrate",
+        "observed_at": "2026-12-31",
+        "venues": [
+          {
+            "venue": "Grand Ballroom",
+            "area_sqm": 960,
+            "banquet_capacity": 780
+          },
+          {
+            "venue": "Mandarin Ballroom",
+            "area_sqm": 500,
+            "banquet_capacity": 336
+          }
+        ]
+      },
       "source_urls": [
+        "https://www.mandarinoriental.com/en/taipei/songshan/celebrate",
         "https://cms.mandarinoriental.com/en/taipei/songshan/about",
         "https://www.mandarinoriental.com/en/taipei/songshan/wellness/the-spa",
         "https://www.mandarinoriental.com/en/taipei/songshan/wellness/fitness",
@@ -931,9 +949,9 @@
         "steam_room": {"source_type": "official", "source_url": "https://www.regenttaiwan.com/wellness", "observed_at": "2026-12-02"}
       },
       "facility_notes": {
-        "zh": "官網公告 B3 三溫暖於 2026 年 9 月 24 日至 11 月 30 日暫停開放；B3 健身中心於 11 月 30 日暫停開放，21 樓戶外泳池於 12 月 14 日暫停開放。一般開放時間為泳池 07:00–22:00、沐蘭 SPA 10:00–23:00（最晚預約 20:00）、健身中心 06:00–22:30、三溫暖 07:00–22:30（最晚入場 22:00，限 16 歲以上）。官網舒體健身頁確認 B3 三溫暖區設有蒸氣室，館方規定該區不得使用手機。",
-        "en": "The official hotel notice states that the B3 sauna is temporarily closed from September 24 through November 30, 2026; the B3 fitness center is closed on November 30, and the 21F outdoor pool is closed on December 14. Normal hours are 07:00–22:00 for the pool, 10:00–23:00 for Wellspring Spa (last appointment 20:00), 06:00–22:30 for the fitness center, and 07:00–22:30 for the sauna (last entry 22:00; ages 16+). The hotel's wellness page confirms a steam room in the B3 sauna area and prohibits mobile phone use there.",
-        "ja": "公式案内では、B3サウナは2026年9月24日から11月30日まで一時休止、B3フィットネスセンターは11月30日、21階屋外プールは12月14日に休止します。通常営業時間は、プール07:00–22:00、沐蘭SPA 10:00–23:00（最終予約20:00）、フィットネスセンター06:00–22:30、サウナ07:00–22:30（最終入場22:00、16歳以上）です。ホテル公式のウェルネスページによると、地下3階のサウナエリアにはスチームルームがあり、同エリアでの携帯電話の使用は禁止されています。"
+        "zh": "官網公告 B3 三溫暖於 2026 年 9 月 24 日至 11 月 30 日暫停開放；B3 健身中心於 11 月 30 日暫停開放，21 樓戶外泳池於 12 月 14 日暫停開放。一般開放時間為泳池 07:00–22:00、沐蘭 SPA 10:00–23:00（最晚預約 20:00）、健身中心 06:00–22:30、三溫暖 07:00–22:30（最晚入場 22:00，限 16 歲以上）。官網舒體健身頁確認 B3 三溫暖區設有蒸氣室，館方規定該區不得使用手機。 晶華宴會廳面積 888 平方公尺，宴會形式可容納 600 人。萬象廳面積 470 平方公尺，可容納 276 人入席。",
+        "en": "The official hotel notice states that the B3 sauna is temporarily closed from September 24 through November 30, 2026; the B3 fitness center is closed on November 30, and the 21F outdoor pool is closed on December 14. Normal hours are 07:00–22:00 for the pool, 10:00–23:00 for Wellspring Spa (last appointment 20:00), 06:00–22:30 for the fitness center, and 07:00–22:30 for the sauna (last entry 22:00; ages 16+). The hotel's wellness page confirms a steam room in the B3 sauna area and prohibits mobile phone use there. The ballroom seats 600 for banquets in 888 m². For a smaller banquet, 萬象廳 seats 276 in 470 m².",
+        "ja": "公式案内では、B3サウナは2026年9月24日から11月30日まで一時休止、B3フィットネスセンターは11月30日、21階屋外プールは12月14日に休止します。通常営業時間は、プール07:00–22:00、沐蘭SPA 10:00–23:00（最終予約20:00）、フィットネスセンター06:00–22:30、サウナ07:00–22:30（最終入場22:00、16歳以上）です。ホテル公式のウェルネスページによると、地下3階のサウナエリアにはスチームルームがあり、同エリアでの携帯電話の使用は禁止されています。 宴会形式では、晶華宴会場（888㎡）は600名、萬象廳（470㎡）は276名まで利用できます。"
       },
       "lounge": {"available": true, "name": "Tai Pan Lounge", "kind": "executive_lounge", "source_type": "official", "source_url": "https://www.ihg.com/regent/hotels/jp/ja/taipei/tperg/hoteldetail/rooms-and-suites", "observed_at": "2026-11-17"},
       "room_snapshot": {
@@ -990,7 +1008,25 @@
           "restaurant_url": "https://guide.michelin.com/tw/en/taipei-region/taipei/restaurant/robin-s-teppanyaki"
         }
       ],
+      "banquet_evidence": {
+        "source_type": "official",
+        "source_url": "https://www.regenttaiwan.com/occasions/event-venues",
+        "observed_at": "2026-12-31",
+        "venues": [
+          {
+            "venue": "宴會廳",
+            "area_sqm": 888,
+            "banquet_capacity": 600
+          },
+          {
+            "venue": "萬象廳",
+            "area_sqm": 470,
+            "banquet_capacity": 276
+          }
+        ]
+      },
       "source_urls": [
+        "https://www.regenttaiwan.com/occasions/event-venues",
         "https://www.regenttaiwan.com/wellness",
         "https://www.regenttaiwan.com/accommodation",
         "https://www.regenttaiwan.com/about/",

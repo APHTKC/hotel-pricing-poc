@@ -627,3 +627,23 @@ def test_taipei_fitness_equipment_and_access_have_property_specific_evidence():
         assert profile["facilities"]["fitness"] is True
         for lang, term in zip(("zh", "en", "ja"), terms):
             assert term in profile["facility_notes"][lang]
+
+
+def test_taipei_banquet_capacities_keep_each_venue_and_layout_separate():
+    data = json.loads(Path("public/data/hotel_profiles.json").read_bytes())
+    profiles = {profile["hotel_id"]: profile for profile in data["profiles"]}
+    for hotel_id, url, venues in (
+        ("regent_taipei", "https://www.regenttaiwan.com/occasions/event-venues",
+         {"宴會廳": (888, 600), "萬象廳": (470, 276)}),
+        ("mo_taipei", "https://www.mandarinoriental.com/en/taipei/songshan/celebrate",
+         {"Grand Ballroom": (960, 780), "Mandarin Ballroom": (500, 336)}),
+    ):
+        profile = profiles[hotel_id]
+        evidence = profile["banquet_evidence"]
+        assert evidence["source_type"] == "official"
+        assert evidence["source_url"] == url and url in profile["source_urls"]
+        actual = {v["venue"]: (v["area_sqm"], v["banquet_capacity"]) for v in evidence["venues"]}
+        for name, dimensions in venues.items():
+            assert actual[name] == dimensions
+            for lang in ("zh", "en", "ja"):
+                assert all(str(n) in profile["facility_notes"][lang] for n in dimensions)
