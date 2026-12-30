@@ -785,17 +785,17 @@
     "okura:okura_prestige_taipei": {
       "adapter": "okura",
       "hotel_id": "okura_prestige_taipei",
-      "attempts": 456,
-      "successes": 354,
+      "attempts": 457,
+      "successes": 355,
       "failures": 102,
       "blocked_count": 0,
       "consecutive_failures": 0,
-      "total_response_ms": 7509643.470066008,
-      "average_response_ms": 16468.52,
-      "success_rate": 0.7763,
+      "total_response_ms": 7521700.487066008,
+      "average_response_ms": 16458.86,
+      "success_rate": 0.7768,
       "last_status": "success",
-      "last_attempt_at": "2026-12-30T14:05:17.668074+00:00",
-      "last_success_at": "2026-12-30T14:05:17.668074+00:00",
+      "last_attempt_at": "2026-12-30T15:07:38.100389+00:00",
+      "last_success_at": "2026-12-30T15:07:38.100389+00:00",
       "cooldown_until": null,
       "daily": {
         "2026-09-24": {
@@ -1542,13 +1542,13 @@
           "average_response_ms": 9259.7
         },
         "2026-12-30": {
-          "attempts": 8,
-          "successes": 6,
+          "attempts": 9,
+          "successes": 7,
           "failures": 2,
           "blocked": 0,
-          "response_ms": 159368.15,
-          "success_rate": 0.75,
-          "average_response_ms": 19921.02,
+          "response_ms": 171425.17,
+          "success_rate": 0.7778,
+          "average_response_ms": 19047.24,
           "failures_by_lead_days": {
             "90": 1,
             "21": 1
