@@ -1559,17 +1559,17 @@
     "mandarin_oriental:mo_taipei": {
       "adapter": "mandarin_oriental",
       "hotel_id": "mo_taipei",
-      "attempts": 524,
-      "successes": 475,
-      "failures": 49,
+      "attempts": 530,
+      "successes": 480,
+      "failures": 50,
       "blocked_count": 0,
       "consecutive_failures": 1,
-      "total_response_ms": 8817169.161406,
-      "average_response_ms": 16826.66,
-      "success_rate": 0.9065,
+      "total_response_ms": 8905988.220797999,
+      "average_response_ms": 16803.75,
+      "success_rate": 0.9057,
       "last_status": "failed",
-      "last_attempt_at": "2026-12-30T08:58:49.941726+00:00",
-      "last_success_at": "2026-12-30T08:58:16.109533+00:00",
+      "last_attempt_at": "2026-12-30T15:35:51.906719+00:00",
+      "last_success_at": "2026-12-30T15:35:06.028225+00:00",
       "cooldown_until": null,
       "daily": {
         "2026-09-24": {
@@ -2329,16 +2329,17 @@
           }
         },
         "2026-12-30": {
-          "attempts": 7,
-          "successes": 5,
-          "failures": 2,
+          "attempts": 13,
+          "successes": 10,
+          "failures": 3,
           "blocked": 0,
-          "response_ms": 110946.57,
-          "success_rate": 0.7143,
-          "average_response_ms": 15849.51,
+          "response_ms": 199765.63,
+          "success_rate": 0.7692,
+          "average_response_ms": 15366.59,
           "failures_by_lead_days": {
             "1": 1,
-            "30": 1
+            "30": 1,
+            "90": 1
           }
         }
       },
@@ -3989,18 +3990,18 @@
     "royal_nikko:royal_nikko_taipei": {
       "adapter": "royal_nikko",
       "hotel_id": "royal_nikko_taipei",
-      "attempts": 199,
+      "attempts": 200,
       "successes": 127,
-      "failures": 72,
+      "failures": 73,
       "blocked_count": 0,
-      "consecutive_failures": 10,
-      "total_response_ms": 5091867.163053994,
-      "average_response_ms": 25587.27,
-      "success_rate": 0.6382,
+      "consecutive_failures": 11,
+      "total_response_ms": 5158850.469672994,
+      "average_response_ms": 25794.25,
+      "success_rate": 0.635,
       "last_status": "failed",
-      "last_attempt_at": "2026-12-23T15:13:09.505929+00:00",
+      "last_attempt_at": "2026-12-30T15:36:58.941078+00:00",
       "last_success_at": "2026-12-02T17:41:05.576891+00:00",
-      "cooldown_until": "2026-12-30T15:13:09.505929+00:00",
+      "cooldown_until": "2027-01-06T15:36:58.941078+00:00",
       "daily": {
         "2026-09-24": {
           "attempts": 12,
@@ -4415,6 +4416,18 @@
           "response_ms": 63780.37,
           "success_rate": 0.0,
           "average_response_ms": 63780.37,
+          "failures_by_lead_days": {
+            "1": 1
+          }
+        },
+        "2026-12-30": {
+          "attempts": 1,
+          "successes": 0,
+          "failures": 1,
+          "blocked": 0,
+          "response_ms": 66983.31,
+          "success_rate": 0.0,
+          "average_response_ms": 66983.31,
           "failures_by_lead_days": {
             "1": 1
           }
