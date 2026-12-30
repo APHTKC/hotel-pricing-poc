@@ -608,3 +608,22 @@ def test_fleur_translations_and_mountain_area_variants_stay_scoped_to_official_e
                  if r["hotel_id"] == "fleur_de_chine"}
     assert len(published) == 18
     assert published == {r["name_zh"]: r["stable_room_type_id"] for r in rooms}
+
+
+def test_taipei_fitness_equipment_and_access_have_property_specific_evidence():
+    data = json.loads(Path("public/data/hotel_profiles.json").read_bytes())
+    profiles = {profile["hotel_id"]: profile for profile in data["profiles"]}
+    for hotel_id, url, terms in (
+        ("w_taipei", "https://www.marriott.com/en-us/hotels/tpewh-w-taipei/experiences/",
+         ("免費", "no charge", "無料")),
+        ("intercontinental_taipei",
+         "https://www.ihg.com/intercontinental/hotels/us/en/taipei/tpepi/hoteldetail/amenities",
+         ("健身車", "stationary bike", "エアロバイク")),
+    ):
+        profile = profiles[hotel_id]
+        evidence = profile["facilities_evidence"]["fitness_equipment"]
+        assert evidence["source_type"] == "official"
+        assert evidence["source_url"] == url and url in profile["source_urls"]
+        assert profile["facilities"]["fitness"] is True
+        for lang, term in zip(("zh", "en", "ja"), terms):
+            assert term in profile["facility_notes"][lang]
