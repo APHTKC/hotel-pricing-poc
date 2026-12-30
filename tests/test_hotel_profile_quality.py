@@ -561,3 +561,25 @@ def test_ic_taipei_local_dining_hours_and_ballroom_sources():
     assert "Walk-ins only" in venues["Simple Sips"]["type_en"]
     assert ic["banquet_evidence"]["source_url"] == "https://ictaipei.com/meetings/"
     assert ic["banquet_evidence"]["pillar_free_grand_ballroom"] is True
+
+
+def test_w_taipei_dining_hours_and_facilities_have_separate_official_sources():
+    path = Path(__file__).resolve().parents[1] / "public/data/hotel_profiles.json"
+    w = next(h for h in json.loads(path.read_bytes())["profiles"] if h["hotel_id"] == "w_taipei")
+    venues = {v["name"]: v for v in w["restaurants"]}
+    base = "https://www.marriott.com/en-us/hotels/tpewh-w-taipei/"
+    for venue in venues.values():
+        assert venue["source_type"] == "official"
+        assert venue["source_url"] == base + "dining/"
+        assert venue["source_url"] in w["source_urls"]
+    for lang in ("zh", "en", "ja"):
+        seasons = venues["Seasons by olivier e."]["type_" + lang]
+        assert all(t in seasons for t in ("06:30–10:00", "06:30–10:30", "12:00–14:30", "12:00–15:00", "18:00–21:30"))
+        assert "01:00" in venues["WOOBAR"]["type_" + lang]
+        assert "14:00–20:00" in venues["WET® Bar"]["type_" + lang]
+        assert "14:00–20:00" not in w["facility_notes"][lang]
+    for key in ("pool", "fitness", "spa"):
+        evidence = w["facilities_evidence"][key]
+        assert evidence["source_type"] == "official"
+        assert evidence["source_url"] == base + "overview/"
+        assert evidence["source_url"] in w["source_urls"]

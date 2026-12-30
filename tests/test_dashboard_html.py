@@ -5141,3 +5141,12 @@ assert.equal(officialCollectionState({enabled:false}, null, now).freshness, 'uns
         [node], input="function officialCollectionState(" + helper + checks,
         encoding="utf-8", check=True,
     )
+
+
+def test_hotel_profile_grid_keeps_wide_tables_inside_scroll_containers():
+    from pathlib import Path
+
+    html = Path("public/hotels.html").read_text(encoding="utf-8")
+    assert ".detail-grid>*{min-width:0;overflow-wrap:anywhere}" in html
+    assert ".room-table table{min-width:720px}" in html
+    assert ".table-wrap{overflow" in html

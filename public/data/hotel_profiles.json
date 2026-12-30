@@ -839,17 +839,17 @@
       },
       "room_inventory": 405,
       "restaurants": [
-        {"name": "Seasons by olivier e.", "type_zh": "現代法式料理", "type_en": "Modern French", "type_ja": "モダンフレンチ"},
-        {"name": "YEN Chinese Restaurant", "type_zh": "現代粵菜", "type_en": "Modern Cantonese", "type_ja": "モダン広東料理", "status": "temporarily_closed", "expected_reopening": "2027-06", "status_source_url": "https://www.marriott.com/en-us/hotels/tpewh-w-taipei/dining/"},
-        {"name": "WOOBAR", "type_zh": "酒吧、下午茶與輕食", "type_en": "Bar, afternoon tea and light dining", "type_ja": "バー・アフタヌーンティー・軽食"},
-        {"name": "WET® Bar", "type_zh": "池畔酒吧與輕食", "type_en": "Poolside bar and light dining", "type_ja": "プールサイドバー・軽食"}
+        {"name": "Seasons by olivier e.", "type_zh": "現代法式料理。10 樓。週一至週五早餐 06:30–10:00、午餐 12:00–14:30，週末早餐 06:30–10:30、午餐 12:00–15:00。每日晚餐 18:00–21:30。", "type_en": "Modern French. 10th floor. Mon–Fri breakfast 06:30–10:00 and lunch 12:00–14:30. Sat–Sun breakfast 06:30–10:30 and lunch 12:00–15:00. Dinner daily 18:00–21:30.", "type_ja": "モダンフレンチ。10階。平日は朝食 06:30–10:00、ランチ 12:00–14:30。土日は朝食 06:30–10:30、ランチ 12:00–15:00。ディナーは毎日 18:00–21:30。", "source_type": "official", "source_url": "https://www.marriott.com/en-us/hotels/tpewh-w-taipei/dining/", "observed_at": "2026-12-29"},
+        {"name": "YEN Chinese Restaurant", "type_zh": "現代粵菜", "type_en": "Modern Cantonese", "type_ja": "モダン広東料理", "status": "temporarily_closed", "expected_reopening": "2027-06", "status_source_url": "https://www.marriott.com/en-us/hotels/tpewh-w-taipei/dining/", "source_type": "official", "source_url": "https://www.marriott.com/en-us/hotels/tpewh-w-taipei/dining/", "observed_at": "2026-12-29"},
+        {"name": "WOOBAR", "type_zh": "酒吧、下午茶與輕食。10 樓。週日至週四 10:00–午夜，週五、週六 10:00–翌日 01:00。", "type_en": "Bar, afternoon tea and light dining. 10th floor. Sun–Thu 10:00–midnight, Fri–Sat 10:00–01:00 the next day.", "type_ja": "バー・アフタヌーンティー・軽食。10階。日〜木曜 10:00–24:00、金・土曜 10:00–翌01:00。", "source_type": "official", "source_url": "https://www.marriott.com/en-us/hotels/tpewh-w-taipei/dining/", "observed_at": "2026-12-29"},
+        {"name": "WET® Bar", "type_zh": "池畔酒吧與輕食。週四至週日 14:00–20:00，週一至週三公休。", "type_en": "Poolside bar and light dining. Thu–Sun 14:00–20:00. Closed Mon–Wed.", "type_ja": "プールサイドバー・軽食。木〜日曜 14:00–20:00、月〜水曜定休。", "source_type": "official", "source_url": "https://www.marriott.com/en-us/hotels/tpewh-w-taipei/dining/", "observed_at": "2026-12-29"}
       ],
       "facilities": {"pool": true, "fitness": true, "spa": true, "sauna": true, "steam_room": true},
-      "facilities_evidence": {"sauna": {"source_type": "official", "source_url": "https://www.marriott.com/marriottassets/marriott/TPEWH/PDF/TPEWH_Away_Spa_Menu_English.pdf#page=2", "observed_at": "2026-12-01"}, "steam_room": {"source_type": "official", "source_url": "https://www.marriott.com/marriottassets/marriott/TPEWH/PDF/TPEWH_Away_Spa_Menu_English.pdf#page=2", "observed_at": "2026-12-01"}},
+      "facilities_evidence": {"sauna": {"source_type": "official", "source_url": "https://www.marriott.com/marriottassets/marriott/TPEWH/PDF/TPEWH_Away_Spa_Menu_English.pdf#page=2", "observed_at": "2026-12-01"}, "steam_room": {"source_type": "official", "source_url": "https://www.marriott.com/marriottassets/marriott/TPEWH/PDF/TPEWH_Away_Spa_Menu_English.pdf#page=2", "observed_at": "2026-12-01"}, "pool": {"source_type": "official", "source_url": "https://www.marriott.com/en-us/hotels/tpewh-w-taipei/overview/", "observed_at": "2026-12-29"}, "fitness": {"source_type": "official", "source_url": "https://www.marriott.com/en-us/hotels/tpewh-w-taipei/overview/", "observed_at": "2026-12-29"}, "spa": {"source_type": "official", "source_url": "https://www.marriott.com/en-us/hotels/tpewh-w-taipei/overview/", "observed_at": "2026-12-29"}},
       "facility_notes": {
-        "zh": "AWAY Spa 的官方指南列有桑拿、蒸氣室及按摩浴池，供預約 Spa 療程的賓客於療程前後使用。 Mega Room 無柱宴會廳面積超過 1,038 平方公尺，可擺設 66 桌中式圓桌。",
-        "en": "The official AWAY Spa guide lists a sauna, steam room, and whirlpool for guests to use before and after spa treatments. The pillar-free Mega Room spans more than 1,038 square meters and accommodates 66 round tables for Chinese banquets.",
-        "ja": "AWAY Spaの公式案内では、施術の前後に利用できる設備としてサウナ、スチームルーム、ジャグジーが掲載されています。 柱のない宴会場「Mega Room」は1,038㎡を超え、中華宴会用の円卓を66卓配置できます。"
+        "zh": "設有戶外泳池，健身中心入口提供無障礙通道，客房餐飲服務全天 24 小時開放。 AWAY Spa 的官方指南列有桑拿、蒸氣室及按摩浴池，供預約 Spa 療程的賓客於療程前後使用。 Mega Room 無柱宴會廳面積超過 1,038 平方公尺，可擺設 66 桌中式圓桌。",
+        "en": "The hotel has an outdoor pool, an accessible fitness center entrance and 24-hour room service. The official AWAY Spa guide lists a sauna, steam room, and whirlpool for guests to use before and after spa treatments. The pillar-free Mega Room spans more than 1,038 square meters and accommodates 66 round tables for Chinese banquets.",
+        "ja": "屋外プールがあり、フィットネスセンターの入口はバリアフリー対応です。ルームサービスは24時間利用できます。 AWAY Spaの公式案内では、施術の前後に利用できる設備としてサウナ、スチームルーム、ジャグジーが掲載されています。 柱のない宴会場「Mega Room」は1,038㎡を超え、中華宴会用の円卓を66卓配置できます。"
       },
       "lounge": {"available": true, "name": "WOOBAR", "kind": "bar_lounge"},
       "room_snapshot": {
