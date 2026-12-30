@@ -1,12 +1,13 @@
 import hashlib
 import json
+import logging
 import re
 from datetime import UTC, date, datetime
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from urllib.parse import urlencode
 
 from services.timezones import booking_lead_days
-from app.models import Hotel, RateObservation, ScrapeStatus
+from app.models import Hotel, RateObservation, ScrapeStatus, TaxInclusion
 from scrapers.adapters.capella import CapellaScraper, breakfast_included, parse_room_size
 from services.fx import published_rate_to_twd
 
@@ -33,41 +34,26 @@ def is_public_cash_rate(member_rate: str | None) -> bool:
 
 
 def display_currency(header_text: str) -> str:
-    """Return the currency selected by Shangri-La for this visitor."""
-    normalized = header_text.upper().replace("\u00a0", " ")
-    match = re.search(r"\b(NTD|TWD|USD|JPY)\b", normalized)
-    if match:
-        code = match.group(1)
-        return "TWD" if code == "NTD" else code
-    compact = re.sub(r"\s+", "", normalized)
-    if "NT$" in compact:
-        return "TWD"
-    if "US$" in compact:
-        return "USD"
-    if "JP\u00a5" in compact or "JPY\u00a5" in compact:
-        return "JPY"
-    if "$" in compact:
-        return "USD"
-    if "\u00a5" in compact:
-        return "JPY"
+    """Read explicit currency labels without borrowing a later cancellation fee."""
+    for line in header_text.upper().splitlines():
+        codes = re.findall(r"(?<![A-Z])(NTD|TWD|USD|JPY|NT\s*\$|US\s*\$|JP\s*¥)(?![A-Z])", line)
+        if codes:
+            aliases = {"NTD": "TWD", "NT$": "TWD", "US$": "USD", "JP¥": "JPY"}
+            normalized = ["".join(code.split()) for code in codes]
+            currencies = {aliases.get(code, code) for code in normalized}
+            if len(currencies) == 1:
+                return currencies.pop()
+            break
+        if re.search(r"[\d$¥]", line):
+            break
     raise ValueError("Shangri-La display currency could not be identified")
 
 
 def resolve_display_currency(price_text: str, total_price: Decimal) -> str:
-    """Resolve a price currency, with narrow Taiwan-rate fallbacks.
-
-    Shangri-La sometimes omits the currency label on GitHub's runner while
-    continuing to render either low three-digit USD prices or five-digit TWD
-    prices. Values between those ranges remain ambiguous and are rejected.
-    """
-    try:
-        return display_currency(price_text)
-    except ValueError:
-        if Decimal("0") < total_price < Decimal("3000"):
-            return "USD"
-        if total_price >= Decimal("3000"):
-            return "TWD"
-        raise
+    """A numeric amount cannot identify its denomination."""
+    if not total_price.is_finite() or total_price <= 0:
+        raise ValueError("Invalid Shangri-La total")
+    return display_currency(price_text)
 
 
 class ShangriLaScraper(CapellaScraper):
@@ -132,6 +118,7 @@ class ShangriLaScraper(CapellaScraper):
         queried_at: datetime, source_url: str,
     ) -> list[RateObservation]:
         observations: list[RateObservation] = []
+        rejected = 0
         rooms = page.locator(".js-room-item")
         for room_index in range(await rooms.count()):
             room = rooms.nth(room_index)
@@ -139,7 +126,7 @@ class ShangriLaScraper(CapellaScraper):
             room_code = await room.get_attribute("data-room-code")
             size_locator = room.locator(".room-basic .facilities li").first
             room_size = parse_room_size(await size_locator.inner_text()) if await size_locator.count() else None
-            rates = room.locator(".room-price-item")
+            rates = room.locator(".room-price-item:visible")
             for rate_index in range(await rates.count()):
                 rate = rates.nth(rate_index)
                 if not is_public_cash_rate(await rate.get_attribute("data-member-rate")):
@@ -151,14 +138,18 @@ class ShangriLaScraper(CapellaScraper):
                 total_raw = await price_node.get_attribute("data-price-with-tax")
                 if not before_raw or not total_raw:
                     continue
-                before_tax = Decimal(before_raw.replace(",", ""))
-                total_price = Decimal(total_raw.replace(",", ""))
                 rate_text = await rate.inner_text()
                 price_text = await rate.locator(".price-book-num-curr").first.inner_text()
-                currency = resolve_display_currency(price_text, total_price)
+                try:
+                    before_tax = Decimal(before_raw.replace(",", ""))
+                    total_price = Decimal(total_raw.replace(",", ""))
+                    currency = resolve_display_currency(price_text, total_price)
+                    if not before_tax.is_finite() or not 0 < before_tax <= total_price:
+                        raise ValueError("Invalid pre-tax amount")
+                except (ValueError, InvalidOperation):
+                    rejected += 1
+                    continue
                 fx_rate_to_twd = published_rate_to_twd(currency)
-                service_charge = before_tax * Decimal("00.10")
-                tax = total_price - before_tax - service_charge
                 plan_name = (await rate.locator(".js-room-price-title-text").first.inner_text()).strip()
                 cancellation_node = rate.locator(".js-info-tips-content").first
                 cancellation = (
@@ -186,8 +177,13 @@ class ShangriLaScraper(CapellaScraper):
                     rate_plan_code=rate_code, rate_plan_name=plan_name,
                     breakfast_included=breakfast_included([breakfast_text]),
                     cancellation_policy=cancellation, price_before_tax=before_tax,
-                    service_charge=service_charge, tax=tax, total_price=total_price,
+                    tax_inclusion=TaxInclusion.INCLUDED, total_price=total_price,
                     currency=currency, source_url=source_url, status=ScrapeStatus.LIVE,
                     fx_rate_to_twd=fx_rate_to_twd,
                 ))
+        if rejected:
+            message = f"Shangri-La rejected {rejected} invalid or ambiguous price cards"
+            if not observations:
+                raise ValueError(message)
+            logging.getLogger(__name__).warning("%s for %s", message, hotel.id)
         return observations
