@@ -1343,9 +1343,21 @@ def test_hotel_profile_page_lists_all_hotels_and_verified_official_profiles():
     assert ic_taipei["facilities"]["fitness"] is True
     assert ic_taipei["lounge"]["available"] is True
     assert ic_taipei["lounge"]["source_type"] == "official"
-    assert ic_taipei["lounge"]["access_source_type"] == "dated_media"
+    assert ic_taipei["lounge"]["access_source_type"] == "official"
     assert ic_taipei["lounge"]["access_source_url"] in ic_taipei["source_urls"]
-    assert all("Vogue Taiwan" in ic_taipei["lounge"][f"access_{lang}"] for lang in ("zh", "en", "ja"))
+    assert ic_taipei["lounge"]["access_source_url"] == "https://ictaipei.com/club/"
+    policy = ic_taipei["lounge"]["guest_policy"]
+    assert policy["source_type"] == "official"
+    assert policy["source_url"] == "https://ictaipei.com/faq/"
+    assert policy["source_url"] in ic_taipei["source_urls"]
+    assert policy["included_companions_per_eligible_guest"] == 1
+    assert policy["additional_guest_total_twd"] == {
+        "breakfast": 1154, "afternoon_tea": 795, "cocktails": 1372, "full_day": 2888,
+    }
+    for lang in ("zh", "en", "ja"):
+        access = ic_taipei["lounge"][f"access_{lang}"]
+        assert all(t in access for t in ("06:30–22:30", "06:30–10:30", "14:30–16:30", "17:30–19:30"))
+        assert all(f"NT${price:,}" in access for price in policy["additional_guest_total_twd"].values())
     assert ic_taipei["facilities_evidence"]["fitness"] == {
         "source_type": "official",
         "source_url": "https://www.ihg.com/intercontinental/hotels/tw/zh/taipei/tpepi/hoteldetail/amenities",

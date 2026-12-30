@@ -63,12 +63,24 @@
         "source_type": "official",
         "source_url": "https://www.ihgplc.com/en/news-and-media/news-releases/2026/ihg-hotels-and-resorts-opens-intercontinental-taipei-expanding-luxury-portfolio-in-greater-china",
         "observed_at": "2026-12-02",
-        "access_zh": "18 樓洲際行政俱樂部供行政樓層房客使用，提供早餐、全天輕食與晚間餐飲禮遇。（樓層與餐飲禮遇依 Vogue Taiwan 報導。）",
-        "access_en": "The 18th-floor Club InterContinental serves executive-floor guests and offers breakfast, light refreshments throughout the day, and an evening reception. Vogue Taiwan reports the floor and dining benefits.",
-        "access_ja": "18階のクラブインターコンチネンタルはエグゼクティブフロア宿泊者向けで、朝食、終日の軽食、夕方のレセプションを提供します。 階数と飲食サービスはVogue Taiwanの報道によります。",
-        "access_source_type": "dated_media",
-        "access_source_url": "https://www.vogue.com.tw/article/%E8%87%BA%E5%8C%97%E6%B4%B2%E9%9A%9B%E9%85%92%E5%BA%97-intercontinental-taipei-%E5%8F%B0%E5%8C%97%E5%A4%A7%E5%B7%A8%E8%9B%8B",
-        "access_observed_at": "2026-11-30"
+        "access_zh": "18 樓行政俱樂部開放時間為 06:30–22:30。早餐 06:30–10:30、下午茶 14:30–16:30、晚間雞尾酒 17:30–19:30。套房住客或享有 IHG Club Access 的住客每人可免費攜伴一位。額外賓客須經飯店確認，每人含稅及服務費為早餐 NT$1,154、下午茶 NT$795、雞尾酒 NT$1,372、全日 NT$2,888。未含權益的住客無法單獨加購。",
+        "access_en": "The 18th-floor lounge is open 06:30–22:30. Breakfast runs 06:30–10:30, afternoon tea 14:30–16:30 and cocktails 17:30–19:30. Each suite guest or guest with IHG Club Access may bring one companion free. Additional guests require hotel approval. Rates per person including tax and service are NT$1,154 for breakfast, NT$795 for tea, NT$1,372 for cocktails or NT$2,888 for the day. Guests without access cannot purchase a standalone pass.",
+        "access_ja": "18階のラウンジは06:30–22:30に営業。朝食は06:30–10:30、アフタヌーンティーは14:30–16:30、カクテルは17:30–19:30です。スイート宿泊者またはIHG Club Access対象者は1人につき同伴者1名まで無料です。追加の同伴にはホテルの承認が必要です。1名あたりの税・サービス料込みの料金は朝食NT$1,154、アフタヌーンティーNT$795、カクテルNT$1,372、終日NT$2,888です。利用資格のない宿泊者はラウンジ利用のみの購入はできません。",
+        "access_source_type": "official",
+        "access_source_url": "https://ictaipei.com/club/",
+        "access_observed_at": "2026-12-31",
+        "guest_policy": {
+          "source_type": "official",
+          "source_url": "https://ictaipei.com/faq/",
+          "observed_at": "2026-12-31",
+          "included_companions_per_eligible_guest": 1,
+          "additional_guest_total_twd": {
+            "breakfast": 1154,
+            "afternoon_tea": 795,
+            "cocktails": 1372,
+            "full_day": 2888
+          }
+        }
       },
       "room_snapshot": {
         "observed_at": "2026-10-13",
@@ -106,6 +118,8 @@
       },
       "banquet_evidence": {"source_type": "official", "source_url": "https://ictaipei.com/meetings/", "observed_at": "2026-12-29", "pillar_free_grand_ballroom": true},
       "source_urls": [
+        "https://ictaipei.com/club/",
+        "https://ictaipei.com/faq/",
         "https://ictaipei.com/dining/",
         "https://ictaipei.com/news/",
         "https://ictaipei.com/meetings/",
