@@ -123,6 +123,23 @@ function renderCoverage(){
     const runLabel=Number.isFinite(until)&&until>now?L.cooling:'';
     return `<a class="status-${status}" href="${esc(h.booking_url)}" target="_blank" rel="noopener noreferrer" title="${esc(status==='skipped'?`${L.alternative} · ${h.automation_note||''}`:L.officialBooking)}"><strong>${esc(hotelName(h.id,h.name))}</strong>${qualityBadge(h.id)} · ${esc(cityName(h.city))}${status==='skipped'?` · ${L.alternative}`:''}${status==='live'?`<span class="freshness freshness-${info.state}">${info.label}${info.stamp===null?'':` · ${L.lastQuote} ${esc(formatStamp(info.stamp))}`}${runLabel?` · ${runLabel}`:''}</span>`:''}</a>`;
   };
+  const attemptLabels={
+    zh:{title:'最近一次官網查價未取得報價',failed:'查價失敗',empty:'未回傳報價',blocked:'來源限制',attempt:'最近嘗試',note:'單次查價結果不代表所有入住日皆無房。'},
+    en:{title:'Latest direct request returned no quote',failed:'Request failed',empty:'No quote returned',blocked:'Access restricted',attempt:'Last attempt',note:'One request does not establish availability for all stay dates.'},
+    ja:{title:'直近の公式料金を取得できなかった施設',failed:'取得失敗',empty:'料金の返答なし',blocked:'アクセス制限',attempt:'最終試行',note:'1回の取得結果だけでは、すべての宿泊日の空室状況は判断できません。'}
+  }[lang];
+  const unsuccessful=catalog.filter(h=>h.enabled).map(h=>{
+    const record=collectionByHotel.get(h.id);
+    return {h,status:record?.last_status,attempt:Date.parse(record?.last_attempt_at)};
+  }).filter(({status,attempt})=>['failed','empty','blocked'].includes(status)&&attempt<=now)
+    .sort((a,b)=>b.attempt-a.attempt);
+  const attemptLine=unsuccessful.length?`<details class="collection-attempts">
+    <summary>${attemptLabels.title} (${unsuccessful.length})</summary>
+    <p>${attemptLabels.note}</p><ul>${unsuccessful.map(({h,status,attempt})=>{
+      const success=successTime(h),until=coolingUntil(h);
+      const last=success<=attempt?esc(formatStamp(success)):L.unknown;
+      return `<li><strong>${esc(hotelName(h.id,h.name))}</strong> · ${attemptLabels[status]} · ${attemptLabels.attempt} ${esc(formatStamp(attempt))} · ${L.lastSuccess} ${last}${until>now?` · ${L.coolingUntil} ${esc(formatStamp(until))}`:''}</li>`;
+    }).join('')}</ul></details>`:'';
   const collectionLine=collectionHealth.length?`
     <p class="data-health collection-health">
       ${scheduled.length?`<span class="health-good"><strong>${scheduledFresh.length}/${scheduled.length}</strong> ${L.scheduledFresh}</span>
@@ -144,7 +161,7 @@ function renderCoverage(){
       </div>
     </div>
     ${catalog.length?`<p class="data-health rate-freshness"><strong>${freshCount}</strong> ${L.freshHotels}${Number.isFinite(latestOfficialStamp)?` · ${L.latestOfficial} ${esc(formatStamp(latestOfficialStamp))}`:''}</p>`:''}
-    ${staleLine}${collectionLine}${otaLine}
+    ${staleLine}${collectionLine}${attemptLine}${otaLine}
     <details><summary>${L.viewAll} (${catalog.length})</summary><div class="hotel-catalog">${live.map(h=>item(h,'live')).join('')}${testing.map(h=>item(h,'testing')).join('')}${candidates.map(h=>item(h,'candidate')).join('')}${skipped.map(h=>item(h,'skipped')).join('')}</div></details>`;
 }
 function renderWarehouseQuality(){

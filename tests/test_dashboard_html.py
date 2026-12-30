@@ -4357,6 +4357,24 @@ lang='en'; renderCoverage();
 assert.ok(block.innerHTML.includes('Automated collection off (1)'));
 lang='ja'; renderCoverage();
 assert.ok(block.innerHTML.includes('自動取得なし (1)'));
+// A later unsuccessful request must not erase a valid recent quote.
+Object.assign(collectionHealth[0], {last_status:'failed',last_attempt_at:'2026-12-14T01:58:00Z'});
+collectionHealth.push(
+  {hotel_id:'weekly', last_status:'empty',last_attempt_at:'2026-12-14T01:59:00Z'},
+  {hotel_id:'otaOnly', last_status:'blocked',last_attempt_at:'2026-12-14T01:00:00Z'},
+  {hotel_id:'invalid', last_status:'failed',last_attempt_at:'2027-01-01T00:00:00Z'});
+Object.assign(collectionHealth.find(h=>h.hotel_id==='late'),
+  {last_status:'blocked',last_attempt_at:'2026-12-14T00:01:00Z'});
+lang='zh'; renderCoverage();
+const attempts=block.innerHTML.split('class="collection-attempts"')[1].split('</details>')[0];
+assert.ok(attempts.includes('最近一次官網查價未取得報價 (3)'));
+assert.match(attempts,/weekly<.strong> · 未回傳報價.*fresh<.strong> · 查價失敗.*最近成功 2026.*late<.strong> · 來源限制.*冷卻至/);
+assert.doesNotMatch(attempts,/otaOnly|invalid|NaN/);
+assert.match(block.innerHTML,/1.4<.strong> 每日查價，36 小時內成功/);
+lang='en'; renderCoverage();
+assert.ok(block.innerHTML.includes('No quote returned'));
+lang='ja'; renderCoverage();
+assert.ok(block.innerHTML.includes('アクセス制限'));
 """
     subprocess.run(
         [node], input="function latestOtaQuotesBySource(" + functions + checks,
