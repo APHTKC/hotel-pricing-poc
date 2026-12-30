@@ -4,7 +4,7 @@ import os
 import re
 from datetime import date, datetime, timedelta
 from pathlib import Path
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlsplit
 
 from playwright.async_api import Error as PlaywrightError, async_playwright
 
@@ -47,6 +47,9 @@ def page_status(title: str, body: str) -> str:
         return "login_required"
     if not body.strip():
         return "empty_shell"
+    # A destination directory shows unrelated nightly minimums with View Rates links.
+    if re.search(r"lowest\s+regular\s+rates\s+for", body, re.I) and re.search(r"view\s+details", body, re.I):
+        return "destination_listing"
     if not re.search(r"view rates|rate details|查看房價|房價詳情", body, re.I):
         return "no_product"
     return "unverified_rate_page"
@@ -84,6 +87,8 @@ async def inspect_booking(page, queried_at: datetime) -> dict:
         if status == "empty_shell":
             body = await page.locator("body").inner_text(timeout=2_000)
             status = page_status(title, body)
+            if status == "unverified_rate_page" and "/destinations/" in urlsplit(page.url).path:
+                status = "destination_listing"
             if status == "unverified_rate_page":
                 report["body_preview"] = " ".join(body.split())[:8000]
         return dict(report, status=status)

@@ -1,0 +1,21 @@
+{
+  "hotel_id": "w_taipei",
+  "source_type": "official",
+  "source_url": "https://www.marriott.com/en-us/destinations/china/taiwan.mi?pg=2",
+  "observed_at": "2026-12-30T23:20:37.057914+00:00",
+  "status": "destination_listing",
+  "evidence": "Search snippet mentioned W Taipei. The opened destination page showed Jan 29\u201330 regular nightly minimums for other properties and no W Taipei card.",
+  "missing": [
+    "property_offer",
+    "stay_year",
+    "occupancy",
+    "room_type",
+    "breakfast",
+    "cancellation_class",
+    "cancellation_deadline",
+    "tax_inclusion",
+    "property_price"
+  ],
+  "verified_quote_rows": 0,
+  "retry_policy": "wait_for_changed_property_specific_booking_flow"
+}
