@@ -1,0 +1,56 @@
+{
+  "hotel_id": "fleur_de_chine",
+  "source_type": "official",
+  "source_url": "https://bookings.fleurdechinehotel.com/FLEUR-NT/Packages/Details/FLEXIRATE",
+  "official_referrer_url": "https://fleurdechinehotel.com/fdc_tw/contact/31/53/130",
+  "observed_at": "2026-12-30",
+  "probe_count": 1,
+  "availability_requests": 0,
+  "plan": "FLEXIRATE",
+  "breakfast_included": true,
+  "dinner_included": true,
+  "tax_and_service_included": true,
+  "advertised_through": "2027-12-31",
+  "mountain_view_floors": [
+    {
+      "room": "經典山景一大床",
+      "max_guests": 2,
+      "from_twd": 12576
+    },
+    {
+      "room": "經典山景家庭房－二中床",
+      "max_guests": 4,
+      "from_twd": 12576
+    },
+    {
+      "room": "經典山景和式房",
+      "max_guests": 4,
+      "from_twd": 12922
+    },
+    {
+      "room": "尊榮山景一大床",
+      "max_guests": 2,
+      "from_twd": 13731
+    },
+    {
+      "room": "尊榮山景家庭房－二中床",
+      "max_guests": 4,
+      "from_twd": 13731
+    },
+    {
+      "room": "尊榮山景和式房",
+      "max_guests": 4,
+      "from_twd": 13962
+    }
+  ],
+  "full_deposit_refund_days": 14,
+  "missing": [
+    "selected_occupancy",
+    "stable_room_code",
+    "dated_total",
+    "exact_cancellation_deadline",
+    "queried_at"
+  ],
+  "decision": "No dated inventory. Do not retry the unchanged flow or substitute the breakfast-only plan. Exclude from live rates and parity.",
+  "verified_quote_rows": 0
+}

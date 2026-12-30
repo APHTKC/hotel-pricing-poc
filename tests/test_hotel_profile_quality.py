@@ -583,3 +583,28 @@ def test_w_taipei_dining_hours_and_facilities_have_separate_official_sources():
         assert evidence["source_type"] == "official"
         assert evidence["source_url"] == base + "overview/"
         assert evidence["source_url"] in w["source_urls"]
+
+
+def test_fleur_translations_and_mountain_area_variants_stay_scoped_to_official_evidence():
+    data = Path(__file__).resolve().parents[1] / "public/data"
+    profiles = json.loads((data / "hotel_profiles.json").read_bytes())["profiles"]
+    hotel = next(h for h in profiles if h["hotel_id"] == "fleur_de_chine")
+    rooms = hotel["room_snapshot"]["rooms"]
+    assert len({room["name_ja"] for room in rooms}) == 18
+    assert all(r["name_ja"] != r["name_en"] and r["name_ja_source_type"] == "translation" for r in rooms)
+    variants = [r for r in rooms if r.get("size_sqm_min") == 42]
+    assert {r["name_zh"] for r in variants} == {
+        level + kind for level in ("經典", "尊榮") for kind in ("山景家庭房－二中床", "山景和式房")
+    }
+    for room in variants:
+        evidence = room["average_area_evidence"]
+        assert evidence["source_url"] in hotel["source_urls"]
+        assert evidence["source_url"].endswith("/Packages/Details/FLEXIRATE")
+        assert room["size_sqm_max"] == evidence["average_sqm"] == 43
+        assert "size_sqm" not in room
+    assert next(r for r in rooms if r["name_zh"] == "經典湖景和式房")["size_sqm"] == 42
+    dimension = json.loads((data / "room_type_dimension.json").read_bytes())
+    published = {r["name_zh"]: r["stable_room_type_id"] for r in dimension["room_types"]
+                 if r["hotel_id"] == "fleur_de_chine"}
+    assert len(published) == 18
+    assert published == {r["name_zh"]: r["stable_room_type_id"] for r in rooms}
