@@ -715,6 +715,7 @@ def test_recovery_does_not_reuse_earlier_card_failure_after_navigation_error(tmp
 @pytest.mark.parametrize("case, expected", [
     ("expired", [30]), ("cooling", []), ("blocked", []), ("missing_health", []),
     ("empty30", [60]), ("all_attempted", []), ("previous_day", []),
+    ("linked", [30]), ("ambiguous", [30]),
 ])
 def test_partial_synxis_recovery_only_samples_one_untouched_date(monkeypatch, tmp_path, case, expected):
     hotel = next(h for h in load_hotels(Path("config/hotels.daily.yaml"))
@@ -725,7 +726,13 @@ def test_partial_synxis_recovery_only_samples_one_untouched_date(monkeypatch, tm
         source_platform="official", check_in="2026-12-31", check_out="2027-01-01",
         nights=1, total_twd=12113, rooms=1, adults=2, children=0, currency="TWD",
     )) + "\n", encoding="utf-8")
-    settings = Settings(local_data_path=path, lead_days="1,7,14,30,60", demo_mode=False,
+    if case in {"linked", "ambiguous"}:
+        original = dict(json.loads(path.read_text(encoding="utf-8")), run_id="morning")
+        records = [original]
+        if case == "ambiguous":
+            records.append(dict(original, run_id="other"))
+        path.write_text("".join(json.dumps(r) + "\n" for r in records), encoding="utf-8")
+    settings = Settings(rate_run_id="recovery", local_data_path=path, lead_days="1,7,14,30,60", demo_mode=False,
                         priority_only=True, storage_backend="local",
                         adapter_health_path=tmp_path / "health.json", diagnostic_snapshot_dir=tmp_path / "diag")
     health = daily_rates.AdapterHealthStore(settings.adapter_health_path, settings.diagnostic_snapshot_dir)
@@ -748,11 +755,31 @@ def test_partial_synxis_recovery_only_samples_one_untouched_date(monkeypatch, tm
     class Recorder(EmptyScraper):
         async def fetch_rates(self, hotel, check_in, check_out, adults=2):
             attempts.append((check_in - now.date()).days)
-            return []
+            from app.models import RateObservation
+
+            return [RateObservation(
+                observation_id="new", queried_at=now, check_in=check_in, check_out=check_out,
+                lead_days=attempts[-1], hotel_id=hotel.id, hotel_name=hotel.name,
+                room_type_code="R", room_type_name="Room", rate_plan_code="BAR",
+                rate_plan_name="BAR", total_price=8000, currency="TWD",
+                source_url="https://example.com", status="live",
+            )]
 
     monkeypatch.setattr(daily_rates, "load_hotels", lambda: [hotel])
     monkeypatch.setattr(daily_rates, "get_scraper", lambda *args: Recorder())
-    monkeypatch.setattr(daily_rates, "get_store", lambda settings: MemoryStore())
+    store = MemoryStore()
+    monkeypatch.setattr(daily_rates, "get_store", lambda settings: store)
     result = asyncio.run(daily_rates.run_daily_rates(settings, health_store=health, started_at=now))
     assert attempts == expected
+    if expected:
+        recovered = store.rows[0].model_dump(mode="json")
+        if case == "linked":
+            from scripts.build_static_data import _latest_batch
+            from scripts.build_warehouse_analysis import _latest_stream_rows
+
+            assert recovered["run_id"] == "supplement:morning:recovery"
+            for select in (_latest_batch, _latest_stream_rows):
+                assert select([original, recovered]) == [original, recovered]
+        else:
+            assert recovered["run_id"] == "recovery"
     assert result.priority_already_covered == ([] if expected else [hotel.id])

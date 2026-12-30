@@ -49,6 +49,7 @@ def priority_hotel_coverage(
     *, missing_dates: dict[str, list[date]] | None = None,
     recent_fortnight: set[str] | None = None,
     covered_leads: dict[str, set[int]] | None = None,
+    covered_runs: dict[str, set[str]] | None = None,
 ) -> tuple[set[str], set[str]]:
     """Use the median of daily official, two-adult room-night medians."""
     eligible = {
@@ -93,6 +94,9 @@ def priority_hotel_coverage(
                 # An event-only observation must not suppress scheduled recovery.
                 if (stay - today).days in scheduled_leads:
                     covered_today.add(hotel_id)
+                    if covered_runs is not None:
+                        # Keep missing IDs as ambiguous rather than guessing a parent.
+                        covered_runs.setdefault(hotel_id, set()).add(row.get("run_id") or "")
                     if covered_leads is not None:
                         covered_leads.setdefault(hotel_id, set()).add((stay - today).days)
             else:
@@ -266,11 +270,13 @@ async def run_daily_rates(
     missing_dates = {}
     recent_fortnight = set()
     covered_leads = {}
+    covered_runs = {}
     partial = {}
     priority_ids, covered_today = priority_hotel_coverage(
         hotels, settings, started, missing_dates=missing_dates,
         recent_fortnight=recent_fortnight if settings.priority_only else None,
         covered_leads=covered_leads if settings.priority_only else None,
+        covered_runs=covered_runs if settings.priority_only else None,
     )
     already_covered = []
     if settings.priority_only:
@@ -333,8 +339,16 @@ async def run_daily_rates(
                     day + 1 for day in hotel.recheck_lead_days if day in lead_days_to_collect
                 )
                 lead_days_to_collect = tuple(dict.fromkeys((*lead_days_to_collect, *comparison_days)))
+            observation_run_id = run_id
             if hotel.id in partial:
                 lead_days_to_collect = (partial[hotel.id],)
+                # A single recovered date extends the interrupted official batch.
+                # Never link unrelated runs or change the identity of a full sweep.
+                parents = covered_runs.get(hotel.id, set())
+                if len(parents) == 1:
+                    parent = next(iter(parents))
+                    if parent.strip() and ":" not in parent and ":" not in run_id and parent != run_id:
+                        observation_run_id = f"supplement:{parent}:{run_id}"
             elif settings.priority_only and hotel.adapter == "synxis" and hotel.id in recent_fortnight:
                 key = health_store.key(hotel.adapter, hotel.id)
                 lead_days_to_collect = recovery_leads(
@@ -385,7 +399,7 @@ async def run_daily_rates(
                             update={
                                 "district": rate.district or hotel.district,
                                 "lead_days": booking_lead_days(rate.check_in, rate.queried_at, hotel.timezone),
-                                "run_id": run_id,
+                                "run_id": observation_run_id,
                                 "scheduled_for": scheduled_for,
                             }
                         )
