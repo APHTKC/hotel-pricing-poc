@@ -8,6 +8,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from app.models import RateObservation
+from services.rate_batches import linked_run_rows
 from services.deduplication import deduplicate_observations
 from services.asset_manifest import build_asset_manifest
 from services.taipei_events import build_taipei_events
@@ -479,7 +480,7 @@ def _latest_batch(rows: list[dict]) -> list[dict]:
     latest_row = max(timestamped, key=lambda row: _taipei_timestamp(row["queried_at"]))
     latest_run_id = latest_row.get("run_id")
     if latest_run_id:
-        return [row for row in timestamped if row.get("run_id") == latest_run_id]
+        return linked_run_rows(timestamped, latest_row)
 
     latest = _taipei_timestamp(latest_row["queried_at"])
     cutoff = latest - timedelta(minutes=30)
@@ -1351,7 +1352,7 @@ def main() -> None:
             json.dumps(
                 {
                     "generated_from": str(SOURCE).replace("\\", "/"),
-                    "latest_queried_at": latest_queried_at,
+                    "latest_queried_at": hotel_rows[0]["queried_at"],
                     "hotel_id": hotel_id,
                     "hotel_name": hotel_name,
                     "rates": hotel_rows,

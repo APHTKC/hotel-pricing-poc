@@ -10,6 +10,7 @@ from pathlib import Path
 
 import duckdb
 
+from services.rate_batches import linked_run_rows
 from services.rate_parity import (
     comparison_key_missing_fields,
     normalize_cancellation_class,
@@ -109,9 +110,7 @@ def _latest_stream_rows(rows: list[dict], window_minutes: int = 30) -> list[dict
         )
         latest_run_id = latest_row.get("run_id")
         if latest_run_id:
-            latest_rows.extend(
-                row for row in stream_rows if row.get("run_id") == latest_run_id
-            )
+            latest_rows.extend(linked_run_rows(stream_rows, latest_row))
             continue
         newest = _parse_timestamp(latest_row["queried_at"])
         cutoff = newest - timedelta(minutes=window_minutes)
