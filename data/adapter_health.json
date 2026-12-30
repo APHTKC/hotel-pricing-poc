@@ -4,17 +4,17 @@
     "capella:capella_taipei": {
       "adapter": "capella",
       "hotel_id": "capella_taipei",
-      "attempts": 529,
-      "successes": 473,
-      "failures": 56,
+      "attempts": 537,
+      "successes": 479,
+      "failures": 58,
       "blocked_count": 0,
       "consecutive_failures": 0,
-      "total_response_ms": 6109785.098291,
-      "average_response_ms": 11549.69,
-      "success_rate": 0.8941,
+      "total_response_ms": 6280835.952059001,
+      "average_response_ms": 11696.16,
+      "success_rate": 0.892,
       "last_status": "success",
-      "last_attempt_at": "2026-12-29T04:17:10.877826+00:00",
-      "last_success_at": "2026-12-29T04:17:10.877826+00:00",
+      "last_attempt_at": "2026-12-30T02:50:48.922201+00:00",
+      "last_success_at": "2026-12-30T02:50:48.922201+00:00",
       "cooldown_until": null,
       "daily": {
         "2026-09-24": {
@@ -764,23 +764,36 @@
           "failures_by_lead_days": {
             "1": 1
           }
+        },
+        "2026-12-30": {
+          "attempts": 8,
+          "successes": 6,
+          "failures": 2,
+          "blocked": 0,
+          "response_ms": 171050.85,
+          "success_rate": 0.75,
+          "average_response_ms": 21381.36,
+          "failures_by_lead_days": {
+            "14": 1,
+            "2": 1
+          }
         }
       }
     },
     "okura:okura_prestige_taipei": {
       "adapter": "okura",
       "hotel_id": "okura_prestige_taipei",
-      "attempts": 448,
-      "successes": 348,
-      "failures": 100,
+      "attempts": 454,
+      "successes": 353,
+      "failures": 101,
       "blocked_count": 0,
-      "consecutive_failures": 0,
-      "total_response_ms": 7350275.327921009,
-      "average_response_ms": 16406.86,
-      "success_rate": 0.7768,
-      "last_status": "success",
-      "last_attempt_at": "2026-12-29T04:18:15.826003+00:00",
-      "last_success_at": "2026-12-29T04:18:15.826003+00:00",
+      "consecutive_failures": 1,
+      "total_response_ms": 7460709.014066008,
+      "average_response_ms": 16433.28,
+      "success_rate": 0.7775,
+      "last_status": "failed",
+      "last_attempt_at": "2026-12-30T02:53:55.842827+00:00",
+      "last_success_at": "2026-12-30T02:52:55.397287+00:00",
       "cooldown_until": null,
       "daily": {
         "2026-09-24": {
@@ -1525,24 +1538,37 @@
           "response_ms": 64817.92,
           "success_rate": 1.0,
           "average_response_ms": 9259.7
+        },
+        "2026-12-30": {
+          "attempts": 6,
+          "successes": 5,
+          "failures": 1,
+          "blocked": 0,
+          "response_ms": 110433.7,
+          "success_rate": 0.8333,
+          "average_response_ms": 18405.62,
+          "failures_by_lead_days": {
+            "90": 1
+          }
         }
-      }
+      },
+      "last_failure_http_status": null
     },
     "mandarin_oriental:mo_taipei": {
       "adapter": "mandarin_oriental",
       "hotel_id": "mo_taipei",
-      "attempts": 517,
+      "attempts": 518,
       "successes": 470,
-      "failures": 47,
+      "failures": 48,
       "blocked_count": 0,
-      "consecutive_failures": 1,
-      "total_response_ms": 8706222.591693997,
-      "average_response_ms": 16839.89,
-      "success_rate": 0.9091,
+      "consecutive_failures": 2,
+      "total_response_ms": 8752883.955405997,
+      "average_response_ms": 16897.46,
+      "success_rate": 0.9073,
       "last_status": "failed",
-      "last_attempt_at": "2026-12-29T04:19:31.061070+00:00",
+      "last_attempt_at": "2026-12-30T02:54:42.548799+00:00",
       "last_success_at": "2026-12-29T04:18:45.026604+00:00",
-      "cooldown_until": null,
+      "cooldown_until": "2026-12-30T08:54:42.548799+00:00",
       "daily": {
         "2026-09-24": {
           "attempts": 12,
@@ -2299,6 +2325,18 @@
           "failures_by_lead_days": {
             "90": 1
           }
+        },
+        "2026-12-30": {
+          "attempts": 1,
+          "successes": 0,
+          "failures": 1,
+          "blocked": 0,
+          "response_ms": 46661.36,
+          "success_rate": 0.0,
+          "average_response_ms": 46661.36,
+          "failures_by_lead_days": {
+            "1": 1
+          }
         }
       },
       "last_failure_http_status": null
@@ -2306,18 +2344,18 @@
     "shangrila:shangrila_taipei": {
       "adapter": "shangrila",
       "hotel_id": "shangrila_taipei",
-      "attempts": 337,
+      "attempts": 338,
       "successes": 301,
-      "failures": 33,
+      "failures": 34,
       "blocked_count": 0,
-      "consecutive_failures": 11,
-      "total_response_ms": 3332212.9296520045,
-      "average_response_ms": 9887.87,
-      "success_rate": 0.9012,
+      "consecutive_failures": 12,
+      "total_response_ms": 3381162.7919670045,
+      "average_response_ms": 10003.44,
+      "success_rate": 0.8985,
       "last_status": "failed",
-      "last_attempt_at": "2026-12-23T02:37:55.367514+00:00",
+      "last_attempt_at": "2026-12-30T02:55:31.540442+00:00",
       "last_success_at": "2026-11-30T03:36:47.069771+00:00",
-      "cooldown_until": "2026-12-30T02:37:55.367514+00:00",
+      "cooldown_until": "2027-01-06T02:55:31.540442+00:00",
       "daily": {
         "2026-09-24": {
           "attempts": 12,
@@ -2861,6 +2899,18 @@
           "response_ms": 49945.92,
           "success_rate": 0.0,
           "average_response_ms": 49945.92,
+          "failures_by_lead_days": {
+            "1": 1
+          }
+        },
+        "2026-12-30": {
+          "attempts": 1,
+          "successes": 0,
+          "failures": 1,
+          "blocked": 0,
+          "response_ms": 48949.86,
+          "success_rate": 0.0,
+          "average_response_ms": 48949.86,
           "failures_by_lead_days": {
             "1": 1
           }
@@ -4372,17 +4422,17 @@
     "hoshinoya:hoshinoya_guguan": {
       "adapter": "hoshinoya",
       "hotel_id": "hoshinoya_guguan",
-      "attempts": 516,
-      "successes": 467,
+      "attempts": 522,
+      "successes": 473,
       "failures": 49,
       "blocked_count": 0,
       "consecutive_failures": 0,
-      "total_response_ms": 10114028.704694001,
-      "average_response_ms": 19600.83,
-      "success_rate": 0.905,
+      "total_response_ms": 10188338.773523001,
+      "average_response_ms": 19517.89,
+      "success_rate": 0.9061,
       "last_status": "success",
-      "last_attempt_at": "2026-12-29T04:23:17.702244+00:00",
-      "last_success_at": "2026-12-29T04:23:17.702244+00:00",
+      "last_attempt_at": "2026-12-30T02:58:23.322035+00:00",
+      "last_success_at": "2026-12-30T02:58:23.322035+00:00",
       "cooldown_until": null,
       "daily": {
         "2026-09-24": {
@@ -5131,6 +5181,15 @@
           "response_ms": 86326.79,
           "success_rate": 1.0,
           "average_response_ms": 14387.8
+        },
+        "2026-12-30": {
+          "attempts": 6,
+          "successes": 6,
+          "failures": 0,
+          "blocked": 0,
+          "response_ms": 74310.08,
+          "success_rate": 1.0,
+          "average_response_ms": 12385.01
         }
       }
     },
@@ -6507,17 +6566,17 @@
     "gobooking:palais_de_chine": {
       "adapter": "gobooking",
       "hotel_id": "palais_de_chine",
-      "attempts": 545,
-      "successes": 490,
+      "attempts": 552,
+      "successes": 497,
       "failures": 55,
       "blocked_count": 0,
       "consecutive_failures": 0,
-      "total_response_ms": 6601550.031085003,
-      "average_response_ms": 12112.94,
-      "success_rate": 0.8991,
+      "total_response_ms": 6639543.888835004,
+      "average_response_ms": 12028.16,
+      "success_rate": 0.9004,
       "last_status": "success",
-      "last_attempt_at": "2026-12-29T04:21:24.238324+00:00",
-      "last_success_at": "2026-12-29T04:21:24.238324+00:00",
+      "last_attempt_at": "2026-12-30T02:56:38.465255+00:00",
+      "last_success_at": "2026-12-30T02:56:38.465255+00:00",
       "cooldown_until": null,
       "daily": {
         "2026-09-24": {
@@ -7282,6 +7341,15 @@
           "failures_by_lead_days": {
             "1": 1
           }
+        },
+        "2026-12-30": {
+          "attempts": 7,
+          "successes": 7,
+          "failures": 0,
+          "blocked": 0,
+          "response_ms": 37993.87,
+          "success_rate": 1.0,
+          "average_response_ms": 5427.7
         }
       }
     },
@@ -8009,17 +8077,17 @@
     "synxis:hotel_metropolitan_premier_taipei": {
       "adapter": "synxis",
       "hotel_id": "hotel_metropolitan_premier_taipei",
-      "attempts": 275,
-      "successes": 146,
-      "failures": 129,
+      "attempts": 281,
+      "successes": 151,
+      "failures": 130,
       "blocked_count": 0,
       "consecutive_failures": 0,
-      "total_response_ms": 6495960.880239002,
-      "average_response_ms": 23621.68,
-      "success_rate": 0.5309,
+      "total_response_ms": 6557167.805591003,
+      "average_response_ms": 23335.12,
+      "success_rate": 0.5374,
       "last_status": "success",
-      "last_attempt_at": "2026-12-29T15:58:27.953833+00:00",
-      "last_success_at": "2026-12-29T15:58:27.953833+00:00",
+      "last_attempt_at": "2026-12-30T02:51:50.271764+00:00",
+      "last_success_at": "2026-12-30T02:51:50.271764+00:00",
       "cooldown_until": null,
       "daily": {
         "2026-09-24": {
@@ -8587,23 +8655,40 @@
           "response_ms": 20576.47,
           "success_rate": 1.0,
           "average_response_ms": 4115.29
+        },
+        "2026-12-30": {
+          "attempts": 6,
+          "successes": 5,
+          "failures": 1,
+          "blocked": 0,
+          "response_ms": 61206.92,
+          "success_rate": 0.8333,
+          "average_response_ms": 10201.15,
+          "failure_stages_by_lead_days": {
+            "1": {
+              "room_cards": 1
+            }
+          },
+          "failures_by_lead_days": {
+            "1": 1
+          }
         }
       }
     },
     "siteminder:eslite_hotel": {
       "adapter": "siteminder",
       "hotel_id": "eslite_hotel",
-      "attempts": 511,
-      "successes": 435,
+      "attempts": 517,
+      "successes": 440,
       "failures": 31,
       "blocked_count": 0,
       "consecutive_failures": 0,
-      "total_response_ms": 1607751.2808490002,
-      "average_response_ms": 3146.28,
-      "success_rate": 0.9335,
+      "total_response_ms": 1627091.075724,
+      "average_response_ms": 3147.18,
+      "success_rate": 0.9342,
       "last_status": "success",
-      "last_attempt_at": "2026-12-29T04:21:42.731258+00:00",
-      "last_success_at": "2026-12-29T04:21:42.731258+00:00",
+      "last_attempt_at": "2026-12-30T02:56:57.944774+00:00",
+      "last_success_at": "2026-12-30T02:56:57.944774+00:00",
       "cooldown_until": null,
       "daily": {
         "2026-09-24": {
@@ -9396,24 +9481,37 @@
           "response_ms": 18380.19,
           "success_rate": 1.0,
           "average_response_ms": 3063.36
+        },
+        "2026-12-30": {
+          "attempts": 6,
+          "successes": 5,
+          "failures": 0,
+          "empty": 1,
+          "blocked": 0,
+          "response_ms": 19339.79,
+          "empty_by_lead_days": {
+            "1": 1
+          },
+          "success_rate": 1.0,
+          "average_response_ms": 3223.3
         }
       },
-      "empty_responses": 45
+      "empty_responses": 46
     },
     "tripla:windsor_taichung": {
       "adapter": "tripla",
       "hotel_id": "windsor_taichung",
-      "attempts": 516,
-      "successes": 484,
+      "attempts": 522,
+      "successes": 490,
       "failures": 32,
       "blocked_count": 0,
       "consecutive_failures": 0,
-      "total_response_ms": 4886841.3530979995,
-      "average_response_ms": 9470.62,
-      "success_rate": 0.938,
+      "total_response_ms": 4926637.851661,
+      "average_response_ms": 9438.0,
+      "success_rate": 0.9387,
       "last_status": "success",
-      "last_attempt_at": "2026-12-29T04:24:01.404181+00:00",
-      "last_success_at": "2026-12-29T04:24:01.404181+00:00",
+      "last_attempt_at": "2026-12-30T02:59:03.266004+00:00",
+      "last_success_at": "2026-12-30T02:59:03.266004+00:00",
       "cooldown_until": null,
       "daily": {
         "2026-09-24": {
@@ -10168,23 +10266,32 @@
           "response_ms": 43573.83,
           "success_rate": 1.0,
           "average_response_ms": 7262.31
+        },
+        "2026-12-30": {
+          "attempts": 6,
+          "successes": 6,
+          "failures": 0,
+          "blocked": 0,
+          "response_ms": 39796.49,
+          "success_rate": 1.0,
+          "average_response_ms": 6632.75
         }
       }
     },
     "siteminder:silks_place_yilan": {
       "adapter": "siteminder",
       "hotel_id": "silks_place_yilan",
-      "attempts": 513,
-      "successes": 409,
+      "attempts": 519,
+      "successes": 412,
       "failures": 14,
       "blocked_count": 0,
       "consecutive_failures": 0,
-      "total_response_ms": 1481926.0982199972,
-      "average_response_ms": 2888.74,
-      "success_rate": 0.9669,
+      "total_response_ms": 1498547.9057919974,
+      "average_response_ms": 2887.38,
+      "success_rate": 0.9671,
       "last_status": "empty",
-      "last_attempt_at": "2026-12-29T04:24:16.349667+00:00",
-      "last_success_at": "2026-12-29T04:24:11.069904+00:00",
+      "last_attempt_at": "2026-12-30T02:59:20.027422+00:00",
+      "last_success_at": "2026-12-30T02:59:14.813978+00:00",
       "cooldown_until": null,
       "daily": {
         "2026-09-24": {
@@ -11014,9 +11121,24 @@
             "60": 1,
             "90": 1
           }
+        },
+        "2026-12-30": {
+          "attempts": 6,
+          "successes": 3,
+          "failures": 0,
+          "empty": 3,
+          "blocked": 0,
+          "response_ms": 16621.81,
+          "empty_by_lead_days": {
+            "1": 1,
+            "60": 1,
+            "90": 1
+          },
+          "success_rate": 1.0,
+          "average_response_ms": 2770.3
         }
       },
-      "empty_responses": 90
+      "empty_responses": 93
     },
     "shangrila:shangrila_tainan": {
       "adapter": "shangrila",
@@ -11585,16 +11707,16 @@
     "gobooking:fleur_de_chine": {
       "adapter": "gobooking",
       "hotel_id": "fleur_de_chine",
-      "attempts": 500,
+      "attempts": 506,
       "successes": 279,
       "failures": 50,
       "blocked_count": 0,
       "consecutive_failures": 0,
-      "total_response_ms": 7075671.320361005,
-      "average_response_ms": 14151.34,
+      "total_response_ms": 7099057.815502006,
+      "average_response_ms": 14029.76,
       "success_rate": 0.848,
       "last_status": "empty",
-      "last_attempt_at": "2026-12-29T04:25:06.400298+00:00",
+      "last_attempt_at": "2026-12-30T02:59:43.546695+00:00",
       "last_success_at": "2026-11-30T03:50:20.531343+00:00",
       "cooldown_until": null,
       "daily": {
@@ -12438,24 +12560,42 @@
           },
           "success_rate": null,
           "average_response_ms": 8322.87
+        },
+        "2026-12-30": {
+          "attempts": 6,
+          "successes": 0,
+          "failures": 0,
+          "empty": 6,
+          "blocked": 0,
+          "response_ms": 23386.49,
+          "empty_by_lead_days": {
+            "1": 1,
+            "7": 1,
+            "14": 1,
+            "30": 1,
+            "60": 1,
+            "90": 1
+          },
+          "success_rate": null,
+          "average_response_ms": 3897.75
         }
       },
-      "empty_responses": 171
+      "empty_responses": 177
     },
     "fastbooking:taipei_garden_hotel": {
       "adapter": "fastbooking",
       "hotel_id": "taipei_garden_hotel",
-      "attempts": 459,
-      "successes": 437,
+      "attempts": 465,
+      "successes": 442,
       "failures": 19,
       "blocked_count": 0,
       "consecutive_failures": 0,
-      "total_response_ms": 767143.9346740007,
-      "average_response_ms": 1671.34,
-      "success_rate": 0.9583,
+      "total_response_ms": 777941.8313050007,
+      "average_response_ms": 1672.99,
+      "success_rate": 0.9588,
       "last_status": "success",
-      "last_attempt_at": "2026-12-29T04:21:51.262509+00:00",
-      "last_success_at": "2026-12-29T04:21:51.262509+00:00",
+      "last_attempt_at": "2026-12-30T02:57:08.878865+00:00",
+      "last_success_at": "2026-12-30T02:57:08.878865+00:00",
       "cooldown_until": null,
       "daily": {
         "2026-10-07": {
@@ -13102,9 +13242,22 @@
           "response_ms": 8410.09,
           "success_rate": 1.0,
           "average_response_ms": 1401.68
+        },
+        "2026-12-30": {
+          "attempts": 6,
+          "successes": 5,
+          "failures": 0,
+          "blocked": 0,
+          "response_ms": 10797.89,
+          "success_rate": 1.0,
+          "average_response_ms": 1799.65,
+          "empty": 1,
+          "empty_by_lead_days": {
+            "14": 1
+          }
         }
       },
-      "empty_responses": 3
+      "empty_responses": 4
     },
     "grand_hilai:grand_hotel_taipei": {
       "adapter": "grand_hilai",
@@ -13692,18 +13845,18 @@
     "synxis:mitsui_garden_taipei_zhongxiao": {
       "adapter": "synxis",
       "hotel_id": "mitsui_garden_taipei_zhongxiao",
-      "attempts": 45,
-      "successes": 16,
-      "failures": 29,
+      "attempts": 48,
+      "successes": 17,
+      "failures": 31,
       "blocked_count": 0,
-      "consecutive_failures": 0,
-      "total_response_ms": 1417318.1571280004,
-      "average_response_ms": 31495.96,
-      "success_rate": 0.3556,
-      "last_status": "success",
-      "last_attempt_at": "2026-12-29T15:58:46.809796+00:00",
-      "last_success_at": "2026-12-29T15:58:46.809796+00:00",
-      "cooldown_until": null,
+      "consecutive_failures": 2,
+      "total_response_ms": 1432220.7273360004,
+      "average_response_ms": 29837.93,
+      "success_rate": 0.3542,
+      "last_status": "failed",
+      "last_attempt_at": "2026-12-30T02:52:05.270280+00:00",
+      "last_success_at": "2026-12-30T02:51:54.822839+00:00",
+      "cooldown_until": "2026-12-30T08:52:05.270280+00:00",
       "daily": {
         "2026-10-08": {
           "attempts": 2,
@@ -13864,7 +14017,33 @@
           "response_ms": 18731.05,
           "success_rate": 1.0,
           "average_response_ms": 3746.21
+        },
+        "2026-12-30": {
+          "attempts": 3,
+          "successes": 1,
+          "failures": 2,
+          "blocked": 0,
+          "response_ms": 14902.57,
+          "success_rate": 0.3333,
+          "average_response_ms": 4967.52,
+          "failure_stages_by_lead_days": {
+            "7": {
+              "navigation": 1
+            },
+            "14": {
+              "navigation": 1
+            }
+          },
+          "failures_by_lead_days": {
+            "7": 1,
+            "14": 1
+          }
         }
+      },
+      "last_failure_http_status": 502,
+      "last_synxis_failure": {
+        "lead_days": 14,
+        "stage": "navigation"
       }
     },
     "gracery:hotel_gracery_taipei": {
@@ -13897,17 +14076,17 @@
     "siteminder:the_gaia_taipei": {
       "adapter": "siteminder",
       "hotel_id": "the_gaia_taipei",
-      "attempts": 470,
-      "successes": 449,
+      "attempts": 476,
+      "successes": 454,
       "failures": 5,
       "blocked_count": 0,
       "consecutive_failures": 0,
-      "total_response_ms": 2049891.7928900118,
-      "average_response_ms": 4361.47,
-      "success_rate": 0.989,
+      "total_response_ms": 2078522.1326850115,
+      "average_response_ms": 4366.64,
+      "success_rate": 0.9891,
       "last_status": "success",
-      "last_attempt_at": "2026-12-29T04:19:59.665464+00:00",
-      "last_success_at": "2026-12-29T04:19:59.665464+00:00",
+      "last_attempt_at": "2026-12-30T02:56:00.304344+00:00",
+      "last_success_at": "2026-12-30T02:56:00.304344+00:00",
       "cooldown_until": null,
       "daily": {
         "2026-10-08": {
@@ -14572,9 +14751,22 @@
           "response_ms": 28487.83,
           "success_rate": 1.0,
           "average_response_ms": 4069.69
+        },
+        "2026-12-30": {
+          "attempts": 6,
+          "successes": 5,
+          "failures": 0,
+          "empty": 1,
+          "blocked": 0,
+          "response_ms": 28630.34,
+          "empty_by_lead_days": {
+            "1": 1
+          },
+          "success_rate": 1.0,
+          "average_response_ms": 4771.72
         }
       },
-      "empty_responses": 16
+      "empty_responses": 17
     },
     "ec_hotel_v4:hotel_royal_hsinchu": {
       "adapter": "ec_hotel_v4",
