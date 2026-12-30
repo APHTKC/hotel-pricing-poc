@@ -88,26 +88,41 @@ def test_synxis_sibling_offer_cannot_supply_breakfast_or_cancellation(hour, lead
         return item
 
     rate = node("基本房價", "BAR")
-    rate.locator.side_effect = {"h3": node("基本房價"), "[data-testid='regular-price']": node("5000")}.__getitem__
+    rate.locator.side_effect = {"h3": node("基本房價"), "[data-testid='regular-price']:visible": node("5000")}.__getitem__
+    sibling = node("含早餐 抵達前 3 天可免費取消", "BFAST")
+    sibling.locator.side_effect = {"h3": node("含早餐"), "[data-testid='regular-price']:visible": node("5800")}.__getitem__
+    rates = MagicMock()
+    rates.all = AsyncMock(return_value=[rate, sibling, rate])
     room.locator.side_effect = {
         "[data-room-code]": node("", "TW"), "h2": node("精緻雙床房"),
-        "[class*='roomsize_size']": node("25.1 m²"), "[data-rate-code]": rate,
+        "[class*='roomsize_size']": node("25.1 m²"), "[data-rate-code]:visible:has([data-testid='regular-price']:visible)": rates,
     }.__getitem__
 
     def collect():
         return asyncio.run(SynxisScraper()._collect(
             page, hotel, date(2027, 1, 3), date(2027, 1, 4), 2,
             datetime(2026, 12, 27, hour, tzinfo=UTC), "https://be.synxis.com/",
-        ))[0]
+        ))
 
-    offer = collect()
+    offer, other = collect()
+    assert other.rate_plan_code == "BFAST" and other.total_price == Decimal("5800")
+    assert other.breakfast_included is True
+    assert other.cancellation_policy == "抵達前 3 天可免費取消"
+    assert other.observation_id != offer.observation_id
     assert offer.lead_days == lead
     assert offer.breakfast_included is None
     assert offer.cancellation_policy is None
     rate.inner_text.return_value = "基本房價 不含早餐 抵達前 2 天可免費取消"
-    offer = collect()
+    offer, other = collect()
     assert offer.breakfast_included is False
     assert offer.cancellation_policy == "抵達前 2 天可免費取消"
+
+    sibling.get_attribute.return_value = "BAR"
+    with pytest.raises(ValueError, match="Conflicting"):
+        collect()
+    sibling.get_attribute.return_value = "BFAST"
+    sibling.locator("[data-testid='regular-price']:visible").inner_text.return_value = "2 rooms"
+    assert collect() == [offer]
 
 
 def test_synxis_requires_metric_evidence_before_overriding_profile():
@@ -118,7 +133,7 @@ def test_synxis_requires_metric_evidence_before_overriding_profile():
     for label in ("350 sq ft", "2 beds", "30–35 ㎡", "0 平方公尺", "12 坪"):
         assert room_size(hotel, "Unknown room", label) is None
 
-@pytest.mark.parametrize("stage", ["browser", "navigation", "room_cards", "offer_details", "price"])
+@pytest.mark.parametrize("stage", ["browser", "navigation", "room_cards", "offer_details", "price", "price_wait"])
 def test_synxis_failure_stage_survives_health_reload(tmp_path, stage):
     from config.loader import load_hotels
     from services.adapter_health import AdapterHealthStore
@@ -131,15 +146,19 @@ def test_synxis_failure_stage_survives_health_reload(tmp_path, stage):
     page.goto = AsyncMock(return_value=MagicMock(status=403 if stage == "navigation" else 200))
     rooms = page.locator.return_value
     rooms.first.wait_for = AsyncMock()
+    rooms.locator.return_value.first.wait_for = AsyncMock()
     if stage == "browser":
         scraper._page.side_effect = TimeoutError("browser")
     elif stage == "room_cards":
         rooms.first.wait_for.side_effect = TimeoutError("rooms")
+    elif stage == "price_wait":
+        rooms.locator.return_value.first.wait_for.side_effect = TimeoutError("no visible price")
     elif stage == "offer_details":
         scraper._collect = AsyncMock(side_effect=TimeoutError("offer"))
     elif stage == "price":
         rooms.count = AsyncMock(return_value=1)
         node = rooms.nth.return_value.locator.return_value.first
+        rooms.nth.return_value.locator.return_value.all = AsyncMock(return_value=[node])
         node.get_attribute = AsyncMock(return_value="code")
         node.inner_text = AsyncMock(return_value="room")
         node.count = AsyncMock(return_value=1)
@@ -155,5 +174,7 @@ def test_synxis_failure_stage_survives_health_reload(tmp_path, stage):
     assert (cooldown is not None) == (stage == "navigation")
     health.save()
     record = AdapterHealthStore(path, tmp_path).data["adapters"]["synxis:" + hotel.id]
+    if stage == "price_wait":
+        stage = "price"
     assert record["daily"]["2027-01-02"]["failure_stages_by_lead_days"] == {"1": {stage: 1}}
     assert record["last_failure_http_status"] == (403 if stage == "navigation" else None)

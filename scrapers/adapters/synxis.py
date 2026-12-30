@@ -1,4 +1,5 @@
 import hashlib
+import logging
 import re
 from datetime import UTC, date, datetime
 from decimal import Decimal, ROUND_HALF_UP
@@ -131,8 +132,12 @@ class SynxisScraper(CapellaScraper):
             if response is not None and response.status >= 400:
                 raise RuntimeError(f"SynXis returned HTTP {response.status}")
             stage = "room_cards"
-            rooms = page.locator("[id^='auto-parent-card-']")
+            rooms = page.locator("[id^='auto-parent-card-']:visible")
             await rooms.first.wait_for(state="visible", timeout=self.timeout_ms)
+            stage = "price"
+            await rooms.locator("[data-rate-code]:visible [data-testid='regular-price']:visible").first.wait_for(
+                state="visible", timeout=self.timeout_ms,
+            )
             stage = "offer_details"
             return await self._collect(page, hotel, check_in, check_out, adults, queried_at, source_url)
         except Exception as exc:
@@ -145,8 +150,10 @@ class SynxisScraper(CapellaScraper):
                 await page.close()
 
     async def _collect(self, page, hotel, check_in, check_out, adults, queried_at, source_url):
-        observations = []
-        rooms = page.locator("[id^='auto-parent-card-']")
+        observations = {}
+        conflicts = set()
+        price_error = None
+        rooms = page.locator("[id^='auto-parent-card-']:visible")
         for index in range(await rooms.count()):
             room = rooms.nth(index)
             room_code = await room.locator("[data-room-code]").first.get_attribute("data-room-code")
@@ -158,43 +165,61 @@ class SynxisScraper(CapellaScraper):
                 else ""
             )
             size = room_size(hotel.id, room_name, size_text)
-            rate = room.locator("[data-rate-code]").first
-            if not await rate.count():
-                continue
-            rate_code = await rate.get_attribute("data-rate-code")
-            plan_name = " ".join((await rate.locator("h3").first.inner_text()).split())
-            try:
-                displayed_price = parse_money(await rate.locator("[data-testid='regular-price']").first.inner_text())
-            except Exception as exc:
-                exc.collection_stage = "price"
-                raise
-            prop = PROPERTIES[hotel.id]
-            if prop["price_includes_tax"] is True:
-                total = displayed_price
-                base, service, tax = split_tax_inclusive_total(total)
-                tax_inclusion = TaxInclusion.INCLUDED
-            elif prop["price_includes_tax"] is False:
-                base = displayed_price
-                service, tax, total = tax_components(base)
-                tax_inclusion = TaxInclusion.INCLUDED
-            else:
-                total = displayed_price
-                base = service = tax = None
-                tax_inclusion = TaxInclusion.UNKNOWN
-            # Sibling plans on the same room card may have different terms.
-            text = " ".join((await rate.inner_text()).split())
-            cancellation_match = re.search(r"抵達前\s*\d+\s*天可免費取消", text)
-            cancellation = cancellation_match.group(0) if cancellation_match else None
-            key = ":".join((hotel.id, check_in.isoformat(), room_code or room_name, rate_code or plan_name, queried_at.isoformat()))
-            observations.append(RateObservation(
-                observation_id=hashlib.sha256(key.encode()).hexdigest()[:24], queried_at=queried_at,
-                check_in=check_in, check_out=check_out, lead_days=booking_lead_days(check_in, queried_at, hotel.timezone),
-                nights=(check_out-check_in).days, adults=adults, hotel_id=hotel.id,
-                hotel_name=hotel.name, city=hotel.city, room_type_code=room_code,
-                room_type_name=room_name, room_size_sqm=size, rate_plan_code=rate_code,
-                rate_plan_name=plan_name, breakfast_included=breakfast_included([text, plan_name]),
-                cancellation_policy=cancellation, price_before_tax=base, service_charge=service, tax=tax,
-                tax_inclusion=tax_inclusion, total_price=total, currency="TWD", source_url=source_url, status=ScrapeStatus.LIVE,
-                fx_rate_to_twd=Decimal("1"),
-            ))
-        return observations
+            rates = room.locator("[data-rate-code]:visible:has([data-testid='regular-price']:visible)")
+            for rate in await rates.all():
+                rate_code = await rate.get_attribute("data-rate-code")
+                plan_name = " ".join((await rate.locator("h3").first.inner_text()).split())
+                try:
+                    displayed_price = parse_money(await rate.locator("[data-testid='regular-price']:visible").first.inner_text())
+                except ValueError as exc:
+                    price_error = exc
+                    continue
+                except Exception as exc:
+                    exc.collection_stage = "price"
+                    raise
+                prop = PROPERTIES[hotel.id]
+                if prop["price_includes_tax"] is True:
+                    total = displayed_price
+                    base, service, tax = split_tax_inclusive_total(total)
+                    tax_inclusion = TaxInclusion.INCLUDED
+                elif prop["price_includes_tax"] is False:
+                    base = displayed_price
+                    service, tax, total = tax_components(base)
+                    tax_inclusion = TaxInclusion.INCLUDED
+                else:
+                    total = displayed_price
+                    base = service = tax = None
+                    tax_inclusion = TaxInclusion.UNKNOWN
+                # Sibling plans on the same room card may have different terms.
+                text = " ".join((await rate.inner_text()).split())
+                cancellation_match = re.search(r"抵達前\s*\d+\s*天可免費取消", text)
+                cancellation = cancellation_match.group(0) if cancellation_match else None
+                key = ":".join((hotel.id, check_in.isoformat(), room_code or room_name, rate_code or plan_name, queried_at.isoformat()))
+                offer = RateObservation(
+                    observation_id=hashlib.sha256(key.encode()).hexdigest()[:24], queried_at=queried_at,
+                    check_in=check_in, check_out=check_out, lead_days=booking_lead_days(check_in, queried_at, hotel.timezone),
+                    nights=(check_out-check_in).days, adults=adults, hotel_id=hotel.id,
+                    hotel_name=hotel.name, city=hotel.city, room_type_code=room_code,
+                    room_type_name=room_name, room_size_sqm=size, rate_plan_code=rate_code,
+                    rate_plan_name=plan_name, breakfast_included=breakfast_included([text, plan_name]),
+                    cancellation_policy=cancellation, price_before_tax=base, service_charge=service, tax=tax,
+                    tax_inclusion=tax_inclusion, total_price=total, currency="TWD", source_url=source_url, status=ScrapeStatus.LIVE,
+                    fx_rate_to_twd=Decimal("1"),
+                )
+                # Responsive layouts may repeat a plan. Never pick a conflicting copy.
+                if key in observations and observations[key] != offer:
+                    conflicts.add(key)
+                observations[key] = offer
+
+        for key in conflicts:
+            observations.pop(key)
+        if conflicts or price_error:
+            if not observations:
+                error = price_error or ValueError("Conflicting SynXis offers")
+                error.collection_stage = "price"
+                raise error
+            logging.getLogger(__name__).warning(
+                "SynXis %s skipped conflicting plans=%d invalid price=%s",
+                hotel.id, len(conflicts), price_error is not None,
+            )
+        return list(observations.values())
