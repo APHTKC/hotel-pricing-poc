@@ -570,9 +570,9 @@
       ],
       "facilities": {"pool": true, "fitness": true, "spa": true, "sauna": true, "steam_room": true},
       "facility_notes": {
-        "zh": "2026-11-20 依飯店官網重新核實：健身俱樂部設有健身房、按摩、乾式三溫暖、蒸氣室與按摩池；健身房 06:00–22:00（住客可 24 小時使用）、三溫暖與更衣室 06:00–22:15。43 樓頂樓溫水戶外泳池每日 06:00–21:00，週五、週六及國定假日前夕延長至 22:00；另有 7 樓夏季戶外泳池。VALMONT SPA 週日至週四 12:00–21:00，週五、週六及國定假日前夕 12:00–22:00。 2026 年 12 月 31 日，43 樓泳池開放至 15:00，2027 年 1 月 1 日 06:00 恢復。",
-        "en": "Reverified on 2026-11-20 against the hotel website: the Health Club provides a gym, massage services, dry saunas, steam rooms, and a hot whirlpool bath. The gym operates 06:00–22:00 with 24-hour access for house guests; sauna and locker facilities operate 06:00–22:15. The Level 43 heated rooftop outdoor pool operates 06:00–21:00 daily, extended to 22:00 on Friday, Saturday, and the eve of public holidays; a summer outdoor pool is also available on Level 7. VALMONT SPA operates 12:00–21:00 Sunday–Thursday and 12:00–22:00 Friday, Saturday, and the eve of public holidays. On December 31, 2026, the Level 43 pool closes at 15:00 and reopens January 1, 2027 at 06:00.",
-        "ja": "2026-11-20にホテル公式サイトで再確認しました。ヘルスクラブにはジム、マッサージ、ドライサウナ、スチームルーム、ジャグジーがあります。ジムは06:00～22:00（宿泊者は24時間利用可）、サウナと更衣室は06:00～22:15です。43階の温水屋外ルーフトッププールは毎日06:00～21:00、金・土曜および祝前日は22:00まで延長し、7階には夏季屋外プールもあります。VALMONT SPAは日～木曜12:00～21:00、金・土曜および祝前日12:00～22:00です。 2026年12月31日は43階プールを15:00に終了し、2027年1月1日06:00に再開します。"
+        "zh": "2026-11-20 依飯店官網重新核實：健身俱樂部設有健身房、按摩、乾式三溫暖、蒸氣室與按摩池；健身房 06:00–22:00（住客可 24 小時使用）、三溫暖與更衣室 06:00–22:15。43 樓頂樓溫水戶外泳池每日 06:00–21:00，週五、週六及國定假日前夕延長至 22:00；另有 7 樓夏季戶外泳池。VALMONT SPA 週日至週四 12:00–21:00，週五、週六及國定假日前夕 12:00–22:00。 2026 年 12 月 31 日，43 樓泳池開放至 15:00，2027 年 1 月 1 日 06:00 恢復。 宴會形式下，遠東宴會廳（648 平方公尺）可容納 480 人，香格里拉宴會廳（476 平方公尺）可容納 324 人。",
+        "en": "Reverified on 2026-11-20 against the hotel website: the Health Club provides a gym, massage services, dry saunas, steam rooms, and a hot whirlpool bath. The gym operates 06:00–22:00 with 24-hour access for house guests; sauna and locker facilities operate 06:00–22:15. The Level 43 heated rooftop outdoor pool operates 06:00–21:00 daily, extended to 22:00 on Friday, Saturday, and the eve of public holidays; a summer outdoor pool is also available on Level 7. VALMONT SPA operates 12:00–21:00 Sunday–Thursday and 12:00–22:00 Friday, Saturday, and the eve of public holidays. On December 31, 2026, the Level 43 pool closes at 15:00 and reopens January 1, 2027 at 06:00. For banquets, the 648 m² Far Eastern Grand Ballroom seats 480 and the 476 m² Shangri-La Ballroom seats 324.",
+        "ja": "2026-11-20にホテル公式サイトで再確認しました。ヘルスクラブにはジム、マッサージ、ドライサウナ、スチームルーム、ジャグジーがあります。ジムは06:00～22:00（宿泊者は24時間利用可）、サウナと更衣室は06:00～22:15です。43階の温水屋外ルーフトッププールは毎日06:00～21:00、金・土曜および祝前日は22:00まで延長し、7階には夏季屋外プールもあります。VALMONT SPAは日～木曜12:00～21:00、金・土曜および祝前日12:00～22:00です。 2026年12月31日は43階プールを15:00に終了し、2027年1月1日06:00に再開します。 宴会形式では、遠東宴会場（648㎡）は480名、シャングリ・ラ宴会場（476㎡）は324名まで利用できます。"
       },
       "lounge": {
         "available": true,
@@ -614,7 +614,26 @@
           {"name_zh": "雅仕套房及豪華客房（兩單床）連通房", "name_en": "Plaza Suite with adjoining Superior Twin Room", "name_ja": "プラザスイートとスーペリアツインの隣接ルーム", "size_sqm": 108}
         ]
       },
+      "banquet_evidence": {
+        "source_type": "official",
+        "source_url": "https://www.shangri-la.com/tc/taipei/fareasternplazashangrila/meetings-events/event-spaces/",
+        "observed_at": "2026-12-31",
+        "venues": [
+          {
+            "venue": "遠東宴會廳",
+            "area_sqm": 648,
+            "banquet_capacity": 480
+          },
+          {
+            "venue": "香格里拉宴會廳",
+            "area_sqm": 476,
+            "banquet_capacity": 324
+          }
+        ]
+      },
       "source_urls": [
+        "https://www.shangri-la.com/taipei/fareasternplazashangrila/meetings-events/event-spaces/",
+        "https://www.shangri-la.com/tc/taipei/fareasternplazashangrila/meetings-events/event-spaces/",
         "https://tpe.fareasternhotel.com.tw/",
         "https://tpe.fareasternhotel.com.tw/tc/news-detail/DineAndStay_MPR/",
         "https://tpe.fareasternhotel.com.tw/download/0/factsheet-en/#page=2",
@@ -1347,9 +1366,9 @@
         "sauna": {"source_type": "official", "source_url": "https://www.taipeimarriott.com.tw/websev?cat=page&id=34", "observed_at": "2026-12-04"}
       },
       "facility_notes": {
-        "zh": "19 樓戶外泳池每日 06:00–22:00，池長 25 公尺。未滿 12 歲或身高未滿 130 公分的兒童，須由年滿 20 歲者陪同。健身中心 24 小時開放；桑拿及更衣室為 06:00–22:00，未滿 16 歲不可進入健身中心或使用桑拿。19 樓另有 SKY19 SPA，蒸氣室維持待核實。戶外泳池於 2027 年 1 月 5 日至 17 日因年度保養暫停開放，健身中心與 SPA 照常營業。",
-        "en": "The 25-meter outdoor pool on Level 19 opens 06:00–22:00 daily. Children under 12 or shorter than 130 cm need a companion aged 20 or older. The fitness center opens 24 hours. The sauna and locker rooms open 06:00–22:00. Guests under 16 cannot enter the fitness center or use the sauna. SKY19 SPA is also on Level 19. A steam room remains unverified. The pool closes for maintenance January 5–17, 2027. The fitness center and spa stay open.",
-        "ja": "19階の全長25メートルの屋外プールは毎日06:00〜22:00です。12歳未満または身長130cm未満のお子様は20歳以上の同伴が必要です。ジムは24時間営業で、サウナと更衣室は06:00〜22:00です。16歳未満はジムに入場できず、サウナも利用できません。19階にはSKY19 SPAがあり、スチームルームは未確認です。プールは2027年1月5日〜17日に休業し、ジムとスパは通常営業します。"
+        "zh": "19 樓戶外泳池每日 06:00–22:00，池長 25 公尺。未滿 12 歲或身高未滿 130 公分的兒童，須由年滿 20 歲者陪同。健身中心 24 小時開放；桑拿及更衣室為 06:00–22:00，未滿 16 歲不可進入健身中心或使用桑拿。19 樓另有 SKY19 SPA，蒸氣室維持待核實。戶外泳池於 2027 年 1 月 5 日至 17 日因年度保養暫停開放，健身中心與 SPA 照常營業。 宴會形式下，Grand Ballroom（1,260 平方公尺）可容納 850 人，Junior Ballroom（260 平方公尺）可容納 150 人。",
+        "en": "The 25-meter outdoor pool on Level 19 opens 06:00–22:00 daily. Children under 12 or shorter than 130 cm need a companion aged 20 or older. The fitness center opens 24 hours. The sauna and locker rooms open 06:00–22:00. Guests under 16 cannot enter the fitness center or use the sauna. SKY19 SPA is also on Level 19. A steam room remains unverified. The pool closes for maintenance January 5–17, 2027. The fitness center and spa stay open. For banquets, the 1,260 m² Grand Ballroom seats 850 and the 260 m² Junior Ballroom seats 150.",
+        "ja": "19階の全長25メートルの屋外プールは毎日06:00〜22:00です。12歳未満または身長130cm未満のお子様は20歳以上の同伴が必要です。ジムは24時間営業で、サウナと更衣室は06:00〜22:00です。16歳未満はジムに入場できず、サウナも利用できません。19階にはSKY19 SPAがあり、スチームルームは未確認です。プールは2027年1月5日〜17日に休業し、ジムとスパは通常営業します。 宴会形式では、Grand Ballroom（1,260㎡）は850名、Junior Ballroom（260㎡）は150名まで利用できます。"
       },
       "lounge": {
         "available": true,
@@ -1384,7 +1403,25 @@
           {"name_zh": "萬豪套房", "name_en": "Brilliant Suite", "name_ja": "Brilliant Suite", "size_sqm": 80, "aliases": [{"label": "行政套房，1 張特大雙人床，獨立用餐區", "language": "zh-TW", "source_type": "ota", "source_platform": "expedia_group", "room_type_code": "expedia:10911958:marriott-suite-king", "source_url": "https://tw.hotels.com/ho550173/tai-bei-wan-hao-jiu-dian-tai-bei-tai-wan/?chkin=2026-12-22&chkout=2026-12-23&rm1=a2&top_cur=TWD", "observed_at": "2026-10-16"}]}
         ]
       },
+      "banquet_evidence": {
+        "source_type": "official",
+        "source_url": "https://www.marriott.com/en-us/hotels/tpetm-taipei-marriott-hotel/events/",
+        "observed_at": "2026-12-31",
+        "venues": [
+          {
+            "venue": "Grand Ballroom",
+            "area_sqm": 1260,
+            "banquet_capacity": 850
+          },
+          {
+            "venue": "Junior Ballroom",
+            "area_sqm": 260,
+            "banquet_capacity": 150
+          }
+        ]
+      },
       "source_urls": [
+        "https://www.marriott.com/en-us/hotels/tpetm-taipei-marriott-hotel/events/",
         "https://www.taipeimarriott.com.tw/websev?cat=page&id=34",
         "https://www.taipeimarriott.com.tw/websev?cat=page&id=36",
         "https://www.taipeimarriott.com.tw/websev?cat=page&id=37",
@@ -2835,9 +2872,9 @@
         }
       },
       "facility_notes": {
-        "zh": "戶外泳池於 1 月及 2 月暫停開放。喜來登俱樂部水療區設有男女分區、桑拿與蒸氣室。水療區與健身中心均限年滿 15 歲使用。",
-        "en": "The outdoor pool closes in January and February. The Sheraton Taipei Club has separate wellness areas for men and women, with saunas and steam rooms. The wellness areas and fitness center are for guests aged 15 and up.",
-        "ja": "屋外プールは1月と2月に休業します。シェラトン台北クラブには男女別の温浴エリアがあり、サウナとスチームルームを備えています。温浴エリアとフィットネスセンターは15歳以上が利用できます。"
+        "zh": "戶外泳池於 1 月及 2 月暫停開放。喜來登俱樂部水療區設有男女分區、桑拿與蒸氣室。水療區與健身中心均限年滿 15 歲使用。 Grand Ballroom 面積 2,323 平方公尺，宴會可容納 1,240 人。Joyful Room（512 平方公尺）和 Prosperity Room（538 平方公尺）各可容納 300 人入席。",
+        "en": "The outdoor pool closes in January and February. The Sheraton Taipei Club has separate wellness areas for men and women, with saunas and steam rooms. The wellness areas and fitness center are for guests aged 15 and up. The 2,323 m² Grand Ballroom seats 1,240 for banquets. The Joyful Room (512 m²) and Prosperity Room (538 m²) each seat 300.",
+        "ja": "屋外プールは1月と2月に休業します。シェラトン台北クラブには男女別の温浴エリアがあり、サウナとスチームルームを備えています。温浴エリアとフィットネスセンターは15歳以上が利用できます。 宴会形式では、Grand Ballroom（2,323㎡）は1,240名、Joyful Room（512㎡）とProsperity Room（538㎡）は各300名まで利用できます。"
       },
       "lounge": {
         "available": true,
@@ -2889,7 +2926,30 @@
           "restaurant_url": "https://guide.michelin.com/tw/en/taipei-region/taipei/restaurant/the-dragon"
         }
       ],
+      "banquet_evidence": {
+        "source_type": "official",
+        "source_url": "https://www.marriott.com/en-us/hotels/tpest-sheraton-grand-taipei-hotel/events/",
+        "observed_at": "2026-12-31",
+        "venues": [
+          {
+            "venue": "Grand Ballroom",
+            "area_sqm": 2323,
+            "banquet_capacity": 1240
+          },
+          {
+            "venue": "Joyful Room",
+            "area_sqm": 512,
+            "banquet_capacity": 300
+          },
+          {
+            "venue": "Prosperity Room",
+            "area_sqm": 538,
+            "banquet_capacity": 300
+          }
+        ]
+      },
       "source_urls": [
+        "https://www.marriott.com/en-us/hotels/tpest-sheraton-grand-taipei-hotel/events/",
         "https://en.rocdown-syndrome.org.tw/news_detail/1603",
         "https://www.sheratongrandtaipei.com/?cat=1&id=3&lang=zh-tw",
         "https://www.sheratongrandtaipei.com/websev?cat=1&id=1&lang=zh-tw&ref=pages",

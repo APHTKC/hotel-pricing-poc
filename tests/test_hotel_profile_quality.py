@@ -633,6 +633,12 @@ def test_taipei_banquet_capacities_keep_each_venue_and_layout_separate():
     data = json.loads(Path("public/data/hotel_profiles.json").read_bytes())
     profiles = {profile["hotel_id"]: profile for profile in data["profiles"]}
     for hotel_id, url, venues in (
+        ("taipei_marriott", "https://www.marriott.com/en-us/hotels/tpetm-taipei-marriott-hotel/events/",
+         {"Grand Ballroom": (1260, 850), "Junior Ballroom": (260, 150)}),
+        ("sheraton_grand_taipei", "https://www.marriott.com/en-us/hotels/tpest-sheraton-grand-taipei-hotel/events/",
+         {"Grand Ballroom": (2323, 1240), "Joyful Room": (512, 300), "Prosperity Room": (538, 300)}),
+        ("shangrila_taipei", "https://www.shangri-la.com/tc/taipei/fareasternplazashangrila/meetings-events/event-spaces/",
+         {"遠東宴會廳": (648, 480), "香格里拉宴會廳": (476, 324)}),
         ("regent_taipei", "https://www.regenttaiwan.com/occasions/event-venues",
          {"宴會廳": (888, 600), "萬象廳": (470, 276)}),
         ("mo_taipei", "https://www.mandarinoriental.com/en/taipei/songshan/celebrate",
@@ -642,8 +648,10 @@ def test_taipei_banquet_capacities_keep_each_venue_and_layout_separate():
         evidence = profile["banquet_evidence"]
         assert evidence["source_type"] == "official"
         assert evidence["source_url"] == url and url in profile["source_urls"]
+        if hotel_id == "shangrila_taipei":
+            assert url.replace("/tc/", "/") in profile["source_urls"]
         actual = {v["venue"]: (v["area_sqm"], v["banquet_capacity"]) for v in evidence["venues"]}
         for name, dimensions in venues.items():
             assert actual[name] == dimensions
             for lang in ("zh", "en", "ja"):
-                assert all(str(n) in profile["facility_notes"][lang] for n in dimensions)
+                assert all(f"{n:,}" in profile["facility_notes"][lang] for n in dimensions)
