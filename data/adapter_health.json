@@ -785,18 +785,18 @@
     "okura:okura_prestige_taipei": {
       "adapter": "okura",
       "hotel_id": "okura_prestige_taipei",
-      "attempts": 455,
-      "successes": 353,
+      "attempts": 456,
+      "successes": 354,
       "failures": 102,
       "blocked_count": 0,
-      "consecutive_failures": 2,
-      "total_response_ms": 7493705.667066008,
-      "average_response_ms": 16469.68,
-      "success_rate": 0.7758,
-      "last_status": "failed",
-      "last_attempt_at": "2026-12-30T07:57:35.220090+00:00",
-      "last_success_at": "2026-12-30T02:52:55.397287+00:00",
-      "cooldown_until": "2026-12-30T13:57:35.220090+00:00",
+      "consecutive_failures": 0,
+      "total_response_ms": 7509643.470066008,
+      "average_response_ms": 16468.52,
+      "success_rate": 0.7763,
+      "last_status": "success",
+      "last_attempt_at": "2026-12-30T14:05:17.668074+00:00",
+      "last_success_at": "2026-12-30T14:05:17.668074+00:00",
+      "cooldown_until": null,
       "daily": {
         "2026-09-24": {
           "attempts": 11,
@@ -1542,20 +1542,19 @@
           "average_response_ms": 9259.7
         },
         "2026-12-30": {
-          "attempts": 7,
-          "successes": 5,
+          "attempts": 8,
+          "successes": 6,
           "failures": 2,
           "blocked": 0,
-          "response_ms": 143430.35,
-          "success_rate": 0.7143,
-          "average_response_ms": 20490.05,
+          "response_ms": 159368.15,
+          "success_rate": 0.75,
+          "average_response_ms": 19921.02,
           "failures_by_lead_days": {
             "90": 1,
             "21": 1
           }
         }
-      },
-      "last_failure_http_status": null
+      }
     },
     "mandarin_oriental:mo_taipei": {
       "adapter": "mandarin_oriental",
