@@ -40,13 +40,14 @@ const HotelQuestions = (() => {
     const lounge=/貴賓廳|俱樂部|行政廳|行政樓層|酒廊|酒吧|交誼廳|lounge|club access|ラウンジ|クラブフロア/i.test(query);
     const dining=/餐廳|餐飲|餐館|美食|用餐|restaurant|dining|レストラン|ダイニング/i.test(query);
     const inventory=/客房數|總房數|幾間房|幾間客房|多少間房|多少間客房|房間數|room count|how many (?:guest )?rooms|客室数|何室/i.test(query);
-    const rooms=/房型|客房面積|房間面積/i.test(query)||(!/宴會|宴会|場地|會議|泳池|pool|ballroom|meeting/i.test(query)&&/面積|坪數|幾坪|幾平方|多大|房間大小|客房大小|room (?:types?|sizes?|areas?|categories)|square met|how (?:big|large)|客室タイプ|部屋タイプ|広さ|平米|何㎡/i.test(query));
-    const pricedService=stay||lounge||dining;
+    const banquet=/宴會|宴客|婚宴|宴席|宴会|披露宴|バンケット|ballroom|banquet|平面圖|floor plan|フロア図/i.test(query);
+    const rooms=/房型|客房面積|房間面積/i.test(query)||(!banquet&&!/場地|會議|泳池|pool|ballroom|meeting/i.test(query)&&/面積|坪數|幾坪|幾平方|多大|房間大小|客房大小|room (?:types?|sizes?|areas?|categories)|square met|how (?:big|large)|客室タイプ|部屋タイプ|広さ|平米|何㎡/i.test(query));
+    const pricedService=banquet||stay||lounge||dining;
     const roomPrice=/房價|房費|room (?:price|rate)|宿泊費|宿泊料金/i.test(query);
     const price=roomPrice||(!pricedService&&/便宜|較貴|cheaper|expensive|安い|價|多少錢|費用|房費|price|rates?\b|cost|料金|いくら|宿泊費/i.test(query));
-    const facilities=/設施|泳池|健身|桑拿|蒸氣|三溫暖|宴會|水療|spa|pool|gym|fitness|amenit|facilit|設備|プール|ジム|サウナ|スパ|宴会/i.test(query);
+    const facilities=/設施|泳池|健身|桑拿|蒸氣|三溫暖|水療|spa|pool|gym|fitness|amenit|facilit|設備|プール|ジム|サウナ|スパ/i.test(query);
     const specific=/\d|明天|今晚|今天|週末|周末|上月|下月|明日|今夜|today|tonight|tomorrow|weekend|suite|套房|[一二兩三四五六七八九十]位|[一二兩三四五六七八九十]人|[一二兩三四五六七八九十]晚|[一二三四五六七八九十]月|歷史|平均|最低|最便宜|去年|last month|cheapest|average|[a-z]+ guests|家族|週末|昨日/i.test(query);
-    return {price,inventory,rooms,facilities:facilities||(!price&&!pricedService&&!inventory&&!rooms),specific,stay,lounge,dining};
+    return {price,banquet,inventory,rooms,facilities:facilities||(!price&&!pricedService&&!inventory&&!rooms),specific,stay,lounge,dining};
   }
   function roomFacts(profile,query,lang){
     const labels={
@@ -90,6 +91,32 @@ const HotelQuestions = (() => {
       ja:['チェックイン','チェックアウト','公式','第三者情報','未確認','掲載飲食施設','エグゼクティブラウンジ','VIPラウンジ','宿泊者用ラウンジ','ロビーラウンジ','バー','対象客室専用ラウンジ','会員制クラブ','利用条件','なし','ラウンジ']
     }[lang];
     const facts=[];
+    if(topics.banquet){
+      const t={
+        zh:['已收錄宴會場地','場地平面圖','場地照片','場地介紹','挑高','無柱','宴會人數','劇院式人數','教室式人數','酒會人數','中式圓桌數','婚宴介紹人數','官網面積不一致','規格表','場地介紹'],
+        en:['Listed banquet venues','Floor plans','Venue photos','Venue details','Height','Pillar-free','Banquet guests','Theater guests','Classroom guests','Reception guests','Chinese round tables','Wedding description guests','Official areas differ','Chart','Description'],
+        ja:['掲載宴会場','平面図','会場写真','会場案内','天井高','柱なし','着席宴会人数','シアター形式人数','スクール形式人数','立食人数','中華円卓数','披露宴紹介の人数','公式面積に相違あり','規格表','会場紹介']
+      }[lang];
+      const e=p?.banquet_evidence;
+      const halls=e?.source_type==='official'?e.venues?.filter(v=>v.venue_group==='banquet'):[];
+      const media=e?.media_type==='plans_page'?t[1]:e?.media_type==='photos_page'?t[2]:t[3];
+      facts.push({title:t[0]+' · '+(halls?.length||copy[4]),label:media,url:e?.source_url,date:e?.observed_at});
+      for(const v of halls||[]){
+        const parts=[];
+        if(v.area_conflict){
+          const alt=v.description_area_sqm??(e.area_sqm_greater_than!=null?'> '+e.area_sqm_greater_than:null);
+          parts.push(t[12],t[13]+' '+v.area_sqm+' m²');
+          if(alt!=null)parts.push(t[14]+' '+alt+' m²');
+        }else if(v.area_sqm!=null)parts.push(v.area_sqm+' m²');
+        if(v.ceiling_m!=null)parts.push(t[4]+' '+v.ceiling_m+' m');
+        if(v.pillar_free===true)parts.push(t[5]);
+        const fields=['banquet_capacity','theater_capacity','schoolroom_capacity','reception_capacity','chinese_banquet_round_tables','wedding_description_capacity'];
+        fields.forEach((key,i)=>{
+          if(v[key]!=null||i===0)parts.push(t[6+i]+' '+(v[key]??copy[4]));
+        });
+        facts.push({title:v.venue,note:parts.join(' · '),url:v.source_url||e.source_url,date:v.observed_at||e.observed_at});
+      }
+    }
     if(topics.stay){
       const times=p?.stay_times;
       const source=times?.source_type==='gds_directory'?copy[3]:copy[2];
@@ -186,7 +213,7 @@ function bindHotelQuestions(form,{lang,catalog,profiles,namesZh,hotelName,hotelD
       }
       groups.forEach((items,i)=>{if(items.length)lines.push([t[5],t[7],t[6]][i]+' · '+items.join(' / '))});
       const halls=p?.banquet_evidence?.venues?.filter(v=>v.venue_group==='banquet');
-      if(halls?.length)lines.push(sourceLink(p.banquet_evidence.source_url,t[27]+' '+halls.length));
+      if(!topics.banquet&&halls?.length)lines.push(sourceLink(p.banquet_evidence.source_url,t[27]+' '+halls.length));
       if(p?.verified_at)lines.push(t[26]+' '+esc(p.verified_at));
     }
     if(topics.inventory||topics.rooms){

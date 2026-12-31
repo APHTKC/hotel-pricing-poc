@@ -148,3 +148,35 @@ const result=HotelQuestions.roomFacts({room_snapshot:{rooms}},'房型','zh');
 assert.equal(result.inventory,'待確認');
 assert.deepEqual(result.rows.map(r=>r.size),['待確認','至少 76 m²','至多 40 m²','平均 39 m²','約 32 m²']);
 """)
+
+
+def test_banquet_questions_distinguish_capacity_and_conflicting_areas():
+    run_questions("""
+const {profiles}=JSON.parse(require('fs').readFileSync('public/data/hotel_profiles.json','utf8'));
+const ask=(id,q)=>HotelQuestions.profileFacts(profiles.find(p=>p.hotel_id===id),intent(q),'zh');
+const w=ask('w_taipei','W Taipei 宴會廳面積和桌數');
+assert.equal(w.length,3);
+assert.equal(w[0].label,'場地平面圖');
+for(const term of ['規格表 902.7 m²','場地介紹 > 1038 m²','宴會人數 804','中式圓桌數 66']){
+  assert.ok(w[1].note.includes(term));
+}
+const ic=ask('intercontinental_taipei','台北洲際宴會廳照片');
+assert.equal(ic[0].label,'場地照片');
+assert.ok(ic[1].url.includes('ihg.com'));
+assert.ok(ic[1].note.includes('宴會人數 待確認'));
+const tc=ask('le_meridien_taichung','婚宴');
+assert.equal(tc.length,3);
+assert.ok(tc[1].note.includes('宴會人數 330')&&tc[1].note.includes('婚宴介紹人數 500'));
+""")
+
+
+def test_banquet_intent_and_missing_venue_evidence():
+    run_questions("""
+for(const [q,lang,missing] of [['婚宴場地多大','zh','待確認'],['How big is the ballroom?','en','Unknown'],['宴会場の広さ','ja','未確認']]){
+  const topics=intent(q);
+  assert.ok(topics.banquet&&!topics.rooms&&!topics.facilities);
+  assert.ok(HotelQuestions.profileFacts(null,topics,lang)[0].title.includes(missing));
+}
+assert.equal(intent('婚宴多少錢').price,false);
+assert.ok(intent('宴會廳與房價').price);
+""")
