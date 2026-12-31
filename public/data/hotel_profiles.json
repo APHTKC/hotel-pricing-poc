@@ -124,7 +124,22 @@
           {"name_zh": "兩房公寓式套房", "name_en": "2 Bedroom Residential Suite", "name_ja": "2ベッドルーム レジデンシャルスイート", "size_sqm": 119, "room_evidence": {"source_type": "official", "source_url": "https://ictaipei.com/en/residences/", "observed_at": "2026-12-29", "name_sources": {"en": "https://ictaipei.com/en/residences/", "zh": "https://ictaipei.com/", "ja": "https://ictaipei.com/ja/"}}}
         ]
       },
-      "banquet_evidence": {"source_type": "official", "source_url": "https://ictaipei.com/meetings/", "observed_at": "2026-12-29", "pillar_free_grand_ballroom": true},
+      "banquet_evidence": {
+        "source_type": "official",
+        "source_url": "https://ictaipei.com/meetings/",
+        "observed_at": "2026-12-31",
+        "pillar_free_grand_ballroom": true,
+        "media_type": "photos_page",
+        "venues": [
+          {
+            "venue": "大宴會廳",
+            "area_sqm": 1300,
+            "ceiling_m": 6,
+            "source_url": "https://www.ihg.com/intercontinental/hotels/gb/en/taipei/tpepi/hoteldetail/meetings-events",
+            "venue_group": "banquet"
+          }
+        ]
+      },
       "source_urls": [
         "https://ictaipei.com/club/",
         "https://ictaipei.com/faq/",
@@ -149,7 +164,8 @@
         "https://www.ihg.com/intercontinental/hotels/tw/zh/taipei/tpepi/hoteldetail/amenities",
         "https://www.ihg.com/intercontinental/hotels/us/en/taipei/tpepi/hoteldetail/dining",
         "https://www.gq.com.tw/article/intercontinental-taipei",
-        "https://news.tvbs.com.tw/life/4033089"
+        "https://news.tvbs.com.tw/life/4033089",
+        "https://www.ihg.com/intercontinental/hotels/gb/en/taipei/tpepi/hoteldetail/meetings-events"
       ]
     },
     {
@@ -231,6 +247,20 @@
       "service_charge_note_zh": "Capella Wellness 指南列療程價格已含稅、另加 10% 服務費。此條款適用於 Wellness 菜單，住宿服務費率仍待核實。",
       "service_charge_note_en": "The Capella Wellness guide lists its prices as tax-inclusive with a 10% service charge added. The lodging service-charge percentage remains unverified.",
       "service_charge_note_ja": "Capella Wellnessの案内では、ウェルネスメニューは税込で、サービス料10%が別途加算されます。宿泊サービス料率は確認待ちです。",
+      "banquet_evidence": {
+        "source_type": "official",
+        "source_url": "https://capellahotels.com/assets/docs/taipei/Capella_Taipei_Factsheet_TC.pdf#page=2",
+        "observed_at": "2026-12-31",
+        "media_type": "photos_page",
+        "venues": [
+          {
+            "venue": "嘉佩樂宴客廳",
+            "area_sqm": 150,
+            "pillar_free": true,
+            "venue_group": "banquet"
+          }
+        ]
+      },
       "source_urls": [
         "https://capellahotels.com/zh-tc/capella-taipei/a-season-in-bloom",
         "https://capellahotels.com/assets/docs/taipei/CPTPE_Capella_Wellness_Web_Menu.pdf#page=33",
@@ -244,7 +274,8 @@
         "https://capellahotels.com/en/capella-taipei/wellness",
         "https://capellahotels.com/assets/docs/taipei/CPTPE_Capella_Wellness_Web_Menu.pdf",
         "https://capellahotels.com/assets/docs/taipei/Capella_Taipei_Factsheet_TC.pdf",
-        "https://capellahotels.com/assets/docs/taipei/Capella_Taipei_Factsheet_EN.pdf?v11.19="
+        "https://capellahotels.com/assets/docs/taipei/Capella_Taipei_Factsheet_EN.pdf?v11.19=",
+        "https://capellahotels.com/assets/docs/taipei/Capella_Taipei_Factsheet_TC.pdf#page=2"
       ]
     },
     {
@@ -368,14 +399,17 @@
           {
             "venue": "Grand Ballroom",
             "area_sqm": 960,
-            "banquet_capacity": 780
+            "banquet_capacity": 780,
+            "venue_group": "banquet"
           },
           {
             "venue": "Mandarin Ballroom",
             "area_sqm": 500,
-            "banquet_capacity": 336
+            "banquet_capacity": 336,
+            "venue_group": "banquet"
           }
-        ]
+        ],
+        "media_type": "photos_page"
       },
       "source_urls": [
         "https://www.mandarinoriental.com/en/taipei/songshan/celebrate",
@@ -644,14 +678,17 @@
           {
             "venue": "遠東宴會廳",
             "area_sqm": 648,
-            "banquet_capacity": 480
+            "banquet_capacity": 480,
+            "venue_group": "banquet"
           },
           {
             "venue": "香格里拉宴會廳",
             "area_sqm": 476,
-            "banquet_capacity": 324
+            "banquet_capacity": 324,
+            "venue_group": "banquet"
           }
-        ]
+        ],
+        "media_type": "plans_page"
       },
       "source_urls": [
         "https://www.shangri-la.com/taipei/fareasternplazashangrila/meetings-events/event-spaces/",
@@ -876,6 +913,27 @@
           {"name_zh": "總統套房", "name_en": "Presidential Suite", "name_ja": "Presidential Suite", "size_sqm": 221}
         ]
       },
+      "banquet_evidence": {
+        "source_type": "official",
+        "source_url": "https://www.hyatt.com/grand-hyatt/zh-HK/taigh-grand-hyatt-taipei/meetings",
+        "observed_at": "2026-12-31",
+        "media_type": "photos_page",
+        "venues": [
+          {
+            "venue": "凱悅廳",
+            "area_sqm": 1022,
+            "description_area_sqm": 1021,
+            "area_conflict": true,
+            "banquet_capacity": 840,
+            "venue_group": "banquet"
+          },
+          {
+            "venue": "君寓一",
+            "area_sqm": 320,
+            "venue_group": "banquet"
+          }
+        ]
+      },
       "source_urls": [
         "https://www.hyatt.com/grand-hyatt/en-US/taigh-grand-hyatt-taipei/faqs",
         "https://www.hyatt.com/grand-hyatt/en-US/taigh-grand-hyatt-taipei",
@@ -883,7 +941,8 @@
         "https://www.hyatt.com/grand-hyatt/zh-HK/taigh-grand-hyatt-taipei/rooms",
         "https://www.hyatt.com/grand-hyatt/en-US/taigh-grand-hyatt-taipei/dining",
         "https://www.hyatt.com/content/dam/hotel/propertysites/assets/grand/taigh/documents/en_US/home/TAIGHFactsheet.pdf",
-        "https://www.booking.com/hotel/tw/grand-hyatt-taipei-taipei50.html"
+        "https://www.booking.com/hotel/tw/grand-hyatt-taipei-taipei50.html",
+        "https://www.hyatt.com/grand-hyatt/zh-HK/taigh-grand-hyatt-taipei/meetings"
       ]
     },
     {
@@ -973,7 +1032,9 @@
             "schoolroom_capacity": 610,
             "conference_capacity": 610,
             "reception_capacity": 900,
-            "banquet_capacity": 804
+            "banquet_capacity": 804,
+            "area_conflict": true,
+            "venue_group": "banquet"
           },
           {
             "venue": "GREAT ROOM",
@@ -983,7 +1044,8 @@
             "conference_capacity": 130,
             "reception_capacity": 240,
             "banquet_capacity": 168,
-            "u_shape_capacity": 54
+            "u_shape_capacity": 54,
+            "venue_group": "banquet"
           },
           {
             "venue": "STUDIO 1",
@@ -993,7 +1055,8 @@
             "conference_capacity": 27,
             "reception_capacity": 50,
             "banquet_capacity": 48,
-            "u_shape_capacity": 24
+            "u_shape_capacity": 24,
+            "venue_group": "meeting"
           },
           {
             "venue": "STUDIO 2",
@@ -1003,7 +1066,8 @@
             "conference_capacity": 27,
             "reception_capacity": 50,
             "banquet_capacity": 48,
-            "u_shape_capacity": 24
+            "u_shape_capacity": 24,
+            "venue_group": "meeting"
           },
           {
             "venue": "STUDIO 3",
@@ -1013,7 +1077,8 @@
             "conference_capacity": 27,
             "reception_capacity": 50,
             "banquet_capacity": 48,
-            "u_shape_capacity": 21
+            "u_shape_capacity": 21,
+            "venue_group": "meeting"
           },
           {
             "venue": "STUDIO 4",
@@ -1023,7 +1088,8 @@
             "conference_capacity": 27,
             "reception_capacity": 50,
             "banquet_capacity": 48,
-            "u_shape_capacity": 24
+            "u_shape_capacity": 24,
+            "venue_group": "meeting"
           },
           {
             "venue": "STRATEGY 1",
@@ -1033,7 +1099,8 @@
             "conference_capacity": 48,
             "reception_capacity": 70,
             "banquet_capacity": 72,
-            "u_shape_capacity": 27
+            "u_shape_capacity": 27,
+            "venue_group": "meeting"
           },
           {
             "venue": "STRATEGY 2",
@@ -1043,7 +1110,8 @@
             "conference_capacity": 18,
             "reception_capacity": 30,
             "banquet_capacity": 36,
-            "u_shape_capacity": 21
+            "u_shape_capacity": 21,
+            "venue_group": "meeting"
           },
           {
             "venue": "STRATEGY 3",
@@ -1053,7 +1121,8 @@
             "conference_capacity": 27,
             "reception_capacity": 40,
             "banquet_capacity": 48,
-            "u_shape_capacity": 24
+            "u_shape_capacity": 24,
+            "venue_group": "meeting"
           },
           {
             "venue": "STRATEGY 4",
@@ -1063,9 +1132,11 @@
             "conference_capacity": 27,
             "reception_capacity": 40,
             "banquet_capacity": 48,
-            "u_shape_capacity": 24
+            "u_shape_capacity": 24,
+            "venue_group": "meeting"
           }
-        ]
+        ],
+        "media_type": "plans_page"
       }
     },
     {
@@ -1169,14 +1240,19 @@
           {
             "venue": "宴會廳",
             "area_sqm": 888,
-            "banquet_capacity": 600
+            "banquet_capacity": 600,
+            "floor_plan_url": "https://www.regenttaiwan.com/uploads/site/10/org/da5ee08c5643ef8fb3d0c18434c4c8eb.pdf",
+            "venue_group": "banquet"
           },
           {
             "venue": "萬象廳",
             "area_sqm": 470,
-            "banquet_capacity": 276
+            "banquet_capacity": 276,
+            "floor_plan_url": "https://www.regenttaiwan.com/uploads/site/11/org/a749d0232fb2da53aeca4dc64ca9dafd.pdf",
+            "venue_group": "banquet"
           }
-        ]
+        ],
+        "media_type": "venues_page"
       },
       "source_urls": [
         "https://www.regenttaiwan.com/occasions/event-venues",
@@ -1191,7 +1267,9 @@
         "https://member.silkshotelgroup.com/en/RT/Package/Details/IDOTHADY_",
         "https://www.regenttaiwan.com/news/faq",
         "https://www.regenttaiwan.com/news/hotelnews",
-        "https://docs.regenttaiwan.com/pdf/TravelFair/2025_SummerAndFoodFestival.pdf?externalbrowser=1"
+        "https://docs.regenttaiwan.com/pdf/TravelFair/2025_SummerAndFoodFestival.pdf?externalbrowser=1",
+        "https://www.regenttaiwan.com/uploads/site/10/org/da5ee08c5643ef8fb3d0c18434c4c8eb.pdf",
+        "https://www.regenttaiwan.com/uploads/site/11/org/a749d0232fb2da53aeca4dc64ca9dafd.pdf"
       ]
     },
     {
@@ -1545,14 +1623,17 @@
           {
             "venue": "Grand Ballroom",
             "area_sqm": 1260,
-            "banquet_capacity": 850
+            "banquet_capacity": 850,
+            "venue_group": "banquet"
           },
           {
             "venue": "Junior Ballroom",
             "area_sqm": 260,
-            "banquet_capacity": 150
+            "banquet_capacity": 150,
+            "venue_group": "banquet"
           }
-        ]
+        ],
+        "media_type": "photos_page"
       },
       "source_urls": [
         "https://www.marriott.com/en-us/hotels/tpetm-taipei-marriott-hotel/events/",
@@ -3068,19 +3149,23 @@
           {
             "venue": "Grand Ballroom",
             "area_sqm": 2323,
-            "banquet_capacity": 1240
+            "banquet_capacity": 1240,
+            "venue_group": "banquet"
           },
           {
             "venue": "Joyful Room",
             "area_sqm": 512,
-            "banquet_capacity": 300
+            "banquet_capacity": 300,
+            "venue_group": "banquet"
           },
           {
             "venue": "Prosperity Room",
             "area_sqm": 538,
-            "banquet_capacity": 300
+            "banquet_capacity": 300,
+            "venue_group": "banquet"
           }
-        ]
+        ],
+        "media_type": "plans_page"
       },
       "source_urls": [
         "https://www.marriott.com/en-us/hotels/tpest-sheraton-grand-taipei-hotel/events/",
