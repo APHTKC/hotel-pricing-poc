@@ -2217,3 +2217,23 @@ def test_taipei_history_periods_roll_over_at_local_midnight():
     assert result["available_months"] == ["2027-01", "2026-12"]
     for period in ("2027", "2027-01"):
         assert result["periods"][period]["hotels"][0]["observations"] == 2
+
+
+def test_rate_center_changes_require_more_than_ten_percent_and_exact_product():
+    row = {"hotel_id": "a", "room_size_sqm": 50, "total_twd": 5000,
+           "queried_at": "2026-12-08T01:00:00Z", "check_in": "2026-12-22",
+           "check_out": "2026-12-23", "stable_room_type_id": "room",
+           "rooms": 1, "adults": 2, "children": 0, "breakfast_included": True,
+           "rate_plan_name": "Flexible", "rate_plan_code": "A", "tax_inclusion": "included",
+           "cancellation_policy": "Free cancellation anytime"}
+    latest = dict(row, queried_at="2026-12-15T01:00:00Z", total_twd=5500)
+    assert _daily_market_digest([row, latest])["product_alerts"] == {"matched": 1, "changes": []}
+    for value in (4300, 5600):
+        current = dict(latest, total_twd=value)
+        result = _daily_market_digest([row, current])["product_alerts"]
+        assert result["changes"][0]["current_twd"] == value
+        assert result["changes"][0]["check_in"] == row["check_in"]
+        for variant in ({"rate_plan_code": "B"}, {"breakfast_included": None},
+                        {"source_platform": "booking_com"}, {"stable_room_type_id": "other"},
+                        {"room_type_code": "twin"}, {"room_type_name": "King"}):
+            assert not _daily_market_digest([row, {**current, **variant}])["product_alerts"]["matched"]

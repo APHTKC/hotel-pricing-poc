@@ -786,7 +786,8 @@ def _forward_products(rows: list[dict], start, end) -> dict:
         if value is not None:
             product = (key.hotel_id, key, row.get("source_method"),
                        row.get("source_property_id"), row["rate_plan_name"],
-                       row.get("rate_plan_code") or None)
+                       row.get("rate_plan_code") or None,
+                       row.get("room_type_code") or None, row.get("room_type_name") or None)
             grouped[product].append(value)
     return {product: _median(values) for product, values in grouped.items()}
 
@@ -825,6 +826,21 @@ def _daily_market_digest(rows: list[dict], names_zh: dict[str, str] | None = Non
     for product in present_prices.keys() & past_prices.keys():
         products[product[0]].append(product)
     names = {row["hotel_id"]: row.get("hotel_name") for row in current if row.get("hotel_id")}
+    # Compare individual products before computing hotel-level medians.
+    changes = []
+    for hotel_id, keys in products.items():
+        for product in keys:
+            before, after = past_prices[product], present_prices[product]
+            if before <= 0 or after <= 0 or abs(after - before) <= before * .10:
+                continue
+            key = product[1]
+            changes.append({
+                "hotel_id": hotel_id, "check_in": key.check_in, "check_out": key.check_out,
+                "room_id": key.stable_room_type_id, "room_name": product[7], "plan": product[4],
+                "previous_twd": before, "current_twd": after,
+                "change_pct": (after - before) / before,
+            })
+    changes.sort(key=lambda item: (-abs(item["change_pct"]), json.dumps(item, sort_keys=True)))
     movers = []
     for hotel_id, matches in sorted(products.items()):
         present = _median([present_prices[key] for key in matches])
@@ -878,6 +894,7 @@ def _daily_market_digest(rows: list[dict], names_zh: dict[str, str] | None = Non
         "available": bool(insights),
         "method": "hotel_equal_weight_median",
         "metric_scope": "verified_official_only",
+        "product_alerts": {"matched": sum(map(len, products.values())), "changes": changes},
         "insights": insights[:4],
         "metrics": {
             "core_adr_change_pct": core_change,

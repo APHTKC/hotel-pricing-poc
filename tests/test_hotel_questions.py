@@ -350,3 +350,22 @@ assert.equal(get('c'),null);
 data.metric_scope='all';
 assert.throws(()=>get('a'));
 """)
+
+
+def test_rate_center_separates_ota_staleness_and_daily_lows():
+    run_questions(Path("public/assets/js/rate-center.js").read_text("utf8") + """
+const now=Date.parse('2026-12-31T16:00:00Z');
+const row=(id,hours,price=5000,source='official',day=2)=>({
+  hotel_id:id,nightly_adr_twd:price,source_platform:source,
+  queried_at:new Date(now-hours*3600000).toISOString(),check_in:'2027-01-0'+day
+});
+const rows=[row('old',73),row('old',0,1,'booking_com'),row('edge',72),
+  row('ota',300,2,'expedia_group'),row('future',-1),row('new',0),row('yesterday',1),
+  ...[2,3,4,5,6].map(d=>row('sample',36,d===6?6250:5000,'official',d)),
+  row('sample',36,99999),row('sample',37,1,'official',6)];
+const result=RateCenter.analyze(rows,now);
+assert.deepEqual(result.updates.map(r=>r[0]),['new']);
+assert.deepEqual(result.overdue.map(r=>r[0]),['old']);
+assert.deepEqual(result.ota.map(r=>r[0]),['ota']);
+assert.deepEqual(result.peaks,[{id:'sample',date:'2027-01-06',value:6250,base:5000,count:5}]);
+""")
