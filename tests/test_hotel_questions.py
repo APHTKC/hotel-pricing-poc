@@ -180,3 +180,35 @@ for(const [q,lang,missing] of [['婚宴場地多大','zh','待確認'],['How big
 assert.equal(intent('婚宴多少錢').price,false);
 assert.ok(intent('宴會廳與房價').price);
 """)
+
+
+def test_question_taipei_stay_date_and_unsupported_filters():
+    run_questions("""
+const now=Date.parse('2026-12-31T15:59:59Z');
+const parse=(q,t=now)=>HotelQuestions.stayDate(q,t);
+for(const q of ['明天房價','tomorrow rates','明日の料金','2027-01-01','1月1日','１／１','2027年1月1日']){
+  assert.equal(parse(q).date,'2027-01-01');
+}
+assert.equal(parse('今晚').date,'2026-12-31');
+assert.equal(parse('今天',now+1000).date,'2027-01-01');
+assert.equal(parse('明後日').date,'2027-01-02');
+assert.equal(parse('最近房價').date,null);
+for(const q of ['今天和明天','明天三人房價','明天套房','明天含早','2027-02-29','2026-12-30','1/2到1/3','明天最低房價']){
+  assert.ok(parse(q).unsupported,q);
+}
+""")
+
+
+def test_question_requested_date_never_borrows_other_prices_or_timestamps():
+    run_questions("""
+const now=Date.parse('2026-12-31T15:00:00Z');
+const row={hotel_id:'a',adults:2,rooms:1,children:0,nights:1,total_twd:8500,
+  check_in:'2027-01-01',check_out:'2027-01-02',source_platform:'official',
+  queried_at:new Date(now-3600000).toISOString()};
+const rows=[row,{...row,source_platform:'booking_com',total_twd:7200},
+  {...row,check_in:'2027-01-02',check_out:'2027-01-03',total_twd:1,queried_at:new Date(now).toISOString()}];
+const [direct,ota]=quotes(rows,'a',now,'2027-01-01');
+assert.equal(direct.row.total_twd,8500);
+assert.equal(ota.row.total_twd,7200);
+assert.ok(quotes(rows,'a',now,'2027-01-03').every(r=>!r.row&&r.last===null));
+""")

@@ -147,10 +147,32 @@ const HotelQuestions = (() => {
     }
     return facts;
   }
-  function quotes(rows,id,now){
+  // Calendar arithmetic on Taipei civil days, independent of browser timezone.
+  function stayDate(query,now){
+    const text=query.normalize('NFKC');
+    const dates=[...text.matchAll(/(?<!\d)(?:(\d{4})[-/年])?(\d{1,2})[月/-](\d{1,2})(?!\d)[日號]?|今天|今日|今晚|今夜|明天|明日|後天|明後日|\b(?:today|tonight|tomorrow)\b/gi)];
+    if(!dates.length)return {date:null,unsupported:intent(text).specific||/後天|明後日|昨天|yesterday|下週|下周|next week/i.test(text)};
+    const rest=text.replace(dates[0][0],' ');
+    if(dates.length!==1||intent(rest).specific||/昨天|下週|下周|含早|早餐|取消|雙床|大床|豪華|行政|單人|多晚|兩晚|雙人|breakfast|twin|deluxe|king room|朝食|スイート|連泊/i.test(rest))return {unsupported:true};
+    const [token,year,month,day]=dates[0];
+    const clock=now+8*3600000;
+    const iso=ms=>new Date(ms).toISOString().slice(0,10);
+    if(!month){
+      const offset=/後天|明後日/.test(token)?2:/明天|明日|tomorrow/i.test(token)?1:0;
+      return {date:iso(clock+offset*86400000)};
+    }
+    const today=iso(clock);
+    const md=month.padStart(2,'0')+'-'+day.padStart(2,'0');
+    const y=year||new Date(clock).getUTCFullYear()+Number(md<today.slice(5));
+    const date=y+'-'+md;
+    const ms=Date.parse(date+'T00:00:00Z');
+    if(!Number.isFinite(ms)||iso(ms)!==date||date<today)return {unsupported:true};
+    return {date};
+  }
+  function quotes(rows,id,now,date=null){
     const today=new Date(now+8*3600000).toISOString().slice(0,10);
     return ['official','booking_com','expedia_group'].map(source=>{
-      const valid=rows.filter(r=>r.hotel_id===id && r.source_platform===source &&
+      const valid=rows.filter(r=>r.hotel_id===id && r.source_platform===source && (!date||r.check_in===date) &&
         r.adults===2 && r.children===0 && r.rooms===1 && r.nights===1 &&
         Number.isFinite(+r.total_twd) && +r.total_twd>0 && Date.parse(r.queried_at)<=now);
       const recent=valid.filter(r=>r.check_in>=today && Date.parse(r.check_out)-Date.parse(r.check_in)===86400000)
@@ -161,12 +183,12 @@ const HotelQuestions = (() => {
       return {source,last:Number.isFinite(last)?last:null,age,row:age<=72?row:null};
     });
   }
-  return {match,pair,intent,quotes,roomFacts,profileFacts};
+  return {match,pair,intent,stayDate,quotes,roomFacts,profileFacts};
 })();
 const questionCopy={
- zh:['飯店快問快答','例如「台北洲際有什麼設施？」或「W Taipei 最近房價多少？」','查詢','請輸入完整飯店名稱，或從下方選擇。','請選擇飯店','設施','待確認','未提供','最新報價樣本（2 位成人、1 房 1 晚，台幣）','官網','沒有符合條件的近期報價','上次查價','超過 72 小時','超過 36 小時','入住','含早餐','不含早餐','早餐待確認','含稅','未含稅','稅費待確認','查看飯店資料與來源','讀取房價失敗，請稍後再試。','僅查站內快照，非即時訂房。各來源日期及方案可能不同。','目前僅支援近期報價樣本，無法指定日期、人數或房型。','查詢中…','設施資料日期','已收錄宴會場地'],
- en:['Ask about a hotel','Try “W Taipei facilities” or “Mandarin Oriental Taipei room rates”','Search','Enter the full hotel name or choose below.','Select a hotel','Facilities','Unknown','Unavailable','Latest sample (2 adults, 1 room, 1 night, TWD)','Official','No eligible recent quote','Last checked','Over 72 hours','Over 36 hours','Check-in','Breakfast included','No breakfast','Breakfast unknown','Tax included','Tax excluded','Tax unknown','Hotel details and sources','Could not load rates. Try again later.','Saved snapshots only. Dates and plans may differ by source.','Only recent samples are available. Specific dates, occupancy and room requests are unsupported.','Searching…','Profile date','Listed banquet venues'],
- ja:['ホテルに質問','例「台北洲際の設備」「W Taipeiの宿泊料金」','検索','ホテルの正式名称を入力するか、下から選択してください。','ホテルを選択','設備','未確認','なし','最新料金の一例（大人2名、1室1泊、台湾ドル）','公式','条件に合う最近の料金はありません','最終確認','72時間超','36時間超','チェックイン','朝食付き','朝食なし','朝食未確認','税込','税別','税金未確認','ホテル情報と出典','料金を読み込めませんでした。再度お試しください。','保存済みの情報です。日付やプランは予約先により異なります。','直近の料金例のみ表示できます。日付・人数・客室の指定には対応していません。','検索中…','施設情報の確認日','掲載宴会場数']
+ zh:['飯店快問快答','例如「台北洲際有什麼設施？」或「W Taipei 明天房價多少？」','查詢','請輸入完整飯店名稱，或從下方選擇。','請選擇飯店','設施','待確認','未提供','最新報價樣本（2 位成人、1 房 1 晚，台幣）','官網','沒有符合條件的近期報價','上次查價','超過 72 小時','超過 36 小時','入住','含早餐','不含早餐','早餐待確認','含稅','未含稅','稅費待確認','查看飯店資料與來源','讀取房價失敗，請稍後再試。','僅查站內快照，非即時訂房。各來源日期及方案可能不同。','請指定今天或未來單一入住日（YYYY-MM-DD），僅提供 2 位成人、1 房 1 晚的報價樣本，無法指定房型或方案。','查詢中…','設施資料日期','已收錄宴會場地'],
+ en:['Ask about a hotel','Try “W Taipei facilities” or “Mandarin Oriental Taipei rates tomorrow”','Search','Enter the full hotel name or choose below.','Select a hotel','Facilities','Unknown','Unavailable','Latest sample (2 adults, 1 room, 1 night, TWD)','Official','No eligible recent quote','Last checked','Over 72 hours','Over 36 hours','Check-in','Breakfast included','No breakfast','Breakfast unknown','Tax included','Tax excluded','Tax unknown','Hotel details and sources','Could not load rates. Try again later.','Saved snapshots only. Dates and plans may differ by source.','Use one check-in date from today onward (YYYY-MM-DD). Samples cover 2 adults, 1 room and 1 night without room or plan filters.','Searching…','Profile date','Listed banquet venues'],
+ ja:['ホテルに質問','例「台北洲際の設備」「W Taipeiの明日の宿泊料金」','検索','ホテルの正式名称を入力するか、下から選択してください。','ホテルを選択','設備','未確認','なし','最新料金の一例（大人2名、1室1泊、台湾ドル）','公式','条件に合う最近の料金はありません','最終確認','72時間超','36時間超','チェックイン','朝食付き','朝食なし','朝食未確認','税込','税別','税金未確認','ホテル情報と出典','料金を読み込めませんでした。再度お試しください。','保存済みの情報です。日付やプランは予約先により異なります。','本日以降の宿泊日を1日指定してください（YYYY-MM-DD）。大人2名1室1泊の料金例のみで、客室やプランは指定できません。','検索中…','施設情報の確認日','掲載宴会場数']
 };
 const questionStates=new WeakMap();
 function setupQuestions(){
@@ -202,7 +224,7 @@ function bindHotelQuestions(form,{lang,catalog,profiles,namesZh,hotelName,hotelD
   async function card(h,query,now,version){
     const p=profiles.get(h.id);
     const topics=HotelQuestions.intent(query);
-    const {price,facilities,specific}=topics;
+    const {price,facilities}=topics;
     const nameOnly=[h.name,h.short_name,h.name_zh,namesZh[h.id]].includes(query.trim());
     const lines=['<strong>'+esc(hotelDisplayName(h))+'</strong>'];
     if(facilities){
@@ -234,13 +256,15 @@ function bindHotelQuestions(form,{lang,catalog,profiles,namesZh,hotelName,hotelD
     }
     if(facts.some(f=>!f.date)&&!facilities&&p?.verified_at)lines.push(t[26]+' '+esc(p.verified_at));
     if(price||nameOnly){
-      if(specific)lines.push(t[24]);
+      const {date,unsupported}=HotelQuestions.stayDate(query,now);
+      if(unsupported)lines.push(t[24]);
       else{
         try{
           const snapshot=await rows(h.id);
           if(version!==state.version)return;
+          if(date)lines.push(t[14]+' · '+date);
           lines.push(t[8]);
-          for(const {source,row,last,age} of HotelQuestions.quotes(snapshot,h.id,now)){
+          for(const {source,row,last,age} of HotelQuestions.quotes(snapshot,h.id,now,date)){
             if(source!=='official'&&last===null)continue;
             const label={official:t[9],booking_com:'OTA · Booking.com',expedia_group:'OTA · Expedia Group'}[source];
             const stamp=last===null?'':t[11]+' '+localTime(last)+(age>72?' · '+t[12]:age>36?' · '+t[13]:'');
