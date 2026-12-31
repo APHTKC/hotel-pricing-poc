@@ -43,6 +43,20 @@
 .venue-spec dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;margin:6px 0 0}
 .venue-spec dd{margin:0;font-variant-numeric:tabular-nums;text-align:right}
 .venue-layout summary{padding:6px 0}
+#venueCompare{margin:12px 0;padding:14px;min-width:0}
+#venueCompare summary{font-weight:700;color:var(--blue);cursor:pointer}
+#venueCompare .venue-controls{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin:12px 0}
+#venueCompare :is(input,select){width:100%;min-height:36px;background:white;color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:6px}
+#venueCompare .venue-controls div{flex:1 1 100px;max-width:200px}
+#venueCompare output{font-weight:bold;padding:6px 0}
+#venueCompare .venue-list{max-height:55vh;overflow:auto}
+#venueCompare table{width:100%;min-width:0;table-layout:fixed}
+#venueCompare :is(td,th){white-space:normal;overflow-wrap:anywhere;text-transform:none;font-size:13px;line-height:1.45;padding:8px 4px;text-align:right;font-variant-numeric:tabular-nums}
+#venueCompare th:first-child{width:40%;text-align:left}
+#venueCompare tbody th{position:static;font-weight:400}
+#venueCompare thead th{position:sticky;top:0;background:var(--paper);color:var(--ink);z-index:1}
+#venueCompare button{display:inline;padding:0;border:0;background:none;color:var(--blue);text-decoration:underline;font:inherit;font-weight:700;cursor:pointer;text-align:left;white-space:normal}
+#detail .venue-panel{scroll-margin-top:80px}
 </style>
 <link rel="stylesheet" href="./assets/css/header-tools.css">
 <script src="./assets/js/header-tools.js" defer></script>
@@ -53,6 +67,16 @@
 <nav class="section-nav" aria-label="Primary"><a href="./"><b class="nav-index">01</b><strong data-i18n="overview">即時總覽</strong><small data-i18n="overviewHint">最新房價、趨勢與飯店比較</small></a><a href="./history.html"><b class="nav-index">02</b><strong data-i18n="history">歷史房價分析</strong><small data-i18n="historyHint">長期趨勢與提前訂房曲線</small></a><span class="active"><b class="nav-index">03</b><strong data-i18n="profiles">飯店資料比較</strong><small data-i18n="profilesHint">房型、餐飲、設施與貴賓廳</small></span><a href="./map.html"><b class="nav-index">04</b><strong data-i18n="mapPage">飯店地圖</strong><small data-i18n="mapHint">全台分布與台北行政區</small></a></nav>
 <section class="panel filters"><div><label for="city" data-i18n="city">城市</label><select id="city"></select></div><div><label for="affiliation" data-i18n="loyaltyFilter">會員體系</label><select id="affiliation"></select></div><div><label for="feature" data-i18n="feature">設施條件</label><select id="feature"></select></div><div><label for="verification" data-i18n="verification">資料狀態</label><select id="verification"></select></div><div><label for="rateStatus" data-i18n="rateStatus">房價資料</label><select id="rateStatus"></select></div><div><label for="sort" data-i18n="sortBy">排序方式</label><select id="sort"></select></div></section>
 <section class="panel summary"><div class="metric"><div class="metric-label" data-i18n="registered">登記飯店</div><div class="metric-value" id="registered">—</div></div><div class="metric"><div class="metric-label" data-i18n="liveRates">已有房價</div><div class="metric-value" id="liveRates">—</div></div><div class="metric"><div class="metric-label" data-i18n="verifiedProfiles">設施已核實</div><div class="metric-value" id="verifiedProfiles">—</div></div></section>
+<details class="panel" id="venueCompare">
+  <summary>宴會場地比較</summary>
+  <div class="venue-controls">
+    <div><label for="venueLayout">配置</label><select id="venueLayout"></select></div>
+    <div><label for="venueMin">最低人數</label><input id="venueMin" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></div>
+    <output for="venueLayout venueMin"></output>
+  </div>
+  <p class="detail-meta"></p>
+  <div class="venue-list"><table><thead></thead><tbody></tbody></table></div>
+</details>
 <div class="table-wrap" id="hotelComparison"><table><thead><tr><th><button class="sort-button" data-sort="name"><span data-i18n="hotel">飯店／資料狀態</span> <span class="sort-arrow"></span></button></th><th><button class="sort-button" data-sort="geo"><span data-i18n="city">城市</span> <span class="sort-arrow"></span></button></th><th data-i18n="brandLoyalty">品牌定位／會員體系</th><th class="num"><button class="sort-button" data-sort="rooms"><span data-i18n="roomCounts">房型名稱數／面積規格數</span> <span class="sort-arrow"></span></button></th><th class="num"><button class="sort-button" data-sort="size"><span data-i18n="sizeRange">面積範圍</span> <span class="sort-arrow"></span></button></th><th class="num"><button class="sort-button" data-sort="restaurants"><span data-i18n="restaurants">餐飲場所</span> <span class="sort-arrow"></span></button></th><th class="num" data-i18n="serviceCharge">服務費</th><th class="center" data-i18n="pool">泳池</th><th class="center" data-i18n="fitness">健身房</th><th class="center">SPA</th><th class="center" data-i18n="lounge">行政／貴賓廳</th></tr></thead><tbody id="comparison"><tr><td colspan="11" class="empty">…</td></tr></tbody></table></div>
 <section class="detail" id="detail"><div class="empty">…</div></section>
 <footer class="source-note" data-i18n="sourceNote">房型與面積來自每日抓取的官方公開訂房資料；餐廳與設施僅使用飯店官方網站及官方資料表。未核實欄位會顯示「待核實」。</footer>
@@ -180,7 +204,7 @@ function diningStatus(venue){
 function hotelFacts(h){const p=profiles.get(h.id),rooms=roomRows(h.id),dimension=roomTypeSummaries.get(h.id),mins=rooms.map(r=>r.sizeMin).filter(Number.isFinite),maxes=rooms.map(r=>r.sizeMax).filter(Number.isFinite),areaSpecs=dimension?.area_spec_count??new Set(rooms.map(roomAreaSpecKey).filter(Boolean)).size,roomNames=dimension?.room_name_count??rooms.length;return{h,p,rooms,roomNames,areaSpecs,minSize:mins.length?Math.min(...mins):null,maxSize:maxes.length?Math.max(...maxes):null,restaurants:diningVenueCount(p),serviceCharge:serviceChargeInfo(h.id,p),verified:p?1:0}}
 function filteredHotels(){const city=document.querySelector('#city').value,feature=document.querySelector('#feature').value,status=document.querySelector('#verification').value,rateStatus=document.querySelector('#rateStatus').value;return catalog.map(hotelFacts).filter(item=>{const {h,p,rooms}=item,hasRates=rooms.some(room=>room.values.length),upcoming=h.opening_status==='upcoming';if(city&&h.city!==city)return false;if((status==='verified'&&(!p||upcoming))||(status==='pending'&&(p||upcoming))||(status==='upcoming'&&!upcoming))return false;if(rateStatus==='with'&&!hasRates||rateStatus==='without'&&hasRates)return false;if(feature==='lounge'&&!p?.lounge?.available)return false;if(feature&&feature!=='lounge'&&!p?.facilities?.[feature])return false;return true})}
 function sortHotels(items){const direction=profileSort.direction==='asc'?1:-1,key=profileSort.key;return items.sort((a,b)=>{if(key==='geo')return direction*(cityRank(a.h.city)-cityRank(b.h.city))||hotelName(a.h).localeCompare(hotelName(b.h),locale[lang]);if(key==='name')return direction*hotelName(a.h).localeCompare(hotelName(b.h),locale[lang]);const av=key==='rooms'?a.roomNames:key==='areaSpecs'?a.areaSpecs:key==='size'?(a.maxSize??-1):key==='restaurants'?(a.restaurants??-1):a.verified,bv=key==='rooms'?b.roomNames:key==='areaSpecs'?b.areaSpecs:key==='size'?(b.maxSize??-1):key==='restaurants'?(b.restaurants??-1):b.verified;return direction*(av-bv)||cityRank(a.h.city)-cityRank(b.h.city)||hotelName(a.h).localeCompare(hotelName(b.h),locale[lang])})}
-function renderTable(){const liveIds=new Set(rates.map(r=>r.hotel_id)),items=sortHotels(filteredHotels());document.querySelector('#registered').textContent=catalog.length;document.querySelector('#liveRates').textContent=liveIds.size;document.querySelector('#verifiedProfiles').textContent=profiles.size;document.querySelectorAll('.sort-button').forEach(button=>{const arrow=button.querySelector('.sort-arrow'),active=button.dataset.sort===profileSort.key;arrow.textContent=active?(profileSort.direction==='asc'?'▲':'▼'):'';button.setAttribute('aria-sort',active?(profileSort.direction==='asc'?'ascending':'descending'):'none')});document.querySelector('#comparison').innerHTML=items.length?items.map(({h,p,rooms,roomNames,areaSpecs,minSize,maxSize,restaurants,serviceCharge})=>{const range=minSize!=null?`${minSize}–${maxSize}㎡`:'—',color=cityColor(h.city),upcoming=h.opening_status==='upcoming',status=upcoming?`<span class="status upcoming">${T[lang].upcoming}</span>`:`<span class="status ${p?'verified':'pending'}">${p?T[lang].verified:T[lang].pending}</span>`,michelinCount=p?.michelin_restaurants?.length||0;return`<tr class="city-row ${upcoming?'upcoming-row':''}" style="--city-color:${color}"><td><strong>${esc(hotelDisplayName(h))}</strong><small class="hotel-opening-line" title="${esc(openingYearTitle(h))}">${esc(openingYearLabel(h))}</small></td><td><span class="city-badge">${esc(cityName(h.city))}</span></td><td class="num"><span class="room-count-pair"><span class="room-count-line"><b>${roomNames||'—'}</b><small>${T[lang].roomNameCount}</small></span><span class="room-count-line"><b>${areaSpecs||'—'}</b><small>${T[lang].areaSpecCount}</small></span></span></td><td class="num">${range}</td><td class="num">${restaurants??T[lang].unknown}${michelinCount?`<small class="hotel-opening-line">${T[lang].michelin} ${michelinCount}</small>`:''}</td><td class="num">${serviceChargeLabel(serviceCharge)}</td><td class="center">${facilityValue(p,'pool')}</td><td class="center">${facilityValue(p,'fitness')}</td><td class="center">${facilityValue(p,'spa')}</td><td class="center">${loungeValue(p)}</td><td>${status}</td><td><button class="view-button" data-hotel="${esc(h.id)}">${T[lang].view}</button></td></tr>`}).join(''):`<tr><td colspan="12" class="empty">—</td></tr>`;document.querySelectorAll('[data-hotel]').forEach(button=>button.addEventListener('click',()=>openHotelProfile(button.dataset.hotel)))}
+function renderTable(){const liveIds=new Set(rates.map(r=>r.hotel_id)),items=sortHotels(filteredHotels());renderVenueComparison(items);document.querySelector('#registered').textContent=catalog.length;document.querySelector('#liveRates').textContent=liveIds.size;document.querySelector('#verifiedProfiles').textContent=profiles.size;document.querySelectorAll('.sort-button').forEach(button=>{const arrow=button.querySelector('.sort-arrow'),active=button.dataset.sort===profileSort.key;arrow.textContent=active?(profileSort.direction==='asc'?'▲':'▼'):'';button.setAttribute('aria-sort',active?(profileSort.direction==='asc'?'ascending':'descending'):'none')});document.querySelector('#comparison').innerHTML=items.length?items.map(({h,p,rooms,roomNames,areaSpecs,minSize,maxSize,restaurants,serviceCharge})=>{const range=minSize!=null?`${minSize}–${maxSize}㎡`:'—',color=cityColor(h.city),upcoming=h.opening_status==='upcoming',status=upcoming?`<span class="status upcoming">${T[lang].upcoming}</span>`:`<span class="status ${p?'verified':'pending'}">${p?T[lang].verified:T[lang].pending}</span>`,michelinCount=p?.michelin_restaurants?.length||0;return`<tr class="city-row ${upcoming?'upcoming-row':''}" style="--city-color:${color}"><td><strong>${esc(hotelDisplayName(h))}</strong><small class="hotel-opening-line" title="${esc(openingYearTitle(h))}">${esc(openingYearLabel(h))}</small></td><td><span class="city-badge">${esc(cityName(h.city))}</span></td><td class="num"><span class="room-count-pair"><span class="room-count-line"><b>${roomNames||'—'}</b><small>${T[lang].roomNameCount}</small></span><span class="room-count-line"><b>${areaSpecs||'—'}</b><small>${T[lang].areaSpecCount}</small></span></span></td><td class="num">${range}</td><td class="num">${restaurants??T[lang].unknown}${michelinCount?`<small class="hotel-opening-line">${T[lang].michelin} ${michelinCount}</small>`:''}</td><td class="num">${serviceChargeLabel(serviceCharge)}</td><td class="center">${facilityValue(p,'pool')}</td><td class="center">${facilityValue(p,'fitness')}</td><td class="center">${facilityValue(p,'spa')}</td><td class="center">${loungeValue(p)}</td><td>${status}</td><td><button class="view-button" data-hotel="${esc(h.id)}">${T[lang].view}</button></td></tr>`}).join(''):`<tr><td colspan="12" class="empty">—</td></tr>`;document.querySelectorAll('[data-hotel]').forEach(button=>button.addEventListener('click',()=>openHotelProfile(button.dataset.hotel)))}
 function roomAreaLabel(room){if(room.sizeMin==null)return '—';const area=room.sizeMax!=null&&room.sizeMax!==room.sizeMin?`${room.sizeMin}–${room.sizeMax}㎡`:`${room.sizeMin}㎡`;const evidence=room.sizeEvidence;return evidence?.approximate?`<a href="${esc(evidence.source_url)}" target="_blank" rel="noopener noreferrer">≈${area}</a>`:area}
 const OFFICIAL_COLLECTION_TEXT={
   zh:{heading:'官網房價更新',weekly:'每週查價，7 天內',daily:'每日查價，36 小時內',lastSuccess:'最近成功查價（台北時間）',unknown:'未有成功紀錄',unavailable:'採集狀態未提供',unscheduled:'目前未排程',fresh:'更新時效正常',stale:'已超過更新時限',cooling:'冷卻中，預計至',empty:'最近一次查詢未取得公開房價',failed:'最近一次查價失敗',blocked:'最近一次查價受阻'},
@@ -217,6 +241,62 @@ const venueLabels={
   en:['Banquet venues','Listed banquet venues','Not a hotel-wide total','Venue','Area','Banquet guests','Unconfirmed','Floor plan','Venue photos','Floor plans on hotel site','Official venues','Other meeting spaces','Official areas differ','Source'],
   ja:['宴会場','掲載宴会場数','全館の総数ではありません','会場','面積','着席宴会人数','要確認','平面図','会場写真','公式サイトの平面図','公式会場情報','その他の会議室','公式サイト内で面積の記載が異なります','出典']
 };
+const venueCompareText={
+  zh:['宴會場地比較','配置','最低人數','飯店／場地','樓高 (m)','人數','宴會','劇院','教室','酒會','依官網容量表由大到小排列。未列人數的場地不納入最低人數篩選。* 官網數字有差異，點選飯店查看說明。','符合場地','目前篩選條件下沒有符合的已收錄場地。'],
+  en:['Compare banquet venues','Layout','Minimum guests','Hotel / venue','Height (m)','Guests','Banquet','Theater','Classroom','Reception','Sorted by official chart capacity. A minimum excludes unknown capacities. * Official figures differ. Select a hotel for details.','Matching venues','No listed venues match these filters.'],
+  ja:['宴会場の比較','レイアウト','最低人数','ホテル／会場','天井高 (m)','人数','着席宴会','シアター','スクール','レセプション','公式収容人数表の多い順です。最低人数を指定すると人数不明の会場は除外されます。* 公式情報に差異があります。ホテル名から詳細をご確認ください。','該当会場数','条件に合う掲載会場はありません。']
+};
+function compareVenues(items,key,minimum){
+  return items.flatMap(({h,p})=>{
+    const evidence=p?.banquet_evidence;
+    if(evidence?.source_type!=='official')return [];
+    return (evidence.venues||[]).filter(v=>v.venue_group==='banquet').map(v=>({
+      h,v,capacity:Number.isFinite(v[key])?v[key]:null,
+      alternateArea:v.description_area_sqm??evidence.area_sqm_greater_than
+    }));
+  }).filter(row=>!minimum||row.capacity>=minimum)
+    .sort((a,b)=>(b.capacity??-1)-(a.capacity??-1));
+}
+function venueArea(v,other,fmt){
+  return v.area_conflict?`${fmt(v.area_sqm)} / ${v.description_area_sqm==null?'&gt;':''}${fmt(other)} *`:fmt(v.area_sqm);
+}
+function renderVenueComparison(items){
+  const panel=document.querySelector('#venueCompare'),t=venueCompareText[lang];
+  const select=panel.querySelector('select'),min=panel.querySelector('input');
+  const keys=['banquet_capacity','theater_capacity','schoolroom_capacity','reception_capacity'];
+  const previous=select.value;
+  select.innerHTML=keys.map((key,i)=>`<option value="${key}">${t[6+i]}</option>`).join('');
+  if(keys.includes(previous))select.value=previous;
+  panel.querySelector('summary').textContent=t[0];
+  panel.querySelector('[for="venueLayout"]').textContent=t[1];
+  panel.querySelector('[for="venueMin"]').textContent=t[2];
+  panel.querySelector('p').textContent=t[10];
+  panel.querySelector('thead').innerHTML='<tr>'+[t[3],venueLabels[lang][4]+' (m²)',t[4],t[5]].map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr>';
+  function refresh(){
+    const rows=compareVenues(items,select.value,Math.max(0,min.valueAsNumber||0));
+    const fmt=n=>Number.isFinite(n)?n.toLocaleString(locale[lang]):'—';
+    panel.querySelector('output').textContent=t[11]+' '+rows.length;
+    panel.querySelector('tbody').innerHTML=rows.map(({h,v,capacity,alternateArea})=>{
+      const height=v.ceiling_low_m!=null?fmt(v.ceiling_low_m)+'–'+fmt(v.ceiling_high_m):fmt(v.ceiling_m);
+      const conflict=select.value==='banquet_capacity'&&v.wedding_description_capacity!=null;
+      return `<tr><th scope="row"><button type="button" data-venue-id="${esc(h.id)}">${esc(hotelDisplayName(h))}</button><br>${esc(v.venue)}</th><td>${venueArea(v,alternateArea,fmt)}</td><td>${height}</td><td>${fmt(capacity)}${conflict?' *':''}</td></tr>`;
+    }).join('')||`<tr><td colspan="4">${t[12]}</td></tr>`;
+  }
+  select.onchange=min.oninput=()=>{
+    refresh();
+    panel.querySelector('.venue-list').scrollTop=0;
+  };
+  panel.querySelector('tbody').onclick=event=>{
+    const button=event.target.closest('[data-venue-id]');
+    if(!button)return;
+    const id=button.dataset.venueId;
+    showHotelProfile(id);
+    history.replaceState(null,'','#'+encodeURIComponent(id));
+    const target=document.querySelector('#detail .venue-panel');
+    if(target){target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({block:'start'})}
+  };
+  refresh();
+}
 function banquetDetail(profile){
   const e=profile?.banquet_evidence;
   if(e?.source_type!=='official'||!Array.isArray(e.venues))return '';
@@ -261,7 +341,7 @@ function banquetDetail(profile){
   }[lang];
   function row(v){
     const other=v.description_area_sqm??e.area_sqm_greater_than;
-    const area=v.area_conflict?`${fmt(v.area_sqm)} / ${v.description_area_sqm==null?'&gt;':''}${fmt(other)} *`:fmt(v.area_sqm);
+    const area=venueArea(v,other,fmt);
     const guests=Number.isFinite(v.wedding_description_capacity)
       ? `${distinctions[0]} ${fmt(v.banquet_capacity)}<br>${distinctions[1]} ${fmt(v.wedding_description_capacity)}`
       : fmt(v.banquet_capacity);

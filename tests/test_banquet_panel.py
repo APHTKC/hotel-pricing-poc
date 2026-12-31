@@ -103,3 +103,28 @@ def test_regional_banquet_capacity_units_and_partitions():
     assert shihlin["banquet_capacity"] == 330 and len(shihlin["sections"]) == 2
     khh = evidence["kaohsiung_marriott"]["venues"][0]
     assert (khh["area_sqm"], khh["ceiling_m"], khh["banquet_capacity"]) == (2877.1, 11, 2000)
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="Node required for comparison test")
+def test_banquet_comparison_filters_only_documented_main_venue_capacities():
+    html = Path("public/hotels.html").read_text("utf8")
+    assert "renderVenueComparison(items)" in html
+    script = html[html.index("function compareVenues"):html.index("function renderVenueComparison")]
+    script += """
+const assert=require('node:assert/strict');
+const profiles=JSON.parse(require('fs').readFileSync('public/data/hotel_profiles.json','utf8')).profiles;
+const items=profiles.map(p=>({h:{id:p.hotel_id},p}));
+const all=compareVenues(items,'banquet_capacity',0);
+assert.ok(all.length>=26);
+assert.ok(all.every(({v})=>v.venue_group==='banquet'));
+assert.ok(all.some(r=>r.h.id==='intercontinental_taipei' && r.capacity===null));
+assert.ok(!all.some(r=>r.v.venue==='Grand Ballroom I'));
+const selected=items.filter(({h})=>['w_taipei','le_meridien_taichung','intercontinental_taipei'].includes(h.id));
+assert.deepEqual(compareVenues(selected,'banquet_capacity',400).map(r=>r.capacity),[804]);
+assert.deepEqual(compareVenues(selected,'theater_capacity',400).map(r=>r.capacity),[950,680]);
+assert.deepEqual(compareVenues(selected,'schoolroom_capacity',388).map(r=>r.capacity),[610,388]);
+assert.deepEqual(compareVenues(selected,'reception_capacity',900).map(r=>r.capacity),[900]);
+assert.equal(compareVenues(selected,'banquet_capacity',805).length,0);
+assert.equal(compareVenues([{h:{},p:null}],'banquet_capacity',0).length,0);
+"""
+    subprocess.run(["node", "-"], input=script.encode(), check=True)
