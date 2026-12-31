@@ -16,42 +16,42 @@
     },
     {
       "month": "2026-12",
-      "sha256": "853a9919bd0a7ea81d5950dfe0d8bd89e0e18e26835eb586a032bc99dc7f4b00"
+      "sha256": "bd0ab0ff23021cb4731d5c095bc1671f938f3deb0d48fef1d2c6c283310c7bd0"
     }
   ],
-  "rows": 233704,
-  "natural_keys": 233704,
+  "rows": 233763,
+  "natural_keys": 233763,
   "hotels": 62,
   "queried_at": {
     "min": "2026-09-04 02:48:48.293979",
-    "max": "2026-12-31 03:01:11.222887"
+    "max": "2026-12-31 15:46:23.615696"
   },
   "quality": {
-    "known_room_size_rows": 229757,
-    "known_room_size_ratio": 0.983111,
+    "known_room_size_rows": 229811,
+    "known_room_size_ratio": 0.983094,
     "known_tax_rows": 106246,
-    "known_tax_ratio": 0.454618,
+    "known_tax_ratio": 0.454503,
     "known_cancellation_policy_rows": 134856,
-    "known_cancellation_policy_ratio": 0.577038,
+    "known_cancellation_policy_ratio": 0.576892,
     "known_cancellation_class_rows": 113045,
-    "known_cancellation_class_ratio": 0.48371,
+    "known_cancellation_class_ratio": 0.483588,
     "known_cancellation_deadline_rows": 99476,
-    "known_cancellation_deadline_ratio": 0.42565,
+    "known_cancellation_deadline_ratio": 0.425542,
     "known_cancellation_schedule_rows": 5260,
-    "known_cancellation_schedule_ratio": 0.022507,
+    "known_cancellation_schedule_ratio": 0.022501,
     "strict_metadata_ready_rows": 57214,
-    "strict_metadata_ready_ratio": 0.244814,
+    "strict_metadata_ready_ratio": 0.244752,
     "latest_rows": 3532,
     "latest_strict_metadata_ready_rows": 955,
     "latest_strict_metadata_ready_ratio": 0.270385,
     "strict_metadata_missing_fields": {
-      "cancellation_deadline": 134228,
-      "tax_inclusion": 127458,
-      "cancellation_class": 120659,
+      "cancellation_deadline": 134287,
+      "tax_inclusion": 127517,
+      "cancellation_class": 120718,
       "breakfast_included": 68229,
-      "room_size": 3947
+      "room_size": 3952
     },
-    "nightly_adr_rows": 233704,
+    "nightly_adr_rows": 233763,
     "nightly_adr_ratio": 1.0
   },
   "sources": [
@@ -87,22 +87,22 @@
     },
     {
       "source_platform": "official",
-      "rows": 232968,
+      "rows": 233027,
       "hotels": 33,
-      "known_room_size_rows": 229021,
+      "known_room_size_rows": 229075,
       "known_tax_rows": 105868,
       "known_cancellation_policy_rows": 134120,
       "known_cancellation_class_rows": 112309,
       "known_cancellation_deadline_rows": 98740,
       "known_cancellation_schedule_rows": 5260,
       "strict_metadata_ready_rows": 56836,
-      "strict_metadata_ready_ratio": 0.243965,
+      "strict_metadata_ready_ratio": 0.243903,
       "strict_metadata_missing_fields": {
-        "cancellation_deadline": 134228,
-        "tax_inclusion": 127100,
-        "cancellation_class": 120659,
+        "cancellation_deadline": 134287,
+        "tax_inclusion": 127159,
+        "cancellation_class": 120718,
         "breakfast_included": 68229,
-        "room_size": 3947
+        "room_size": 3952
       }
     }
   ],
@@ -130,10 +130,10 @@
     },
     {
       "hotel_id": "mitsui_garden_taipei_zhongxiao",
-      "rows": 248,
-      "known_room_size_rows": 227,
+      "rows": 307,
+      "known_room_size_rows": 281,
       "known_tax_rows": 6,
-      "unknown_room_size_rows": 21
+      "unknown_room_size_rows": 26
     },
     {
       "hotel_id": "capella_taipei",
@@ -616,20 +616,20 @@
       "unknown_tax_rows": 450
     },
     {
+      "hotel_id": "mitsui_garden_taipei_zhongxiao",
+      "rows": 307,
+      "known_room_size_rows": 281,
+      "known_tax_rows": 6,
+      "unknown_room_size_rows": 26,
+      "unknown_tax_rows": 301
+    },
+    {
       "hotel_id": "k_hotel_taipei_changan",
       "rows": 272,
       "known_room_size_rows": 272,
       "known_tax_rows": 0,
       "unknown_room_size_rows": 0,
       "unknown_tax_rows": 272
-    },
-    {
-      "hotel_id": "mitsui_garden_taipei_zhongxiao",
-      "rows": 248,
-      "known_room_size_rows": 227,
-      "known_tax_rows": 6,
-      "unknown_room_size_rows": 21,
-      "unknown_tax_rows": 242
     },
     {
       "hotel_id": "taipei_marriott",
@@ -1293,6 +1293,17 @@
       }
     },
     {
+      "hotel_id": "mitsui_garden_taipei_zhongxiao",
+      "source_platform": "official",
+      "rows": 287,
+      "missing_fields": {
+        "cancellation_class": 287,
+        "cancellation_deadline": 287,
+        "tax_inclusion": 287,
+        "room_size": 26
+      }
+    },
+    {
       "hotel_id": "k_hotel_taipei_changan",
       "source_platform": "official",
       "rows": 272,
@@ -1307,17 +1318,6 @@
       "missing_fields": {
         "cancellation_class": 267,
         "cancellation_deadline": 267
-      }
-    },
-    {
-      "hotel_id": "mitsui_garden_taipei_zhongxiao",
-      "source_platform": "official",
-      "rows": 228,
-      "missing_fields": {
-        "cancellation_class": 228,
-        "cancellation_deadline": 228,
-        "tax_inclusion": 228,
-        "room_size": 21
       }
     },
     {
@@ -1658,7 +1658,7 @@
       "hotel_id": "mitsui_garden_taipei_zhongxiao",
       "source_platform": "official",
       "rows": 59,
-      "latest_queried_at": "2026-12-30 08:57:01.004674",
+      "latest_queried_at": "2026-12-31 15:46:23.615696",
       "missing_fields": {
         "cancellation_class": 59,
         "cancellation_deadline": 59,
@@ -2334,6 +2334,28 @@
       "review_note": "官方 SynXis 日期頁無法由既有讀取工具存取；最新 22 筆中另 14 筆已有「抵達前 2 天」明確條款，但此日期的 8 筆不指定房型／浮動優惠方案沒有保存商品層級取消文字，雖早餐、稅費與房型面積完整，仍不得跨商品推定取消類別或精確期限。既有不指定房型代碼歧義仍由房型 review registry 獨立處理。來源流程或精確缺欄組合變更前不重試。"
     },
     {
+      "hotel_id": "mitsui_garden_taipei_zhongxiao",
+      "source_platform": "official",
+      "rows": 287,
+      "missing_fields": {
+        "cancellation_class": 287,
+        "cancellation_deadline": 287,
+        "tax_inclusion": 287,
+        "room_size": 26
+      },
+      "review_status": "blocked_no_explicit_label",
+      "reviewed_at": "2026-12-28",
+      "review_evidence_urls": [
+        "https://be.synxis.com/?adult=2&arrive=2026-12-28&chain=26262&child=0&currency=TWD&depart=2026-12-29&hotel=31000&level=hotel&locale=zh-TW&productcurrency=TWD&rooms=1",
+        "https://be.synxis.com/?adult=2&arrive=2027-01-03&chain=26262&child=0&currency=TWD&depart=2027-01-04&hotel=31000&level=hotel&locale=zh-TW&productcurrency=TWD&rooms=1",
+        "https://be.synxis.com/?adult=2&arrive=2027-01-10&chain=26262&child=0&currency=TWD&depart=2027-01-11&hotel=31000&level=hotel&locale=zh-TW&productcurrency=TWD&rooms=1",
+        "https://be.synxis.com/?adult=2&arrive=2027-01-26&chain=26262&child=0&currency=TWD&depart=2027-01-27&hotel=31000&level=hotel&locale=zh-TW&productcurrency=TWD&rooms=1",
+        "https://be.synxis.com/?adult=2&arrive=2027-02-25&chain=26262&child=0&currency=TWD&depart=2027-02-26&hotel=31000&level=hotel&locale=zh-TW&productcurrency=TWD&rooms=1",
+        "https://be.synxis.com/?adult=2&arrive=2027-03-27&chain=26262&child=0&currency=TWD&depart=2027-03-28&hotel=31000&level=hotel&locale=zh-TW&productcurrency=TWD&rooms=1"
+      ],
+      "review_note": "2026-12-27 官網批次 github-52125094041-1 涵蓋 6 個入住日。HPMSP 37 筆與 HPMRO 27 筆皆為會員專屬、不含早餐。64 筆均未記錄取消類別、精確期限及稅費標示，另好饗甜甜 5 筆、露臺大床房 1 筆缺面積。依原始 JSONL 核對，不跨用 OTA 或其他房型條件，不納入嚴格比價。"
+    },
+    {
       "hotel_id": "k_hotel_taipei_changan",
       "source_platform": "official",
       "rows": 272,
@@ -2361,28 +2383,6 @@
         "https://tlathena.ec-hotel.net/webhotel-v4/0232/index?_rand=af6j6rh8rsa"
       ],
       "review_note": "官方 EC Hotel 結果頁無法由既有讀取工具存取；最新 18 筆的早餐與稅費狀態完整，但全數沒有商品層級取消文字，不能從「國人住房專案」方案名稱推定取消類別或精確期限。來源流程或精確缺欄組合變更前不重試。"
-    },
-    {
-      "hotel_id": "mitsui_garden_taipei_zhongxiao",
-      "source_platform": "official",
-      "rows": 228,
-      "missing_fields": {
-        "cancellation_class": 228,
-        "cancellation_deadline": 228,
-        "tax_inclusion": 228,
-        "room_size": 21
-      },
-      "review_status": "blocked_no_explicit_label",
-      "reviewed_at": "2026-12-28",
-      "review_evidence_urls": [
-        "https://be.synxis.com/?adult=2&arrive=2026-12-28&chain=26262&child=0&currency=TWD&depart=2026-12-29&hotel=31000&level=hotel&locale=zh-TW&productcurrency=TWD&rooms=1",
-        "https://be.synxis.com/?adult=2&arrive=2027-01-03&chain=26262&child=0&currency=TWD&depart=2027-01-04&hotel=31000&level=hotel&locale=zh-TW&productcurrency=TWD&rooms=1",
-        "https://be.synxis.com/?adult=2&arrive=2027-01-10&chain=26262&child=0&currency=TWD&depart=2027-01-11&hotel=31000&level=hotel&locale=zh-TW&productcurrency=TWD&rooms=1",
-        "https://be.synxis.com/?adult=2&arrive=2027-01-26&chain=26262&child=0&currency=TWD&depart=2027-01-27&hotel=31000&level=hotel&locale=zh-TW&productcurrency=TWD&rooms=1",
-        "https://be.synxis.com/?adult=2&arrive=2027-02-25&chain=26262&child=0&currency=TWD&depart=2027-02-26&hotel=31000&level=hotel&locale=zh-TW&productcurrency=TWD&rooms=1",
-        "https://be.synxis.com/?adult=2&arrive=2027-03-27&chain=26262&child=0&currency=TWD&depart=2027-03-28&hotel=31000&level=hotel&locale=zh-TW&productcurrency=TWD&rooms=1"
-      ],
-      "review_note": "2026-12-27 官網批次 github-52125094041-1 涵蓋 6 個入住日。HPMSP 37 筆與 HPMRO 27 筆皆為會員專屬、不含早餐。64 筆均未記錄取消類別、精確期限及稅費標示，另好饗甜甜 5 筆、露臺大床房 1 筆缺面積。依原始 JSONL 核對，不跨用 OTA 或其他房型條件，不納入嚴格比價。"
     },
     {
       "hotel_id": "taipei_marriott",
