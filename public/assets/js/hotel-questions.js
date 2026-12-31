@@ -14,15 +14,29 @@ const HotelQuestions = (() => {
     const matches=catalog.filter(h=>{
       const zh=normalize(names[h.id]||h.name_zh);
       const short=zh.replace(/(大飯店|飯店|酒店)$/,'');
-      return [zh,short,h.name,h.short_name,h.name_ja,...(aliases[h.id]||[])]
+      if(h.id==='w_taipei' && /(?:^|比較|跟|與|和)w(?:$|的|最近|房價|設施|哪)/.test(text))return true;
+      if((aliases[h.id]||[]).some(alias=>text.includes(normalize(alias))))return true;
+      return [zh,short,h.name,h.short_name,h.name_ja]
         .map(normalize).some(name=>name.length>=3 && text.includes(name));
     });
     if(matches.length)return matches;
     const brands=['洲際','intercontinental','インターコンチネンタル','萬豪','喜來登','艾美','老爺','漢來','希爾頓','大倉','嘉佩樂','香格里拉','君悅','凱達','寒舍','福華'];
     return catalog.filter(h=>brands.some(b=>text.includes(b)&&normalize((names[h.id]||h.name_zh||'')+h.name).includes(b)));
   }
+  function pair(query,catalog,names){
+    // Resolve each side separately. A brand alone is not a pair of hotels.
+    for(const separator of query.matchAll(/跟|與|和(?!苑)|、|と|\b(?:versus|vs|and)\b/gi)){
+      const left=match(query.slice(0,separator.index),catalog,names);
+      const right=match(query.slice(separator.index+separator[0].length),catalog,names);
+      if(left.length && right.length){
+        if(left.length===1 && right.length===1 && left[0].id===right[0].id)return null;
+        return [left,right];
+      }
+    }
+    return null;
+  }
   function intent(query){
-    const price=/價|多少錢|費用|房費|price|rates?\b|cost|料金|いくら|宿泊費/i.test(query);
+    const price=/便宜|較貴|cheaper|expensive|安い|價|多少錢|費用|房費|price|rates?\b|cost|料金|いくら|宿泊費/i.test(query);
     const facilities=/設施|有什麼|有甚麼|泳池|健身|桑拿|蒸氣|三溫暖|宴會|水療|spa|pool|gym|fitness|amenit|facilit|設備|プール|ジム|サウナ|スパ|宴会/i.test(query);
     const specific=/\d|明天|今晚|今天|週末|周末|上月|下月|明日|今夜|today|tonight|tomorrow|weekend|suite|套房|[一二兩三四五六七八九十]位|[一二兩三四五六七八九十]人|[一二兩三四五六七八九十]晚|[一二三四五六七八九十]月|歷史|平均|最低|最便宜|去年|last month|cheapest|average|[a-z]+ guests|家族|週末|昨日/i.test(query);
     return {price,facilities:facilities||!price,specific};
@@ -41,7 +55,7 @@ const HotelQuestions = (() => {
       return {source,last:Number.isFinite(last)?last:null,age,row:age<=72?row:null};
     });
   }
-  return {match,intent,quotes};
+  return {match,pair,intent,quotes};
 })();
 const questionCopy={
  zh:['飯店快問快答','例如「台北洲際有什麼設施？」或「W Taipei 最近房價多少？」','查詢','請輸入完整飯店名稱，或從下方選擇。','請選擇飯店','設施','待確認','未提供','最新報價樣本（2 位成人、1 房 1 晚，台幣）','官網','沒有符合條件的近期報價','上次查價','超過 72 小時','超過 36 小時','入住','含早餐','不含早餐','早餐待確認','含稅','未含稅','稅費待確認','查看飯店資料與來源','讀取房價失敗，請稍後再試。','僅查站內快照，非即時訂房。各來源日期及方案可能不同。','目前僅支援近期報價樣本，無法指定日期、人數或房型。','查詢中…','設施資料日期','已收錄宴會場地'],
@@ -56,13 +70,19 @@ function setupQuestions(){
   form.querySelector('label').textContent=t[0];
   input.placeholder=t[0];
   form.querySelector('button').textContent=t[2];
-  form.querySelector('small').textContent=t[1]+' '+t[23];
+  const compareCopy={
+    zh:['例如「晶華跟台北洲際有哪些設施？」','各館為獨立報價樣本，入住日、房型及方案可能不同，無法直接判斷價差。','請選另一家飯店','請指定兩家飯店，例如「文華東方跟 W Taipei 最近房價」。'],
+    en:['Try “Regent Taipei vs W Taipei facilities”.','Samples may differ in date, room and plan. They do not establish a price difference.','Select another hotel','Name two hotels, e.g. “Mandarin Oriental Taipei vs W Taipei rates”.'],
+    ja:['例「台北洲際とW Taipeiの設備」','宿泊日・客室・プランが異なる場合があるため、料金差は判定できません。','別のホテルを選択','ホテルを2軒指定してください。例「台北洲際とW Taipeiの料金」']
+  }[lang];
+  form.querySelector('small').textContent=t[1]+' '+compareCopy[0]+' '+t[23];
+
   form.querySelector('datalist').innerHTML=catalog.map(h=>`<option value="${esc(hotelName(h))}"></option>`).join('');
   const choices=hotels=>hotels.map(h=>`<button type="button" data-answer-id="${esc(h.id)}">${esc(hotelDisplayName(h))}</button>`).join(' ');
   const localTime=ms=>new Date(ms+28800000).toISOString().slice(0,16).replace('T',' ')+' (UTC+8)';
   const sourceLink=(url,label)=>url?.startsWith('https://')?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`:esc(label);
-  async function answer(h){
-    const version=++questionVersion,p=profiles.get(h.id),query=input.value;
+  async function card(h,query,now,version){
+    const p=profiles.get(h.id);
     const {price,facilities,specific}=HotelQuestions.intent(query);
     const nameOnly=[h.name,h.short_name,h.name_zh,namesZh[h.id]].includes(query.trim());
     const lines=['<strong>'+esc(hotelDisplayName(h))+'</strong>'];
@@ -80,13 +100,12 @@ function setupQuestions(){
     if(price||nameOnly){
       if(specific)lines.push(t[24]);
       else{
-        out.textContent=t[25];
         try{
           if(!latestDetailsIndex?.hotels)throw new Error('Missing quote index');
           await loadHotelRateDetails(h.id);
           if(version!==questionVersion)return;
           lines.push(t[8]);
-          for(const {source,row,last,age} of HotelQuestions.quotes(loadedDetailHotels.has(h.id)?rates:[],h.id,Date.now())){
+          for(const {source,row,last,age} of HotelQuestions.quotes(loadedDetailHotels.has(h.id)?rates:[],h.id,now)){
             if(source!=='official'&&last===null)continue;
             const label={official:t[9],booking_com:'OTA · Booking.com',expedia_group:'OTA · Expedia Group'}[source];
             const stamp=last===null?'':t[11]+' '+localTime(last)+(age>72?' · '+t[12]:age>36?' · '+t[13]:'');
@@ -99,20 +118,60 @@ function setupQuestions(){
       }
     }
     if(version!==questionVersion)return;
-    out.innerHTML=lines.map(line=>'<div>'+line+'</div>').join('')+`<button type="button" data-open-id="${esc(h.id)}">${t[21]} ↓</button>`;
+    return '<div class="question-card">'+lines.map(line=>'<div>'+line+'</div>').join('')+`<button type="button" data-open-id="${esc(h.id)}">${t[21]} ↓</button></div>`;
+  }
+  async function answer(hotels){
+    const version=++questionVersion,query=input.value,now=Date.now();
+    out.textContent=t[25];
+    const cards=await Promise.all(hotels.map(h=>card(h,query,now,version)));
+    if(version!==questionVersion)return;
+    const warning=hotels.length>1&&HotelQuestions.intent(query).price?'<p>'+compareCopy[1]+'</p>':'';
+    out.innerHTML=warning+'<div class="question-results">'+cards.join('')+'</div>';
+  }
+  let pending;
+  function resolve(groups){
+    const index=groups.findIndex(group=>group.length>1);
+    if(index!==-1){
+      pending={groups,index};
+      out.innerHTML=t[4]+' '+choices(groups[index]);
+      return;
+    }
+    pending=null;
+    const hotels=groups.map(group=>group[0]);
+    if(hotels.length===2&&hotels[0].id===hotels[1].id){out.textContent=compareCopy[2];return}
+    return answer(hotels);
   }
   form.querySelector('button').disabled=!catalog.length;
   input.oninput=()=>{questionVersion++;out.innerHTML=''};
   form.onsubmit=event=>{
     event.preventDefault();
     questionVersion++;
+    pending=null;
+    const pair=HotelQuestions.pair(input.value,catalog,namesZh);
+    if(pair)return resolve(pair);
     const matches=HotelQuestions.match(input.value,catalog,namesZh);
-    if(matches.length===1)return answer(matches[0]);
-    out.innerHTML=(matches.length?t[4]:t[3])+' '+choices(matches.length?matches:catalog.filter(h=>['w_taipei','intercontinental_taipei','mo_taipei'].includes(h.id)));
+    if(!matches.length){
+      out.innerHTML=t[3]+' '+choices(catalog.filter(h=>['w_taipei','intercontinental_taipei','mo_taipei'].includes(h.id)));
+      return;
+    }
+    if(/比較|對比|\b(?:compare|versus|vs)\b/i.test(input.value)){
+      out.textContent=compareCopy[3];
+      return;
+    }
+    if(matches.length===1)return answer(matches);
+    out.innerHTML=t[4]+' '+choices(matches);
   };
   out.onclick=event=>{
     const {answerId,openId}=event.target.dataset;
-    if(answerId)answer(catalog.find(h=>h.id===answerId));
+    if(answerId){
+      const selected=catalog.find(h=>h.id===answerId);
+      if(!selected)return;
+      if(pending){
+        pending.groups[pending.index]=[selected];
+        return resolve(pending.groups);
+      }
+      return answer([selected]);
+    }
     if(openId)openHotelProfile(openId);
   };
 }

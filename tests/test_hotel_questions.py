@@ -56,3 +56,23 @@ assert.ok(quotes([future],'a',now+36*3600000)[0].row);
 assert.equal(quotes([future],'a',now+36*3600000+1)[0].row,null);
 assert.equal(quotes([sample],'a',now+86400000)[0].row,null);
 """)
+
+
+def test_question_pair_keeps_order_and_ambiguous_brands_separate():
+    run_questions("""
+const read=file=>JSON.parse(require('fs').readFileSync('public/data/'+file+'.json','utf8'));
+const hotels=read('hotels').hotels,names=read('hotel_names_zh').names;
+const pair=q=>HotelQuestions.pair(q,hotels,names)?.map(group=>group.map(h=>h.id));
+assert.deepEqual(pair('晶華跟台北洲際有哪些設施？'),[['regent_taipei'],['intercontinental_taipei']]);
+assert.deepEqual(pair('文華東方跟 W Taipei 最近房價'),[['mo_taipei'],['w_taipei']]);
+assert.deepEqual(pair('台北洲際跟W哪家比較便宜'),[['intercontinental_taipei'],['w_taipei']]);
+assert.deepEqual(pair('Regent Taipei vs W Taipei facilities'),[['regent_taipei'],['w_taipei']]);
+assert.deepEqual(pair('台北洲際とW Taipeiの設備'),[['intercontinental_taipei'],['w_taipei']]);
+assert.deepEqual(pair('洲際跟晶華最近房價')[1],['regent_taipei']);
+assert.ok(pair('洲際跟晶華最近房價')[0].length>=3);
+assert.equal(pair('洲際最近房價'),undefined);
+assert.equal(pair('晶華跟晶華'),undefined);
+assert.equal(pair('W Taipei pool and gym'),undefined);
+assert.equal(pair('和苑三井花園飯店台北忠孝'),undefined);
+assert.equal(intent('哪間比較便宜').price,true);
+""")
