@@ -76,3 +76,41 @@ assert.equal(pair('W Taipei pool and gym'),undefined);
 assert.equal(pair('和苑三井花園飯店台北忠孝'),undefined);
 assert.equal(intent('哪間比較便宜').price,true);
 """)
+
+
+def test_profile_questions_keep_lounge_types_and_sources_separate():
+    run_questions("""
+const data=JSON.parse(require('fs').readFileSync('public/data/hotel_profiles.json','utf8'));
+const profile=id=>data.profiles.find(h=>h.hotel_id===id);
+const facts=(id,q,lang='zh')=>HotelQuestions.profileFacts(profile(id),intent(q),lang);
+const w=facts('w_taipei','行政酒廊');
+assert.equal(w[0].title,'酒吧 · WOOBAR');
+assert.ok(w[0].url.endsWith('/tpewh-w-taipei/dining/'));
+assert.ok(w[0].note.includes('01:00'));
+assert.equal(w[1].title,'行政酒廊 · 待確認');
+const ic=facts('intercontinental_taipei','行政酒廊費用');
+assert.ok(ic[0].title.includes('洲際行政俱樂部'));
+assert.equal(ic[1].url,'https://ictaipei.com/club/');
+assert.ok(ic[1].note.includes('06:30'));
+assert.equal(intent('行政酒廊費用').price,false);
+assert.equal(intent('房價和餐廳').price,true);
+assert.equal(facts('missing','有貴賓廳嗎')[0].title,'貴賓廳或酒廊 · 待確認');
+""")
+
+
+def test_question_stay_and_dining_details_across_languages():
+    run_questions("""
+const data=JSON.parse(require('fs').readFileSync('public/data/hotel_profiles.json','utf8'));
+const p=data.profiles.find(h=>h.hotel_id==='intercontinental_taipei');
+for(const [lang,question] of [['zh','入住時間和餐廳'],['en','check-out and dining'],['ja','チェックインとレストラン']]){
+  const details=HotelQuestions.profileFacts(p,intent(question),lang);
+  assert.ok(details[0].title.includes('15:00') && details[0].title.includes('12:00'));
+  assert.equal(details[0].url,p.stay_times.source_url);
+  assert.equal(details[0].note,p.stay_times.notes[lang]);
+  assert.equal(details.length,p.restaurants.length+2);
+  assert.equal(details[2].note,p.restaurants[0]['type_'+lang]);
+}
+const gds={stay_times:{source_type:'gds_directory',check_out:'11:00'}};
+assert.equal(HotelQuestions.profileFacts(gds,intent('退房'),'zh')[0].label,'第三方資料');
+assert.equal(intent('有什麼餐廳').facilities,false);
+""")
