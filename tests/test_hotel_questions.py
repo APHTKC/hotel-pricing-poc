@@ -114,3 +114,37 @@ const gds={stay_times:{source_type:'gds_directory',check_out:'11:00'}};
 assert.equal(HotelQuestions.profileFacts(gds,intent('退房'),'zh')[0].label,'第三方資料');
 assert.equal(intent('有什麼餐廳').facilities,false);
 """)
+
+
+def test_room_question_inventory_and_localized_sizes():
+    run_questions("""
+const {profiles}=JSON.parse(require('fs').readFileSync('public/data/hotel_profiles.json','utf8'));
+const ic=profiles.find(h=>h.hotel_id==='intercontinental_taipei');
+const w=profiles.find(h=>h.hotel_id==='w_taipei');
+const facts=HotelQuestions.roomFacts;
+const suite=facts(ic,'台北洲際開放式套房幾坪','zh');
+assert.equal(suite.inventory,347);
+assert.equal(suite.rows.length,1);
+assert.equal(suite.rows[0].size,'43–48 m²（換算約 13.0–14.5 坪）');
+assert.equal(facts(w,'W Taipei 房型','zh').rows[0].source,'OTA');
+for(const [lang,q] of [['zh','房型'],['en','room sizes'],['ja','客室タイプ']]){
+  assert.ok(intent(q).rooms);
+  for(const p of profiles){
+    const rows=facts(p,q,lang).rows;
+    assert.deepEqual(rows.map(r=>r.name),p.room_snapshot.rooms.map(r=>r['name_'+lang]));
+  }
+}
+""")
+
+
+def test_room_questions_preserve_area_limits_and_scope():
+    run_questions("""
+assert.ok(intent('晶華有幾間客房').inventory);
+assert.equal(intent('宴會廳面積').rooms,false);
+assert.equal(intent('總房數').facilities,false);
+const rooms=[{}, {size_sqm_min:76}, {size_sqm_max:40},
+  {average_area_evidence:{average_sqm:39}}, {size_sqm:32,size_evidence:{approximate:true}}];
+const result=HotelQuestions.roomFacts({room_snapshot:{rooms}},'房型','zh');
+assert.equal(result.inventory,'待確認');
+assert.deepEqual(result.rows.map(r=>r.size),['待確認','至少 76 m²','至多 40 m²','平均 39 m²','約 32 m²']);
+""")

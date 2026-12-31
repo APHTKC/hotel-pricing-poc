@@ -39,12 +39,49 @@ const HotelQuestions = (() => {
     const stay=/入住時間|入住幾點|退房|幾點.*入住|何時.*入住|辦理入住|check[ -]?(?:in|out)\b|チェック(?:イン|アウト)/i.test(query);
     const lounge=/貴賓廳|俱樂部|行政廳|行政樓層|酒廊|酒吧|交誼廳|lounge|club access|ラウンジ|クラブフロア/i.test(query);
     const dining=/餐廳|餐飲|餐館|美食|用餐|restaurant|dining|レストラン|ダイニング/i.test(query);
+    const inventory=/客房數|總房數|幾間房|幾間客房|多少間房|多少間客房|房間數|room count|how many (?:guest )?rooms|客室数|何室/i.test(query);
+    const rooms=/房型|客房面積|房間面積/i.test(query)||(!/宴會|宴会|場地|會議|泳池|pool|ballroom|meeting/i.test(query)&&/面積|坪數|幾坪|幾平方|多大|房間大小|客房大小|room (?:types?|sizes?|areas?|categories)|square met|how (?:big|large)|客室タイプ|部屋タイプ|広さ|平米|何㎡/i.test(query));
     const pricedService=stay||lounge||dining;
     const roomPrice=/房價|房費|room (?:price|rate)|宿泊費|宿泊料金/i.test(query);
     const price=roomPrice||(!pricedService&&/便宜|較貴|cheaper|expensive|安い|價|多少錢|費用|房費|price|rates?\b|cost|料金|いくら|宿泊費/i.test(query));
     const facilities=/設施|泳池|健身|桑拿|蒸氣|三溫暖|宴會|水療|spa|pool|gym|fitness|amenit|facilit|設備|プール|ジム|サウナ|スパ|宴会/i.test(query);
     const specific=/\d|明天|今晚|今天|週末|周末|上月|下月|明日|今夜|today|tonight|tomorrow|weekend|suite|套房|[一二兩三四五六七八九十]位|[一二兩三四五六七八九十]人|[一二兩三四五六七八九十]晚|[一二三四五六七八九十]月|歷史|平均|最低|最便宜|去年|last month|cheapest|average|[a-z]+ guests|家族|週末|昨日/i.test(query);
-    return {price,facilities:facilities||(!price&&!pricedService),specific,stay,lounge,dining};
+    return {price,inventory,rooms,facilities:facilities||(!price&&!pricedService&&!inventory&&!rooms),specific,stay,lounge,dining};
+  }
+  function roomFacts(profile,query,lang){
+    const labels={
+      zh:['全館客房數','已收錄房型與面積','待確認','官網','政府登記','平均','約','至少','至多','展開其餘房型','房型資料'],
+      en:['Hotel room count','Listed room types and areas','Unknown','Official','Registry','Average','Approx.','At least','Up to','Show more rooms','Room data'],
+      ja:['総客室数','掲載客室タイプと広さ','未確認','公式','公的登録','平均','約','以上','以下','ほかの客室タイプ','客室情報']
+    }[lang];
+    const snapshot=profile?.room_snapshot;
+    const text=normalize(query);
+    const all=snapshot?.rooms||[];
+    // Prefer a specific room name over a shorter category contained within it.
+    const scores=all.map(r=>Math.max(0,...[r.name_zh,r.name_en,r.name_ja,...(r.aliases_zh||[])]
+      .map(normalize).filter(n=>n.length>=3 && text.includes(n)).map(n=>n.length)));
+    const best=Math.max(0,...scores);
+    const selected=best?all.filter((r,i)=>scores[i]===best):all;
+    const rows=selected.map(r=>{
+      const evidence=r.average_area_evidence||r.size_evidence||r.room_evidence||snapshot;
+      const low=r.size_sqm_min??r.size_sqm,high=r.size_sqm_max;
+      let size=labels[2];
+      if(r.average_area_evidence?.average_sqm!=null)size=labels[5]+' '+r.average_area_evidence.average_sqm+' m²';
+      else if(low!=null&&high!=null&&low!==high)size=low+'–'+high+' m²';
+      else if(low!=null||high!=null){
+        const bound=low==null?labels[8]:high==null&&r.size_sqm==null?labels[7]:'';
+        const number=(low??high)+' m²';
+        size=bound?(lang==='ja'?number+bound:bound+' '+number):number;
+      }
+      if(r.size_evidence?.approximate&&size!==labels[2])size=labels[6]+' '+size;
+      if(lang==='zh'&&/幾坪|坪數/.test(query)&&size!==labels[2]){
+        const ping=size.replace(/[0-9]+(?:[.][0-9]+)?/g,n=>(Number(n)*0.3025).toFixed(1)).replace(' m²',' 坪');
+        size+='（換算約 '+ping.replace(/^約 /,'')+'）';
+      }
+      const source={official:labels[3],ota:'OTA',government_registry:labels[4]}[evidence.source_type]||labels[10];
+      return {name:r['name_'+lang]||r.name_en,size,source,url:evidence.source_url,date:evidence.observed_at};
+    });
+    return {labels,rows,inventory:profile?.room_inventory??labels[2]};
   }
   function profileFacts(p,topics,lang){
     const copy={
@@ -97,7 +134,7 @@ const HotelQuestions = (() => {
       return {source,last:Number.isFinite(last)?last:null,age,row:age<=72?row:null};
     });
   }
-  return {match,pair,intent,quotes,profileFacts};
+  return {match,pair,intent,quotes,roomFacts,profileFacts};
 })();
 const questionCopy={
  zh:['飯店快問快答','例如「台北洲際有什麼設施？」或「W Taipei 最近房價多少？」','查詢','請輸入完整飯店名稱，或從下方選擇。','請選擇飯店','設施','待確認','未提供','最新報價樣本（2 位成人、1 房 1 晚，台幣）','官網','沒有符合條件的近期報價','上次查價','超過 72 小時','超過 36 小時','入住','含早餐','不含早餐','早餐待確認','含稅','未含稅','稅費待確認','查看飯店資料與來源','讀取房價失敗，請稍後再試。','僅查站內快照，非即時訂房。各來源日期及方案可能不同。','目前僅支援近期報價樣本，無法指定日期、人數或房型。','查詢中…','設施資料日期','已收錄宴會場地'],
@@ -151,6 +188,17 @@ function bindHotelQuestions(form,{lang,catalog,profiles,namesZh,hotelName,hotelD
       const halls=p?.banquet_evidence?.venues?.filter(v=>v.venue_group==='banquet');
       if(halls?.length)lines.push(sourceLink(p.banquet_evidence.source_url,t[27]+' '+halls.length));
       if(p?.verified_at)lines.push(t[26]+' '+esc(p.verified_at));
+    }
+    if(topics.inventory||topics.rooms){
+      const {labels,rows,inventory}=HotelQuestions.roomFacts(p,query,lang);
+      lines.push(labels[0]+' · '+esc(inventory));
+      if(topics.rooms){
+        lines.push('<b>'+labels[1]+'</b>'+(rows.length?'':' · '+labels[2]));
+        const entries=rows.map(r=>`<div>${esc(r.name)} · <b>${esc(r.size)}</b> · ${sourceLink(r.url,r.source)} ${esc(r.date||'')}</div>`);
+        lines.push(...entries.slice(0,4));
+        if(entries.length>4)lines.push(`<details><summary>${labels[9]} (${entries.length-4})</summary>${entries.slice(4).join('')}</details>`);
+      }
+      if(!facilities&&p?.verified_at)lines.push(t[26]+' '+esc(p.verified_at));
     }
     const facts=HotelQuestions.profileFacts(p,topics,lang);
     for(const fact of facts){
