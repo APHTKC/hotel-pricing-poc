@@ -321,3 +321,32 @@ const rows=async id=>[{...row,hotel_id:id},{...row,hotel_id:'a',check_in:'2027-0
   assert.equal((await search('台北明天房價低於6000元')).hits.length,0);
 })().catch(e=>{console.error(e);process.exitCode=1});
 """)
+
+
+def test_history_question_uses_taipei_calendar_months():
+    run_questions("""
+const parse=q=>HotelQuestions.historyPeriod(q,Date.parse('2026-12-31T16:00:00Z'));
+for(const q of ['晶華上個月房價','last month rates','先月の料金']){
+  assert.deepEqual(parse(q),{period:'2026-12',days:31});
+}
+assert.deepEqual(parse('本月房價'),{period:'2027-01',days:1});
+assert.deepEqual(parse('2024年2月均價'),{period:'2024-02',days:29});
+for(const q of ['上月入住房價','明天房價','2027-02-01 rates','2026-12-01 房價','上月早餐房價']){
+  assert.equal(parse(q),null);
+}
+""")
+
+
+def test_history_question_uses_verified_period_samples_and_missing_days():
+    run_questions("""
+const data={metric_scope:'verified_official_only',periods:{'2027-01':{hotels:[
+  {hotel_id:'a',observations:99,median_twd:5000,average_twd:6900}]}},
+  daily:[{hotel_id:'a',queried_date:'2027-01-01',observations:99},
+         {hotel_id:'b',queried_date:'2027-01-02',observations:5}]};
+const get=id=>HotelQuestions.historyStats(data,id,{period:'2027-01',days:2});
+assert.deepEqual(get('a').missing,['2027-01-02']);
+assert.equal(get('a').item.median_twd,5000);
+assert.equal(get('c'),null);
+data.metric_scope='all';
+assert.throws(()=>get('a'));
+""")

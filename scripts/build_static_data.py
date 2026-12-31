@@ -568,7 +568,7 @@ def _month_key(row: dict) -> str | None:
     if not value:
         return None
     try:
-        return _parse_timestamp(value).date().strftime("%Y-%m")
+        return _taipei_timestamp(value).date().strftime("%Y-%m")
     except (TypeError, ValueError):
         return None
 
@@ -965,7 +965,7 @@ def _history_summary(rows: list[dict], catalog: list[dict] | None = None) -> dic
         total = _number(nightly_adr_twd(row))
         if not queried_at or total is None:
             continue
-        queried_date = _parse_timestamp(queried_at).date().isoformat()
+        queried_date = _taipei_query_day(row).isoformat()
         identity = identities[row.get("hotel_id")]
         daily_groups[(queried_date, *identity)].append(row)
         hotel_groups[identity].append(row)
@@ -1006,7 +1006,7 @@ def _history_summary(rows: list[dict], catalog: list[dict] | None = None) -> dic
         })
     hotels = []
     for (hotel_id, hotel_name, city, district), group in sorted(hotel_groups.items(), key=sort_key):
-        days = {_parse_timestamp(row["queried_at"]).date().isoformat() for row in group}
+        days = {_taipei_query_day(row).isoformat() for row in group}
         hotels.append({
             "hotel_id": hotel_id, "hotel_name": hotel_name, "city": city,
             "district": district, "days": len(days), **stats(group),
@@ -1215,8 +1215,7 @@ def main() -> None:
                 hotel_dir.mkdir()
                 day_groups: dict[str, list[dict]] = defaultdict(list)
                 for row in month_rows:
-                    stamp = row.get("queried_at") or ""
-                    day = stamp[:10] if re.fullmatch(r"\d{4}-\d{2}-\d{2}.*", stamp) else "unknown-date"
+                    day = _taipei_query_day(row).isoformat()
                     day_groups[day].append(row)
                 shard_entries = []
                 for day in sorted(day_groups, reverse=True):

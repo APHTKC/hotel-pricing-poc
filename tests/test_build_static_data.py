@@ -1805,7 +1805,8 @@ def test_dashboard_row_publishes_nightly_adr_and_nightly_unit_price():
 
 
 def test_month_key_uses_observation_month_and_rejects_missing_timestamp():
-    assert _month_key({"queried_at": "2026-09-30T23:59:00+00:00"}) == "2026-09"
+    assert _month_key({"queried_at": "2026-09-30T15:59:59+00:00"}) == "2026-09"
+    assert _month_key({"queried_at": "2026-09-30T23:59:00+00:00"}) == "2026-10"
     assert _month_key({}) is None
 
 
@@ -1819,7 +1820,7 @@ def test_history_summary_preaggregates_daily_and_lead_metrics():
         },
         {
             "hotel_id": "hotel-a", "hotel_name": "Hotel A", "city": "Taipei",
-            "district": "Xinyi", "queried_at": "2026-09-24T20:00:00+00:00",
+            "district": "Xinyi", "queried_at": "2026-09-24T20:00:00+08:00",
             "lead_days": 7, "room_size_sqm": 70, "total_twd": 14000,
             "price_per_sqm": 200,
         },
@@ -2201,3 +2202,18 @@ def test_digest_parity_excludes_past_and_same_day_arrivals_at_taipei_midnight():
     assert metrics["rate_parity_comparable_products"] == 1
     assert metrics["rate_parity_normal_rate"] == 1
     assert _daily_market_digest(rows[:-2])["metrics"]["rate_parity_normal_rate"] is None
+
+
+def test_taipei_history_periods_roll_over_at_local_midnight():
+    base = {"hotel_id": "test", "total_twd": 3500, "source_platform": "official"}
+    rows = [dict(base, queried_at=t) for t in (
+        "2026-12-31T15:59:59Z", "2026-12-31T16:00:00Z", "2027-01-01T01:00:00+08:00"
+    )]
+    result = _history_summary(rows)
+    assert {r["queried_date"]: r["observations"] for r in result["daily"]} == {
+        "2026-12-31": 1, "2027-01-01": 2
+    }
+    assert result["hotels"][0]["days"] == 2
+    assert result["available_months"] == ["2027-01", "2026-12"]
+    for period in ("2027", "2027-01"):
+        assert result["periods"][period]["hotels"][0]["observations"] == 2

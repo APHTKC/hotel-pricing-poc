@@ -251,6 +251,29 @@ const HotelQuestions = (() => {
     return facts;
   }
   // Calendar arithmetic on Taipei civil days, independent of browser timezone.
+  function historyPeriod(query,now){
+    const text=query.normalize('NFKC');
+    const tokens=[...text.matchAll(/上個?月|本月|這個?月|先月|今月|\b(?:this|last) month\b|(?<!\d)(\d{4})[-年](0?[1-9]|1[0-2])(?![\d/-])月?(?!\d)/gi)];
+    if(!tokens.length||!(/房價|房費|均價|中位數|歷史|查價|料金|価格|rates?|prices?|median/i.test(text)))return null;
+    const [token,y,m]=tokens[0];
+    const rest=text.replace(token,'');
+    if(tokens.length!==1||/\d|入住|最低|最高|套房|早餐|週末|平日|假日|漲|跌|同比|去年|check.in|cheapest|highest|suite|breakfast|宿泊日|最安|OTA/i.test(rest))return null;
+    const today=new Date(now+8*3600000);
+    const start=y?Date.UTC(+y,+m-1,1):Date.UTC(today.getUTCFullYear(),today.getUTCMonth()-Number(/上|先|last/i.test(token)),1);
+    const period=new Date(start).toISOString().slice(0,7);
+    const current=today.toISOString().slice(0,7);
+    if(period>current)return null;
+    const days=period===current?today.getUTCDate():new Date(Date.UTC(+period.slice(0,4),+period.slice(5),0)).getUTCDate();
+    return {period,days};
+  }
+  function historyStats(data,id,{period,days}){
+    if(data.metric_scope!=='verified_official_only')throw new Error('Unverified history');
+    const item=data.periods[period]?.hotels.find(r=>r.hotel_id===id);
+    if(!item?.observations)return null;
+    const seen=new Set(data.daily.filter(r=>r.hotel_id===id&&r.queried_date.startsWith(period+'-')&&r.observations>0).map(r=>r.queried_date));
+    const missing=Array.from({length:days},(_,i)=>period+'-'+String(i+1).padStart(2,'0')).filter(d=>!seen.has(d));
+    return {item,missing};
+  }
   function stayDate(query,now){
     const text=query.normalize('NFKC');
     const dates=dateTokens(text);
@@ -286,7 +309,7 @@ const HotelQuestions = (() => {
       return {source,last:Number.isFinite(last)?last:null,age,row:age<=72?row:null};
     });
   }
-  return {match,pair,intent,lodgingFilter,lodgingResults,venueSearch,stayDate,quotes,roomFacts,profileFacts};
+  return {match,pair,intent,historyPeriod,historyStats,lodgingFilter,lodgingResults,venueSearch,stayDate,quotes,roomFacts,profileFacts};
 })();
 const questionCopy={
  zh:['飯店快問快答','例如「台北洲際有什麼設施？」或「W Taipei 明天房價多少？」','查詢','請輸入完整飯店名稱，或從下方選擇。','請選擇飯店','設施','待確認','未提供','最新報價樣本（2 位成人、1 房 1 晚，台幣）','官網','沒有符合條件的近期報價','上次查價','超過 72 小時','超過 36 小時','入住','含早餐','不含早餐','早餐待確認','含稅','未含稅','稅費待確認','查看飯店資料與來源','讀取房價失敗，請稍後再試。','僅查站內快照，非即時訂房。各來源日期及方案可能不同。','請指定今天或未來單一入住日（YYYY-MM-DD），僅提供 2 位成人、1 房 1 晚的報價樣本，無法指定房型或方案。','查詢中…','設施資料日期','已收錄宴會場地'],
@@ -314,7 +337,7 @@ function bindHotelQuestions(form,{lang,catalog,profiles,namesZh,hotelName,hotelD
   input.placeholder=t[0];
   form.querySelector('button').textContent=t[2];
   const compareCopy={
-    zh:['也能問「台北明天有泳池的飯店房價」或「台北宴會廳 500 人」。','各館為獨立報價樣本，入住日、房型及方案可能不同，無法直接判斷價差。','請選另一家飯店','請指定兩家飯店，例如「文華東方跟 W Taipei 最近房價」。'],
+    zh:['也能問「台北明天有泳池的飯店房價」或「文華東方上月房價」。','各館為獨立報價樣本，入住日、房型及方案可能不同，無法直接判斷價差。','請選另一家飯店','請指定兩家飯店，例如「文華東方跟 W Taipei 最近房價」。'],
     en:['Try “Taipei banquet 500 guests”.','Samples may differ in date, room and plan. They do not establish a price difference.','Select another hotel','Name two hotels, e.g. “Mandarin Oriental Taipei vs W Taipei rates”.'],
     ja:['例「台北の宴会場 500名」','宿泊日・客室・プランが異なる場合があるため、料金差は判定できません。','別のホテルを選択','ホテルを2軒指定してください。例「台北洲際とW Taipeiの料金」']
   }[lang];
@@ -385,6 +408,33 @@ function bindHotelQuestions(form,{lang,catalog,profiles,namesZh,hotelName,hotelD
   async function answer(hotels){
     const version=++state.version,query=input.value,now=Date.now();
     out.textContent=t[25];
+    const period=HotelQuestions.historyPeriod(query,now);
+    if(period){
+      const l={
+        zh:['官網查價月（台北時間）','每晚中位數','每晚平均','報價筆數','有報價天數','未收錄報價的日期','這個月沒有收錄官網報價','依查價日統計，含不同入住日、房型與方案。'],
+        en:['Official quotes by month (Taipei)','Nightly median','Nightly mean','Quotes','Days covered','Dates without quotes','No official quotes recorded this month','Grouped by query date across stay dates, room types and plans.'],
+        ja:['公式料金の取得月（台北時間）','1泊の中央値','1泊の平均','料金件数','取得日数','未取得日','この月の公式料金データはありません','取得日基準。宿泊日、客室、プランは異なります。']
+      }[lang];
+      try{
+        const data=await window.HotelDataLoader.loadJson('./data/history_summary.json');
+        if(version!==state.version)return;
+        const money=n=>'NT$'+n.toLocaleString(locale[lang],{maximumFractionDigits:2});
+        const results=hotels.map(h=>{
+          const stats=HotelQuestions.historyStats(data,h.id,period);
+          const lines=['<strong>'+esc(hotelDisplayName(h))+'</strong>',l[0]+' · '+period.period];
+          if(!stats)lines.push(l[6]);
+          else{
+            const {item,missing}=stats;
+            lines.push(l[1]+' '+money(item.median_twd),l[2]+' '+money(item.average_twd),
+              l[3]+' '+item.observations+' · '+l[4]+' '+(period.days-missing.length)+'/'+period.days);
+            if(missing.length)lines.push(`<details><summary>${l[5]} (${missing.length})</summary>${missing.join(', ')}</details>`);
+          }
+          return '<div class="question-card">'+lines.join('<br>')+'</div>';
+        });
+        out.innerHTML='<p>'+l[7]+'</p><div class="question-results">'+results.join('')+'</div>';
+      }catch{if(version===state.version)out.textContent=t[22]}
+      return;
+    }
     const cards=await Promise.all(hotels.map(h=>card(h,query,now,version)));
     if(version!==state.version)return;
     const warning=hotels.length>1&&HotelQuestions.intent(query).price?'<p>'+compareCopy[1]+'</p>':'';
@@ -445,7 +495,7 @@ function bindHotelQuestions(form,{lang,catalog,profiles,namesZh,hotelName,hotelD
       const result=HotelQuestions.venueSearch(input.value,catalog,profiles);
       if(result){
         const l={
-          zh:['宴會人數','劇院式人數','教室式人數','酒會人數','中式圓桌數','符合的已收錄場地','容量待確認，未列入','請指定一個城市或全台、一種配置及最低人數或桌數，例如「台北宴會廳 500 人」。'],
+          zh:['宴會人數','劇院式人數','教室式人數','酒會人數','中式圓桌數','符合的已收錄場地','容量待確認，未列入','請指定一個城市或全台、一種配置及最低人數或桌數，例如「文華東方上月房價」。'],
           en:['Banquet guests','Theater guests','Classroom guests','Reception guests','Chinese round tables','Matching listed venues','Unknown capacity, excluded','Use one layout and a minimum guest or table count, e.g. “Taipei banquet 500 guests”.'],
           ja:['着席宴会人数','シアター形式人数','スクール形式人数','立食人数','中華円卓数','該当する掲載会場','定員未確認のため除外','形式と最低人数を1つずつ指定してください。例「台北の宴会場 500名」']
         }[lang];
