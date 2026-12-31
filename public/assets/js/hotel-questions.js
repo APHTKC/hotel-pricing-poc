@@ -1,0 +1,118 @@
+// Read-only retrieval from the same profiles and per-hotel snapshots as hotels.html.
+const HotelQuestions = (() => {
+  const normalize = value => (value || '').normalize('NFKC').toLowerCase()
+    .replaceAll('臺','台').replace(/[\s·・,，.、\-＿_]/g,'');
+  const aliases = {
+    w_taipei:['w飯店','台北w','w台北','wタイペイ'],
+    mo_taipei:['文華東方','マンダリンオリエンタル台北'],
+    regent_taipei:['晶華','リージェント台北'],
+    intercontinental_taipei:['インターコンチネンタル台北'],
+    mitsui_garden_taipei_zhongxiao:['三井花園','三井ガーデンホテル台北忠孝']
+  };
+  function match(query,catalog,names){
+    const text=normalize(query);
+    const matches=catalog.filter(h=>{
+      const zh=normalize(names[h.id]||h.name_zh);
+      const short=zh.replace(/(大飯店|飯店|酒店)$/,'');
+      return [zh,short,h.name,h.short_name,h.name_ja,...(aliases[h.id]||[])]
+        .map(normalize).some(name=>name.length>=3 && text.includes(name));
+    });
+    if(matches.length)return matches;
+    const brands=['洲際','intercontinental','インターコンチネンタル','萬豪','喜來登','艾美','老爺','漢來','希爾頓','大倉','嘉佩樂','香格里拉','君悅','凱達','寒舍','福華'];
+    return catalog.filter(h=>brands.some(b=>text.includes(b)&&normalize((names[h.id]||h.name_zh||'')+h.name).includes(b)));
+  }
+  function intent(query){
+    const price=/價|多少錢|費用|房費|price|rates?\b|cost|料金|いくら|宿泊費/i.test(query);
+    const facilities=/設施|有什麼|有甚麼|泳池|健身|桑拿|蒸氣|三溫暖|宴會|水療|spa|pool|gym|fitness|amenit|facilit|設備|プール|ジム|サウナ|スパ|宴会/i.test(query);
+    const specific=/\d|明天|今晚|今天|週末|周末|上月|下月|明日|今夜|today|tonight|tomorrow|weekend|suite|套房|[一二兩三四五六七八九十]位|[一二兩三四五六七八九十]人|[一二兩三四五六七八九十]晚|[一二三四五六七八九十]月|歷史|平均|最低|最便宜|去年|last month|cheapest|average|[a-z]+ guests|家族|週末|昨日/i.test(query);
+    return {price,facilities:facilities||!price,specific};
+  }
+  function quotes(rows,id,now){
+    const today=new Date(now+8*3600000).toISOString().slice(0,10);
+    return ['official','booking_com','expedia_group'].map(source=>{
+      const valid=rows.filter(r=>r.hotel_id===id && r.source_platform===source &&
+        r.adults===2 && r.children===0 && r.rooms===1 && r.nights===1 &&
+        Number.isFinite(+r.total_twd) && +r.total_twd>0 && Date.parse(r.queried_at)<=now);
+      const recent=valid.filter(r=>r.check_in>=today && Date.parse(r.check_out)-Date.parse(r.check_in)===86400000)
+        .sort((a,b)=>Date.parse(b.queried_at)-Date.parse(a.queried_at)||a.check_in.localeCompare(b.check_in)||+a.total_twd-+b.total_twd);
+      const row=recent[0]??null;
+      const last=row?Date.parse(row.queried_at):Math.max(...valid.map(r=>Date.parse(r.queried_at)));
+      const age=(now-last)/3600000;
+      return {source,last:Number.isFinite(last)?last:null,age,row:age<=72?row:null};
+    });
+  }
+  return {match,intent,quotes};
+})();
+const questionCopy={
+ zh:['飯店快問快答','例如「台北洲際有什麼設施？」或「W Taipei 最近房價多少？」','查詢','請輸入完整飯店名稱，或從下方選擇。','請選擇飯店','設施','待確認','未提供','最新報價樣本（2 位成人、1 房 1 晚，台幣）','官網','沒有符合條件的近期報價','上次查價','超過 72 小時','超過 36 小時','入住','含早餐','不含早餐','早餐待確認','含稅','未含稅','稅費待確認','查看飯店資料與來源','讀取房價失敗，請稍後再試。','僅查站內快照，非即時訂房。各來源日期及方案可能不同。','目前僅支援近期報價樣本，無法指定日期、人數或房型。','查詢中…','設施資料日期','已收錄宴會場地'],
+ en:['Ask about a hotel','Try “W Taipei facilities” or “Mandarin Oriental Taipei room rates”','Search','Enter the full hotel name or choose below.','Select a hotel','Facilities','Unknown','Unavailable','Latest sample (2 adults, 1 room, 1 night, TWD)','Official','No eligible recent quote','Last checked','Over 72 hours','Over 36 hours','Check-in','Breakfast included','No breakfast','Breakfast unknown','Tax included','Tax excluded','Tax unknown','Hotel details and sources','Could not load rates. Try again later.','Saved snapshots only. Dates and plans may differ by source.','Only recent samples are available. Specific dates, occupancy and room requests are unsupported.','Searching…','Profile date','Listed banquet venues'],
+ ja:['ホテルに質問','例「台北洲際の設備」「W Taipeiの宿泊料金」','検索','ホテルの正式名称を入力するか、下から選択してください。','ホテルを選択','設備','未確認','なし','最新料金の一例（大人2名、1室1泊、台湾ドル）','公式','条件に合う最近の料金はありません','最終確認','72時間超','36時間超','チェックイン','朝食付き','朝食なし','朝食未確認','税込','税別','税金未確認','ホテル情報と出典','料金を読み込めませんでした。再度お試しください。','保存済みの情報です。日付やプランは予約先により異なります。','直近の料金例のみ表示できます。日付・人数・客室の指定には対応していません。','検索中…','施設情報の確認日','掲載宴会場数']
+};
+let questionVersion=0,questionLanguage;
+function setupQuestions(){
+  const form=document.querySelector('#hotelAsk'),input=form.querySelector('input'),out=form.querySelector('output');
+  const t=questionCopy[lang];
+  if(questionLanguage!==lang){questionLanguage=lang;questionVersion++;out.innerHTML=''}
+  form.querySelector('label').textContent=t[0];
+  input.placeholder=t[0];
+  form.querySelector('button').textContent=t[2];
+  form.querySelector('small').textContent=t[1]+' '+t[23];
+  form.querySelector('datalist').innerHTML=catalog.map(h=>`<option value="${esc(hotelName(h))}"></option>`).join('');
+  const choices=hotels=>hotels.map(h=>`<button type="button" data-answer-id="${esc(h.id)}">${esc(hotelDisplayName(h))}</button>`).join(' ');
+  const localTime=ms=>new Date(ms+28800000).toISOString().slice(0,16).replace('T',' ')+' (UTC+8)';
+  const sourceLink=(url,label)=>url?.startsWith('https://')?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`:esc(label);
+  async function answer(h){
+    const version=++questionVersion,p=profiles.get(h.id),query=input.value;
+    const {price,facilities,specific}=HotelQuestions.intent(query);
+    const nameOnly=[h.name,h.short_name,h.name_zh,namesZh[h.id]].includes(query.trim());
+    const lines=['<strong>'+esc(hotelDisplayName(h))+'</strong>'];
+    if(facilities){
+      const groups=[[],[],[]];
+      for(const [key,label] of [['pool',T[lang].pool],['fitness',T[lang].fitness],['spa','SPA'],['sauna',['桑拿','Sauna','サウナ'][['zh','en','ja'].indexOf(lang)]],['steam_room',['蒸氣室','Steam room','スチームルーム'][['zh','en','ja'].indexOf(lang)]]]){
+        const value=p?.facilities?.[key];
+        groups[value===true?0:value===false?1:2].push(sourceLink(p?.facilities_evidence?.[key]?.source_url,label));
+      }
+      groups.forEach((items,i)=>{if(items.length)lines.push([t[5],t[7],t[6]][i]+' · '+items.join(' / '))});
+      const halls=p?.banquet_evidence?.venues?.filter(v=>v.venue_group==='banquet');
+      if(halls?.length)lines.push(sourceLink(p.banquet_evidence.source_url,t[27]+' '+halls.length));
+      if(p?.verified_at)lines.push(t[26]+' '+esc(p.verified_at));
+    }
+    if(price||nameOnly){
+      if(specific)lines.push(t[24]);
+      else{
+        out.textContent=t[25];
+        try{
+          if(!latestDetailsIndex?.hotels)throw new Error('Missing quote index');
+          await loadHotelRateDetails(h.id);
+          if(version!==questionVersion)return;
+          lines.push(t[8]);
+          for(const {source,row,last,age} of HotelQuestions.quotes(loadedDetailHotels.has(h.id)?rates:[],h.id,Date.now())){
+            if(source!=='official'&&last===null)continue;
+            const label={official:t[9],booking_com:'OTA · Booking.com',expedia_group:'OTA · Expedia Group'}[source];
+            const stamp=last===null?'':t[11]+' '+localTime(last)+(age>72?' · '+t[12]:age>36?' · '+t[13]:'');
+            if(!row){lines.push([label,t[10],stamp].filter(Boolean).join(' · '));continue}
+            const breakfast=row.breakfast_included===true?t[15]:row.breakfast_included===false?t[16]:t[17];
+            const tax=row.tax_inclusion==='included'?t[18]:row.tax_inclusion==='excluded'?t[19]:t[20];
+            lines.push([sourceLink(row.source_url,label),'<b>NT$'+Number(row.total_twd).toLocaleString(locale[lang],{maximumFractionDigits:2})+'</b>',t[14]+' '+esc(row.check_in),esc(row.room_type_name),esc(row.rate_plan_name),breakfast,tax,stamp].join(' · '));
+          }
+        }catch{lines.push(t[22])}
+      }
+    }
+    if(version!==questionVersion)return;
+    out.innerHTML=lines.map(line=>'<div>'+line+'</div>').join('')+`<button type="button" data-open-id="${esc(h.id)}">${t[21]} ↓</button>`;
+  }
+  form.querySelector('button').disabled=!catalog.length;
+  input.oninput=()=>{questionVersion++;out.innerHTML=''};
+  form.onsubmit=event=>{
+    event.preventDefault();
+    questionVersion++;
+    const matches=HotelQuestions.match(input.value,catalog,namesZh);
+    if(matches.length===1)return answer(matches[0]);
+    out.innerHTML=(matches.length?t[4]:t[3])+' '+choices(matches.length?matches:catalog.filter(h=>['w_taipei','intercontinental_taipei','mo_taipei'].includes(h.id)));
+  };
+  out.onclick=event=>{
+    const {answerId,openId}=event.target.dataset;
+    if(answerId)answer(catalog.find(h=>h.id===answerId));
+    if(openId)openHotelProfile(openId);
+  };
+}
