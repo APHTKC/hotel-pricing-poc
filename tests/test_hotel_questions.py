@@ -289,3 +289,35 @@ const rows=async id=>[{
   assert.deepEqual((await search()).hits.map(x=>x.h.id),['ok','equal']);
 })().catch(e=>{console.error(e);process.exitCode=1});
 """)
+
+
+def test_date_and_budget_are_parsed_independently_for_lodging():
+    run_questions("""
+const now=Date.parse('2026-12-31T12:00Z');
+const parse=q=>HotelQuestions.lodgingFilter(q,now);
+for(const q of ['台北明天有泳池的飯店房價低於一萬元','Taipei hotels with pool tomorrow under TWD 10000','台北のプール付きホテル 1月1日 10000台湾ドル未満']){
+  assert.deepEqual(parse(q),{fields:['pool'],city:'Taipei',date:'2027-01-01',limit:10000,exclusive:true});
+}
+assert.deepEqual(parse('台北 2027-01-01 入住房價').fields,[]);
+for(const q of ['台北昨天泳池房價','台北 2/30 泳池房價','台北今天和明天房價','台北 1/1 到 1/2 房價']){
+  assert.ok(parse(q).unsupported,q);
+}
+""")
+
+
+def test_city_search_never_falls_back_to_a_different_checkin():
+    run_questions("""
+const now=Date.parse('2026-12-31T12:00Z');
+const hotels=[{id:'a',city:'Taipei'},{id:'b',city:'Taipei'},{id:'c',city:'New Taipei'}];
+const row={adults:2,rooms:1,children:0,nights:1,source_platform:'official',
+  check_in:'2026-12-31',check_out:'2027-01-01',queried_at:new Date(now).toISOString(),total_twd:1};
+const rows=async id=>[{...row,hotel_id:id},{...row,hotel_id:'a',check_in:'2027-01-01',
+  check_out:'2027-01-02',queried_at:new Date(now-3600000).toISOString(),total_twd:6200}];
+(async()=>{
+  const search=q=>HotelQuestions.lodgingResults(HotelQuestions.lodgingFilter(q,now),hotels,new Map(),rows,now);
+  const result=await search('台北明天房價');
+  assert.deepEqual(result.hits.map(hit=>hit.row.total_twd),[6200]);
+  assert.equal(result.missing,1);
+  assert.equal((await search('台北明天房價低於6000元')).hits.length,0);
+})().catch(e=>{console.error(e);process.exitCode=1});
+""")

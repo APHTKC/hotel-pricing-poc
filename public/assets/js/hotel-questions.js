@@ -55,7 +55,10 @@ const HotelQuestions = (() => {
     const scope=text.replaceAll('new taipei','新北');
     return cities.filter((city,i)=>scope.includes(areas[i])||scope.includes(city.toLowerCase()));
   }
-  function lodgingFilter(query){
+  function dateTokens(text){
+    return [...text.matchAll(/(?<!\d)(?:(\d{4})[-/年])?(\d{1,2})[月/-](\d{1,2})(?!\d)[日號]?|今天|今日|今晚|今夜|明天|明日|後天|明後日|\b(?:today|tonight|tomorrow)\b/gi)];
+  }
+  function lodgingFilter(query,now=Date.now()){
     let text=query.normalize('NFKC').replaceAll('臺','台').toLowerCase();
     const fields=[];
     for(const [key,pattern] of [
@@ -66,7 +69,16 @@ const HotelQuestions = (() => {
     ]){
       if(pattern.test(text)){fields.push(key);text=text.replace(pattern,' ')}
     }
-    if(!fields.length)return null;
+    const tokens=dateTokens(text);
+    if(!fields.length&&!/房價|價格|rates?|prices?|料金/.test(text))return null;
+    if(tokens.length>1)return {unsupported:true};
+    let date;
+    if(tokens.length){
+      const token=tokens[0][0];
+      date=stayDate(token,now).date;
+      if(!date)return {unsupported:true};
+      text=text.replace(token,' ').replace(/入住|check[ -]?in|チェックイン/g,' ');
+    }
     const cities=requestedCities(text);
     text=text.replace(/新北|台北|台中|高雄|新竹|台南|嘉義|南投|宜蘭|花蓮|台東|澎湖|new taipei|taipei|taichung|kaohsiung|hsinchu|tainan|chiayi|nantou|yilan|hualien|taitung|penghu/g,' ');
     const price=/(低於|不到|小於|不超過|under|below|up to|未満|<=|<)?\s*(?:nt\$|twd|台幣|新台幣)?\s*(\d{1,3}(?:,\d{3})+|\d+|一)(萬)?\s*(?:元|twd|台湾ドル)?\s*(以下|以內|未満)?/.exec(text);
@@ -77,10 +89,11 @@ const HotelQuestions = (() => {
       exclusive=['低於','不到','小於','under','below','未満','<'].includes(price[1]||price[4]);
       text=text.replace(price[0],' ');
     }
-    if(!limit&&/房價|價格|price|rate|料金/.test(text))return {unsupported:true};
+    if(!fields.length&&!cities.length)return {unsupported:true};
+    if(!limit&&!date&&/房價|價格|price|rate|料金/.test(text))return {unsupported:true};
     const rest=text.replace(/哪些|哪幾家|哪家|有哪些|飯店|酒店|旅館|住宿|有|的|和|與|且|及|同時|提供|附設|設有|請問|全台灣|全台|官網|房價|價格|每晚|市|嗎|which|hotels?|have|with|and|in|rates?|prices?|per night|ホテル|の|と|がある|付き|料金|は|[\s,、?。]/g,'');
     if(rest||cities.length>1||limit===0)return {unsupported:true};
-    return {fields,city:cities[0],limit,exclusive};
+    return {fields,city:cities[0],limit,exclusive,...(date?{date}:{})};
   }
   async function lodgingResults(filter,catalog,profiles,rows,now){
     const hits=[];
@@ -97,14 +110,14 @@ const HotelQuestions = (() => {
       if(!flags.every(v=>v===true)){unknown++;continue}
       hits.push({h,p});
     }
-    if(filter.limit==null)return {hits,unknown,missing};
+    if(filter.limit==null&&!filter.date)return {hits,unknown,missing};
     // Bound concurrent reads of the existing static detail shards.
     for(let i=0;i<hits.length;i+=4){
       await Promise.all(hits.slice(i,i+4).map(async hit=>{
-        const official=quotes(await rows(hit.h.id),hit.h.id,now)[0];
+        const official=quotes(await rows(hit.h.id),hit.h.id,now,filter.date)[0];
         if(!official.row||official.age>36){missing++;return}
         const amount=Number(official.row.total_twd);
-        if(filter.exclusive?amount<filter.limit:amount<=filter.limit)hit.row=official.row;
+        if(filter.limit==null||(filter.exclusive?amount<filter.limit:amount<=filter.limit))hit.row=official.row;
       }));
     }
     return {hits:hits.filter(x=>x.row).sort((a,b)=>a.row.total_twd-b.row.total_twd),unknown,missing};
@@ -240,7 +253,7 @@ const HotelQuestions = (() => {
   // Calendar arithmetic on Taipei civil days, independent of browser timezone.
   function stayDate(query,now){
     const text=query.normalize('NFKC');
-    const dates=[...text.matchAll(/(?<!\d)(?:(\d{4})[-/年])?(\d{1,2})[月/-](\d{1,2})(?!\d)[日號]?|今天|今日|今晚|今夜|明天|明日|後天|明後日|\b(?:today|tonight|tomorrow)\b/gi)];
+    const dates=dateTokens(text);
     if(!dates.length)return {date:null,unsupported:intent(text).specific||/後天|明後日|昨天|yesterday|下週|下周|next week/i.test(text)};
     const rest=text.replace(dates[0][0],' ');
     if(dates.length!==1||intent(rest).specific||/昨天|下週|下周|含早|早餐|取消|雙床|大床|豪華|行政|單人|多晚|兩晚|雙人|breakfast|twin|deluxe|king room|朝食|スイート|連泊/i.test(rest))return {unsupported:true};
@@ -301,7 +314,7 @@ function bindHotelQuestions(form,{lang,catalog,profiles,namesZh,hotelName,hotelD
   input.placeholder=t[0];
   form.querySelector('button').textContent=t[2];
   const compareCopy={
-    zh:['也能問「台北哪些宴會廳能坐 500 人？」','各館為獨立報價樣本，入住日、房型及方案可能不同，無法直接判斷價差。','請選另一家飯店','請指定兩家飯店，例如「文華東方跟 W Taipei 最近房價」。'],
+    zh:['也能問「台北明天有泳池的飯店房價」或「台北宴會廳 500 人」。','各館為獨立報價樣本，入住日、房型及方案可能不同，無法直接判斷價差。','請選另一家飯店','請指定兩家飯店，例如「文華東方跟 W Taipei 最近房價」。'],
     en:['Try “Taipei banquet 500 guests”.','Samples may differ in date, room and plan. They do not establish a price difference.','Select another hotel','Name two hotels, e.g. “Mandarin Oriental Taipei vs W Taipei rates”.'],
     ja:['例「台北の宴会場 500名」','宿泊日・客室・プランが異なる場合があるため、料金差は判定できません。','別のホテルを選択','ホテルを2軒指定してください。例「台北洲際とW Taipeiの料金」']
   }[lang];
@@ -394,7 +407,7 @@ function bindHotelQuestions(form,{lang,catalog,profiles,namesZh,hotelName,hotelD
   input.oninput=()=>{state.version++;out.innerHTML=''};
   async function showLodging(filter){
     const words={
-      zh:['泳池','健身房','水療','三溫暖','行政酒廊','符合條件','設施待確認','缺近期官網樣本','僅比較 36 小時內官網樣本，入住日與方案可能不同。','設有酒廊不代表房價含使用權。','請試「台北有哪些飯店有泳池，房價低於一萬元？」'],
+      zh:['泳池','健身房','水療','三溫暖','行政酒廊','符合條件','設施待確認','缺近期官網樣本','僅列 36 小時內官網樣本，請核對入住日與方案。','設有酒廊不代表房價含使用權。','請試「台北明天有哪些飯店有泳池，房價低於一萬元？」'],
       en:['Pool','Gym','Spa','Sauna','Executive lounge','Matches','Unverified amenities','No recent direct sample','Direct samples within 36 hours. Dates and plans may differ.','Lounge access may cost extra.','Try “Taipei hotels with pool under TWD 10000”.'],
       ja:['プール','ジム','スパ','サウナ','エグゼクティブラウンジ','該当','設備未確認','直近の公式料金なし','36時間以内の公式料金例。日付やプランは異なる場合があります。','ラウンジ利用が含まれるとは限りません。','例「台北のプール付きホテル 10000台湾ドル以下」']
     }[lang];
@@ -405,12 +418,13 @@ function bindHotelQuestions(form,{lang,catalog,profiles,namesZh,hotelName,hotelD
       const {hits,unknown,missing}=await HotelQuestions.lodgingResults(filter,catalog,profiles,rows,Date.now());
       if(version!==state.version)return;
       const summary=[words[5]+' '+hits.length,words[6]+' '+unknown];
-      if(filter.limit)summary.push(words[7]+' '+missing,words[8],t[8]);
+      if(filter.date)summary.unshift(t[14]+' '+filter.date);
+      if(filter.limit||filter.date)summary.push(words[7]+' '+missing,words[8],t[8]);
       if(filter.fields.includes('club'))summary.push(words[9]);
       out.innerHTML='<div>'+summary.join(' · ')+'</div>'+hits.map(({h,p,row})=>{
         const labels=filter.fields.map(k=>sourceLink(k==='club'?p.lounge.source_url:p.facilities_evidence?.[k]?.source_url,
           words[['pool','fitness','spa','sauna','club'].indexOf(k)]));
-        const lines=[esc(hotelDisplayName(h)),labels.join(' / ')];
+        const lines=[esc(hotelDisplayName(h)),labels.join(' / ')].filter(Boolean);
         if(row)lines.push([sourceLink(row.source_url,t[9]),'NT$'+Number(row.total_twd).toLocaleString(locale[lang]),t[14]+' '+esc(row.check_in),
           esc(row.room_type_name),esc(row.rate_plan_name),row.breakfast_included===true?t[15]:row.breakfast_included===false?t[16]:t[17],
           row.tax_inclusion==='included'?t[18]:row.tax_inclusion==='excluded'?t[19]:t[20],t[11]+' '+localTime(Date.parse(row.queried_at))].join(' · '));
