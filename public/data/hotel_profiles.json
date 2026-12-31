@@ -51,10 +51,18 @@
           "published_at": "2026-10-08"
         }
       },
+      "in_room_dining": {
+        "source_type": "official",
+        "source_url": "https://ictaipei.com/faq/",
+        "verified_at": "2026-12-31",
+        "effective_from": "2026-12-01",
+        "service_charge_percent": 15,
+        "delivery_fee_twd": 0
+      },
       "facility_notes": {
-        "zh": "室內溫水泳池開放 06:00–22:00，開放期間有救生員值勤。官網列有 4 間無障礙客房，辦理入住者須年滿 18 歲。 住客可視車位供應，於入住當日 12:00 至退房時免費停車，期間可進出停車場。飯店提供輪椅，並列有無障礙停車位及入口坡道。TVBS 開幕報導指出，男女沐浴區皆設有桑拿房。 泳池兩側的男女休憩區另設蒸氣室。大宴會廳採無柱設計。 健身中心設有划船機、健身車、自由重量器材、橢圓機與跑步機。",
-        "en": "The heated indoor pool is open 06:00–22:00, with a lifeguard on duty during opening hours. The hotel lists four accessible rooms and a minimum check-in age of 18. Subject to space availability, registered guests can park free of charge from noon on arrival day until checkout, with in-and-out privileges. Wheelchairs, designated accessible parking, and an entrance ramp are available. TVBS opening coverage reported saunas in both bathing areas. The separate men’s and women’s relaxation areas by the pool also have steam rooms. The grand ballroom is pillar-free. The fitness center has a rowing machine, stationary bike, free weights, elliptical machines and a treadmill.",
-        "ja": "屋内温水プールの営業時間は6:00〜22:00で、営業時間中は監視員が常駐します。ホテル公式サイトにはバリアフリー対応客室が4室あり、チェックインの最低年齢は18歳と記載されています。 宿泊者は空き状況に応じて、到着日の正午からチェックアウトまで駐車場を無料で利用でき、利用中の入出庫も可能です。車いす、バリアフリー対応の駐車区画、入口のスロープがあります。TVBSの開業時の報道によると、男女それぞれの浴室エリアにサウナがあります。 プール脇の男女別の休憩エリアにはスチームサウナもあります。大宴会場は柱のない空間です。 フィットネスセンターにはローイングマシン、エアロバイク、フリーウェイト、クロストレーナー、トレッドミルがあります。"
+        "zh": "室內溫水泳池開放 06:00–22:00，開放期間有救生員值勤。官網列有 4 間無障礙客房，辦理入住者須年滿 18 歲。 住客可視車位供應，於入住當日 12:00 至退房時免費停車，期間可進出停車場。飯店提供輪椅，並列有無障礙停車位及入口坡道。TVBS 開幕報導指出，男女沐浴區皆設有桑拿房。 泳池兩側的男女休憩區另設蒸氣室。大宴會廳採無柱設計。 健身中心設有划船機、健身車、自由重量器材、橢圓機與跑步機。 自 2026 年 12 月 1 日起，客房餐飲收取 15% 服務費，原本的 NT$350 送餐費已取消。",
+        "en": "The heated indoor pool is open 06:00–22:00, with a lifeguard on duty during opening hours. The hotel lists four accessible rooms and a minimum check-in age of 18. Subject to space availability, registered guests can park free of charge from noon on arrival day until checkout, with in-and-out privileges. Wheelchairs, designated accessible parking, and an entrance ramp are available. TVBS opening coverage reported saunas in both bathing areas. The separate men’s and women’s relaxation areas by the pool also have steam rooms. The grand ballroom is pillar-free. The fitness center has a rowing machine, stationary bike, free weights, elliptical machines and a treadmill. As of December 1, 2026, in-room dining carries a 15% service charge. The NT$350 delivery fee has been discontinued.",
+        "ja": "屋内温水プールの営業時間は6:00〜22:00で、営業時間中は監視員が常駐します。ホテル公式サイトにはバリアフリー対応客室が4室あり、チェックインの最低年齢は18歳と記載されています。 宿泊者は空き状況に応じて、到着日の正午からチェックアウトまで駐車場を無料で利用でき、利用中の入出庫も可能です。車いす、バリアフリー対応の駐車区画、入口のスロープがあります。TVBSの開業時の報道によると、男女それぞれの浴室エリアにサウナがあります。 プール脇の男女別の休憩エリアにはスチームサウナもあります。大宴会場は柱のない空間です。 フィットネスセンターにはローイングマシン、エアロバイク、フリーウェイト、クロストレーナー、トレッドミルがあります。 2026年12月1日から、ルームサービスのサービス料は15%となり、従来の配送料（NT$350）は廃止されました。"
       },
       "lounge": {
         "available": true,

@@ -655,3 +655,17 @@ def test_taipei_banquet_capacities_keep_each_venue_and_layout_separate():
             assert actual[name] == dimensions
             for lang in ("zh", "en", "ja"):
                 assert all(f"{n:,}" in profile["facility_notes"][lang] for n in dimensions)
+
+
+def test_taipei_intercontinental_dining_fee_is_scoped_to_room_service():
+    data = json.loads(Path("public/data/hotel_profiles.json").read_bytes())
+    hotel = next(h for h in data["profiles"] if h["hotel_id"] == "intercontinental_taipei")
+    dining = hotel["in_room_dining"]
+    assert dining["source_type"] == "official"
+    assert dining["source_url"] == "https://ictaipei.com/faq/" in hotel["source_urls"]
+    assert dining["effective_from"] == "2026-12-01"
+    assert dining["service_charge_percent"] == 15
+    assert dining["delivery_fee_twd"] == 0
+    for lang, scope in (("zh", "客房餐飲"), ("en", "in-room dining"), ("ja", "ルームサービス")):
+        note = hotel["facility_notes"][lang]
+        assert scope in note and "15%" in note and "NT$350" in note
