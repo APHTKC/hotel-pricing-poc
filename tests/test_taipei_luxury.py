@@ -511,3 +511,23 @@ def test_grand_hotel_dual_meal_tariffs_do_not_expand_fixed_live_sample():
     assert "早餐及金龍餐廳晚餐各兩客" in output and "加收 NT$1,000" in output
     assert "12,600" not in output and "15,600" not in output
     assert not package_report(grand, names, date(2027, 4, 1))
+
+
+def test_overdue_details_sort_by_success_and_distinguish_expired_cooldown():
+    from zoneinfo import ZoneInfo
+
+    hotels = [h for h in load_hotels() if h.collection_frequency == "daily"][:3]
+    names = {h.id: f"H{i}" for i, h in enumerate(hotels)}
+    adapters = {}
+    for h, hours, offset in zip(hotels, (74, 121, 100), (0, 1, None)):
+        adapters[f"{h.adapter}:{h.id}"] = {
+            "last_status": "empty",
+            "last_success_at": (NOW - timedelta(hours=hours)).isoformat(),
+            "cooldown_until": (NOW + timedelta(hours=offset)).isoformat() if offset is not None else None,
+        }
+    result = source_report({}, names, hotels, adapters, NOW.astimezone(ZoneInfo("UTC")))
+    table = result.split("每日來源逾 72 小時明細")[1]
+    assert table.index("|H1|") < table.index("|H2|") < table.index("|H0|")
+    assert "|無報價|2026-12-12 23:30:00|121|冷卻至 2026-12-18 01:30:00|" in table
+    assert "|74|已結束 2026-12-18 00:30:00|" in table
+    assert "|100|無有效冷卻時間|" in table

@@ -276,6 +276,7 @@ def source_report(stats, names, hotels, adapters, now):
         lines.extend(["", "### 其他台北每日核心查價來源（台北時間）", "", *header])
         lines.extend(source_line(key) for key in others)
     overdue, unknown, cooling = [], [], []
+    overdue_details = []
     at_risk = []
     for key, adapter in enabled.items():
         record = adapters.get(f"{adapter}:{key}", {})
@@ -285,6 +286,8 @@ def source_report(stats, names, hotels, adapters, now):
             unknown.append(key)
         elif now - success > timedelta(hours=72):
             overdue.append(key)
+            status = labels.get(record.get("last_status"), "無紀錄")
+            overdue_details.append((success, key, adapter, status, until))
             if until and until > now:
                 cooling.append(key)
         elif now - success > timedelta(hours=36):
@@ -303,6 +306,17 @@ def source_report(stats, names, hotels, adapters, now):
                         ("無有效成功時間", unknown)):
         if keys:
             lines.append("- " + label + "：" + "、".join(names.get(key) or "名稱待確認" for key in sorted(keys)))
+    if overdue_details:
+        lines.extend(["", "### 每日來源逾 72 小時明細（台北時間）",
+                      "依最近成功時間由舊至新排列。冷卻結束仍須確認來源流程有變更，才能重試受阻項目。",
+                      "", "|飯店|來源|最近一次結果|最近成功|距成功整小時|冷卻狀態|", "|---|---|---|---|---:|---|"])
+        for success, key, adapter, status, until in sorted(overdue_details):
+            name = names.get(key) or "名稱待確認"
+            hours = (now - success) // timedelta(hours=1)
+            action = "無有效冷卻時間"
+            if until:
+                action = ("冷卻至 " if until > now else "已結束 ") + until.strftime("%Y-%m-%d %H:%M:%S")
+            lines.append(f"|{name}|{adapter}|{status}|{success:%Y-%m-%d %H:%M:%S}|{hours}|{action}|")
     if at_risk:
         lines.extend(["", f"### 距上次成功已逾 36 小時、尚未逾 72 小時（{len(at_risk)} 館）",
                       "依最近一次官網查價成功時間排序，列出台北時間的 72 小時期限。未冷卻仍須符合原排程及來源限制。",

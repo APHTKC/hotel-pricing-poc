@@ -1,0 +1,11 @@
+{
+  "hotel_id": "intercontinental_taipei",
+  "source_type": "official",
+  "source_url": "https://www.ihg.com/intercontinental/hotels/us/en/taipei/tpepi/hoteldetail/hotel-offers",
+  "observed_on": "2026-12-31",
+  "probe_count": 1,
+  "booking_engine_requests": 0,
+  "status": "no_verified_dated_product",
+  "verified_quote_rows": 0,
+  "reason": "Public offers page did not establish an available dated room with complete terms. Do not retry until the offer or booking route changes."
+}
