@@ -38,6 +38,11 @@
 .venue-panel a{display:inline-block;padding:5px 0}
 .venue-panel p{color:var(--red);font-size:13px}
 .venue-panel details{margin-bottom:8px}
+.venue-spec{margin:12px 0;padding:10px;background:var(--paper);line-height:1.5}
+.venue-spec .venue-spec{background:var(--card);margin:6px 0}
+.venue-spec dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;margin:6px 0 0}
+.venue-spec dd{margin:0;font-variant-numeric:tabular-nums;text-align:right}
+.venue-layout summary{padding:6px 0}
 </style>
 <link rel="stylesheet" href="./assets/css/header-tools.css">
 <script src="./assets/js/header-tools.js" defer></script>
@@ -220,6 +225,34 @@ function banquetDetail(profile){
   if(!halls.length)return '';
   const t=venueLabels[lang], fmt=n=>Number.isFinite(n)?n.toLocaleString(locale[lang]):t[6];
   const link=(url,label)=>url?.startsWith('https://')?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`:'';
+  const layout={
+    zh:['場地規格與各式配置人數','樓高','高處','低處','無柱','可分隔','設有迎賓區','附貴賓室','中式圓桌（桌）','劇院型','教室型','會議型','U 字型','酒會型','分區（不另計場地數）'],
+    en:['Venue features and seating capacities','Ceiling height','High','Low','Pillar-free','Divisible','Pre-function area','VIP room','Chinese round tables','Theater','Classroom','Conference','U-shape','Reception','Sections (excluded from venue count)'],
+    ja:['会場仕様とレイアウト別収容人数','天井高','最高','最低','柱なし','分割可','ホワイエあり','VIPルームあり','中華円卓（卓）','シアター','スクール','会議形式','コの字','レセプション','分割時の会場（総数に含まず）']
+  }[lang];
+  function specs(v,section=false){
+    const items=[];
+    const add=(label,value,unit='')=>{
+      if(Number.isFinite(value))items.push('<dt>'+label+'</dt><dd>'+fmt(value)+unit+'</dd>');
+    };
+    if(section){add(t[4],v.area_sqm,' m²');add(t[5],v.banquet_capacity)}
+    add(layout[1],v.ceiling_m,' m');
+    add(layout[1]+' · '+layout[2],v.ceiling_high_m,' m');
+    add(layout[1]+' · '+layout[3],v.ceiling_low_m,' m');
+    add(layout[8],v.chinese_banquet_round_tables);
+    ['theater','schoolroom','conference','u_shape','reception'].forEach((key,i)=>add(layout[9+i],v[key+'_capacity']));
+    const features=['pillar_free','divisible','pre_function','vip_room'].flatMap((k,i)=>v[k]===true?[layout[4+i]]:[]);
+    const parts=section?'':(v.sections||[]).map(part=>specs(part,true)).join('');
+    if(!items.length&&!features.length&&!parts)return '';
+    return '<div class="venue-spec"><strong>'+esc(v.venue)+'</strong>'+
+      (features.length?'<div>'+features.join(' · ')+'</div>':'')+
+      (items.length?'<dl>'+items.join('')+'</dl>':'')+
+      (parts?'<small>'+layout[14]+'</small>'+parts:'')+'</div>';
+  }
+  function configurations(rows){
+    const content=rows.map(v=>specs(v)).join('');
+    return content?'<details class="venue-layout"><summary>'+layout[0]+'</summary>'+content+'</details>':'';
+  }
   function row(v){
     const other=v.description_area_sqm??e.area_sqm_greater_than;
     const area=v.area_conflict?`${fmt(v.area_sqm)} / ${v.description_area_sqm==null?'&gt;':''}${fmt(other)} *`:fmt(v.area_sqm);
@@ -231,7 +264,8 @@ function banquetDetail(profile){
     <small>${t[1]} ${halls.length} · ${t[2]}</small>
     ${grid(halls)}
     ${halls.some(v=>v.area_conflict)?`<p>* ${t[12]} · ${t[6]}</p>`:''}
-    ${meetings.length?`<details><summary>${t[11]} (${meetings.length})</summary>${grid(meetings)}</details>`:''}
+    ${configurations(halls)}
+    ${meetings.length?`<details><summary>${t[11]} (${meetings.length})</summary>${grid(meetings)}${configurations(meetings)}</details>`:''}
     ${link(e.source_url,media)}
   </div>`;
 }

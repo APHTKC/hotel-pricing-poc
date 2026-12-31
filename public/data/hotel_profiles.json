@@ -136,7 +136,8 @@
             "area_sqm": 1300,
             "ceiling_m": 6,
             "source_url": "https://www.ihg.com/intercontinental/hotels/gb/en/taipei/tpepi/hoteldetail/meetings-events",
-            "venue_group": "banquet"
+            "venue_group": "banquet",
+            "pillar_free": true
           }
         ]
       },
@@ -400,13 +401,16 @@
             "venue": "Grand Ballroom",
             "area_sqm": 960,
             "banquet_capacity": 780,
-            "venue_group": "banquet"
+            "venue_group": "banquet",
+            "divisible": true,
+            "pre_function": true
           },
           {
             "venue": "Mandarin Ballroom",
             "area_sqm": 500,
             "banquet_capacity": 336,
-            "venue_group": "banquet"
+            "venue_group": "banquet",
+            "vip_room": true
           }
         ],
         "media_type": "photos_page"
@@ -679,13 +683,21 @@
             "venue": "遠東宴會廳",
             "area_sqm": 648,
             "banquet_capacity": 480,
-            "venue_group": "banquet"
+            "venue_group": "banquet",
+            "ceiling_m": 6,
+            "theater_capacity": 800,
+            "reception_capacity": 500,
+            "schoolroom_capacity": 350
           },
           {
             "venue": "香格里拉宴會廳",
             "area_sqm": 476,
             "banquet_capacity": 324,
-            "venue_group": "banquet"
+            "venue_group": "banquet",
+            "ceiling_m": 5.9,
+            "theater_capacity": 400,
+            "reception_capacity": 250,
+            "schoolroom_capacity": 180
           }
         ],
         "media_type": "plans_page"
@@ -1034,7 +1046,10 @@
             "reception_capacity": 900,
             "banquet_capacity": 804,
             "area_conflict": true,
-            "venue_group": "banquet"
+            "venue_group": "banquet",
+            "ceiling_m": 6,
+            "pillar_free": true,
+            "chinese_banquet_round_tables": 66
           },
           {
             "venue": "GREAT ROOM",
@@ -1045,7 +1060,8 @@
             "reception_capacity": 240,
             "banquet_capacity": 168,
             "u_shape_capacity": 54,
-            "venue_group": "banquet"
+            "venue_group": "banquet",
+            "ceiling_m": 3.5
           },
           {
             "venue": "STUDIO 1",
@@ -1056,7 +1072,8 @@
             "reception_capacity": 50,
             "banquet_capacity": 48,
             "u_shape_capacity": 24,
-            "venue_group": "meeting"
+            "venue_group": "meeting",
+            "ceiling_m": 2.8
           },
           {
             "venue": "STUDIO 2",
@@ -1067,7 +1084,8 @@
             "reception_capacity": 50,
             "banquet_capacity": 48,
             "u_shape_capacity": 24,
-            "venue_group": "meeting"
+            "venue_group": "meeting",
+            "ceiling_m": 2.8
           },
           {
             "venue": "STUDIO 3",
@@ -1078,7 +1096,8 @@
             "reception_capacity": 50,
             "banquet_capacity": 48,
             "u_shape_capacity": 21,
-            "venue_group": "meeting"
+            "venue_group": "meeting",
+            "ceiling_m": 2.8
           },
           {
             "venue": "STUDIO 4",
@@ -1089,7 +1108,8 @@
             "reception_capacity": 50,
             "banquet_capacity": 48,
             "u_shape_capacity": 24,
-            "venue_group": "meeting"
+            "venue_group": "meeting",
+            "ceiling_m": 2.8
           },
           {
             "venue": "STRATEGY 1",
@@ -1100,7 +1120,8 @@
             "reception_capacity": 70,
             "banquet_capacity": 72,
             "u_shape_capacity": 27,
-            "venue_group": "meeting"
+            "venue_group": "meeting",
+            "ceiling_m": 2.9
           },
           {
             "venue": "STRATEGY 2",
@@ -1111,29 +1132,32 @@
             "reception_capacity": 30,
             "banquet_capacity": 36,
             "u_shape_capacity": 21,
-            "venue_group": "meeting"
+            "venue_group": "meeting",
+            "ceiling_m": 2.9
           },
           {
             "venue": "STRATEGY 3",
-            "area_sqm": 63.0,
+            "area_sqm": 63,
             "theater_capacity": 70,
             "schoolroom_capacity": 27,
             "conference_capacity": 27,
             "reception_capacity": 40,
             "banquet_capacity": 48,
             "u_shape_capacity": 24,
-            "venue_group": "meeting"
+            "venue_group": "meeting",
+            "ceiling_m": 2.9
           },
           {
             "venue": "STRATEGY 4",
-            "area_sqm": 63.0,
+            "area_sqm": 63,
             "theater_capacity": 70,
             "schoolroom_capacity": 27,
             "conference_capacity": 27,
             "reception_capacity": 40,
             "banquet_capacity": 48,
             "u_shape_capacity": 24,
-            "venue_group": "meeting"
+            "venue_group": "meeting",
+            "ceiling_m": 2.9
           }
         ],
         "media_type": "plans_page"
@@ -1242,14 +1266,21 @@
             "area_sqm": 888,
             "banquet_capacity": 600,
             "floor_plan_url": "https://www.regenttaiwan.com/uploads/site/10/org/da5ee08c5643ef8fb3d0c18434c4c8eb.pdf",
-            "venue_group": "banquet"
+            "venue_group": "banquet",
+            "ceiling_high_m": 5,
+            "ceiling_low_m": 2.4,
+            "theater_capacity": 600,
+            "schoolroom_capacity": 300
           },
           {
             "venue": "萬象廳",
             "area_sqm": 470,
             "banquet_capacity": 276,
             "floor_plan_url": "https://www.regenttaiwan.com/uploads/site/11/org/a749d0232fb2da53aeca4dc64ca9dafd.pdf",
-            "venue_group": "banquet"
+            "venue_group": "banquet",
+            "ceiling_m": 2.35,
+            "theater_capacity": 440,
+            "schoolroom_capacity": 207
           }
         ],
         "media_type": "venues_page"
@@ -1624,13 +1655,42 @@
             "venue": "Grand Ballroom",
             "area_sqm": 1260,
             "banquet_capacity": 850,
-            "venue_group": "banquet"
+            "venue_group": "banquet",
+            "ceiling_m": 9.9,
+            "theater_capacity": 1200,
+            "schoolroom_capacity": 675,
+            "reception_capacity": 1000,
+            "sections": [
+              {
+                "venue": "Grand Ballroom I",
+                "area_sqm": 721,
+                "ceiling_m": 9.9,
+                "theater_capacity": 700,
+                "schoolroom_capacity": 400,
+                "reception_capacity": 550,
+                "banquet_capacity": 450
+              },
+              {
+                "venue": "Grand Ballroom II",
+                "area_sqm": 526,
+                "ceiling_m": 9.9,
+                "theater_capacity": 500,
+                "schoolroom_capacity": 240,
+                "reception_capacity": 350,
+                "banquet_capacity": 300
+              }
+            ]
           },
           {
             "venue": "Junior Ballroom",
             "area_sqm": 260,
             "banquet_capacity": 150,
-            "venue_group": "banquet"
+            "venue_group": "banquet",
+            "ceiling_m": 4,
+            "theater_capacity": 230,
+            "schoolroom_capacity": 144,
+            "u_shape_capacity": 66,
+            "reception_capacity": 230
           }
         ],
         "media_type": "photos_page"
@@ -3150,19 +3210,33 @@
             "venue": "Grand Ballroom",
             "area_sqm": 2323,
             "banquet_capacity": 1240,
-            "venue_group": "banquet"
+            "venue_group": "banquet",
+            "ceiling_m": 4.8,
+            "theater_capacity": 1400
           },
           {
             "venue": "Joyful Room",
             "area_sqm": 512,
             "banquet_capacity": 300,
-            "venue_group": "banquet"
+            "venue_group": "banquet",
+            "ceiling_m": 4.8,
+            "theater_capacity": 366,
+            "schoolroom_capacity": 168,
+            "conference_capacity": 54,
+            "u_shape_capacity": 54,
+            "reception_capacity": 120
           },
           {
             "venue": "Prosperity Room",
             "area_sqm": 538,
             "banquet_capacity": 300,
-            "venue_group": "banquet"
+            "venue_group": "banquet",
+            "ceiling_m": 4.8,
+            "theater_capacity": 366,
+            "schoolroom_capacity": 168,
+            "conference_capacity": 54,
+            "u_shape_capacity": 54,
+            "reception_capacity": 120
           }
         ],
         "media_type": "plans_page"

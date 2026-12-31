@@ -48,7 +48,29 @@ for(const langCode of Object.keys(locale)){
   assert.ok(w.includes('902.7') && w.includes('1,038'));
   assert.ok(render('intercontinental_taipei').includes(venueLabels[lang][6]));
   assert.equal(render('regent_taipei').split('.pdf"').length,3);
+  const marriott=render('taipei_marriott');
+  assert.ok(marriott.includes(venueLabels[lang][1]+' 2 ·'));
+  assert.ok(marriott.includes('Grand Ballroom II') && marriott.includes('9.9 m'));
+  assert.ok(render('regent_taipei').includes('2.4 m'));
+  assert.ok(!render('grand_hyatt_taipei').includes('venue-layout'));
+  assert.ok(w.includes('<dd>66</dd>') && w.includes('<dd>950</dd>'));
   assert.equal(banquetDetail({}),'');
 }
 """
     subprocess.run(["node", "-"], input=script.encode(), check=True)
+
+
+def test_layout_capacities_distinguish_sections_and_unknown_values():
+    profiles = json.loads(Path("public/data/hotel_profiles.json").read_bytes())["profiles"]
+    venues = {p["hotel_id"]: {v["venue"]: v for v in p["banquet_evidence"]["venues"]}
+              for p in profiles if "banquet_evidence" in p}
+    grand = venues["taipei_marriott"]["Grand Ballroom"]
+    assert (grand["banquet_capacity"], grand["theater_capacity"]) == (850, 1200)
+    assert [(v["area_sqm"], v["banquet_capacity"]) for v in grand["sections"]] == [(721, 450), (526, 300)]
+    assert "Grand Ballroom I" not in venues["taipei_marriott"]
+    assert "reception_capacity" not in venues["sheraton_grand_taipei"]["Grand Ballroom"]
+    assert venues["mo_taipei"]["Grand Ballroom"]["divisible"] is True
+    assert venues["intercontinental_taipei"]["大宴會廳"]["pillar_free"] is True
+    assert venues["shangrila_taipei"]["遠東宴會廳"]["schoolroom_capacity"] == 350
+    hall = venues["regent_taipei"]["宴會廳"]
+    assert (hall["ceiling_high_m"], hall["ceiling_low_m"]) == (5, 2.4)
