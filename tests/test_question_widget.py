@@ -64,9 +64,30 @@ def test_mobile_questions_across_pages():
                 page.select_option("#language", "en")
                 launcher.click()
                 pw.expect(launcher).to_have_attribute("aria-label", "Ask hotels")
+                assert widget.locator("datalist").count() == 0
+                assert field.get_attribute("list") is None
+                field.fill("")
+                assert widget.locator("[data-suggestions] button").count() == 0
+                assert widget.locator("nav button").count() == 3
+                field.fill("洲際")
+                suggestions = widget.locator("[data-suggestions] button")
+                assert 3 <= suggestions.count() <= 6
+                suggestions.first.click()
+                assert field.input_value().strip() != "洲際"
+                field.fill("")
                 widget.locator("nav button").first.click()
                 widget.locator("[data-open-id=intercontinental_taipei]").click()
                 assert page.url.endswith("hotels.html#intercontinental_taipei")
+                launcher.click()
+                field.fill("Does it have a pool?")
+                field.press("Enter")
+                widget.locator("[data-open-id=intercontinental_taipei]").wait_for()
+                widget.locator("#history summary").click()
+                assert "Does it have a pool?" in widget.locator("#history div").inner_text()
+                widget.locator("#clear").click()
+                assert field.input_value() == ""
+                assert widget.locator("#history").is_hidden()
+                widget.locator("#close").click()
                 assert launcher.is_visible()
             finally:
                 browser.close()

@@ -27,7 +27,12 @@
       small{display:block;margin:10px 0;color:#546673}
       output{overflow-wrap:anywhere}
       output button,nav button{background:#e8f3fa;color:#00466d;margin:4px 0;text-align:left}
-      nav button{font-size:14px}
+      nav button,aside button,#clear{font-size:14px}
+      aside button,#clear{margin:4px 5px 0 0;background:#edf4f7;color:#00466d}
+      #history{margin-top:12px;border-top:1px solid #d2dee3;padding-top:10px}
+      summary{cursor:pointer;color:#005689}
+      #history p{white-space:pre-line;overflow-wrap:anywhere;font-size:14px;margin:6px 0 15px}
+      #history b{display:block;margin-top:10px;padding:8px 12px;background:#edf4f7;border-radius:10px;overflow-wrap:anywhere}
       .question-card{border-top:1px solid #d2dee3;padding:12px 0}
       .question-card div{margin:6px 0}
       a,strong{color:#005689}
@@ -39,10 +44,11 @@
       <header><strong id="title" style="color:white"></strong><button id="close">−</button></header>
       <main>
         <div role="status"></div>
-        <form hidden><label for="prompt"></label><div><input id="prompt" list="choices" required maxlength="160" autocomplete="off"><button type="submit"></button></div>
-          <datalist id="choices"></datalist><small></small><output aria-live="polite"></output>
+        <form hidden><label for="prompt"></label><div><input id="prompt" required maxlength="160" autocomplete="off"><button type="submit"></button></div>
+          <aside data-suggestions></aside><small></small><output aria-live="polite"></output>
         </form>
         <nav hidden></nav>
+        <details id="history" hidden><summary></summary><button id="clear" type="button"></button><div></div></details>
       </main>
     </section>`;
   if(location.pathname.endsWith('/map.html'))host.setAttribute('map','');
@@ -50,6 +56,50 @@
   const $=selector=>root.querySelector(selector);
   const launch=$('#launch'),chat=$('#chat'),form=$('form'),input=$('input'),status=$('[role=status]');
   const draftKey='hotel-question-draft';
+  const historyKey='hotel-question-history-v1';
+  const labels={
+    zh:['本分頁對話紀錄','清除紀錄','例如「那它有行政酒廊嗎？」','台北宴會廳 500 人'],
+    en:['Tab history','Clear history','Ask “Does it have a pool?”','Taipei banquet 500 guests'],
+    ja:['このタブの履歴','履歴を消去','例「そこにプールはありますか？」','台北の宴会場 500名']
+  };
+  let turns=[];
+  try{
+    const saved=JSON.parse(sessionStorage.getItem(historyKey));
+    if(Array.isArray(saved))turns=saved.filter(t=>t&&Array.isArray(t.ids)&&typeof t.query==='string'&&typeof t.answer==='string').slice(-10);
+  }catch{}
+  function renderHistory(){
+    const copy=labels[language()];
+    $('#history').hidden=!turns.length;
+    $('#history summary').textContent=copy[0]+' ('+turns.length+')';
+    $('#clear').textContent=copy[1];
+    const log=$('#history div');
+    log.replaceChildren();
+    for(const turn of [...turns].reverse()){
+      const question=document.createElement('b'),answer=document.createElement('p');
+      question.textContent=turn.query;
+      answer.textContent=turn.answer;
+      log.append(question,answer);
+    }
+    input.placeholder=turns.at(-1)?.ids.length===1?copy[2]:questionCopy[language()][0];
+  }
+  const conversation={
+    previous:()=>turns.at(-1)?.ids,
+    save(query,ids,answer){
+      turns=[...turns,{query,ids,answer}].slice(-10);
+      try{sessionStorage.setItem(historyKey,JSON.stringify(turns))}catch{}
+      renderHistory();
+      $('#history').open=false;
+      if(root.activeElement===input)input.select();
+    }
+  };
+  $('#clear').onclick=()=>{
+    turns=[];
+    try{sessionStorage.removeItem(historyKey)}catch{}
+    input.value='';
+    input.dispatchEvent(new Event('input'));
+    renderHistory();
+    input.focus();
+  };
   const language=()=>document.documentElement.lang.split('-')[0] in words?document.documentElement.lang.split('-')[0]:'zh';
   let data,loading,current;
   const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -98,7 +148,7 @@
     if(!data||current===lang)return;
     current=lang;
     const hotelName=h=>lang==='zh'?(data.namesZh[h.id]||h.name_zh||h.name):h.name;
-    bindHotelQuestions(form,{...data,lang,hotelName,hotelDisplayName:hotelName,esc,
+    bindHotelQuestions(form,{...data,conversation,lang,hotelName,hotelDisplayName:hotelName,esc,
       T:{[lang]:{pool:t[3],fitness:t[4]}},locale:{zh:'zh-TW',ja:'ja-JP',en:'en-US'},
       openHotelProfile:id=>{
         minimize();
@@ -107,13 +157,14 @@
       }});
     $('small').textContent=questionCopy[lang][23];
     $('nav').replaceChildren();
-    for(const sample of t.slice(5)){
+    for(const sample of [...t.slice(5),labels[lang][3]]){
       const button=document.createElement('button');
       button.textContent=sample;
       button.onclick=()=>{input.value=sample;form.requestSubmit()};
       $('nav').append(button);
     }
-    $('nav').hidden=false;
+    renderHistory();
+    $('nav').hidden=!!input.value.trim();
     form.hidden=false;
   }
   launch.onclick=async()=>{
@@ -151,7 +202,12 @@
   document.querySelector('#hotelAsk')?.addEventListener('submit',event=>{
     try{sessionStorage.setItem(draftKey,event.currentTarget.querySelector('input').value)}catch{}
   });
-  input.addEventListener('input',saveDraft);
+  input.addEventListener('input',()=>{
+    $('nav').hidden=!!input.value.trim();
+    saveDraft();
+  });
+  form.addEventListener('submit',()=>{$('nav').hidden=true});
+  input.addEventListener('focus',()=>{if(input.value===turns.at(-1)?.query)input.select()});
   form.addEventListener('submit',saveDraft);
   new MutationObserver(localize).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   localize();

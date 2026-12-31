@@ -80,8 +80,8 @@
 <nav class="section-nav" aria-label="Primary"><a href="./"><b class="nav-index">01</b><strong data-i18n="overview">即時總覽</strong><small data-i18n="overviewHint">最新房價、趨勢與飯店比較</small></a><a href="./history.html"><b class="nav-index">02</b><strong data-i18n="history">歷史房價分析</strong><small data-i18n="historyHint">長期趨勢與提前訂房曲線</small></a><span class="active"><b class="nav-index">03</b><strong data-i18n="profiles">飯店資料比較</strong><small data-i18n="profilesHint">房型、餐飲、設施與貴賓廳</small></span><a href="./map.html"><b class="nav-index">04</b><strong data-i18n="mapPage">飯店地圖</strong><small data-i18n="mapHint">全台分布與台北行政區</small></a></nav>
 <form class="panel" id="hotelAsk">
   <label for="hotelQuestion">飯店快問快答</label>
-  <div><input type="text" id="hotelQuestion" list="askHotels" maxlength="160" required autocomplete="off"><button type="submit">查詢</button></div>
-  <datalist id="askHotels"></datalist>
+  <div><input type="text" id="hotelQuestion" maxlength="160" required autocomplete="off"><button type="submit">查詢</button></div>
+  <aside data-suggestions></aside>
   <small></small><output aria-live="polite"></output>
 </form>
 <section class="panel filters"><div><label for="city" data-i18n="city">城市</label><select id="city"></select></div><div><label for="affiliation" data-i18n="loyaltyFilter">會員體系</label><select id="affiliation"></select></div><div><label for="feature" data-i18n="feature">設施條件</label><select id="feature"></select></div><div><label for="verification" data-i18n="verification">資料狀態</label><select id="verification"></select></div><div><label for="rateStatus" data-i18n="rateStatus">房價資料</label><select id="rateStatus"></select></div><div><label for="sort" data-i18n="sortBy">排序方式</label><select id="sort"></select></div></section>

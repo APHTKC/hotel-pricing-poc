@@ -327,7 +327,7 @@ function setupQuestions(){
     }
   });
 }
-function bindHotelQuestions(form,{lang,catalog,profiles,namesZh,hotelName,hotelDisplayName,esc,T,locale,openHotelProfile,rows}){
+function bindHotelQuestions(form,{lang,catalog,profiles,namesZh,hotelName,hotelDisplayName,esc,T,locale,openHotelProfile,rows,conversation}){
   const input=form.querySelector('input'),out=form.querySelector('output');
   const state=questionStates.get(form)||{version:0};
   questionStates.set(form,state);
@@ -343,7 +343,29 @@ function bindHotelQuestions(form,{lang,catalog,profiles,namesZh,hotelName,hotelD
   }[lang];
   form.querySelector('small').textContent=t[1]+' '+compareCopy[0]+' '+t[23];
 
-  form.querySelector('datalist').innerHTML=catalog.map(h=>`<option value="${esc(hotelName(h))}"></option>`).join('');
+  const suggestions=form.querySelector('[data-suggestions]');
+  function suggest(){
+    suggestions.replaceChildren();
+    const part=input.value.trim();
+    if(part.length<2||/^(台北|臺北|台中|臺中|高雄|新竹|飯店|酒店|hotel|taipei)$/i.test(part))return;
+    const key=part.replaceAll('臺','台').toLowerCase();
+    const hits=catalog.filter(h=>[namesZh[h.id],h.name,h.name_ja,h.short_name]
+      .some(n=>n?.replaceAll('臺','台').toLowerCase().includes(key)));
+    if(hits.length>6||hits.length===1&&hotelName(hits[0])===part)return;
+    for(const h of hits){
+      const button=document.createElement('button');
+      button.type='button';
+      button.textContent=hotelDisplayName(h);
+      button.onclick=()=>{
+        input.value=hotelName(h)+' ';
+        input.dispatchEvent(new Event('input'));
+        suggestions.replaceChildren();
+        input.focus();
+      };
+      suggestions.append(button);
+    }
+  }
+  const record=hotels=>conversation?.save(input.value,hotels.map(h=>h.id),out.innerText);
   const choices=hotels=>hotels.map(h=>`<button type="button" data-answer-id="${esc(h.id)}">${esc(hotelDisplayName(h))}</button>`).join(' ');
   const localTime=ms=>new Date(ms+28800000).toISOString().slice(0,16).replace('T',' ')+' (UTC+8)';
   const sourceLink=(url,label)=>url?.startsWith('https://')?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`:esc(label);
@@ -432,6 +454,7 @@ function bindHotelQuestions(form,{lang,catalog,profiles,namesZh,hotelName,hotelD
           return '<div class="question-card">'+lines.join('<br>')+'</div>';
         });
         out.innerHTML='<p>'+l[7]+'</p><div class="question-results">'+results.join('')+'</div>';
+        record(hotels);
       }catch{if(version===state.version)out.textContent=t[22]}
       return;
     }
@@ -439,6 +462,7 @@ function bindHotelQuestions(form,{lang,catalog,profiles,namesZh,hotelName,hotelD
     if(version!==state.version)return;
     const warning=hotels.length>1&&HotelQuestions.intent(query).price?'<p>'+compareCopy[1]+'</p>':'';
     out.innerHTML=warning+'<div class="question-results">'+cards.join('')+'</div>';
+    record(hotels);
   }
   let pending;
   function resolve(groups){
@@ -454,7 +478,13 @@ function bindHotelQuestions(form,{lang,catalog,profiles,namesZh,hotelName,hotelD
     return answer(hotels);
   }
   form.querySelector('button').disabled=!catalog.length;
-  input.oninput=()=>{state.version++;out.innerHTML=''};
+  input.oninput=event=>{
+    state.version++;
+    pending=null;
+    out.replaceChildren();
+    if(!event.isComposing)suggest();
+  };
+  input.oncompositionend=suggest;
   async function showLodging(filter){
     const words={
       zh:['泳池','健身房','水療','三溫暖','行政酒廊','符合條件','設施待確認','缺近期官網樣本','僅列 36 小時內官網樣本，請核對入住日與方案。','設有酒廊不代表房價含使用權。','請試「台北明天有哪些飯店有泳池，房價低於一萬元？」'],
@@ -480,22 +510,29 @@ function bindHotelQuestions(form,{lang,catalog,profiles,namesZh,hotelName,hotelD
           row.tax_inclusion==='included'?t[18]:row.tax_inclusion==='excluded'?t[19]:t[20],t[11]+' '+localTime(Date.parse(row.queried_at))].join(' · '));
         return '<div class="question-card">'+lines.join('<br>')+`<button type="button" data-open-id="${esc(h.id)}">${t[21]}</button></div>`;
       }).join('');
+      record([]);
     }catch{if(version===state.version)out.textContent=t[22]}
   }
   form.onsubmit=event=>{
     event.preventDefault();
     state.version++;
     pending=null;
+    suggestions.replaceChildren();
     const pair=HotelQuestions.pair(input.value,catalog,namesZh);
     if(pair)return resolve(pair);
     const matches=HotelQuestions.match(input.value,catalog,namesZh);
     if(!matches.length){
+      const previous=conversation?.previous()||[];
+      if(previous.length&&/^(?:那|它|這家|這間|該飯店|他們|does it\b|what about\b|how about\b|そのホテル|そこ|では)/i.test(input.value.trim())){
+        const group=catalog.filter(h=>previous.includes(h.id));
+        if(group.length)return resolve([group]);
+      }
       const filter=HotelQuestions.lodgingFilter(input.value);
       if(filter)return showLodging(filter);
       const result=HotelQuestions.venueSearch(input.value,catalog,profiles);
       if(result){
         const l={
-          zh:['宴會人數','劇院式人數','教室式人數','酒會人數','中式圓桌數','符合的已收錄場地','容量待確認，未列入','請指定一個城市或全台、一種配置及最低人數或桌數，例如「文華東方上月房價」。'],
+          zh:['宴會人數','劇院式人數','教室式人數','酒會人數','中式圓桌數','符合的已收錄場地','容量待確認，未列入','請指定一個城市或全台、一種配置及最低人數或桌數，例如「台北宴會廳 500 人」。'],
           en:['Banquet guests','Theater guests','Classroom guests','Reception guests','Chinese round tables','Matching listed venues','Unknown capacity, excluded','Use one layout and a minimum guest or table count, e.g. “Taipei banquet 500 guests”.'],
           ja:['着席宴会人数','シアター形式人数','スクール形式人数','立食人数','中華円卓数','該当する掲載会場','定員未確認のため除外','形式と最低人数を1つずつ指定してください。例「台北の宴会場 500名」']
         }[lang];
@@ -505,6 +542,7 @@ function bindHotelQuestions(form,{lang,catalog,profiles,namesZh,hotelName,hotelD
         out.innerHTML='<div>'+summary.join(' · ')+'</div>'+hits.map(({h,venue,capacity,url,date})=>
           `<div class="question-card"><strong>${esc(hotelDisplayName(h))}</strong><div>${sourceLink(url,venue)} · ${l[layout]} ${capacity} · ${esc(date||'')}</div><button type="button" data-open-id="${esc(h.id)}">${t[21]}</button></div>`
         ).join('');
+        record([]);
         return;
       }
       out.innerHTML=t[3]+' '+choices(catalog.filter(h=>['w_taipei','intercontinental_taipei','mo_taipei'].includes(h.id)));
