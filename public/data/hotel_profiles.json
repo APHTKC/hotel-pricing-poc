@@ -916,9 +916,9 @@
         },
         "fitness_equipment": {"source_type": "official", "source_url": "https://www.marriott.com/en-us/hotels/tpewh-w-taipei/experiences/", "observed_at": "2026-12-30"}, "spa": {"source_type": "official", "source_url": "https://www.marriott.com/en-us/hotels/tpewh-w-taipei/overview/", "observed_at": "2026-12-29"}},
       "facility_notes": {
-        "zh": "設有戶外泳池，健身中心入口提供無障礙通道，客房餐飲服務全天 24 小時開放。 AWAY Spa 的官方指南列有桑拿、蒸氣室及按摩浴池，供預約 Spa 療程的賓客於療程前後使用。 Mega Room 無柱宴會廳面積超過 1,038 平方公尺，可擺設 66 桌中式圓桌。 住客可免費使用 FIT 健身中心，內有划船機、自由重量器材與瑜珈墊。",
-        "en": "The hotel has an outdoor pool, an accessible fitness center entrance and 24-hour room service. The official AWAY Spa guide lists a sauna, steam room, and whirlpool for guests to use before and after spa treatments. The pillar-free Mega Room spans more than 1,038 square meters and accommodates 66 round tables for Chinese banquets. Guests can use FIT at no charge. Equipment includes rowing machines, free weights and yoga mats.",
-        "ja": "屋外プールがあり、フィットネスセンターの入口はバリアフリー対応です。ルームサービスは24時間利用できます。 AWAY Spaの公式案内では、施術の前後に利用できる設備としてサウナ、スチームルーム、ジャグジーが掲載されています。 柱のない宴会場「Mega Room」は1,038㎡を超え、中華宴会用の円卓を66卓配置できます。 宿泊者はFITを無料で利用できます。ローイングマシン、フリーウェイト、ヨガマットを備えています。"
+        "zh": "設有戶外泳池，健身中心入口提供無障礙通道，客房餐飲服務全天 24 小時開放。 AWAY Spa 的官方指南列有桑拿、蒸氣室及按摩浴池，供預約 Spa 療程的賓客於療程前後使用。 官網介紹指出，無柱宴會廳 Mega Room 面積超過 1,038 平方公尺，可擺設 66 桌中式圓桌。官網容量表則列出 902.7 平方公尺、宴會型 804 人，面積仍待飯店確認。Great Room 為 212.6 平方公尺，宴會型可容納 168 人。 住客可免費使用 FIT 健身中心，內有划船機、自由重量器材與瑜珈墊。",
+        "en": "The hotel has an outdoor pool, an accessible fitness center entrance and 24-hour room service. The official AWAY Spa guide lists a sauna, steam room, and whirlpool for guests to use before and after spa treatments. The hotel describes the pillar-free Mega Room as over 1,038 m² with space for 66 Chinese banquet tables. Its capacity chart lists 902.7 m² and 804 banquet guests. The area needs confirmation. The Great Room measures 212.6 m² and seats 168 banquet guests. Guests can use FIT at no charge. Equipment includes rowing machines, free weights and yoga mats.",
+        "ja": "屋外プールがあり、フィットネスセンターの入口はバリアフリー対応です。ルームサービスは24時間利用できます。 AWAY Spaの公式案内では、施術の前後に利用できる設備としてサウナ、スチームルーム、ジャグジーが掲載されています。 公式サイトの紹介文では、柱のない宴会場「Mega Room」は1,038㎡を超え、中華宴会用の円卓を66卓配置できます。一方、収容人数表では902.7㎡、着席宴会804名と記載されており、面積は要確認です。Great Roomは212.6㎡で、着席宴会は168名まで対応できます。 宿泊者はFITを無料で利用できます。ローイングマシン、フリーウェイト、ヨガマットを備えています。"
       },
       "lounge": {"available": true, "name": "WOOBAR", "kind": "bar_lounge"},
       "room_snapshot": {
@@ -954,7 +954,119 @@
         "https://www.booking.com/hotel/tw/w-taipei.html",
         "https://www.marriott.com/en-us/hotels/tpewh-w-taipei/events/"
       ],
-      "banquet_evidence": {"source_type": "official", "source_url": "https://www.marriott.com/en-us/hotels/tpewh-w-taipei/events/", "observed_at": "2026-12-29", "venue": "Mega Room", "pillar_free": true, "area_sqm_greater_than": 1038, "chinese_banquet_round_tables": 66}
+      "banquet_evidence": {
+        "source_type": "official",
+        "source_url": "https://www.marriott.com/en-us/hotels/tpewh-w-taipei/events/",
+        "observed_at": "2026-12-31",
+        "venue": "Mega Room",
+        "pillar_free": true,
+        "area_sqm_greater_than": 1038,
+        "chinese_banquet_round_tables": 66,
+        "area_status": "conflicting_official_figures",
+        "area_sqm_greater_than_source": "venue_description",
+        "venues_source": "metric_capacity_chart",
+        "venues": [
+          {
+            "venue": "MEGA",
+            "area_sqm": 902.7,
+            "theater_capacity": 950,
+            "schoolroom_capacity": 610,
+            "conference_capacity": 610,
+            "reception_capacity": 900,
+            "banquet_capacity": 804
+          },
+          {
+            "venue": "GREAT ROOM",
+            "area_sqm": 212.6,
+            "theater_capacity": 240,
+            "schoolroom_capacity": 130,
+            "conference_capacity": 130,
+            "reception_capacity": 240,
+            "banquet_capacity": 168,
+            "u_shape_capacity": 54
+          },
+          {
+            "venue": "STUDIO 1",
+            "area_sqm": 60.8,
+            "theater_capacity": 60,
+            "schoolroom_capacity": 27,
+            "conference_capacity": 27,
+            "reception_capacity": 50,
+            "banquet_capacity": 48,
+            "u_shape_capacity": 24
+          },
+          {
+            "venue": "STUDIO 2",
+            "area_sqm": 52.3,
+            "theater_capacity": 60,
+            "schoolroom_capacity": 27,
+            "conference_capacity": 27,
+            "reception_capacity": 50,
+            "banquet_capacity": 48,
+            "u_shape_capacity": 24
+          },
+          {
+            "venue": "STUDIO 3",
+            "area_sqm": 55.6,
+            "theater_capacity": 60,
+            "schoolroom_capacity": 27,
+            "conference_capacity": 27,
+            "reception_capacity": 50,
+            "banquet_capacity": 48,
+            "u_shape_capacity": 21
+          },
+          {
+            "venue": "STUDIO 4",
+            "area_sqm": 52.3,
+            "theater_capacity": 60,
+            "schoolroom_capacity": 27,
+            "conference_capacity": 27,
+            "reception_capacity": 50,
+            "banquet_capacity": 48,
+            "u_shape_capacity": 24
+          },
+          {
+            "venue": "STRATEGY 1",
+            "area_sqm": 97.6,
+            "theater_capacity": 75,
+            "schoolroom_capacity": 45,
+            "conference_capacity": 48,
+            "reception_capacity": 70,
+            "banquet_capacity": 72,
+            "u_shape_capacity": 27
+          },
+          {
+            "venue": "STRATEGY 2",
+            "area_sqm": 51.9,
+            "theater_capacity": 30,
+            "schoolroom_capacity": 18,
+            "conference_capacity": 18,
+            "reception_capacity": 30,
+            "banquet_capacity": 36,
+            "u_shape_capacity": 21
+          },
+          {
+            "venue": "STRATEGY 3",
+            "area_sqm": 63.0,
+            "theater_capacity": 70,
+            "schoolroom_capacity": 27,
+            "conference_capacity": 27,
+            "reception_capacity": 40,
+            "banquet_capacity": 48,
+            "u_shape_capacity": 24
+          },
+          {
+            "venue": "STRATEGY 4",
+            "area_sqm": 63.0,
+            "theater_capacity": 70,
+            "schoolroom_capacity": 27,
+            "conference_capacity": 27,
+            "reception_capacity": 40,
+            "banquet_capacity": 48,
+            "u_shape_capacity": 24
+          }
+        ]
+      }
     },
     {
       "hotel_id": "regent_taipei",

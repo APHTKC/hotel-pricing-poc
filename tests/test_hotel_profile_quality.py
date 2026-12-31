@@ -669,3 +669,27 @@ def test_taipei_intercontinental_dining_fee_is_scoped_to_room_service():
     for lang, scope in (("zh", "客房餐飲"), ("en", "in-room dining"), ("ja", "ルームサービス")):
         note = hotel["facility_notes"][lang]
         assert scope in note and "15%" in note and "NT$350" in note
+
+
+def test_w_taipei_capacity_chart_preserves_conflicting_area_and_layouts():
+    profiles = json.loads(Path("public/data/hotel_profiles.json").read_bytes())["profiles"]
+    hotel = next(h for h in profiles if h["hotel_id"] == "w_taipei")
+    evidence = hotel["banquet_evidence"]
+    assert evidence["source_url"] == "https://www.marriott.com/en-us/hotels/tpewh-w-taipei/events/"
+    assert evidence["area_status"] == "conflicting_official_figures"
+    assert evidence["area_sqm_greater_than_source"] == "venue_description"
+    assert evidence["venues_source"] == "metric_capacity_chart"
+    venues = {v["venue"]: v for v in evidence["venues"]}
+    assert len(venues) == len(evidence["venues"]) == 10
+    assert "u_shape_capacity" not in venues["MEGA"]
+    assert venues["MEGA"]["theater_capacity"] == 950
+    assert venues["MEGA"]["reception_capacity"] == 900
+    assert {k: (v["area_sqm"], v["banquet_capacity"]) for k, v in venues.items()} == {
+        "MEGA": (902.7, 804), "GREAT ROOM": (212.6, 168),
+        "STUDIO 1": (60.8, 48), "STUDIO 2": (52.3, 48),
+        "STUDIO 3": (55.6, 48), "STUDIO 4": (52.3, 48),
+        "STRATEGY 1": (97.6, 72), "STRATEGY 2": (51.9, 36),
+        "STRATEGY 3": (63, 48), "STRATEGY 4": (63, 48),
+    }
+    for lang in ("zh", "en", "ja"):
+        assert all(value in hotel["facility_notes"][lang] for value in ("1,038", "902.7", "804", "66", "168"))
