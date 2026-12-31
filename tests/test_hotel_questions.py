@@ -250,3 +250,42 @@ for(const q of ['宴會廳 500 人以下','台北高雄宴會廳 500 人','宴�
   assert.ok(search(q).unsupported,q);
 }
 """)
+
+
+def test_lodging_filters_require_explicit_supported_conditions():
+    run_questions("""
+const parse=HotelQuestions.lodgingFilter;
+const q='台北有哪些飯店有泳池、行政酒廊，房價低於一萬元？';
+assert.deepEqual(parse(q),{fields:['pool','club'],city:'Taipei',limit:10000,exclusive:true});
+assert.equal(parse('Taipei hotels with pool under TWD 10,000').limit,10000);
+assert.equal(parse('台北のプール付きホテル 10000台湾ドル以下').exclusive,false);
+assert.equal(parse('新北有健身房的飯店').city,'New Taipei');
+for(const q of ['台北沒有泳池的飯店','台中泳池房價','台北泳池 100 美元以下','台北泳池或健身房','泳池套房低於10000']){
+  assert.ok(parse(q).unsupported,q);
+}
+""")
+
+
+def test_lodging_screen_excludes_old_rates_ota_and_unconfirmed_access():
+    run_questions("""
+const {lodgingFilter,lodgingResults}=HotelQuestions;
+const now=Date.parse('2027-01-01T00:00Z');
+const hotels=['ok','bar','unknown','old','ota','equal'].map(id=>({id,city:'Taipei'}));
+const profiles=new Map(hotels.map(({id})=>[id,{facilities:{pool:id==='unknown'?null:true},
+  lounge:{available:true,kind:id==='bar'?'bar_lounge':'executive_club'}}]));
+const rows=async id=>[{
+  hotel_id:id,source_platform:id==='ota'?'booking_com':'official',total_twd:id==='equal'?10000:9800,
+  check_in:'2027-01-02',check_out:'2027-01-03',adults:2,rooms:1,nights:1,children:0,
+  queried_at:new Date(now-36*3600000-(id==='old'?1:0)).toISOString()
+}];
+(async()=>{
+  const filter=lodgingFilter('台北泳池行政酒廊低於10000');
+  const search=()=>lodgingResults(filter,hotels,profiles,rows,now);
+  const result=await search();
+  assert.deepEqual(result.hits.map(x=>x.h.id),['ok']);
+  assert.equal(result.unknown,2);
+  assert.equal(result.missing,2);
+  filter.exclusive=false;
+  assert.deepEqual((await search()).hits.map(x=>x.h.id),['ok','equal']);
+})().catch(e=>{console.error(e);process.exitCode=1});
+""")

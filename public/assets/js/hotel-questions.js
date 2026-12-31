@@ -49,16 +49,73 @@ const HotelQuestions = (() => {
     const specific=/\d|明天|今晚|今天|週末|周末|上月|下月|明日|今夜|today|tonight|tomorrow|weekend|suite|套房|[一二兩三四五六七八九十]位|[一二兩三四五六七八九十]人|[一二兩三四五六七八九十]晚|[一二三四五六七八九十]月|歷史|平均|最低|最便宜|去年|last month|cheapest|average|[a-z]+ guests|家族|週末|昨日/i.test(query);
     return {price,banquet,inventory,rooms,facilities:facilities||(!price&&!pricedService&&!inventory&&!rooms),specific,stay,lounge,dining};
   }
+  function requestedCities(text){
+    const areas=['新北','台北','台中','高雄','新竹','台南','嘉義','南投','宜蘭','花蓮','台東','澎湖'];
+    const cities=['New Taipei','Taipei','Taichung','Kaohsiung','Hsinchu','Tainan','Chiayi','Nantou','Yilan','Hualien','Taitung','Penghu'];
+    const scope=text.replaceAll('new taipei','新北');
+    return cities.filter((city,i)=>scope.includes(areas[i])||scope.includes(city.toLowerCase()));
+  }
+  function lodgingFilter(query){
+    let text=query.normalize('NFKC').replaceAll('臺','台').toLowerCase();
+    const fields=[];
+    for(const [key,pattern] of [
+      ['pool',/游泳池|泳池|(?:swimming )?pool|プール/g],
+      ['fitness',/健身房|健身中心|gym|fitness center|ジム/g],
+      ['spa',/水療|spa|スパ/g],['sauna',/三溫暖|桑拿|sauna|サウナ/g],
+      ['club',/行政酒廊|行政俱樂部|executive (?:lounge|club)|エグゼクティブラウンジ/g]
+    ]){
+      if(pattern.test(text)){fields.push(key);text=text.replace(pattern,' ')}
+    }
+    if(!fields.length)return null;
+    const cities=requestedCities(text);
+    text=text.replace(/新北|台北|台中|高雄|新竹|台南|嘉義|南投|宜蘭|花蓮|台東|澎湖|new taipei|taipei|taichung|kaohsiung|hsinchu|tainan|chiayi|nantou|yilan|hualien|taitung|penghu/g,' ');
+    const price=/(低於|不到|小於|不超過|under|below|up to|未満|<=|<)?\s*(?:nt\$|twd|台幣|新台幣)?\s*(\d{1,3}(?:,\d{3})+|\d+|一)(萬)?\s*(?:元|twd|台湾ドル)?\s*(以下|以內|未満)?/.exec(text);
+    let limit=null,exclusive=false;
+    if(price){
+      if(!price[1]&&!price[4]||price[1]&&price[4]||price[2]==='一'&&!price[3])return {unsupported:true};
+      limit=Number(price[2].replaceAll(',','').replace('一','1'))*(price[3]?10000:1);
+      exclusive=['低於','不到','小於','under','below','未満','<'].includes(price[1]||price[4]);
+      text=text.replace(price[0],' ');
+    }
+    if(!limit&&/房價|價格|price|rate|料金/.test(text))return {unsupported:true};
+    const rest=text.replace(/哪些|哪幾家|哪家|有哪些|飯店|酒店|旅館|住宿|有|的|和|與|且|及|同時|提供|附設|設有|請問|全台灣|全台|官網|房價|價格|每晚|市|嗎|which|hotels?|have|with|and|in|rates?|prices?|per night|ホテル|の|と|がある|付き|料金|は|[\s,、?。]/g,'');
+    if(rest||cities.length>1||limit===0)return {unsupported:true};
+    return {fields,city:cities[0],limit,exclusive};
+  }
+  async function lodgingResults(filter,catalog,profiles,rows,now){
+    const hits=[];
+    let unknown=0,missing=0;
+    for(const h of catalog){
+      if(filter.city&&filter.city!==h.city)continue;
+      const p=profiles.get(h.id);
+      const flags=filter.fields.map(k=>{
+        if(k!=='club')return p?.facilities?.[k];
+        if(p?.lounge?.available===false)return false;
+        return p?.lounge?.available===true&&['executive_club','executive_lounge'].includes(p.lounge.kind)?true:null;
+      });
+      if(flags.includes(false))continue;
+      if(!flags.every(v=>v===true)){unknown++;continue}
+      hits.push({h,p});
+    }
+    if(filter.limit==null)return {hits,unknown,missing};
+    // Bound concurrent reads of the existing static detail shards.
+    for(let i=0;i<hits.length;i+=4){
+      await Promise.all(hits.slice(i,i+4).map(async hit=>{
+        const official=quotes(await rows(hit.h.id),hit.h.id,now)[0];
+        if(!official.row||official.age>36){missing++;return}
+        const amount=Number(official.row.total_twd);
+        if(filter.exclusive?amount<filter.limit:amount<=filter.limit)hit.row=official.row;
+      }));
+    }
+    return {hits:hits.filter(x=>x.row).sort((a,b)=>a.row.total_twd-b.row.total_twd),unknown,missing};
+  }
   function venueSearch(query,catalog,profiles){
     const text=query.normalize('NFKC').replaceAll('臺','台').toLowerCase();
     if(!/宴會|宴客|婚宴|宴会|披露宴|ballroom|banquet/.test(text))return null;
     const counts=[...text.matchAll(/(\d+(?:,\d{3})*)\s*(?:人|位|名|桌|guests?|people|pax|tables?)/g)];
     if(!counts.length)return null;
     const guests=Number(counts[0][1].replaceAll(',',''));
-    const areas=['新北','台北','台中','高雄','新竹','台南','嘉義','南投','宜蘭','花蓮','台東','澎湖'];
-    const cities=['New Taipei','Taipei','Taichung','Kaohsiung','Hsinchu','Tainan','Chiayi','Nantou','Yilan','Hualien','Taitung','Penghu'];
-    const scope=text.replaceAll('new taipei','新北');
-    const requested=cities.filter((city,i)=>scope.includes(areas[i])||scope.includes(city.toLowerCase()));
+    const requested=requestedCities(text);
     const layouts=[/劇院|劇場|シアター|theat(er|re)/,/教室|課桌|スクール|classroom/,/酒會|立食|reception|cocktail/,/桌|tables?/];
     const selected=layouts.map(re=>re.test(text));
     const remainder=text.replace(counts[0][0],'');
@@ -216,7 +273,7 @@ const HotelQuestions = (() => {
       return {source,last:Number.isFinite(last)?last:null,age,row:age<=72?row:null};
     });
   }
-  return {match,pair,intent,venueSearch,stayDate,quotes,roomFacts,profileFacts};
+  return {match,pair,intent,lodgingFilter,lodgingResults,venueSearch,stayDate,quotes,roomFacts,profileFacts};
 })();
 const questionCopy={
  zh:['飯店快問快答','例如「台北洲際有什麼設施？」或「W Taipei 明天房價多少？」','查詢','請輸入完整飯店名稱，或從下方選擇。','請選擇飯店','設施','待確認','未提供','最新報價樣本（2 位成人、1 房 1 晚，台幣）','官網','沒有符合條件的近期報價','上次查價','超過 72 小時','超過 36 小時','入住','含早餐','不含早餐','早餐待確認','含稅','未含稅','稅費待確認','查看飯店資料與來源','讀取房價失敗，請稍後再試。','僅查站內快照，非即時訂房。各來源日期及方案可能不同。','請指定今天或未來單一入住日（YYYY-MM-DD），僅提供 2 位成人、1 房 1 晚的報價樣本，無法指定房型或方案。','查詢中…','設施資料日期','已收錄宴會場地'],
@@ -335,6 +392,32 @@ function bindHotelQuestions(form,{lang,catalog,profiles,namesZh,hotelName,hotelD
   }
   form.querySelector('button').disabled=!catalog.length;
   input.oninput=()=>{state.version++;out.innerHTML=''};
+  async function showLodging(filter){
+    const words={
+      zh:['泳池','健身房','水療','三溫暖','行政酒廊','符合條件','設施待確認','缺近期官網樣本','僅比較 36 小時內官網樣本，入住日與方案可能不同。','設有酒廊不代表房價含使用權。','請試「台北有哪些飯店有泳池，房價低於一萬元？」'],
+      en:['Pool','Gym','Spa','Sauna','Executive lounge','Matches','Unverified amenities','No recent direct sample','Direct samples within 36 hours. Dates and plans may differ.','Lounge access may cost extra.','Try “Taipei hotels with pool under TWD 10000”.'],
+      ja:['プール','ジム','スパ','サウナ','エグゼクティブラウンジ','該当','設備未確認','直近の公式料金なし','36時間以内の公式料金例。日付やプランは異なる場合があります。','ラウンジ利用が含まれるとは限りません。','例「台北のプール付きホテル 10000台湾ドル以下」']
+    }[lang];
+    if(filter.unsupported){out.textContent=words[10];return}
+    const version=state.version;
+    out.textContent=t[25];
+    try{
+      const {hits,unknown,missing}=await HotelQuestions.lodgingResults(filter,catalog,profiles,rows,Date.now());
+      if(version!==state.version)return;
+      const summary=[words[5]+' '+hits.length,words[6]+' '+unknown];
+      if(filter.limit)summary.push(words[7]+' '+missing,words[8],t[8]);
+      if(filter.fields.includes('club'))summary.push(words[9]);
+      out.innerHTML='<div>'+summary.join(' · ')+'</div>'+hits.map(({h,p,row})=>{
+        const labels=filter.fields.map(k=>sourceLink(k==='club'?p.lounge.source_url:p.facilities_evidence?.[k]?.source_url,
+          words[['pool','fitness','spa','sauna','club'].indexOf(k)]));
+        const lines=[esc(hotelDisplayName(h)),labels.join(' / ')];
+        if(row)lines.push([sourceLink(row.source_url,t[9]),'NT$'+Number(row.total_twd).toLocaleString(locale[lang]),t[14]+' '+esc(row.check_in),
+          esc(row.room_type_name),esc(row.rate_plan_name),row.breakfast_included===true?t[15]:row.breakfast_included===false?t[16]:t[17],
+          row.tax_inclusion==='included'?t[18]:row.tax_inclusion==='excluded'?t[19]:t[20],t[11]+' '+localTime(Date.parse(row.queried_at))].join(' · '));
+        return '<div class="question-card">'+lines.join('<br>')+`<button type="button" data-open-id="${esc(h.id)}">${t[21]}</button></div>`;
+      }).join('');
+    }catch{if(version===state.version)out.textContent=t[22]}
+  }
   form.onsubmit=event=>{
     event.preventDefault();
     state.version++;
@@ -343,6 +426,8 @@ function bindHotelQuestions(form,{lang,catalog,profiles,namesZh,hotelName,hotelD
     if(pair)return resolve(pair);
     const matches=HotelQuestions.match(input.value,catalog,namesZh);
     if(!matches.length){
+      const filter=HotelQuestions.lodgingFilter(input.value);
+      if(filter)return showLodging(filter);
       const result=HotelQuestions.venueSearch(input.value,catalog,profiles);
       if(result){
         const l={
