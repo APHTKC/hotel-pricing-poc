@@ -9,19 +9,22 @@
   };
   root.innerHTML=`
     <style>
-      :host{all:initial;position:fixed;z-index:1100;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateY(var(--lift,0px));right:calc(16px + env(safe-area-inset-right));font:15px/1.5 system-ui,sans-serif;color:#182c37}
-      :host([map]){bottom:calc(54px + env(safe-area-inset-bottom))}
+      :host{all:initial;position:fixed;z-index:1100;--dock:16px;bottom:calc(var(--dock) + env(safe-area-inset-bottom));transform:translateY(var(--lift,0px));right:calc(16px + env(safe-area-inset-right));font:15px/1.5 system-ui,sans-serif;color:#182c37}
+      :host([map]){--dock:54px}
       *{box-sizing:border-box}
       [hidden]{display:none!important}
       button,input{font:inherit;border-radius:9px}
       button{cursor:pointer;border:none;background:#005689;color:white;padding:9px 14px}
       button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #d8861e;outline-offset:2px}
       #launch{display:flex;align-items:center;gap:8px;border-radius:26px;min-height:48px;box-shadow:0 3px 15px #142f4340;font-weight:650}
-      section{width:min(425px,calc(100vw - 32px));max-height:min(660px,calc(var(--available,100dvh) - 100px));display:flex;flex-direction:column;overflow:hidden;border-radius:16px;background:white;box-shadow:0 10px 45px #12273138;border:1px solid #d2dee3}
+      section{width:min(425px,calc(100vw - 32px - env(safe-area-inset-left) - env(safe-area-inset-right)));height:min(600px,calc(var(--available,100dvh) - var(--dock) - 16px - env(safe-area-inset-bottom) - env(safe-area-inset-top)));display:flex;flex-direction:column;overflow:hidden;border-radius:16px;background:white;box-shadow:0 10px 45px #12273138;border:1px solid #d2dee3}
       header,form>div{display:flex;align-items:center;gap:8px}
-      header{background:#00466d;color:white;justify-content:space-between;padding:6px 10px 6px 18px}
+      header{flex:none;background:#00466d;color:white;justify-content:space-between;padding:6px 10px 6px 18px}
       header button{background:transparent;font-size:22px;line-height:1;min-height:44px}
-      main{padding:15px;overflow:auto;overscroll-behavior:contain}
+      [role=status]:not(:empty){padding:15px}
+      form{display:flex;flex-direction:column;flex:1;min-height:0}
+      main{flex:1;min-height:0;padding:15px;overflow:auto;overscroll-behavior:contain;overflow-anchor:none;scrollbar-gutter:stable}
+      .composer{order:1;flex:none;padding:12px;border-top:1px solid #d2dee3}
       input{border:1px solid #9eafb8;flex:1;min-width:0;padding:10px;font-size:16px}
       label{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
       small{display:block;margin:10px 0;color:#546673}
@@ -42,14 +45,16 @@
     <button id="launch" aria-controls="chat" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3h-8l-6 3v-3a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Z"/><path d="M7 9h10M7 13h6"/></svg><span></span></button>
     <section id="chat" role="dialog" aria-labelledby="title" hidden>
       <header><strong id="title" style="color:white"></strong><button id="close">−</button></header>
-      <main>
-        <div role="status"></div>
-        <form hidden><label for="prompt"></label><div><input id="prompt" required maxlength="160" autocomplete="off"><button type="submit"></button></div>
+      <div role="status"></div>
+      <form hidden>
+        <label for="prompt"></label>
+        <div class="composer"><input id="prompt" required maxlength="160" autocomplete="off"><button type="submit"></button></div>
+        <main>
           <aside data-suggestions></aside><small></small><output aria-live="polite"></output>
-        </form>
-        <nav hidden></nav>
-        <details id="history" hidden><summary></summary><button id="clear" type="button"></button><div></div></details>
-      </main>
+          <nav hidden></nav>
+          <details id="history" hidden><summary></summary><button id="clear" type="button"></button><div></div></details>
+        </main>
+      </form>
     </section>`;
   if(location.pathname.endsWith('/map.html'))host.setAttribute('map','');
   document.body.append(host);
@@ -159,6 +164,7 @@
     $('nav').replaceChildren();
     for(const sample of [...t.slice(5),labels[lang][3]]){
       const button=document.createElement('button');
+      button.type='button';
       button.textContent=sample;
       button.onclick=()=>{input.value=sample;form.requestSubmit()};
       $('nav').append(button);
@@ -204,11 +210,16 @@
   });
   input.addEventListener('input',()=>{
     $('nav').hidden=!!input.value.trim();
+    $('main').scrollTop=0;
     saveDraft();
   });
-  form.addEventListener('submit',()=>{$('nav').hidden=true});
+  form.addEventListener('submit',()=>{
+    $('nav').hidden=true;
+    $('#history').open=false;
+    $('main').scrollTop=0;
+    saveDraft();
+  });
   input.addEventListener('focus',()=>{if(input.value===turns.at(-1)?.query)input.select()});
-  form.addEventListener('submit',saveDraft);
   new MutationObserver(localize).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   localize();
 })();

@@ -61,6 +61,33 @@ def test_mobile_questions_across_pages():
                     page.emulate_media(media="print")
                     assert not launcher.is_visible()
                     page.emulate_media(media="screen")
+                launcher.click()
+                chat = widget.locator("#chat")
+                results = widget.locator("main")
+                for width, height in [(390, 780), (390, 400), (1280, 800)]:
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.wait_for_function(
+                        "parseFloat(document.querySelector('#hotel-question-widget').style.getPropertyValue('--available')) === visualViewport.height"
+                    )
+                    field.fill("")
+                    frame, prompt = chat.bounding_box(), field.bounding_box()
+                    assert 0 <= frame["y"] <= height - frame["height"]
+                    assert prompt["y"] + prompt["height"] <= frame["y"] + frame["height"]
+                    field.fill("洲際")
+                    assert chat.bounding_box() == frame and field.bounding_box() == prompt
+                    field.fill("台北有泳池的飯店")
+                    field.press("Enter")
+                    cards.nth(5).wait_for()
+                    assert results.evaluate("el => (el.scrollTop = el.scrollHeight, el.scrollTop > 0)")
+                    widget.locator("#history summary").click()
+                    assert chat.bounding_box() == frame and field.bounding_box() == prompt
+                    field.fill("台北洲際有什麼設施？")
+                    field.press("Enter")
+                    pw.expect(cards).to_have_count(1)
+                    assert results.evaluate("el => el.scrollTop") == 0
+                    assert chat.bounding_box() == frame and field.bounding_box() == prompt
+                page.set_viewport_size({"width": 390, "height": 780})
+                widget.locator("#close").click()
                 page.select_option("#language", "en")
                 launcher.click()
                 pw.expect(launcher).to_have_attribute("aria-label", "Ask hotels")
