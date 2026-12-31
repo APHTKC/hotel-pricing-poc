@@ -518,6 +518,12 @@
         "observed_at": "2026-11-20"
       },
       "room_inventory": 208,
+      "combined_room_charge": {
+        "percent": 15,
+        "source_type": "official",
+        "source_url": "https://www.okurataipei.com.tw/room-detail/okura-prestige-room/",
+        "observed_at": "2026-12-31"
+      },
       "service_charge_note_zh": "官網僅公告房價另收稅與服務費合計 15%，未分別列出服務費比例。",
       "service_charge_note_en": "The official site states a combined 15% tax and service charge, without separating the service-charge percentage.",
       "service_charge_note_ja": "公式サイトは税金・サービス料の合計15%のみを表示し、サービス料率を個別には示していません。",

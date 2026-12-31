@@ -3700,7 +3700,7 @@ def test_hotel_profile_page_supports_sorting_rate_filter_and_city_colors():
     assert "officialNotListed:'官網未列'" in html
     assert "return note?{value:null,note}:null" in html
     assert "value:10,source:'estimate'" not in html
-    assert "缺乏依據時顯示「待核實」" in html
+    assert "「—」表示資料不足，不代表沒有" in html
     assert "const COMPARISON_FILTER_IDS=['city','affiliation','feature','verification','rateStatus']" in html
     assert "function comparisonItemMatches(item,state)" in html
     assert "function updateComparisonFilterCounts()" in html
@@ -4991,7 +4991,7 @@ def test_hotel_dining_shows_temporary_closures_and_counts_available_venues():
     start = html.index("function diningVenueCount(profile)")
     helpers = html[start:html.index("function hotelFacts(h)", start)]
     assert "restaurants:diningVenueCount(p)" in html
-    assert "${restaurants??T[lang].unknown}" in html
+    assert "${restaurants??missingValue()}" in html
     assert "${diningStatus(r)}</li>" in html
     checks = r"""
 const assert = require('node:assert/strict');
@@ -5238,3 +5238,17 @@ for(const [items,expected] of [[rows,rows[1].queried_at],[rows.slice(0,1),rows[0
 }
 """
     subprocess.run([node], input=helpers + checks, text=True, encoding="utf-8", check=True)
+
+
+def test_hotel_profile_missing_fields_use_a_legend_and_combined_fees_stay_separate():
+    html = Path("public/hotels.html").read_text("utf8")
+    assert 'id="missingLegend"' in html
+    assert '<details class="missing-details">' in html
+    assert 'value==null){missing.push(label);continue}' in html
+    assert 'value?t.yes:t.no' in html
+    data = json.loads(Path("public/data/hotel_profiles.json").read_text("utf8"))
+    hotel = next(h for h in data["profiles"] if h["hotel_id"] == "okura_prestige_taipei")
+    assert hotel.get("service_charge_percent") is None
+    charge = hotel["combined_room_charge"]
+    assert charge["percent"] == 15 and charge["source_type"] == "official"
+    assert charge["source_url"].endswith("/room-detail/okura-prestige-room/")
