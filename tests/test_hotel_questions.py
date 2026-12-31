@@ -212,3 +212,41 @@ assert.equal(direct.row.total_twd,8500);
 assert.equal(ota.row.total_twd,7200);
 assert.ok(quotes(rows,'a',now,'2027-01-03').every(r=>!r.row&&r.last===null));
 """)
+
+
+def test_cross_hotel_capacity_by_city_and_layout():
+    run_questions("""
+const read=file=>JSON.parse(require('fs').readFileSync('public/data/'+file+'.json','utf8'));
+const hotels=read('hotels').hotels;
+const profiles=new Map(read('hotel_profiles').profiles.map(p=>[p.hotel_id,p]));
+const search=q=>HotelQuestions.venueSearch(q,hotels,profiles);
+const q='臺北哪些宴會廳能坐 500 人？';
+assert.equal(match(q,hotels,read('hotel_names_zh').names).length,0);
+const result=search(q);
+assert.ok(result.unknown>0);
+assert.ok(result.hits.every(x=>x.h.city==='Taipei'&&x.capacity>=500&&x.url.startsWith('https://')));
+assert.ok(result.hits.some(x=>x.h.id==='w_taipei'&&x.capacity===804));
+assert.ok(!result.hits.some(x=>x.h.id==='intercontinental_taipei'));
+assert.deepEqual(result.hits.map(x=>x.capacity),result.hits.map(x=>x.capacity).sort((a,b)=>a-b));
+assert.ok(search('Taipei theater banquet 950 guests').hits.some(x=>x.venue==='MEGA'));
+assert.ok(!search('台北の宴会場 ９５０名').hits.some(x=>x.venue==='MEGA'));
+assert.ok(search('台北宴會廳 66 桌').hits.some(x=>x.venue==='MEGA'));
+assert.equal(search('New Taipei banquet 500 guests').hits.length,0);
+assert.equal(search('台中宴會廳 500 人').hits.length,0);
+""")
+
+
+def test_venue_search_rejects_ambiguous_limits_and_never_sums_sections():
+    run_questions("""
+const h={id:'a',city:'Taipei'};
+const hall={venue_group:'banquet',banquet_capacity:200,sections:[{banquet_capacity:999}]};
+const profiles=new Map([['a',{banquet_evidence:{source_type:'official',venues:[
+  hall,hall,{venue_group:'meeting',banquet_capacity:999}
+]}}]]);
+const search=q=>HotelQuestions.venueSearch(q,[h],profiles);
+assert.equal(search('宴會廳 300 人').hits.length,0);
+assert.equal(search('台北宴會廳'),null);
+for(const q of ['宴會廳 500 人以下','台北高雄宴會廳 500 人','宴會廳 300-500 人','宴會廳 400 人 40 桌','宴會廳 500 人價格']){
+  assert.ok(search(q).unsupported,q);
+}
+""")

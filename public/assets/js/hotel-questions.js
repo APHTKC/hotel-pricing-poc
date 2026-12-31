@@ -49,6 +49,39 @@ const HotelQuestions = (() => {
     const specific=/\d|明天|今晚|今天|週末|周末|上月|下月|明日|今夜|today|tonight|tomorrow|weekend|suite|套房|[一二兩三四五六七八九十]位|[一二兩三四五六七八九十]人|[一二兩三四五六七八九十]晚|[一二三四五六七八九十]月|歷史|平均|最低|最便宜|去年|last month|cheapest|average|[a-z]+ guests|家族|週末|昨日/i.test(query);
     return {price,banquet,inventory,rooms,facilities:facilities||(!price&&!pricedService&&!inventory&&!rooms),specific,stay,lounge,dining};
   }
+  function venueSearch(query,catalog,profiles){
+    const text=query.normalize('NFKC').replaceAll('臺','台').toLowerCase();
+    if(!/宴會|宴客|婚宴|宴会|披露宴|ballroom|banquet/.test(text))return null;
+    const counts=[...text.matchAll(/(\d+(?:,\d{3})*)\s*(?:人|位|名|桌|guests?|people|pax|tables?)/g)];
+    if(!counts.length)return null;
+    const guests=Number(counts[0][1].replaceAll(',',''));
+    const areas=['新北','台北','台中','高雄','新竹','台南','嘉義','南投','宜蘭','花蓮','台東','澎湖'];
+    const cities=['New Taipei','Taipei','Taichung','Kaohsiung','Hsinchu','Tainan','Chiayi','Nantou','Yilan','Hualien','Taitung','Penghu'];
+    const scope=text.replaceAll('new taipei','新北');
+    const requested=cities.filter((city,i)=>scope.includes(areas[i])||scope.includes(city.toLowerCase()));
+    const layouts=[/劇院|劇場|シアター|theat(er|re)/,/教室|課桌|スクール|classroom/,/酒會|立食|reception|cocktail/,/桌|tables?/];
+    const selected=layouts.map(re=>re.test(text));
+    const remainder=text.replace(counts[0][0],'');
+    if(!guests||/[-~～至到]\s*$/.test(text.slice(0,counts[0].index))||
+       /房價|價格|預算|費用|價錢|多少錢|元|rates?|price|cost|料金|泳池|餐廳|住宿|挑高|面積|捷運|大安|信義|中山|松山|南港|板橋|hotel stars/.test(remainder)||requested.length>1||selected.filter(Boolean).length>1||
+       /\d|以下|小於|超過|少於|以上限|最多|至多|未満|under|less than|more than|無柱|坪|星級|wedding|婚宴|披露宴|區|桃園|屏東|基隆|苗栗|彰化|雲林|金門|馬祖/.test(remainder))return {unsupported:true};
+    const layout=selected.indexOf(true)+1;
+    const key=['banquet_capacity','theater_capacity','schoolroom_capacity','reception_capacity','chinese_banquet_round_tables'][layout];
+    const hits=[];
+    let unknown=0;
+    for(const h of catalog){
+      if(requested.length&&h.city!==requested[0])continue;
+      const e=profiles.get(h.id)?.banquet_evidence;
+      if(e?.source_type!=='official')continue;
+      for(const v of e.venues||[]){
+        if(v.venue_group!=='banquet')continue;
+        if(!Number.isFinite(v[key])){unknown++;continue}
+        if(v[key]>=guests)hits.push({h,venue:v.venue,capacity:v[key],url:v.source_url||e.source_url,date:v.observed_at||e.observed_at});
+      }
+    }
+    hits.sort((a,b)=>a.capacity-b.capacity);
+    return {hits,unknown,layout,guests};
+  }
   function roomFacts(profile,query,lang){
     const labels={
       zh:['全館客房數','已收錄房型與面積','待確認','官網','政府登記','平均','約','至少','至多','展開其餘房型','房型資料'],
@@ -183,7 +216,7 @@ const HotelQuestions = (() => {
       return {source,last:Number.isFinite(last)?last:null,age,row:age<=72?row:null};
     });
   }
-  return {match,pair,intent,stayDate,quotes,roomFacts,profileFacts};
+  return {match,pair,intent,venueSearch,stayDate,quotes,roomFacts,profileFacts};
 })();
 const questionCopy={
  zh:['飯店快問快答','例如「台北洲際有什麼設施？」或「W Taipei 明天房價多少？」','查詢','請輸入完整飯店名稱，或從下方選擇。','請選擇飯店','設施','待確認','未提供','最新報價樣本（2 位成人、1 房 1 晚，台幣）','官網','沒有符合條件的近期報價','上次查價','超過 72 小時','超過 36 小時','入住','含早餐','不含早餐','早餐待確認','含稅','未含稅','稅費待確認','查看飯店資料與來源','讀取房價失敗，請稍後再試。','僅查站內快照，非即時訂房。各來源日期及方案可能不同。','請指定今天或未來單一入住日（YYYY-MM-DD），僅提供 2 位成人、1 房 1 晚的報價樣本，無法指定房型或方案。','查詢中…','設施資料日期','已收錄宴會場地'],
@@ -211,9 +244,9 @@ function bindHotelQuestions(form,{lang,catalog,profiles,namesZh,hotelName,hotelD
   input.placeholder=t[0];
   form.querySelector('button').textContent=t[2];
   const compareCopy={
-    zh:['例如「晶華跟台北洲際有哪些設施？」','各館為獨立報價樣本，入住日、房型及方案可能不同，無法直接判斷價差。','請選另一家飯店','請指定兩家飯店，例如「文華東方跟 W Taipei 最近房價」。'],
-    en:['Try “Regent Taipei vs W Taipei facilities”.','Samples may differ in date, room and plan. They do not establish a price difference.','Select another hotel','Name two hotels, e.g. “Mandarin Oriental Taipei vs W Taipei rates”.'],
-    ja:['例「台北洲際とW Taipeiの設備」','宿泊日・客室・プランが異なる場合があるため、料金差は判定できません。','別のホテルを選択','ホテルを2軒指定してください。例「台北洲際とW Taipeiの料金」']
+    zh:['也能問「台北哪些宴會廳能坐 500 人？」','各館為獨立報價樣本，入住日、房型及方案可能不同，無法直接判斷價差。','請選另一家飯店','請指定兩家飯店，例如「文華東方跟 W Taipei 最近房價」。'],
+    en:['Try “Taipei banquet 500 guests”.','Samples may differ in date, room and plan. They do not establish a price difference.','Select another hotel','Name two hotels, e.g. “Mandarin Oriental Taipei vs W Taipei rates”.'],
+    ja:['例「台北の宴会場 500名」','宿泊日・客室・プランが異なる場合があるため、料金差は判定できません。','別のホテルを選択','ホテルを2軒指定してください。例「台北洲際とW Taipeiの料金」']
   }[lang];
   form.querySelector('small').textContent=t[1]+' '+compareCopy[0]+' '+t[23];
 
@@ -310,6 +343,21 @@ function bindHotelQuestions(form,{lang,catalog,profiles,namesZh,hotelName,hotelD
     if(pair)return resolve(pair);
     const matches=HotelQuestions.match(input.value,catalog,namesZh);
     if(!matches.length){
+      const result=HotelQuestions.venueSearch(input.value,catalog,profiles);
+      if(result){
+        const l={
+          zh:['宴會人數','劇院式人數','教室式人數','酒會人數','中式圓桌數','符合的已收錄場地','容量待確認，未列入','請指定一個城市或全台、一種配置及最低人數或桌數，例如「台北宴會廳 500 人」。'],
+          en:['Banquet guests','Theater guests','Classroom guests','Reception guests','Chinese round tables','Matching listed venues','Unknown capacity, excluded','Use one layout and a minimum guest or table count, e.g. “Taipei banquet 500 guests”.'],
+          ja:['着席宴会人数','シアター形式人数','スクール形式人数','立食人数','中華円卓数','該当する掲載会場','定員未確認のため除外','形式と最低人数を1つずつ指定してください。例「台北の宴会場 500名」']
+        }[lang];
+        if(result.unsupported){out.textContent=l[7];return}
+        const {hits,layout,guests,unknown}=result;
+        const summary=[l[layout]+' ≥ '+guests,l[5]+' '+hits.length,l[6]+' '+unknown];
+        out.innerHTML='<div>'+summary.join(' · ')+'</div>'+hits.map(({h,venue,capacity,url,date})=>
+          `<div class="question-card"><strong>${esc(hotelDisplayName(h))}</strong><div>${sourceLink(url,venue)} · ${l[layout]} ${capacity} · ${esc(date||'')}</div><button type="button" data-open-id="${esc(h.id)}">${t[21]}</button></div>`
+        ).join('');
+        return;
+      }
       out.innerHTML=t[3]+' '+choices(catalog.filter(h=>['w_taipei','intercontinental_taipei','mo_taipei'].includes(h.id)));
       return;
     }
