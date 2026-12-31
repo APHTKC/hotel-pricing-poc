@@ -438,4 +438,6 @@ document.querySelector('#hotel').addEventListener('change',()=>updateSizeOptions
 document.querySelector('#clearHeatmapSelection').addEventListener('click',()=>clearHeatmapSelection());
 document.querySelector('#exportJson').addEventListener('click',()=>exportJson().catch(()=>{}));document.querySelector('#exportExcel').addEventListener('click',()=>exportExcel().catch(()=>{}));document.querySelector('#exportCsv').addEventListener('click',()=>exportCsv().catch(()=>{}));document.querySelector('#loadLatestDetails').addEventListener('click',()=>loadLatestDetails().catch(()=>{}));document.querySelector('#rateDetails').addEventListener('toggle',event=>{if(event.currentTarget.open)loadLatestDetails('open').catch(()=>{})});if('IntersectionObserver'in window){const detailObserver=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){loadLatestDetails('scroll').catch(()=>{});detailObserver.disconnect()}},{rootMargin:'400px'});detailObserver.observe(document.querySelector('#rateDetails'))}
 Object.assign(window,{selectAllCompHotels,clearCompHotels,toggleCompHotel,toggleChartHotel});
-</script><script type="module" src="./assets/js/site-meta.js"></script></body></html>
+</script><script type="module" src="./assets/js/site-meta.js"></script><script src="./assets/js/hotel-questions.js" defer></script>
+<script src="./assets/js/hotel-question-widget.js" defer></script>
+</body></html>

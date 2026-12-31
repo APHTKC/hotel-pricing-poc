@@ -62,11 +62,23 @@ const questionCopy={
  en:['Ask about a hotel','Try “W Taipei facilities” or “Mandarin Oriental Taipei room rates”','Search','Enter the full hotel name or choose below.','Select a hotel','Facilities','Unknown','Unavailable','Latest sample (2 adults, 1 room, 1 night, TWD)','Official','No eligible recent quote','Last checked','Over 72 hours','Over 36 hours','Check-in','Breakfast included','No breakfast','Breakfast unknown','Tax included','Tax excluded','Tax unknown','Hotel details and sources','Could not load rates. Try again later.','Saved snapshots only. Dates and plans may differ by source.','Only recent samples are available. Specific dates, occupancy and room requests are unsupported.','Searching…','Profile date','Listed banquet venues'],
  ja:['ホテルに質問','例「台北洲際の設備」「W Taipeiの宿泊料金」','検索','ホテルの正式名称を入力するか、下から選択してください。','ホテルを選択','設備','未確認','なし','最新料金の一例（大人2名、1室1泊、台湾ドル）','公式','条件に合う最近の料金はありません','最終確認','72時間超','36時間超','チェックイン','朝食付き','朝食なし','朝食未確認','税込','税別','税金未確認','ホテル情報と出典','料金を読み込めませんでした。再度お試しください。','保存済みの情報です。日付やプランは予約先により異なります。','直近の料金例のみ表示できます。日付・人数・客室の指定には対応していません。','検索中…','施設情報の確認日','掲載宴会場数']
 };
-let questionVersion=0,questionLanguage;
+const questionStates=new WeakMap();
 function setupQuestions(){
-  const form=document.querySelector('#hotelAsk'),input=form.querySelector('input'),out=form.querySelector('output');
+  bindHotelQuestions(document.querySelector('#hotelAsk'),{
+    lang,catalog,profiles,namesZh,hotelName,hotelDisplayName,esc,T,locale,openHotelProfile,
+    async rows(id){
+      if(!latestDetailsIndex?.hotels)throw new Error('Missing quote index');
+      await loadHotelRateDetails(id);
+      return loadedDetailHotels.has(id)?rates:[];
+    }
+  });
+}
+function bindHotelQuestions(form,{lang,catalog,profiles,namesZh,hotelName,hotelDisplayName,esc,T,locale,openHotelProfile,rows}){
+  const input=form.querySelector('input'),out=form.querySelector('output');
+  const state=questionStates.get(form)||{version:0};
+  questionStates.set(form,state);
   const t=questionCopy[lang];
-  if(questionLanguage!==lang){questionLanguage=lang;questionVersion++;out.innerHTML=''}
+  if(state.language!==lang){state.language=lang;state.version++;out.innerHTML=''}
   form.querySelector('label').textContent=t[0];
   input.placeholder=t[0];
   form.querySelector('button').textContent=t[2];
@@ -101,11 +113,10 @@ function setupQuestions(){
       if(specific)lines.push(t[24]);
       else{
         try{
-          if(!latestDetailsIndex?.hotels)throw new Error('Missing quote index');
-          await loadHotelRateDetails(h.id);
-          if(version!==questionVersion)return;
+          const snapshot=await rows(h.id);
+          if(version!==state.version)return;
           lines.push(t[8]);
-          for(const {source,row,last,age} of HotelQuestions.quotes(loadedDetailHotels.has(h.id)?rates:[],h.id,now)){
+          for(const {source,row,last,age} of HotelQuestions.quotes(snapshot,h.id,now)){
             if(source!=='official'&&last===null)continue;
             const label={official:t[9],booking_com:'OTA · Booking.com',expedia_group:'OTA · Expedia Group'}[source];
             const stamp=last===null?'':t[11]+' '+localTime(last)+(age>72?' · '+t[12]:age>36?' · '+t[13]:'');
@@ -117,14 +128,14 @@ function setupQuestions(){
         }catch{lines.push(t[22])}
       }
     }
-    if(version!==questionVersion)return;
+    if(version!==state.version)return;
     return '<div class="question-card">'+lines.map(line=>'<div>'+line+'</div>').join('')+`<button type="button" data-open-id="${esc(h.id)}">${t[21]} ↓</button></div>`;
   }
   async function answer(hotels){
-    const version=++questionVersion,query=input.value,now=Date.now();
+    const version=++state.version,query=input.value,now=Date.now();
     out.textContent=t[25];
     const cards=await Promise.all(hotels.map(h=>card(h,query,now,version)));
-    if(version!==questionVersion)return;
+    if(version!==state.version)return;
     const warning=hotels.length>1&&HotelQuestions.intent(query).price?'<p>'+compareCopy[1]+'</p>':'';
     out.innerHTML=warning+'<div class="question-results">'+cards.join('')+'</div>';
   }
@@ -142,10 +153,10 @@ function setupQuestions(){
     return answer(hotels);
   }
   form.querySelector('button').disabled=!catalog.length;
-  input.oninput=()=>{questionVersion++;out.innerHTML=''};
+  input.oninput=()=>{state.version++;out.innerHTML=''};
   form.onsubmit=event=>{
     event.preventDefault();
-    questionVersion++;
+    state.version++;
     pending=null;
     const pair=HotelQuestions.pair(input.value,catalog,namesZh);
     if(pair)return resolve(pair);

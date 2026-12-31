@@ -72,5 +72,7 @@ if(!window.L){document.querySelector('#map').innerHTML='<div class="empty">Map l
 document.querySelectorAll('.view-tabs button').forEach(button=>button.addEventListener('click',()=>switchView(button.dataset.view)));['geoFilter','coverage','priceFilter'].forEach(id=>document.querySelector('#'+id).addEventListener('change',render));document.querySelector('#language').addEventListener('change',event=>{lang=event.target.value;localStorage.setItem('hotel-lang',lang);translate();document.querySelector('#updated').textContent=T[lang].updated+mapUpdatedAt});document.querySelector('#currency').addEventListener('change',event=>{currency=event.target.value;localStorage.setItem('hotel-currency',currency);render()});
 </script>
 <script type="module" src="./assets/js/site-meta.js"></script>
+<script src="./assets/js/hotel-questions.js" defer></script>
+<script src="./assets/js/hotel-question-widget.js" defer></script>
 </body>
 </html>
