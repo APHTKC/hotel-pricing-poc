@@ -240,6 +240,7 @@ function banquetDetail(profile){
     add(layout[1]+' · '+layout[2],v.ceiling_high_m,' m');
     add(layout[1]+' · '+layout[3],v.ceiling_low_m,' m');
     add(layout[8],v.chinese_banquet_round_tables);
+    add(distinctions[2],v.partition_count);
     ['theater','schoolroom','conference','u_shape','reception'].forEach((key,i)=>add(layout[9+i],v[key+'_capacity']));
     const features=['pillar_free','divisible','pre_function','vip_room'].flatMap((k,i)=>v[k]===true?[layout[4+i]]:[]);
     const parts=section?'':(v.sections||[]).map(part=>specs(part,true)).join('');
@@ -253,10 +254,18 @@ function banquetDetail(profile){
     const content=rows.map(v=>specs(v)).join('');
     return content?'<details class="venue-layout"><summary>'+layout[0]+'</summary>'+content+'</details>':'';
   }
+  const distinctions={
+    zh:['容量表','婚宴介紹上限','可分隔廳數'],
+    en:['Capacity chart','Wedding maximum','Partitioned rooms'],
+    ja:['収容人数表','婚礼案内の上限','分割時の室数']
+  }[lang];
   function row(v){
     const other=v.description_area_sqm??e.area_sqm_greater_than;
     const area=v.area_conflict?`${fmt(v.area_sqm)} / ${v.description_area_sqm==null?'&gt;':''}${fmt(other)} *`:fmt(v.area_sqm);
-    return `<tr><th scope="row">${esc(v.venue)}${v.floor_plan_url?'<br>'+link(v.floor_plan_url,t[7]):''}${v.source_url?'<br>'+link(v.source_url,t[13]):''}</th><td>${area}</td><td>${fmt(v.banquet_capacity)}</td></tr>`;
+    const guests=Number.isFinite(v.wedding_description_capacity)
+      ? `${distinctions[0]} ${fmt(v.banquet_capacity)}<br>${distinctions[1]} ${fmt(v.wedding_description_capacity)}`
+      : fmt(v.banquet_capacity);
+    return `<tr><th scope="row">${esc(v.venue)}${v.floor_plan_url?'<br>'+link(v.floor_plan_url,t[7]):''}${v.source_url?'<br>'+link(v.source_url,t[13]):''}</th><td>${area}</td><td>${guests}</td></tr>`;
   }
   const grid=items=>`<table><thead><tr><th>${t[3]}</th><th>${t[4]} (m²)</th><th>${t[5]}</th></tr></thead><tbody>${items.map(row).join('')}</tbody></table>`;
   const media=e.media_type==='plans_page'?t[9]:e.media_type==='photos_page'?t[8]:t[10];

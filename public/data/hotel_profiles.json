@@ -1844,6 +1844,24 @@
           {"name_zh": "總統套房", "name_en": "Presidential Suite", "name_ja": "Presidential Suite", "size_sqm": 223}
         ]
       },
+      "banquet_evidence": {
+        "source_type": "official",
+        "source_url": "https://www.marriott.com/en-us/hotels/tpedm-le-meridien-taipei/events/",
+        "observed_at": "2026-12-31",
+        "media_type": "plans_page",
+        "venues": [
+          {
+            "venue": "Le Grand Ballroom",
+            "area_sqm": 860,
+            "ceiling_m": 5,
+            "theater_capacity": 800,
+            "schoolroom_capacity": 360,
+            "venue_group": "banquet",
+            "area_conflict": true,
+            "description_area_sqm": 868
+          }
+        ]
+      },
       "source_urls": [
         "https://the-frequent-traveler.com.tw/taipei-marriott-vs-le-meridien-2026/",
         "https://www.lemeridien-taipei.com/websev?cat=&id=460&lang=zh-tw",
@@ -1851,7 +1869,8 @@
         "https://www.marriott.com/en-us/hotels/tpedm-le-meridien-taipei/rooms/",
         "https://www.marriott.com/en-us/hotels/tpedm-le-meridien-taipei/dining/",
         "https://www.marriott.com/en-us/hotels/tpedm-le-meridien-taipei/experiences/",
-        "https://www.lemeridien-taipei.com/"
+        "https://www.lemeridien-taipei.com/",
+        "https://www.marriott.com/en-us/hotels/tpedm-le-meridien-taipei/events/"
       ]
     },
     {
@@ -2396,6 +2415,92 @@
           {"name_zh": "行政萬豪套房", "name_en": "Executive Grand Suite", "name_ja": "Executive Grand Suite", "size_sqm": 92}
         ]
       },
+      "banquet_evidence": {
+        "source_type": "official",
+        "source_url": "https://www.marriott.com/en-us/hotels/khhmc-kaohsiung-marriott-hotel/events/",
+        "observed_at": "2026-12-31",
+        "media_type": "photos_page",
+        "venues": [
+          {
+            "venue": "Grand Ballroom",
+            "area_sqm": 2877.1,
+            "ceiling_m": 11,
+            "theater_capacity": 2550,
+            "schoolroom_capacity": 1800,
+            "conference_capacity": 650,
+            "u_shape_capacity": 430,
+            "reception_capacity": 3000,
+            "banquet_capacity": 2000,
+            "venue_group": "banquet"
+          },
+          {
+            "venue": "Meeting Room 8-1",
+            "area_sqm": 152.3,
+            "ceiling_m": 3.2,
+            "theater_capacity": 140,
+            "schoolroom_capacity": 80,
+            "conference_capacity": 40,
+            "u_shape_capacity": 30,
+            "banquet_capacity": 80,
+            "venue_group": "meeting",
+            "sections": [
+              {
+                "venue": "Meeting Room 8-1A",
+                "area_sqm": 77.4,
+                "ceiling_m": 3.2,
+                "theater_capacity": 70,
+                "schoolroom_capacity": 40,
+                "conference_capacity": 20,
+                "u_shape_capacity": 15,
+                "banquet_capacity": 40
+              },
+              {
+                "venue": "Meeting Room 8-1B",
+                "area_sqm": 75,
+                "ceiling_m": 3.2,
+                "theater_capacity": 70,
+                "schoolroom_capacity": 40,
+                "conference_capacity": 20,
+                "u_shape_capacity": 15,
+                "banquet_capacity": 40
+              }
+            ]
+          },
+          {
+            "venue": "Meeting Room 8-2",
+            "area_sqm": 159.5,
+            "ceiling_m": 3.2,
+            "theater_capacity": 150,
+            "schoolroom_capacity": 80,
+            "conference_capacity": 40,
+            "u_shape_capacity": 30,
+            "banquet_capacity": 90,
+            "venue_group": "meeting",
+            "sections": [
+              {
+                "venue": "Meeting Room 8-2A",
+                "area_sqm": 75,
+                "ceiling_m": 3.2,
+                "theater_capacity": 70,
+                "schoolroom_capacity": 40,
+                "conference_capacity": 20,
+                "u_shape_capacity": 15,
+                "banquet_capacity": 40
+              },
+              {
+                "venue": "Meeting Room 8-2B",
+                "area_sqm": 86.9,
+                "ceiling_m": 3.2,
+                "theater_capacity": 80,
+                "schoolroom_capacity": 45,
+                "conference_capacity": 20,
+                "u_shape_capacity": 15,
+                "banquet_capacity": 50
+              }
+            ]
+          }
+        ]
+      },
       "source_urls": [
         "https://www.khhmarriott.com/SPA/Content",
         "https://www.khhmarriott.com/Rooms/Content/EXECUTIVE-LOUNGE_RTR",
@@ -2411,7 +2516,8 @@
         "https://www.khhmarriott.com/Rooms/Content/EXECUTIVE-GRAND_RM",
         "https://www.khhmarriott.com/Gym/Content/gym",
         "https://www.khhmarriott.com/Gym/Content/swimming_pool",
-        "https://www.khhmarriott.com/Gym/Content/spa"
+        "https://www.khhmarriott.com/Gym/Content/spa",
+        "https://www.marriott.com/en-us/hotels/khhmc-kaohsiung-marriott-hotel/events/"
       ]
     },
     {
@@ -2616,6 +2722,99 @@
           {"name_zh": "喜波波主題房", "name_en": "BoBo Themed Room", "name_ja": "BoBo Themed Room", "size_sqm": 40}
         ]
       },
+      "banquet_evidence": {
+        "source_type": "official",
+        "source_url": "https://www.marriott.com/en-us/hotels/tpehs-sheraton-hsinchu-hotel/events/",
+        "observed_at": "2026-12-31",
+        "media_type": "photos_page",
+        "venues": [
+          {
+            "venue": "Grand Ballroom",
+            "area_sqm": 1215,
+            "ceiling_m": 7,
+            "theater_capacity": 1000,
+            "schoolroom_capacity": 550,
+            "u_shape_capacity": 300,
+            "reception_capacity": 1200,
+            "venue_group": "banquet",
+            "chinese_banquet_round_tables": 72,
+            "divisible": true,
+            "partition_count": 3
+          },
+          {
+            "venue": "Plum Blossom - Junior Ballroom 1",
+            "area_sqm": 72,
+            "ceiling_m": 3,
+            "theater_capacity": 60,
+            "schoolroom_capacity": 36,
+            "u_shape_capacity": 24,
+            "reception_capacity": 50,
+            "venue_group": "banquet"
+          },
+          {
+            "venue": "Tung Blossom - Junior Ballroom 2",
+            "area_sqm": 72,
+            "ceiling_m": 3,
+            "theater_capacity": 60,
+            "schoolroom_capacity": 36,
+            "u_shape_capacity": 24,
+            "reception_capacity": 50,
+            "venue_group": "banquet"
+          },
+          {
+            "venue": "Lily - Junior Ballroom 3",
+            "area_sqm": 72,
+            "ceiling_m": 3,
+            "theater_capacity": 60,
+            "schoolroom_capacity": 36,
+            "u_shape_capacity": 25,
+            "reception_capacity": 50,
+            "venue_group": "banquet"
+          },
+          {
+            "venue": "Charity - Meeting Room 1",
+            "area_sqm": 72,
+            "ceiling_m": 3,
+            "u_shape_capacity": 12,
+            "venue_group": "meeting"
+          },
+          {
+            "venue": "Joy - Meeting Room 2",
+            "area_sqm": 40,
+            "ceiling_m": 3,
+            "u_shape_capacity": 10,
+            "venue_group": "meeting"
+          },
+          {
+            "venue": "Peace - Meeting Room 3",
+            "area_sqm": 40,
+            "ceiling_m": 3,
+            "u_shape_capacity": 10,
+            "venue_group": "meeting"
+          },
+          {
+            "venue": "Kindness - Meeting Room 4",
+            "area_sqm": 40,
+            "ceiling_m": 3,
+            "u_shape_capacity": 10,
+            "venue_group": "meeting"
+          },
+          {
+            "venue": "Goodness - Meeting Room 5",
+            "area_sqm": 40,
+            "ceiling_m": 3,
+            "u_shape_capacity": 10,
+            "venue_group": "meeting"
+          },
+          {
+            "venue": "Gentleness - Meeting Room 6",
+            "area_sqm": 40,
+            "ceiling_m": 3,
+            "u_shape_capacity": 10,
+            "venue_group": "meeting"
+          }
+        ]
+      },
       "source_urls": [
         "https://www.sheraton-hsinchu.com/zh-tw/websev?cat=news&id=819",
         "https://www.sheraton-hsinchu.com/zh-tw/websev?cat=page&id=19",
@@ -2635,7 +2834,8 @@
         "https://www.sheraton-hsinchu.com/zh-tw/websev?cat=room&id=17",
         "https://www.sheraton-hsinchu.com/zh-tw/websev?cat=page&id=20",
         "https://www.sheraton-hsinchu.com/zh-tw/websev?cat=page&id=21",
-        "https://www.sheraton-hsinchu.com/zh-tw/websev?cat=news&id=767"
+        "https://www.sheraton-hsinchu.com/zh-tw/websev?cat=news&id=767",
+        "https://www.marriott.com/en-us/hotels/tpehs-sheraton-hsinchu-hotel/events/"
       ]
     },
     {
@@ -2848,6 +3048,76 @@
           {"name_zh": "士林官邸套房", "name_en": "Shilin Residence Suite", "name_ja": "Shilin Residence Suite", "size_sqm": 126}
         ]
       },
+      "banquet_evidence": {
+        "source_type": "official",
+        "source_url": "https://www.marriott.com/en-us/hotels/tpesh-renaissance-taipei-shihlin-hotel/events/",
+        "observed_at": "2026-12-31",
+        "media_type": "plans_page",
+        "venues": [
+          {
+            "venue": "Ballroom",
+            "area_sqm": 627,
+            "ceiling_m": 5.3,
+            "theater_capacity": 450,
+            "u_shape_capacity": 122,
+            "banquet_capacity": 330,
+            "venue_group": "banquet",
+            "sections": [
+              {
+                "venue": "Ballroom 1",
+                "area_sqm": 345,
+                "ceiling_m": 5.3,
+                "theater_capacity": 210,
+                "u_shape_capacity": 64,
+                "banquet_capacity": 170
+              },
+              {
+                "venue": "Ballroom II",
+                "area_sqm": 282,
+                "ceiling_m": 5.3,
+                "theater_capacity": 195,
+                "u_shape_capacity": 58,
+                "banquet_capacity": 140
+              }
+            ]
+          },
+          {
+            "venue": "Meeting Room",
+            "area_sqm": 114,
+            "ceiling_m": 4,
+            "theater_capacity": 110,
+            "u_shape_capacity": 60,
+            "banquet_capacity": 60,
+            "venue_group": "meeting",
+            "sections": [
+              {
+                "venue": "Meeting Room I",
+                "area_sqm": 37,
+                "ceiling_m": 4,
+                "theater_capacity": 30,
+                "u_shape_capacity": 24,
+                "banquet_capacity": 20
+              },
+              {
+                "venue": "Meeting Room II",
+                "area_sqm": 39,
+                "ceiling_m": 4,
+                "theater_capacity": 30,
+                "u_shape_capacity": 24,
+                "banquet_capacity": 20
+              },
+              {
+                "venue": "Meeting Room III",
+                "area_sqm": 38,
+                "ceiling_m": 4,
+                "theater_capacity": 30,
+                "u_shape_capacity": 24,
+                "banquet_capacity": 20
+              }
+            ]
+          }
+        ]
+      },
       "source_urls": [
         "https://hotel.gobooking.com.tw/zh-TW/RENSL/Packages/Details/b527811c-fd34-42dd-b3c9-9780994928c6",
         "https://www.renaissancetaipei.com/%E5%AE%A2%E6%88%BF%E4%BB%8B%E7%B4%B9",
@@ -2856,7 +3126,8 @@
         "https://www.marriott.com/en-us/hotels/tpesh-renaissance-taipei-shihlin-hotel/rooms/",
         "https://www.marriott.com/en-us/hotels/tpesh-renaissance-taipei-shihlin-hotel/dining/",
         "https://www.marriott.com/en-us/hotels/tpesh-renaissance-taipei-shihlin-hotel/overview/",
-        "https://www.taiwanstay.net.tw/TSA/web_page/TSA020200.jsp?hohi_id=12977&lang2=en"
+        "https://www.taiwanstay.net.tw/TSA/web_page/TSA020200.jsp?hohi_id=12977&lang2=en",
+        "https://www.marriott.com/en-us/hotels/tpesh-renaissance-taipei-shihlin-hotel/events/"
       ]
     },
     {
@@ -4411,6 +4682,89 @@
           {"name_zh": "總統套房", "name_en": "Presidential Suite", "name_ja": "Presidential Suite", "size_sqm": 270}
         ]
       },
+      "banquet_evidence": {
+        "source_type": "official",
+        "source_url": "https://www.marriott.com/en-us/hotels/rmqmd-le-meridien-taichung/events/",
+        "observed_at": "2026-12-31",
+        "media_type": "venues_page",
+        "venues": [
+          {
+            "venue": "GRAND BALLROOM",
+            "area_sqm": 796.1,
+            "ceiling_m": 6.8,
+            "theater_capacity": 680,
+            "schoolroom_capacity": 388,
+            "conference_capacity": 388,
+            "u_shape_capacity": 120,
+            "reception_capacity": 750,
+            "banquet_capacity": 330,
+            "venue_group": "banquet",
+            "sections": [
+              {
+                "venue": "GRAND BALLROOM 1",
+                "area_sqm": 584.3,
+                "ceiling_m": 6.8,
+                "theater_capacity": 515,
+                "schoolroom_capacity": 312,
+                "conference_capacity": 312,
+                "u_shape_capacity": 100,
+                "reception_capacity": 580,
+                "banquet_capacity": 270
+              },
+              {
+                "venue": "GRAND BALLROOM 2",
+                "area_sqm": 207.4,
+                "ceiling_m": 6.8,
+                "theater_capacity": 118,
+                "schoolroom_capacity": 46,
+                "conference_capacity": 50,
+                "u_shape_capacity": 40,
+                "reception_capacity": 175,
+                "banquet_capacity": 80
+              }
+            ],
+            "pillar_free": true,
+            "wedding_description_capacity": 500
+          },
+          {
+            "venue": "SKYLIGHT BALLROOM",
+            "area_sqm": 454.9,
+            "ceiling_m": 5.3,
+            "theater_capacity": 388,
+            "schoolroom_capacity": 228,
+            "conference_capacity": 228,
+            "u_shape_capacity": 80,
+            "reception_capacity": 462,
+            "banquet_capacity": 250,
+            "venue_group": "banquet",
+            "sections": [
+              {
+                "venue": "SKYLIGHT 1",
+                "area_sqm": 224.4,
+                "ceiling_m": 5.3,
+                "theater_capacity": 168,
+                "schoolroom_capacity": 108,
+                "conference_capacity": 108,
+                "u_shape_capacity": 54,
+                "reception_capacity": 248,
+                "banquet_capacity": 110
+              },
+              {
+                "venue": "SKYLIGHT 2",
+                "area_sqm": 224.4,
+                "ceiling_m": 5.3,
+                "theater_capacity": 168,
+                "schoolroom_capacity": 108,
+                "conference_capacity": 108,
+                "u_shape_capacity": 54,
+                "reception_capacity": 248,
+                "banquet_capacity": 150
+              }
+            ],
+            "pillar_free": true
+          }
+        ]
+      },
       "source_urls": [
         "https://www.lemeridien-taichung.com.tw/news-detail/138/",
         "https://www.lemeridien-taichung.com.tw/news-detail/420/",
@@ -4423,7 +4777,8 @@
         "https://www.lemeridien-taichung.com.tw/restaurants/",
         "https://www.marriott.com/en-us/hotels/rmqmd-le-meridien-taichung/overview/",
         "https://www.marriott.com/en-us/hotels/rmqmd-le-meridien-taichung/experiences/",
-        "https://www.taiwanstay.net.tw/TSA/web_page/TSA020200.jsp?hohi_id=26251&lang2=en"
+        "https://www.taiwanstay.net.tw/TSA/web_page/TSA020200.jsp?hohi_id=26251&lang2=en",
+        "https://www.marriott.com/en-us/hotels/rmqmd-le-meridien-taichung/events/"
       ]
     },
     {

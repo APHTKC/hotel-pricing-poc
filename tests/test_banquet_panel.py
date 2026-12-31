@@ -13,6 +13,8 @@ def test_benchmark_venue_evidence_and_counts():
         "capella_taipei": 1, "intercontinental_taipei": 1, "regent_taipei": 2,
         "mo_taipei": 2, "grand_hyatt_taipei": 2, "w_taipei": 2,
         "shangrila_taipei": 2, "taipei_marriott": 2, "sheraton_grand_taipei": 3,
+        "le_meridien_taipei": 1, "renaissance_taipei_shihlin": 1, "le_meridien_taichung": 2,
+        "kaohsiung_marriott": 1, "sheraton_hsinchu": 4,
     }.items():
         e = evidence[hotel]
         sources = next(p["source_urls"] for p in profiles if p["hotel_id"] == hotel)
@@ -54,6 +56,10 @@ for(const langCode of Object.keys(locale)){
   assert.ok(render('regent_taipei').includes('2.4 m'));
   assert.ok(!render('grand_hyatt_taipei').includes('venue-layout'));
   assert.ok(w.includes('<dd>66</dd>') && w.includes('<dd>950</dd>'));
+  const taichung=render('le_meridien_taichung');
+  assert.ok(taichung.includes(' 330<br>') && taichung.includes(' 500</td>'));
+  assert.ok(render('sheraton_hsinchu').includes('<dd>72</dd>'));
+  assert.ok(render('le_meridien_taipei').includes('860 / 868 *'));
   assert.equal(banquetDetail({}),'');
 }
 """
@@ -74,3 +80,26 @@ def test_layout_capacities_distinguish_sections_and_unknown_values():
     assert venues["shangrila_taipei"]["遠東宴會廳"]["schoolroom_capacity"] == 350
     hall = venues["regent_taipei"]["宴會廳"]
     assert (hall["ceiling_high_m"], hall["ceiling_low_m"]) == (5, 2.4)
+
+
+def test_regional_banquet_capacity_units_and_partitions():
+    profiles = json.loads(Path("public/data/hotel_profiles.json").read_bytes())["profiles"]
+    evidence = {p["hotel_id"]: p["banquet_evidence"] for p in profiles if "banquet_evidence" in p}
+    for hotel, code in (
+        ("le_meridien_taipei", "tpedm"), ("renaissance_taipei_shihlin", "tpesh"),
+        ("le_meridien_taichung", "rmqmd"), ("kaohsiung_marriott", "khhmc"),
+        ("sheraton_hsinchu", "tpehs"),
+    ):
+        assert f"/hotels/{code}-" in evidence[hotel]["source_url"]
+    for hotel in ("le_meridien_taipei", "sheraton_hsinchu"):
+        assert all("banquet_capacity" not in v for v in evidence[hotel]["venues"])
+    hsinchu = evidence["sheraton_hsinchu"]["venues"][0]
+    assert (hsinchu["chinese_banquet_round_tables"], hsinchu["partition_count"]) == (72, 3)
+    grand, skylight = evidence["le_meridien_taichung"]["venues"]
+    assert (grand["banquet_capacity"], grand["wedding_description_capacity"]) == (330, 500)
+    assert [v["banquet_capacity"] for v in skylight["sections"]] == [110, 150]
+    assert skylight["banquet_capacity"] == 250
+    shihlin = evidence["renaissance_taipei_shihlin"]["venues"][0]
+    assert shihlin["banquet_capacity"] == 330 and len(shihlin["sections"]) == 2
+    khh = evidence["kaohsiung_marriott"]["venues"][0]
+    assert (khh["area_sqm"], khh["ceiling_m"], khh["banquet_capacity"]) == (2877.1, 11, 2000)
