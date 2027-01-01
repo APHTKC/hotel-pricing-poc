@@ -154,6 +154,8 @@ def test_banquet_questions_distinguish_capacity_and_conflicting_areas():
     run_questions("""
 const {profiles}=JSON.parse(require('fs').readFileSync('public/data/hotel_profiles.json','utf8'));
 const ask=(id,q)=>HotelQuestions.profileFacts(profiles.find(p=>p.hotel_id===id),intent(q),'zh');
+const pdc=ask('palais_de_chine','君品宴會廳桌數');
+assert.ok(pdc[1].note.includes('中式圓桌數 32') && !pdc[1].note.includes('宴會人數'));
 const mf=ask('grand_mayfull_taipei','美福宴會廳面積');
 assert.ok(mf[1].note.includes('規格表 230 坪')&&mf[1].note.includes('場地介紹 > 300 坪'));
 assert.ok(!mf[1].note.includes('m²'));
@@ -237,6 +239,9 @@ assert.ok(!result.hits.some(x=>x.h.id==='intercontinental_taipei'));
 assert.deepEqual(result.hits.map(x=>x.capacity),result.hits.map(x=>x.capacity).sort((a,b)=>a-b));
 assert.ok(search('Taipei theater banquet 950 guests').hits.some(x=>x.venue==='MEGA'));
 assert.ok(!search('台北の宴会場 ９５０名').hits.some(x=>x.venue==='MEGA'));
+assert.ok(search('台北宴會廳 32 桌').hits.some(x=>x.h.id==='palais_de_chine'));
+assert.ok(!search('台北宴會廳 33 桌').hits.some(x=>x.h.id==='palais_de_chine'));
+assert.ok(!search('台北宴會廳 320 人').hits.some(x=>x.h.id==='palais_de_chine'));
 assert.ok(search('台北宴會廳 66 桌').hits.some(x=>x.venue==='MEGA'));
 assert.equal(search('New Taipei banquet 500 guests').hits.length,0);
 assert.equal(search('台中宴會廳 500 人').hits.length,0);

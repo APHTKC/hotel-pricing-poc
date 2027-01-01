@@ -45,6 +45,9 @@ const data=JSON.parse(require('fs').readFileSync('public/data/hotel_profiles.jso
 const render=id=>banquetDetail(data.profiles.find(p=>p.hotel_id===id));
 for(const langCode of Object.keys(locale)){
   global.lang=langCode;
+  const pdc=render('palais_de_chine');
+  assert.ok(pdc.includes('5F 亮廳 Grand Hall') && pdc.includes('5 m') && pdc.includes('>32</td>'));
+  assert.ok(pdc.includes('1QIHX8d7gJT1yt3d4V-UTILjk0fDbMqK6') && pdc.includes('pdc_tw/rooms/grandhall'));
   const mf=render('grand_mayfull_taipei');
   assert.ok(mf.includes('230 ') && mf.includes('> 300 ') && !mf.includes('(m²)'));
   assert.ok(mf.includes('20260420_173651_543.pdf') && mf.includes('20240722_133418_715.pdf'));
@@ -207,3 +210,14 @@ def test_mayfull_rental_area_and_description_have_distinct_sources():
     assert hall["pillar_free"] and hall["area_ping"] == 230
     assert hall["description_area_ping_greater_than"] == 300
     assert "area_sqm" not in hall
+
+
+def test_palais_de_chine_keeps_wedding_tables_separate_from_general_capacity():
+    profiles = json.loads(Path("public/data/hotel_profiles.json").read_bytes())["profiles"]
+    hotel = next(p for p in profiles if p["hotel_id"] == "palais_de_chine")
+    evidence = hotel["banquet_evidence"]
+    hall = next(v for v in evidence["venues"] if v["venue"] == "5F 亮廳 Grand Hall")
+    assert evidence["source_type"] == "official"
+    assert {evidence["source_url"], hall["source_url"], hall["floor_plan_url"]} <= set(hotel["source_urls"])
+    assert hall["ceiling_m"] == 5 and hall["chinese_banquet_round_tables"] == 32
+    assert "banquet_capacity" not in hall

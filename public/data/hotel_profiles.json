@@ -2151,6 +2151,22 @@
           "restaurant_url": "https://guide.michelin.com/tw/en/taipei-region/taipei/restaurant/le-palais"
         }
       ],
+      "banquet_evidence": {
+        "source_type": "official",
+        "source_url": "https://www.palaisdechinehotel.com/p/pdc_tw/rooms/grandhall",
+        "observed_at": "2027-01-02",
+        "media_type": "photos_page",
+        "venues": [
+          {
+            "venue": "5F 亮廳 Grand Hall",
+            "venue_group": "banquet",
+            "source_url": "https://www.palaisdechinehotel.com/p/pdc_en/rooms/grandhall",
+            "floor_plan_url": "https://drive.google.com/file/d/1QIHX8d7gJT1yt3d4V-UTILjk0fDbMqK6/view?usp=sharing",
+            "ceiling_m": 5,
+            "chinese_banquet_round_tables": 32
+          }
+        ]
+      },
       "source_urls": [
         "https://media.taiwan.net.tw/en-us/portal/travel/details/hotel_a15010000h_001187",
         "https://www.palaisdechinehotel.com/pdc-en/rooms/25",
@@ -2162,7 +2178,10 @@
         "https://www.palaisdechinehotel.com/pdc-en/pages/31/54/186",
         "https://www.palaisdechinehotel.com/pdc-tw/contact/31/31/262",
         "https://preferredhotels.com/directory",
-        "https://hotel.gobooking.com.tw/en/LDC-PALAIS-TP/Packages/Details/barro"
+        "https://hotel.gobooking.com.tw/en/LDC-PALAIS-TP/Packages/Details/barro",
+        "https://www.palaisdechinehotel.com/p/pdc_tw/rooms/grandhall",
+        "https://www.palaisdechinehotel.com/p/pdc_en/rooms/grandhall",
+        "https://drive.google.com/file/d/1QIHX8d7gJT1yt3d4V-UTILjk0fDbMqK6/view?usp=sharing"
       ]
     },
     {
