@@ -187,7 +187,9 @@ const HotelQuestions = (() => {
         size+='（換算約 '+ping.replace(/^約 /,'')+'）';
       }
       const source={official:labels[3],ota:'OTA',government_registry:labels[4]}[evidence.source_type]||labels[10];
-      return {name:r['name_'+lang]||r.name_en,size,source,url:evidence.source_url,date:evidence.observed_at};
+      const localized=evidence.name_sources?.[lang];
+      return {name:r['name_'+lang]||r.name_en,size,source,url:localized||evidence.source_url,
+        date:(localized&&evidence.name_sources_observed_at)||evidence.observed_at};
     });
     return {labels,rows,inventory:profile?.room_inventory??labels[2]};
   }

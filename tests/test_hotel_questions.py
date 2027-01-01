@@ -373,3 +373,28 @@ assert.deepEqual(result.overdue.map(r=>r[0]),['old']);
 assert.deepEqual(result.ota.map(r=>r[0]),['ota']);
 assert.deepEqual(result.peaks,[{id:'sample',date:'2027-01-06',value:6250,base:5000,count:5}]);
 """)
+
+
+def test_jr_localized_room_names_keep_official_sources_and_area_ranges():
+    run_questions("""
+const read=file=>JSON.parse(require('fs').readFileSync('public/data/'+file+'.json','utf8'));
+const id='hotel_metropolitan_premier_taipei';
+const hotel=read('hotel_profiles').profiles.find(p=>p.hotel_id===id);
+const facts=(name,lang)=>HotelQuestions.roomFacts(hotel,name,lang).rows;
+const ja=facts('デラックスツイン','ja');
+assert.equal(ja.length,1);
+assert.equal(ja[0].size,'36–39 m²');
+assert.equal(ja[0].url,'https://taipei.hotel-metropolitan.com/ja/stay/rooms/');
+assert.equal(ja[0].date,'2027-01-01');
+assert.equal(facts('Deluxe Twin','en')[0].url,'https://taipei.hotel-metropolitan.com/stay/rooms/');
+assert.equal(facts('房型','zh')[0].url,hotel.room_snapshot.source_url);
+assert.equal(facts('Deluxe Premier Twin with Extra Bed','ja')[0].name,'デラックスプレミアトリプル');
+const dim=read('room_type_dimension').room_types.filter(r=>r.hotel_id===id);
+assert.equal(dim.length,21);
+for(const r of dim){
+  const source=hotel.room_snapshot.rooms.find(x=>x.name_en===r.name_en);
+  assert.equal(r.stable_room_type_id,source.stable_room_type_id);
+  assert.notEqual(r.name_ja,r.name_en);
+  assert.equal(r.evidence.name_sources.ja,ja[0].url);
+}
+""")

@@ -714,3 +714,16 @@ def test_voco_chiayi_room_sources_and_banquet_units():
     assert full["area_ping"] == 201 and "area_sqm" not in full
     assert (east["theater_capacity"], west["theater_capacity"]) == (288, 280)
     assert all("banquet_capacity" not in v for v in chart["venues"])
+
+
+def test_identical_room_labels_are_reviewable_even_when_all_name_fields_exist():
+    hotel = _profile("example")
+    hotel["room_snapshot"]["rooms"] = [
+        {"name_zh": "套房", "name_en": "Suite", "name_ja": "Suite"},
+        {"name_zh": "雙床房", "name_en": "Twin", "name_ja": "ツイン"},
+        {},
+    ]
+    report = build_hotel_profile_quality({"profiles": [hotel]})
+    assert report["room_coverage"]["trilingual_names"]["count"] == 2
+    assert report["room_coverage"]["identical_ja_en_names"]["count"] == 1
+    assert report["hotels"][0]["identical_ja_en_room_count"] == 1

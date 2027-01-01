@@ -343,6 +343,9 @@ def build_room_type_dimension(profiles_payload: dict) -> dict:
             }
             if room.get("room_evidence"):
                 row["evidence"] = room["room_evidence"]
+            elif snapshot.get("name_sources"):
+                row["evidence"]["name_sources"] = snapshot["name_sources"]
+                row["evidence"]["name_sources_observed_at"] = snapshot.get("name_sources_observed_at")
             if room.get("exact_label_only"):
                 row["exact_label_only"] = True
             if room.get("category_only"):

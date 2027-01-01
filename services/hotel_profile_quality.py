@@ -50,6 +50,7 @@ def build_hotel_profile_quality(payload: dict, *, review_days: int = 31) -> dict
     hotel_rows = []
     room_total = 0
     trilingual_room_total = 0
+    same_ja_en_total = 0
     area_room_total = 0
 
     for profile in sorted(profiles, key=lambda item: str(item.get("hotel_id") or "")):
@@ -88,6 +89,12 @@ def build_hotel_profile_quality(payload: dict, *, review_days: int = 31) -> dict
             for room in rooms
         )
         room_total += len(rooms)
+        # Identical labels can be official brand names. Flag for review without inferring an error.
+        same_ja_en = sum(
+            bool(room.get("name_en")) and room.get("name_ja") == room["name_en"]
+            for room in rooms
+        )
+        same_ja_en_total += same_ja_en
         trilingual_room_total += trilingual_rooms
         area_room_total += area_rooms
         source_type_counts[str(snapshot.get("source_type") or "unknown")] += 1
@@ -139,6 +146,7 @@ def build_hotel_profile_quality(payload: dict, *, review_days: int = 31) -> dict
                 "review_age_days": review_age_days,
                 "room_count": len(rooms),
                 "trilingual_room_count": trilingual_rooms,
+                "identical_ja_en_room_count": same_ja_en,
                 "area_documented_room_count": area_rooms,
                 "missing_evidence": [key for key, passed in checks.items() if not passed],
                 "unknown_facilities": [
@@ -172,6 +180,7 @@ def build_hotel_profile_quality(payload: dict, *, review_days: int = 31) -> dict
         },
         "room_coverage": {
             "trilingual_names": _ratio(trilingual_room_total, room_total),
+            "identical_ja_en_names": _ratio(same_ja_en_total, room_total),
             "area_documented": _ratio(area_room_total, room_total),
         },
         "facility_evidence": {
