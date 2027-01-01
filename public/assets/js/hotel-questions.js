@@ -217,7 +217,12 @@ const HotelQuestions = (() => {
           parts.push(t[12],t[13]+' '+v.area_sqm+' m²');
           if(alt!=null)parts.push(t[14]+' '+alt+' m²');
         }else if(v.area_sqm!=null)parts.push(v.area_sqm+' m²');
-        if(Number.isFinite(v.area_ping))parts.push(v.area_ping+(lang==='en'?' ping':' 坪'));
+        if(Number.isFinite(v.area_ping)){
+          const unit=lang==='en'?' ping':' 坪';
+          if(Number.isFinite(v.description_area_ping_greater_than)){
+            parts.push(t[13]+' '+v.area_ping+unit,t[14]+' > '+v.description_area_ping_greater_than+unit);
+          }else parts.push(v.area_ping+unit);
+        }
         if(v.chinese_banquet_round_tables>e.overview_max_tables){
           facts.push({title:t[14]+' · '+t[10],note:String(e.overview_max_tables),url:e.overview_source_url,date:e.observed_at});
         }

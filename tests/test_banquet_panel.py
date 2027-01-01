@@ -45,6 +45,9 @@ const data=JSON.parse(require('fs').readFileSync('public/data/hotel_profiles.jso
 const render=id=>banquetDetail(data.profiles.find(p=>p.hotel_id===id));
 for(const langCode of Object.keys(locale)){
   global.lang=langCode;
+  const mf=render('grand_mayfull_taipei');
+  assert.ok(mf.includes('230 ') && mf.includes('> 300 ') && !mf.includes('(m²)'));
+  assert.ok(mf.includes('20260420_173651_543.pdf') && mf.includes('20240722_133418_715.pdf'));
   const hilai=render('grand_hilai_taipei');
   assert.ok(hilai.includes(venueLabels[lang][1]+' 1 ·'));
   assert.ok(hilai.includes('鉑金廳 A+B+C') && hilai.includes('1,548') && hilai.includes('#page=2'));
@@ -191,3 +194,16 @@ def test_jr_banquet_uses_documented_full_area_and_preserves_conflicting_classroo
         assert [entry["capacity"] for entry in v["schoolroom_conflict"]] == capacities
         urls = {entry["source_url"] for entry in v["schoolroom_conflict"]}
         assert len(urls) == 2 and urls.issubset(hotel["source_urls"])
+
+def test_mayfull_rental_area_and_description_have_distinct_sources():
+    profiles = json.loads(Path("public/data/hotel_profiles.json").read_bytes())["profiles"]
+    hotel = next(p for p in profiles if p["hotel_id"] == "grand_mayfull_taipei")
+    evidence = hotel["banquet_evidence"]
+    hall = next(v for v in evidence["venues"] if "Grand Ballroom" in v["venue"])
+    assert evidence["source_type"] == "official"
+    assert evidence["source_url"].endswith("/public/events/ballroom")
+    assert hall["source_url"].endswith("/20240722_133418_715.pdf")
+    assert {evidence["source_url"], hall["source_url"], hall["floor_plan_url"]} <= set(hotel["source_urls"])
+    assert hall["pillar_free"] and hall["area_ping"] == 230
+    assert hall["description_area_ping_greater_than"] == 300
+    assert "area_sqm" not in hall

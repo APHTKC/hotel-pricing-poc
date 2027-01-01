@@ -154,6 +154,9 @@ def test_banquet_questions_distinguish_capacity_and_conflicting_areas():
     run_questions("""
 const {profiles}=JSON.parse(require('fs').readFileSync('public/data/hotel_profiles.json','utf8'));
 const ask=(id,q)=>HotelQuestions.profileFacts(profiles.find(p=>p.hotel_id===id),intent(q),'zh');
+const mf=ask('grand_mayfull_taipei','美福宴會廳面積');
+assert.ok(mf[1].note.includes('規格表 230 坪')&&mf[1].note.includes('場地介紹 > 300 坪'));
+assert.ok(!mf[1].note.includes('m²'));
 const w=ask('w_taipei','W Taipei 宴會廳面積和桌數');
 assert.equal(w.length,3);
 assert.equal(w[0].label,'場地平面圖');

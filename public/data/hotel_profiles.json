@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01",
+  "updated_at": "2027-01-02",
   "profiles": [
     {
       "hotel_id": "intercontinental_taipei",
@@ -1070,6 +1070,23 @@
           {"name_zh": "美福套房", "name_en": "Mayfull Suite", "name_ja": "Mayfull Suite", "size_sqm": 250}
         ]
       },
+      "banquet_evidence": {
+        "source_type": "official",
+        "source_url": "https://www.grandmayfull.com/public/events/ballroom",
+        "observed_at": "2027-01-02",
+        "media_type": "photos_page",
+        "venues": [
+          {
+            "venue": "2F 宴會廳 Grand Ballroom",
+            "venue_group": "banquet",
+            "source_url": "https://www.grandmayfull.com/uploads/events/20240722_133418_715.pdf",
+            "floor_plan_url": "https://www.grandmayfull.com/uploads/events/20260420_173651_543.pdf",
+            "area_ping": 230,
+            "description_area_ping_greater_than": 300,
+            "pillar_free": true
+          }
+        ]
+      },
       "source_urls": [
         "https://www.grandmayfull.com/about",
         "https://www.grandmayfull.com/room",
@@ -1082,7 +1099,10 @@
         "https://www.grandmayfull.com/public/facilities",
         "https://www.grandmayfull.com/public/club9",
         "https://www.grandmayfull.com/public/dining/Cocoon",
-        "https://www.booking.com/hotel/tw/tai-bei-mei-fu-da-fan-dian-grand-mayfull-taipei.html"
+        "https://www.booking.com/hotel/tw/tai-bei-mei-fu-da-fan-dian-grand-mayfull-taipei.html",
+        "https://www.grandmayfull.com/public/events/ballroom",
+        "https://www.grandmayfull.com/uploads/events/20240722_133418_715.pdf",
+        "https://www.grandmayfull.com/uploads/events/20260420_173651_543.pdf"
       ]
     },
     {
