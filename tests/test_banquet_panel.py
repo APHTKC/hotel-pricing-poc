@@ -15,6 +15,7 @@ def test_benchmark_venue_evidence_and_counts():
         "shangrila_taipei": 2, "taipei_marriott": 2, "sheraton_grand_taipei": 3,
         "le_meridien_taipei": 1, "renaissance_taipei_shihlin": 1, "le_meridien_taichung": 2,
         "kaohsiung_marriott": 1, "sheraton_hsinchu": 4, "okura_prestige_taipei": 2, "grand_hilai_taipei": 1,
+        "hotel_metropolitan_premier_taipei": 5,
     }.items():
         e = evidence[hotel]
         sources = next(p["source_urls"] for p in profiles if p["hotel_id"] == hotel)
@@ -47,6 +48,11 @@ for(const langCode of Object.keys(locale)){
   const hilai=render('grand_hilai_taipei');
   assert.ok(hilai.includes(venueLabels[lang][1]+' 1 ·'));
   assert.ok(hilai.includes('鉑金廳 A+B+C') && hilai.includes('1,548') && hilai.includes('#page=2'));
+  const jr=render('hotel_metropolitan_premier_taipei');
+  assert.ok(jr.includes(venueLabels[lang][1]+' 5 ·'));
+  assert.ok(jr.includes('櫻3 Sakura3') && jr.includes('3F_CN-01.jpg') && jr.includes('2F_CN-01.jpg'));
+  assert.equal(jr.split('CAPACITY.pdf').length-1,2);
+  assert.ok(jr.includes({zh:'官方資料不一致',en:'Official figures differ',ja:'公式資料で人数が異なる'}[lang]));
   const okura=render('okura_prestige_taipei');
   assert.ok(okura.includes(venueLabels[lang][1]+' 2 ·'));
   assert.ok(okura.includes('(4)') && okura.includes('久和廳 II'));
@@ -126,6 +132,9 @@ assert.ok(all.length>=26);
 assert.ok(all.every(({v})=>v.venue_group==='banquet'));
 assert.ok(all.some(r=>r.h.id==='intercontinental_taipei' && r.capacity===null));
 assert.ok(!all.some(r=>r.v.venue==='Grand Ballroom I'));
+const jr=items.filter(({h})=>h.id==='hotel_metropolitan_premier_taipei');
+assert.deepEqual(compareVenues(jr,'schoolroom_capacity',1).map(r=>r.capacity),[90,72,36]);
+assert.deepEqual(compareVenues(jr,'banquet_capacity',1).map(r=>r.capacity),[100,80,40,40,20]);
 const selected=items.filter(({h})=>['w_taipei','le_meridien_taichung','intercontinental_taipei'].includes(h.id));
 assert.deepEqual(compareVenues(selected,'banquet_capacity',400).map(r=>r.capacity),[804]);
 assert.deepEqual(compareVenues(selected,'theater_capacity',400).map(r=>r.capacity),[950,680]);
@@ -169,3 +178,16 @@ def test_hilai_full_venue_does_not_sum_combined_layouts_or_infer_guest_counts():
     assert [sections[f"鉑金{k}廳"]["chinese_banquet_round_tables"] for k in "ABC"] == [23, 35, 23]
     assert sections["水晶D廳+E廳"]["chinese_banquet_round_tables"] == 8
     assert all("banquet_capacity" not in section for section in sections.values())
+
+
+def test_jr_banquet_uses_documented_full_area_and_preserves_conflicting_classroom_counts():
+    profiles = json.loads(Path("public/data/hotel_profiles.json").read_bytes())["profiles"]
+    hotel = next(p for p in profiles if p["hotel_id"] == "hotel_metropolitan_premier_taipei")
+    halls = hotel["banquet_evidence"]["venues"]
+    assert [v["area_sqm"] for v in halls] == [218, 194, 104, 93, 84]
+    assert [v["area_sqm"] for v in halls[0]["sections"]] == [69, 74, 76]
+    for v, capacities in zip(halls[-2:], ([36, 30], [24, 30]), strict=True):
+        assert "schoolroom_capacity" not in v
+        assert [entry["capacity"] for entry in v["schoolroom_conflict"]] == capacities
+        urls = {entry["source_url"] for entry in v["schoolroom_conflict"]}
+        assert len(urls) == 2 and urls.issubset(hotel["source_urls"])

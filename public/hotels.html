@@ -387,6 +387,11 @@ function banquetDetail(profile){
     add(layout[8],v.chinese_banquet_round_tables);
     add(distinctions[2],v.partition_count);
     ['theater','schoolroom','conference','u_shape','reception'].forEach((key,i)=>add(layout[9+i],v[key+'_capacity']));
+    if(v.schoolroom_conflict?.length){
+      const note={zh:'官方資料不一致，未列入篩選',en:'Official figures differ. Excluded from capacity filters.',ja:'公式資料で人数が異なるため、定員での絞り込み対象外です。'}[lang];
+      const values=v.schoolroom_conflict.map(x=>link(x.source_url,fmt(x.capacity))).join(' / ');
+      items.push('<dt>'+layout[10]+'</dt><dd>'+values+'<br><small>'+note+'</small></dd>');
+    }
     const features=['pillar_free','divisible','pre_function','vip_room'].flatMap((k,i)=>v[k]===true?[layout[4+i]]:[]);
     const parts=section?'':(v.sections||[]).map(part=>specs(part,true)).join('');
     if(!items.length&&!features.length&&!parts)return '';

@@ -1659,6 +1659,115 @@
           {"name_zh": "無障礙客房", "name_en": "Universal Room", "name_ja": "ユニバーサルルーム", "stable_room_type_id": "rt_c65bcb00d0449d07", "size_sqm": 39}
         ]
       },
+      "banquet_evidence": {
+        "source_type": "official",
+        "source_url": "https://taipei.metropolitan.tw/banquet/hall/glqvem00000000ru-att/20260126_Banquet.pdf",
+        "observed_at": "2027-01-01",
+        "media_type": "plans_page",
+        "venues": [
+          {
+            "venue": "櫻 Sakura",
+            "area_sqm": 218,
+            "banquet_capacity": 100,
+            "u_shape_capacity": 63,
+            "theater_capacity": 160,
+            "schoolroom_capacity": 90,
+            "venue_group": "banquet",
+            "source_url": "https://taipei.metropolitan.tw/banquet/hall/large.html",
+            "floor_plan_url": "https://taipei.metropolitan.tw/banquet/hall/glqvem00000000ru-att/3F_CN-01.jpg",
+            "divisible": true,
+            "partition_count": 3,
+            "sections": [
+              {
+                "venue": "櫻1 Sakura1",
+                "area_sqm": 69,
+                "banquet_capacity": 30,
+                "u_shape_capacity": 21,
+                "theater_capacity": 40,
+                "schoolroom_capacity": 27
+              },
+              {
+                "venue": "櫻2 Sakura2",
+                "area_sqm": 74,
+                "banquet_capacity": 30,
+                "u_shape_capacity": 21,
+                "theater_capacity": 36,
+                "schoolroom_capacity": 27
+              },
+              {
+                "venue": "櫻3 Sakura3",
+                "area_sqm": 76,
+                "banquet_capacity": 30,
+                "u_shape_capacity": 21,
+                "theater_capacity": 36,
+                "schoolroom_capacity": 27
+              }
+            ]
+          },
+          {
+            "venue": "牡丹 Botan",
+            "area_sqm": 194,
+            "banquet_capacity": 80,
+            "u_shape_capacity": 45,
+            "theater_capacity": 100,
+            "schoolroom_capacity": 72,
+            "venue_group": "banquet",
+            "source_url": "https://taipei.metropolitan.tw/banquet/hall/botan_of_medium.html",
+            "floor_plan_url": "https://taipei.metropolitan.tw/banquet/hall/glqvem0000001zgh-att/2F_CN-01.jpg"
+          },
+          {
+            "venue": "菖蒲 Shobu",
+            "area_sqm": 104,
+            "banquet_capacity": 40,
+            "u_shape_capacity": 30,
+            "theater_capacity": 72,
+            "schoolroom_capacity": 36,
+            "venue_group": "banquet",
+            "source_url": "https://taipei.metropolitan.tw/banquet/hall/shobu_of_medium.html",
+            "floor_plan_url": "https://taipei.metropolitan.tw/banquet/hall/glqvem0000001zgh-att/2F_CN-01.jpg"
+          },
+          {
+            "venue": "梅 Ume",
+            "area_sqm": 93,
+            "banquet_capacity": 40,
+            "u_shape_capacity": 30,
+            "theater_capacity": 60,
+            "venue_group": "banquet",
+            "source_url": "https://taipei.metropolitan.tw/banquet/hall/medium.html",
+            "floor_plan_url": "https://taipei.metropolitan.tw/banquet/hall/glqvem00000000ru-att/3F_CN-01.jpg",
+            "schoolroom_conflict": [
+              {
+                "source_url": "https://taipei.metropolitan.tw/banquet/hall/glqvem00000000ru-att/20260126_Banquet.pdf",
+                "capacity": 36
+              },
+              {
+                "source_url": "https://taipei.metropolitan.tw/glqvem0000003a27-att/CAPACITY.pdf",
+                "capacity": 30
+              }
+            ]
+          },
+          {
+            "venue": "松 Matsu",
+            "area_sqm": 84,
+            "banquet_capacity": 20,
+            "u_shape_capacity": 24,
+            "theater_capacity": 42,
+            "venue_group": "banquet",
+            "source_url": "https://taipei.metropolitan.tw/banquet/hall/small.html",
+            "floor_plan_url": "https://taipei.metropolitan.tw/banquet/hall/glqvem0000001zgh-att/2F_CN-01.jpg",
+            "schoolroom_conflict": [
+              {
+                "source_url": "https://taipei.metropolitan.tw/banquet/hall/glqvem00000000ru-att/20260126_Banquet.pdf",
+                "capacity": 24
+              },
+              {
+                "source_url": "https://taipei.metropolitan.tw/glqvem0000003a27-att/CAPACITY.pdf",
+                "capacity": 30
+              }
+            ]
+          }
+        ]
+      },
       "source_urls": [
         "https://taipei.metropolitan.tw/stay/roomservice/index.html",
         "https://www.jreast.co.jp/tc/pdf/press_20210825_tc.pdf#page=4",
@@ -1676,7 +1785,16 @@
         "https://taipei.hotel-metropolitan.com/facility/",
         "https://taipei.hotel-metropolitan.com/spa/pool.html",
         "https://taipei.hotel-metropolitan.com/stay/plan/flexible.html",
-        "https://taipei.hotel-metropolitan.com/esiqtd00000000b3-att/shukuhakuyakkan_en2025.pdf"
+        "https://taipei.hotel-metropolitan.com/esiqtd00000000b3-att/shukuhakuyakkan_en2025.pdf",
+        "https://taipei.metropolitan.tw/banquet/hall/glqvem00000000ru-att/20260126_Banquet.pdf",
+        "https://taipei.metropolitan.tw/glqvem0000003a27-att/CAPACITY.pdf",
+        "https://taipei.metropolitan.tw/banquet/hall/glqvem0000001zgh-att/2F_CN-01.jpg",
+        "https://taipei.metropolitan.tw/banquet/hall/glqvem00000000ru-att/3F_CN-01.jpg",
+        "https://taipei.metropolitan.tw/banquet/hall/large.html",
+        "https://taipei.metropolitan.tw/banquet/hall/botan_of_medium.html",
+        "https://taipei.metropolitan.tw/banquet/hall/shobu_of_medium.html",
+        "https://taipei.metropolitan.tw/banquet/hall/medium.html",
+        "https://taipei.metropolitan.tw/banquet/hall/small.html"
       ]
     },
     {
