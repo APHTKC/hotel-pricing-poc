@@ -441,5 +441,73 @@
         "meal_plan": "含松鶴廳早餐及圓苑餐廳晚餐套餐各兩客"
       }
     ]
+  },
+  {
+    "hotel_id": "grand_mayfull_taipei",
+    "source_type": "official",
+    "source_url": "https://www.grandmayfull.com/posts/1590",
+    "observed_at": "2027-01-01",
+    "name": "接二連三・精彩慢旅",
+    "stay_from": "2026-09-01",
+    "stay_through": "2027-02-28",
+    "booking_through": "2027-02-28",
+    "currency": "TWD",
+    "terms": "另加 10% 服務費及 5% 稅。週五每房每晚加收 NT$1,000，週六及國定假日加收 NT$1,500。2026/12/30–31、2027/2/6–8 不適用。不得併用信用卡或其他優惠。連住價未註明按晚或整段計費",
+    "prices": [
+      {
+        "room": "行政客房",
+        "guests": 2,
+        "unit": "入住一晚優惠價",
+        "nights": 1,
+        "amount": 6200,
+        "starting": false,
+        "meal_plan": "不含早餐，可加購"
+      },
+      {
+        "room": "行政客房",
+        "guests": 2,
+        "unit": "連住二晚優惠價",
+        "nights": 2,
+        "amount": 6000,
+        "starting": false,
+        "meal_plan": "不含早餐，可加購"
+      },
+      {
+        "room": "行政客房",
+        "guests": 2,
+        "unit": "連住三晚優惠價",
+        "nights": 3,
+        "amount": 5800,
+        "starting": false,
+        "meal_plan": "不含早餐，可加購"
+      },
+      {
+        "room": "菁英客房",
+        "guests": 4,
+        "unit": "入住一晚優惠價",
+        "nights": 1,
+        "amount": 10000,
+        "starting": false,
+        "meal_plan": "不含早餐，可加購"
+      },
+      {
+        "room": "菁英客房",
+        "guests": 4,
+        "unit": "連住二晚優惠價",
+        "nights": 2,
+        "amount": 9500,
+        "starting": false,
+        "meal_plan": "不含早餐，可加購"
+      },
+      {
+        "room": "菁英客房",
+        "guests": 4,
+        "unit": "連住三晚優惠價",
+        "nights": 3,
+        "amount": 9000,
+        "starting": false,
+        "meal_plan": "不含早餐，可加購"
+      }
+    ]
   }
 ]

@@ -554,3 +554,30 @@ def test_grand_yuan_yuan_tariffs_expire_and_remain_separate_from_other_meal_plan
     assert all("2 人，1 晚|每房每晚 TWD" in r and "含稅金及服務費" in r and "加收 NT$1,000" in r for r in rows)
     assert "10,560|含松鶴廳早餐及圓苑餐廳晚餐" in output
     assert "11,600|含松鶴廳早餐及金龍餐廳晚餐" in output
+
+
+def test_mayfull_multi_night_tariffs_keep_unconfirmed_billing_basis_out_of_live_prices():
+    import json
+    from pathlib import Path
+    from scripts.taipei_luxury import package_report
+
+    offers = json.loads(Path("config/official_package_prices.json").read_bytes())
+    hotel = "grand_mayfull_taipei"
+    names = {hotel: "台北美福大飯店"}
+    mayfull = [o for o in offers if o["hotel_id"] == hotel]
+    offer, = [o for o in mayfull if o["source_url"] == "https://www.grandmayfull.com/posts/1590"]
+    assert [(p["guests"], p["nights"], p["amount"]) for p in offer["prices"]] == [
+        (2, 1, 6200), (2, 2, 6000), (2, 3, 5800),
+        (4, 1, 10000), (4, 2, 9500), (4, 3, 9000),
+    ]
+    assert not package_report([offer], names, date(2026, 12, 31))
+    assert not package_report([offer], names, date(2027, 3, 1))
+    output = package_report([offer], names, date(2027, 2, 28))
+    assert "行政客房，2 人，3 晚|連住三晚優惠價 TWD 5,800" in output
+    assert "菁英客房，4 人，2 晚|連住二晚優惠價 TWD 9,500" in output
+    assert "每房每晚 TWD" not in output and "合計 TWD" not in output
+    assert "另加 10% 服務費及 5% 稅" in output and "2027/2/6–8 不適用" in output
+    assert "不含早餐" in output and "未註明按晚或整段計費" in output
+    stats = {hotel: {"dates": {}, "ota_dates": {}}}
+    summary = package_report(mayfull, names, date(2027, 1, 1), stats)
+    assert "（36 小時）0 館、OTA（24 小時）0 館、未過期公告價 1 館" in summary
