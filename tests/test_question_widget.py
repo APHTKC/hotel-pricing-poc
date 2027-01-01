@@ -88,9 +88,35 @@ def test_mobile_questions_across_pages():
                     assert chat.bounding_box() == frame and field.bounding_box() == prompt
                 page.set_viewport_size({"width": 390, "height": 780})
                 widget.locator("#close").click()
+                for lang, title, placeholder in [
+                    ("zh", "飯店問答", "輸入飯店名稱或問題"),
+                    ("ja", "ホテルQ&A", "ホテル名や質問を入力"),
+                    ("en", "Hotel Q&A", "Enter a hotel name or question"),
+                ]:
+                    page.select_option("#language", lang)
+                    pw.expect(launcher).to_have_attribute("aria-label", title)
+                    launcher.click()
+                    pw.expect(widget.locator("#title")).to_have_text(title)
+                    if widget.locator("#history").is_visible():
+                        widget.locator("#history summary").click()
+                        widget.locator("#clear").click()
+                    field.fill("")
+                    pw.expect(field).to_have_attribute("placeholder", placeholder)
+                    for index in range(3):
+                        field.fill("")
+                        sample = widget.locator("nav button").nth(index)
+                        assert sample.inner_text().endswith(("?", "？"))
+                        sample.click()
+                        if index < 2:
+                            pw.expect(cards).to_have_count(index + 1)
+                        else:
+                            cards.first.wait_for()
+                            assert "500" in field.input_value()
+                            assert widget.locator("output a").first.get_attribute("href").startswith("https://")
+                    widget.locator("#close").click()
                 page.select_option("#language", "en")
                 launcher.click()
-                pw.expect(launcher).to_have_attribute("aria-label", "Ask hotels")
+                pw.expect(launcher).to_have_attribute("aria-label", "Hotel Q&A")
                 assert widget.locator("datalist").count() == 0
                 assert field.get_attribute("list") is None
                 field.fill("")

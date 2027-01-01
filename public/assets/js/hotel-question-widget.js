@@ -3,9 +3,9 @@
   host.id='hotel-question-widget';
   const root=host.attachShadow({mode:'open'});
   const words={
-    zh:['問飯店','收合問答','載入失敗，請重新開啟','泳池','健身房','台北洲際有什麼設施？','文華東方跟 W Taipei 最近房價'],
-    en:['Ask hotels','Minimize','Could not load data. Reopen to retry.','Pool','Gym','InterContinental Taipei facilities','Mandarin Oriental Taipei vs W Taipei rates'],
-    ja:['ホテルに質問','閉じる','読み込めませんでした。もう一度開いてください。','プール','ジム','台北洲際の設備','台北洲際とW Taipeiの料金']
+    zh:['收合問答','無法載入飯店資料，請收合後再開啟。','泳池','健身房','台北洲際有哪些設施？','文華東方和 W Taipei 最近的房價各是多少？','台北有哪些宴會廳可容納 500 人？'],
+    en:['Minimize chat','We couldn’t load the hotel information. Close and reopen the chat to try again.','Pool','Gym','What amenities does InterContinental Taipei offer?','What are the latest room rates at Mandarin Oriental Taipei and W Taipei?','Which banquet halls in Taipei can accommodate 500 guests?'],
+    ja:['チャットを閉じる','ホテル情報を読み込めませんでした。チャットを開き直してください。','プール','ジム','インターコンチネンタル台北にはどんな設備がありますか？','インターコンチネンタル台北とW台北の宿泊料金はいくらですか？','台北で500名が入れる宴会場はありますか？']
   };
   root.innerHTML=`
     <style>
@@ -63,9 +63,9 @@
   const draftKey='hotel-question-draft';
   const historyKey='hotel-question-history-v1';
   const labels={
-    zh:['本分頁對話紀錄','清除紀錄','例如「那它有行政酒廊嗎？」','台北宴會廳 500 人'],
-    en:['Tab history','Clear history','Ask “Does it have a pool?”','Taipei banquet 500 guests'],
-    ja:['このタブの履歴','履歴を消去','例「そこにプールはありますか？」','台北の宴会場 500名']
+    zh:['本分頁的對話紀錄','清除紀錄','這家飯店有行政酒廊嗎？'],
+    en:['Chat history in this tab','Clear history','Does it have a pool?'],
+    ja:['このタブの質問履歴','履歴を消去','そのホテルにプールはありますか？']
   };
   let turns=[];
   try{
@@ -85,7 +85,7 @@
       answer.textContent=turn.answer;
       log.append(question,answer);
     }
-    input.placeholder=turns.at(-1)?.ids.length===1?copy[2]:questionCopy[language()][0];
+    input.placeholder=turns.at(-1)?.ids.length===1?copy[2]:questionCopy[language()][27];
   }
   const conversation={
     previous:()=>turns.at(-1)?.ids,
@@ -146,15 +146,16 @@
   }
   function localize(){
     const lang=language(),t=words[lang];
-    $('#launch span').textContent=t[0];
-    launch.setAttribute('aria-label',t[0]);
-    $('#close').setAttribute('aria-label',t[1]);
-    $('#title').textContent=questionCopy[lang][0];
+    const title=questionCopy[lang][0];
+    $('#launch span').textContent=title;
+    launch.setAttribute('aria-label',title);
+    $('#close').setAttribute('aria-label',t[0]);
+    $('#title').textContent=title;
     if(!data||current===lang)return;
     current=lang;
     const hotelName=h=>lang==='zh'?(data.namesZh[h.id]||h.name_zh||h.name):h.name;
     bindHotelQuestions(form,{...data,conversation,lang,hotelName,hotelDisplayName:hotelName,esc,
-      T:{[lang]:{pool:t[3],fitness:t[4]}},locale:{zh:'zh-TW',ja:'ja-JP',en:'en-US'},
+      T:{[lang]:{pool:t[2],fitness:t[3]}},locale:{zh:'zh-TW',ja:'ja-JP',en:'en-US'},
       openHotelProfile:id=>{
         minimize();
         if(location.pathname.endsWith('/hotels.html'))openHotelProfile(id);
@@ -162,7 +163,7 @@
       }});
     $('small').textContent=questionCopy[lang][23];
     $('nav').replaceChildren();
-    for(const sample of [...t.slice(5),labels[lang][3]]){
+    for(const sample of t.slice(4)){
       const button=document.createElement('button');
       button.type='button';
       button.textContent=sample;
@@ -186,7 +187,7 @@
         status.textContent='';
       }catch{
         loading=null;
-        status.textContent=words[language()][2];
+        status.textContent=words[language()][1];
         return;
       }
     }
