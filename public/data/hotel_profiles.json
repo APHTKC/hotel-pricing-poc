@@ -3679,6 +3679,79 @@
           {"name_zh": "無障礙客房", "name_en": "Accessible Room", "name_ja": "Accessible Room", "size_sqm": 26}
         ]
       },
+      "banquet_evidence": {
+        "source_type": "official",
+        "source_url": "https://www.hilton.com/en/hotels/tsaqqqq-humble-house-taipei/events/",
+        "observed_at": "2027-01-02",
+        "media_type": "photos_page",
+        "venues": [
+          {
+            "venue": "5F 宴會廳全廳 Grand Ballroom",
+            "venue_group": "banquet",
+            "floor_plan_url": "https://www.humblehousehotels.com/zh-tw/websev?cat=page&id=122",
+            "area_sqm": 702,
+            "partition_count": 4,
+            "vip_room": true,
+            "theater_capacity": 720,
+            "schoolroom_capacity": 360,
+            "sections": [
+              {
+                "venue": "楓＋柏＋葵",
+                "area_sqm": 482,
+                "conference_capacity": 282,
+                "theater_capacity": 480,
+                "u_shape_capacity": 60
+              },
+              {
+                "venue": "葵＋蘭",
+                "area_sqm": 455,
+                "schoolroom_capacity": 264,
+                "theater_capacity": 480,
+                "u_shape_capacity": 60
+              },
+              {
+                "venue": "楓＋柏",
+                "area_sqm": 241,
+                "schoolroom_capacity": 150,
+                "theater_capacity": 240,
+                "u_shape_capacity": 40
+              },
+              {
+                "venue": "葵 The Sunflower",
+                "area_sqm": 234,
+                "reception_capacity": 250,
+                "schoolroom_capacity": 132,
+                "theater_capacity": 240,
+                "u_shape_capacity": 51
+              },
+              {
+                "venue": "蘭 The Orchid",
+                "area_sqm": 221,
+                "reception_capacity": 250,
+                "schoolroom_capacity": 132,
+                "theater_capacity": 240,
+                "u_shape_capacity": 51
+              },
+              {
+                "venue": "楓 The Maple",
+                "area_sqm": 158,
+                "reception_capacity": 80,
+                "schoolroom_capacity": 105,
+                "theater_capacity": 160,
+                "u_shape_capacity": 33
+              },
+              {
+                "venue": "柏 The Cypress",
+                "area_sqm": 82,
+                "reception_capacity": 50,
+                "schoolroom_capacity": 45,
+                "theater_capacity": 80,
+                "u_shape_capacity": 27
+              }
+            ]
+          }
+        ]
+      },
       "source_urls": [
         "https://www.humblehousehotels.com/zh-tw/websev?cat=page&id=16",
         "https://www.humblehousehotels.com/zh-tw/websev?cat=page&id=15",
@@ -3698,7 +3771,8 @@
         "https://www.humblehousehotels.com/en/websev?cat=page&id=17",
         "https://www.humblehousehotels.com/en/websev?cat=page&id=16",
         "https://www.humblehousehotels.com/en/websev?cat=page&id=15",
-        "https://www.humblehousehotels.com/en/websev?cat=restaurant&id=1"
+        "https://www.humblehousehotels.com/en/websev?cat=restaurant&id=1",
+        "https://www.humblehousehotels.com/zh-tw/websev?cat=page&id=122"
       ]
     },
     {

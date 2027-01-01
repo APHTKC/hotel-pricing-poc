@@ -10,6 +10,7 @@ def test_benchmark_venue_evidence_and_counts():
     profiles = json.loads(Path("public/data/hotel_profiles.json").read_bytes())["profiles"]
     evidence = {p["hotel_id"]: p["banquet_evidence"] for p in profiles if "banquet_evidence" in p}
     for hotel, count in {
+        "humble_house_taipei": 1,
         "capella_taipei": 1, "intercontinental_taipei": 1, "regent_taipei": 2,
         "mo_taipei": 2, "grand_hyatt_taipei": 2, "w_taipei": 2,
         "shangrila_taipei": 2, "taipei_marriott": 2, "sheraton_grand_taipei": 3,
@@ -45,6 +46,9 @@ const data=JSON.parse(require('fs').readFileSync('public/data/hotel_profiles.jso
 const render=id=>banquetDetail(data.profiles.find(p=>p.hotel_id===id));
 for(const langCode of Object.keys(locale)){
   global.lang=langCode;
+  const hh=render('humble_house_taipei');
+  assert.ok(hh.includes('702') && hh.includes('The Cypress') && hh.includes('720') && hh.includes('360'));
+  assert.ok(hh.includes('id=122') && hh.includes('tsaqqqq-humble-house-taipei/events/'));
   const pdc=render('palais_de_chine');
   assert.ok(pdc.includes('5F 亮廳 Grand Hall') && pdc.includes('5 m') && pdc.includes('>32</td>'));
   assert.ok(pdc.includes('1QIHX8d7gJT1yt3d4V-UTILjk0fDbMqK6') && pdc.includes('pdc_tw/rooms/grandhall'));
@@ -221,3 +225,14 @@ def test_palais_de_chine_keeps_wedding_tables_separate_from_general_capacity():
     assert {evidence["source_url"], hall["source_url"], hall["floor_plan_url"]} <= set(hotel["source_urls"])
     assert hall["ceiling_m"] == 5 and hall["chinese_banquet_round_tables"] == 32
     assert "banquet_capacity" not in hall
+
+
+def test_humble_house_layouts_do_not_infer_banquet_guests_or_sum_partitions():
+    profiles = json.loads(Path("public/data/hotel_profiles.json").read_bytes())["profiles"]
+    hotel = next(p for p in profiles if p["hotel_id"] == "humble_house_taipei")
+    hall = hotel["banquet_evidence"]["venues"][0]
+    assert (hall["area_sqm"], hall["partition_count"]) == (702, 4)
+    assert (hall["theater_capacity"], hall["schoolroom_capacity"]) == (720, 360)
+    assert [s["area_sqm"] for s in hall["sections"]] == [482, 455, 241, 234, 221, 158, 82]
+    for venue in [hall, *hall["sections"]]:
+        assert "banquet_capacity" not in venue and "chinese_banquet_round_tables" not in venue

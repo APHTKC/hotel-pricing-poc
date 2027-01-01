@@ -239,6 +239,8 @@ assert.ok(!result.hits.some(x=>x.h.id==='intercontinental_taipei'));
 assert.deepEqual(result.hits.map(x=>x.capacity),result.hits.map(x=>x.capacity).sort((a,b)=>a-b));
 assert.ok(search('Taipei theater banquet 950 guests').hits.some(x=>x.venue==='MEGA'));
 assert.ok(!search('台北の宴会場 ９５０名').hits.some(x=>x.venue==='MEGA'));
+assert.ok(search('Taipei theater banquet 720 guests').hits.some(x=>x.h.id==='humble_house_taipei'));
+assert.ok(!search('台北宴會廳 50 人').hits.some(x=>x.h.id==='humble_house_taipei'));
 assert.ok(search('台北宴會廳 32 桌').hits.some(x=>x.h.id==='palais_de_chine'));
 assert.ok(!search('台北宴會廳 33 桌').hits.some(x=>x.h.id==='palais_de_chine'));
 assert.ok(!search('台北宴會廳 320 人').hits.some(x=>x.h.id==='palais_de_chine'));
