@@ -1,7 +1,7 @@
 from datetime import date, datetime, timedelta
 
 from config.loader import load_hotels
-from scripts.taipei_luxury import coverage, pilot_report, report, source_report
+from scripts.taipei_luxury import coverage, freshness_report, pilot_report, report, source_report
 
 NOW = datetime.fromisoformat("2026-12-18T00:30:00+08:00")
 KEY = "mo_taipei"
@@ -620,3 +620,26 @@ def test_recovery_requires_valid_link_and_eligible_official_quote():
         {"queried_at": "2026-12-17T16:31:00Z"}, {"queried_at": "2026-12-16T04:29:59Z"},
     ))
     assert coverage(rows, NOW, "current")[KEY]["new"] == 0
+
+
+def test_watch_freshness_separates_unpriced_overdue_and_first_success():
+    names = {KEY: "MO", "w_taipei": "W", "intercontinental_taipei": "IC", "regent_taipei": "R"}
+    rows = [quote(), quote(hotel_id="w_taipei", source_platform="booking_com"),
+            quote(hotel_id="intercontinental_taipei", queried_at=(NOW - timedelta(hours=72)).isoformat(), run_id="old"),
+            quote(hotel_id="regent_taipei", queried_at=(NOW - timedelta(hours=73)).isoformat(), run_id="old")]
+    stats = coverage(rows, NOW, "current")
+    result = freshness_report({key: stats[key] for key in names}, names, NOW)
+    assert "共 4 館，近 72 小時有官網紀錄 2 館" in result
+    assert "本批恢復（0 館）" in result
+    assert "仍逾 72 小時（1 館）：R" in result
+    assert "無符合條件的官網紀錄（1 館）：W" in result
+
+
+def test_recovery_gap_uses_first_new_quote_and_most_recent_prior_run():
+    rows = [quote(), quote(run_id="supplement:morning:current", queried_at=(NOW - timedelta(hours=1)).isoformat()),
+            quote(run_id="old", queried_at=(NOW - timedelta(hours=100)).isoformat())]
+    for seconds in (0, 1):
+        prior = quote(run_id="morning", queried_at=(NOW - timedelta(hours=73, seconds=seconds)).isoformat())
+        stats = coverage([prior, *rows], NOW, "current")
+        result = freshness_report({KEY: stats[KEY]}, {KEY: "MO"}, NOW)
+        assert f"本批恢復（{seconds} 館）" in result

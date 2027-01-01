@@ -30,7 +30,7 @@ FLOORS = (8000, 10000, 15000, 20000)
 def coverage(rows, now, run_id):
     today = now.astimezone(TAIPEI).date()
     week = {today - timedelta(days=i) for i in range(7)}
-    stats = {key: dict(missing_days=week.copy(), weekly_leads={d: set() for d in week}, new=0, today_leads=set(), dates={}, prices=[], official=None, ota=None, ota_dates={}, official_dates_24h=set()) for key in WATCH}
+    stats = {key: dict(missing_days=week.copy(), weekly_leads={d: set() for d in week}, new=0, first_new=None, prior_official=None, today_leads=set(), dates={}, prices=[], official=None, ota=None, ota_dates={}, official_dates_24h=set()) for key in WATCH}
     for row in rows:
         item = stats.get(row.get("hotel_id"))
         if item is None or row.get("status") != "live":
@@ -58,6 +58,9 @@ def coverage(rows, now, run_id):
             continue
         if item["official"] is None or queried > item["official"]:
             item["official"] = queried
+        current = collected_by_run(row, run_id)
+        if not current and (item["prior_official"] is None or queried > item["prior_official"]):
+            item["prior_official"] = queried
         query_day = queried.astimezone(TAIPEI).date()
         if stay > query_day:
             item["missing_days"].discard(query_day)
@@ -66,7 +69,9 @@ def coverage(rows, now, run_id):
         if query_day == today and stay > today:
             item["today_leads"].add((stay - today).days)
         if now - queried <= timedelta(hours=36) and stay > today:
-            if collected_by_run(row, run_id):
+            if current:
+                if item["first_new"] is None or queried < item["first_new"]:
+                    item["first_new"] = queried
                 item["new"] += 1
             if now - queried <= timedelta(hours=24):
                 item["official_dates_24h"].add(stay)
@@ -74,6 +79,29 @@ def coverage(rows, now, run_id):
             minimums[stay] = min(price, minimums.get(stay, price))
             item["prices"].append(price)
     return stats
+
+
+def freshness_report(stats, names, now):
+    """Measure quote gaps across the fixed watch list, including disabled sources."""
+    limit = timedelta(hours=72)
+    overdue, missing, recovered = [], [], []
+    for key, item in stats.items():
+        latest = item["official"]
+        if latest is None:
+            missing.append(names[key])
+        elif now - latest > limit:
+            overdue.append(names[key])
+        elif item["first_new"] and item["prior_official"] and item["first_new"] - item["prior_official"] > limit:
+            recovered.append(names[key])
+    recent = len(stats) - len(overdue) - len(missing)
+    lines = [
+        "### 台北追蹤名單官網查價間隔",
+        f"共 {len(stats)} 館，近 72 小時有官網紀錄 {recent} 館。按查價時間統計，入住日可能已過。",
+        "恢復指本批首筆有效未來入住報價距前批最後一筆官網紀錄超過 72 小時。首次取得報價另計入近期館數。",
+    ]
+    for label, group in (("本批恢復", recovered), ("仍逾 72 小時", overdue), ("無符合條件的官網紀錄", missing)):
+        lines.append(f"- {label}（{len(group)} 館）：{'、'.join(group) or '無'}")
+    return "\n".join(lines)
 
 
 def report(stats, names, lead_days=()):
@@ -446,6 +474,7 @@ if __name__ == "__main__":
     regular = parse_lead_days(os.environ["LEAD_DAYS"]) if os.getenv("LEAD_DAYS") else ()
     print(report(stats, names, regular))
     hotels = load_hotels()
+    print(freshness_report(stats, names, now))
     print(pilot_report(stats, names, hotels, regular, now.astimezone(TAIPEI).date()))
     health = Path("data/adapter_health.json")
     adapters = json.loads(health.read_bytes())["adapters"] if health.exists() else {}
