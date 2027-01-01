@@ -18,12 +18,20 @@ from storage.factory import get_store
 logger = logging.getLogger(__name__)
 
 
+class OTAJobResult(JobResult):
+    skip_reasons: list[str]
+    mapped_hotels: list[str]
+    attempts: dict[str, int]
+    matched_rows: dict[str, int]
+    provider_stop_http: int | None = None
+
+
 async def run_ota_rates(
     settings: Settings | None = None,
     health_store: AdapterHealthStore | None = None,
     *,
     started_at: datetime | None = None,
-) -> JobResult:
+) -> OTAJobResult:
     settings = settings or get_settings()
     logging.basicConfig(level=settings.log_level)
     started = started_at or utc_now()
@@ -32,9 +40,10 @@ async def run_ota_rates(
     started = started.astimezone(UTC)
     if settings.demo_mode:
         logger.info("Skipping live OTA collection in demo mode")
-        return JobResult(
+        return OTAJobResult(
             started_at=started, finished_at=utc_now(), observations=0,
             failures=[], storage_backend=settings.storage_backend,
+            skip_reasons=["demo"], mapped_hotels=[], attempts={}, matched_rows={},
         )
     run_id = settings.rate_run_id.strip() or str(uuid4())
     scheduled_for = started
@@ -49,12 +58,18 @@ async def run_ota_rates(
         settings.ota_config_path, "booking_com"
     )
 
+    attempts = Counter()
+    matched_rows = Counter()
+    stop_http = None
+    reasons = []
     if not enabled:
-        logger.info("Booking.com OTA collection is disabled")
-    elif not settings.booking_com_api_key or not settings.booking_com_affiliate_id:
-        logger.info("Booking.com OTA collection skipped: partner credentials are not configured")
-    elif not mappings:
-        logger.info("Booking.com OTA collection skipped: no property IDs are mapped")
+        reasons.append("disabled")
+    if not settings.booking_com_api_key or not settings.booking_com_affiliate_id:
+        reasons.append("credentials_missing")
+    if not mappings:
+        reasons.append("no_mappings")
+    if reasons:
+        logger.info("Booking.com OTA collection skipped: %s", ", ".join(reasons))
     else:
         hotels = resolve_ota_hotels(settings.ota_config_path, load_hotels(), set(mappings))
         property_counts = Counter(mappings.values())
@@ -64,7 +79,6 @@ async def run_ota_rates(
             settings.ota_booker_country,
         )
         try:
-            stop_provider = False
             for hotel_id, property_id in mappings.items():
                 hotel = hotels.get(hotel_id)
                 if hotel is None:
@@ -94,6 +108,7 @@ async def run_ota_rates(
                     check_in = hotel_today + timedelta(days=lead_days)
                     request_started = perf_counter()
                     try:
+                        attempts[hotel_id] += 1
                         rows = await provider.fetch_rates(
                             hotel, property_id, check_in, check_in + timedelta(days=1)
                         )
@@ -128,6 +143,7 @@ async def run_ota_rates(
                                 "error": f"Excluded {len(rows) - len(matching)} mismatched OTA rows",
                             })
                         consecutive_failures = 0
+                        matched_rows[hotel_id] += len(matching)
                         observations.extend(
                             row.model_copy(
                                 update={
@@ -150,7 +166,7 @@ async def run_ota_rates(
                         consecutive_failures += 1
                         if status_code in {401, 403, 429}:
                             logger.error("Booking.com provider stopped after HTTP %s", status_code)
-                            stop_provider = True
+                            stop_http = status_code
                             break
                         if isinstance(exc, PropertyIdentityError):
                             break
@@ -166,7 +182,7 @@ async def run_ota_rates(
                                 hotel_id,
                             )
                             break
-                if stop_provider:
+                if stop_http:
                     break
         finally:
             try:
@@ -180,10 +196,15 @@ async def run_ota_rates(
                 })
 
     written = get_store(settings).append(observations)
-    return JobResult(
+    return OTAJobResult(
         started_at=started,
         finished_at=utc_now(),
         observations=written,
+        skip_reasons=reasons,
+        mapped_hotels=list(mappings),
+        attempts=dict(attempts),
+        matched_rows=dict(matched_rows),
+        provider_stop_http=stop_http,
         failures=failures,
         storage_backend=settings.storage_backend,
     )

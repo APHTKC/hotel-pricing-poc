@@ -7,6 +7,7 @@ import pytest
 from app.models import Hotel
 from app.settings import Settings
 from jobs import ota_rates
+from scripts.run_ota_once import partner_summary
 
 
 class MemoryStore:
@@ -113,6 +114,9 @@ def test_ota_job_stops_provider_after_auth_failure(monkeypatch, tmp_path, status
 
     result = asyncio.run(ota_rates.run_ota_rates(_settings(tmp_path)))
 
+    assert result.provider_stop_http == status
+    assert result.attempts == {"a": 1}
+    assert f"HTTP {status}" in partner_summary(result)
     assert UnauthorizedProvider.instance.calls == 1
     assert UnauthorizedProvider.instance.closed is True
     assert result.observations == 0
@@ -188,6 +192,8 @@ def test_ota_job_uses_hotel_local_date_and_normalizes_lead_days(monkeypatch, tmp
         "2026-10-08",
         "2026-10-14",
     ]
+    assert result.attempts == {"a": 2}
+    assert result.matched_rows == ({} if mode == "invalid" else {"a": 2})
     if mode == "invalid":
         assert not store.rows and len(result.failures) == 2
         return
@@ -252,6 +258,7 @@ def test_partner_mappings_resolve_ic_and_w_without_enabling_direct_collection(mo
     result = asyncio.run(ota_rates.run_ota_rates(
         settings, started_at=datetime(2026, 12, 29, 16, 30, tzinfo=UTC),
     ))
+    assert partner_summary(result).count("|1|0|查無報價|") == 2
     calls = [c.args for c in provider.fetch_rates.await_args_list]
     assert [(h.id, h.enabled, pid) for h, pid, *_ in calls] == [
         ("intercontinental_taipei", False, "101"), ("w_taipei", False, "102"),
@@ -311,3 +318,33 @@ def test_property_mismatch_skips_remaining_dates_for_that_hotel(monkeypatch, tmp
     result = asyncio.run(ota_rates.run_ota_rates(_settings(tmp_path)))
     assert [call.args[1] for call in provider.fetch_rates.await_args_list] == ["1", "2"]
     assert not result.observations and len(result.failures) == 2
+
+
+def test_partner_summary_reports_all_missing_prerequisites(monkeypatch, tmp_path):
+    settings = _settings(tmp_path).model_copy(update={"booking_com_api_key": ""})
+    monkeypatch.setattr(ota_rates, "load_ota_property_mappings", lambda *args: (True, {}))
+    monkeypatch.setattr(ota_rates, "get_store", lambda settings: MemoryStore())
+    monkeypatch.setattr(ota_rates, "BookingComProvider", lambda *args: pytest.fail("unexpected API"))
+    result = asyncio.run(ota_rates.run_ota_rates(settings))
+    summary = partner_summary(result)
+    assert "缺少合作憑證、未設定飯店對應" in summary
+    assert summary.count("|0|0|未設定對應|") == 2
+    assert "查無報價" not in summary
+
+
+@pytest.mark.parametrize("reason, expected", [
+    ("Cooldown active until private", "冷卻中"),
+    ("Invalid Booking.com property ID private", "設定異常"),
+])
+def test_partner_summary_omits_sensitive_details_and_separates_writes(reason, expected):
+    now = datetime.now(UTC)
+    result = ota_rates.OTAJobResult(
+        started_at=now, finished_at=now, observations=1, storage_backend="local",
+        skip_reasons=[], mapped_hotels=["w_taipei", "intercontinental_taipei"],
+        attempts={"w_taipei": 2}, matched_rows={"w_taipei": 3},
+        failures=[{"hotel_id": "intercontinental_taipei", "lead_days": "", "error": reason}],
+    )
+    summary = partner_summary(result)
+    assert "符合條件 3 筆，實際寫入 1 筆" in summary
+    assert f"|0|0|{expected}|" in summary and "|2|3|已取得|" in summary
+    assert "private" not in summary
