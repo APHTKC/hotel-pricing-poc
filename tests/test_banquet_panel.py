@@ -14,7 +14,7 @@ def test_benchmark_venue_evidence_and_counts():
         "mo_taipei": 2, "grand_hyatt_taipei": 2, "w_taipei": 2,
         "shangrila_taipei": 2, "taipei_marriott": 2, "sheraton_grand_taipei": 3,
         "le_meridien_taipei": 1, "renaissance_taipei_shihlin": 1, "le_meridien_taichung": 2,
-        "kaohsiung_marriott": 1, "sheraton_hsinchu": 4, "okura_prestige_taipei": 2,
+        "kaohsiung_marriott": 1, "sheraton_hsinchu": 4, "okura_prestige_taipei": 2, "grand_hilai_taipei": 1,
     }.items():
         e = evidence[hotel]
         sources = next(p["source_urls"] for p in profiles if p["hotel_id"] == hotel)
@@ -44,6 +44,9 @@ const data=JSON.parse(require('fs').readFileSync('public/data/hotel_profiles.jso
 const render=id=>banquetDetail(data.profiles.find(p=>p.hotel_id===id));
 for(const langCode of Object.keys(locale)){
   global.lang=langCode;
+  const hilai=render('grand_hilai_taipei');
+  assert.ok(hilai.includes(venueLabels[lang][1]+' 1 ·'));
+  assert.ok(hilai.includes('鉑金廳 A+B+C') && hilai.includes('1,548') && hilai.includes('#page=2'));
   const okura=render('okura_prestige_taipei');
   assert.ok(okura.includes(venueLabels[lang][1]+' 2 ·'));
   assert.ok(okura.includes('(4)') && okura.includes('久和廳 II'));
@@ -149,3 +152,20 @@ def test_okura_ballroom_divisions_and_meeting_layouts():
     assert all(m["venue_group"] == "meeting" and m["schoolroom_capacity"] == 20 for m in meetings)
     plans = {v["floor_plan_url"] for v in [hall, *hall["sections"], *meetings]}
     assert len(plans) == 7 and plans.issubset(hotel["source_urls"])
+
+
+def test_hilai_full_venue_does_not_sum_combined_layouts_or_infer_guest_counts():
+    profiles = json.loads(Path("public/data/hotel_profiles.json").read_bytes())["profiles"]
+    hotel = next(p for p in profiles if p["hotel_id"] == "grand_hilai_taipei")
+    hall, = hotel["banquet_evidence"]["venues"]
+    assert hall["source_url"] == "https://taipei.grand-hilai.com.tw/wedding/"
+    assert hall["floor_plan_url"] == hotel["banquet_evidence"]["source_url"] + "#page=2"
+    assert (hall["area_sqm"], hall["banquet_capacity"], hall["chinese_banquet_round_tables"]) == (2216, 1200, 120)
+    assert "theater_capacity" not in hall
+    sections = {v["venue"]: v for v in hall["sections"]}
+    combined = sections["鉑金廳 A+B+C"]
+    assert (combined["area_sqm"], combined["chinese_banquet_round_tables"]) == (1550, 91)
+    assert (combined["theater_capacity"], combined["schoolroom_capacity"]) == (1548, 882)
+    assert [sections[f"鉑金{k}廳"]["chinese_banquet_round_tables"] for k in "ABC"] == [23, 35, 23]
+    assert sections["水晶D廳+E廳"]["chinese_banquet_round_tables"] == 8
+    assert all("banquet_capacity" not in section for section in sections.values())

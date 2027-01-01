@@ -488,6 +488,123 @@
           {"name_zh": "總統套房", "name_en": "Presidential Suite", "name_ja": "Presidential Suite", "size_sqm": 521}
         ]
       },
+      "banquet_evidence": {
+        "source_type": "official",
+        "source_url": "https://www.hilaibanquet.com/download/0526120916pt095990?open=1",
+        "observed_at": "2027-01-01",
+        "media_type": "plans_page",
+        "venues": [
+          {
+            "venue": "鉑金宴會廳（全場）",
+            "venue_group": "banquet",
+            "area_sqm": 2216,
+            "source_url": "https://taipei.grand-hilai.com.tw/wedding/",
+            "floor_plan_url": "https://www.hilaibanquet.com/download/0526120916pt095990?open=1#page=2",
+            "banquet_capacity": 1200,
+            "chinese_banquet_round_tables": 120,
+            "divisible": true,
+            "sections": [
+              {
+                "venue": "鉑金廳 A+B+C",
+                "area_sqm": 1550,
+                "ceiling_m": 7.5,
+                "chinese_banquet_round_tables": 91,
+                "theater_capacity": 1548,
+                "schoolroom_capacity": 882,
+                "reception_capacity": 1000
+              },
+              {
+                "venue": "鉑金A廳",
+                "area_sqm": 446,
+                "ceiling_m": 7.5,
+                "chinese_banquet_round_tables": 23,
+                "theater_capacity": 432,
+                "schoolroom_capacity": 234,
+                "reception_capacity": 350,
+                "u_shape_capacity": 69
+              },
+              {
+                "venue": "鉑金B廳",
+                "area_sqm": 661,
+                "ceiling_m": 7.5,
+                "chinese_banquet_round_tables": 35,
+                "theater_capacity": 684,
+                "schoolroom_capacity": 351,
+                "reception_capacity": 500,
+                "u_shape_capacity": 138
+              },
+              {
+                "venue": "鉑金C廳",
+                "area_sqm": 446,
+                "ceiling_m": 7.5,
+                "chinese_banquet_round_tables": 23,
+                "theater_capacity": 432,
+                "schoolroom_capacity": 234,
+                "reception_capacity": 350,
+                "u_shape_capacity": 69
+              },
+              {
+                "venue": "水晶A廳+B廳",
+                "area_sqm": 211,
+                "ceiling_m": 3.2,
+                "chinese_banquet_round_tables": 11,
+                "theater_capacity": 210,
+                "schoolroom_capacity": 105,
+                "reception_capacity": 120
+              },
+              {
+                "venue": "水晶A廳",
+                "area_sqm": 112,
+                "ceiling_m": 3.2,
+                "chinese_banquet_round_tables": 6,
+                "theater_capacity": 100,
+                "schoolroom_capacity": 60,
+                "reception_capacity": 50,
+                "u_shape_capacity": 30
+              },
+              {
+                "venue": "水晶B廳",
+                "area_sqm": 99,
+                "ceiling_m": 3.2,
+                "chinese_banquet_round_tables": 6,
+                "theater_capacity": 84,
+                "schoolroom_capacity": 45,
+                "reception_capacity": 50,
+                "u_shape_capacity": 30
+              },
+              {
+                "venue": "水晶D廳+E廳",
+                "area_sqm": 201,
+                "ceiling_m": 3.2,
+                "chinese_banquet_round_tables": 8,
+                "theater_capacity": 210,
+                "schoolroom_capacity": 105,
+                "reception_capacity": 120
+              },
+              {
+                "venue": "水晶D廳",
+                "area_sqm": 109,
+                "ceiling_m": 3.2,
+                "chinese_banquet_round_tables": 6,
+                "theater_capacity": 100,
+                "schoolroom_capacity": 60,
+                "reception_capacity": 50,
+                "u_shape_capacity": 30
+              },
+              {
+                "venue": "水晶E廳",
+                "area_sqm": 92,
+                "ceiling_m": 3.2,
+                "chinese_banquet_round_tables": 5,
+                "theater_capacity": 84,
+                "schoolroom_capacity": 45,
+                "reception_capacity": 50,
+                "u_shape_capacity": 30
+              }
+            ]
+          }
+        ]
+      },
       "source_urls": [
         "https://taipei.grand-hilai.com.tw/en/",
         "https://taipei.grand-hilai.com.tw/room/",
@@ -504,7 +621,10 @@
         "https://taipei.grand-hilai.com.tw/facilities/",
         "https://taipei.grand-hilai.com.tw/club-detail/infinity-swimming-pool/",
         "https://taipei.grand-hilai.com.tw/club-detail/sauna/",
-        "https://taipei.grand-hilai.com.tw/club-detail/fitness-center/"
+        "https://taipei.grand-hilai.com.tw/club-detail/fitness-center/",
+        "https://www.hilaibanquet.com/download/0526120916pt095990?open=1",
+        "https://taipei.grand-hilai.com.tw/wedding/",
+        "https://www.hilaibanquet.com/download/0526120916pt095990?open=1#page=2"
       ]
     },
     {
