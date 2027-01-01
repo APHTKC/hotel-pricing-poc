@@ -10,6 +10,7 @@ from zoneinfo import ZoneInfo
 from config.loader import load_hotels
 from jobs.daily_rates import PRIORITY_MIN_ADR_TWD, extra_stay_days, parse_lead_days, priority_nightly_price
 from services.pricing import nightly_adr_twd, one_night_arrival, standard_occupancy
+from services.rate_batches import collected_by_run
 from services.rate_parity import OTA_PLATFORMS
 from services.timezones import utc_now
 from storage.local_jsonl import iter_jsonl_records, jsonl_partition_paths
@@ -65,7 +66,7 @@ def coverage(rows, now, run_id):
         if query_day == today and stay > today:
             item["today_leads"].add((stay - today).days)
         if now - queried <= timedelta(hours=36) and stay > today:
-            if run_id and row.get("run_id") == run_id:
+            if collected_by_run(row, run_id):
                 item["new"] += 1
             if now - queried <= timedelta(hours=24):
                 item["official_dates_24h"].add(stay)

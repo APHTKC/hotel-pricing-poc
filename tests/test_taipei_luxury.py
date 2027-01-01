@@ -600,3 +600,23 @@ def test_mayfull_suite_package_does_not_infer_occupancy_from_two_breakfasts():
     assert "另加 10% 服務費及 5% 稅" in output and "2027/2/5–8 不適用" in output
     assert "活動至 2027-02-28，入住日未確認" in output
     assert "每房每晚 TWD" not in output
+
+
+def test_recovery_is_new_only_for_the_collecting_run():
+    rows = [quote(run_id="morning"), quote(run_id="supplement:morning:current", check_in="2026-12-20")]
+    item = coverage(rows, NOW, "current")[KEY]
+    assert "本批新增有效官網報價 1 筆。" in report({KEY: item}, {KEY: "MO"})
+    assert coverage(rows, NOW, "morning")[KEY]["new"] == 1
+    assert coverage(rows + [quote()], NOW, "current")[KEY]["new"] == 2
+
+
+def test_recovery_requires_valid_link_and_eligible_official_quote():
+    rows = [quote(run_id=value) for value in (
+        None, 42, "supplement::current", "supplement: :current", "supplement:current:current",
+        "supplement:parent:other", "supplement:a:b:current", "other:parent:current",
+    )]
+    rows.extend(quote(run_id="supplement:parent:current", **changes) for changes in (
+        {"source_platform": "booking_com"}, {"check_in": "2026-12-18"},
+        {"queried_at": "2026-12-17T16:31:00Z"}, {"queried_at": "2026-12-16T04:29:59Z"},
+    ))
+    assert coverage(rows, NOW, "current")[KEY]["new"] == 0

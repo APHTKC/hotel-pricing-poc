@@ -3,6 +3,23 @@
 from datetime import UTC, datetime, timedelta
 
 
+def collected_by_run(row: dict, run_id: str | None) -> bool:
+    """Credit an official supplement to its collector, never to its parent."""
+    stored = row.get("run_id")
+    if not run_id or not isinstance(stored, str):
+        return False
+    if stored == run_id:
+        return True
+    if row.get("source_platform") != "official":
+        return False
+    parts = stored.split(":")
+    return (
+        len(parts) == 3 and parts[0] == "supplement"
+        and all(part and part == part.strip() for part in parts[1:])
+        and parts[1] != parts[2] and parts[2] == run_id
+    )
+
+
 def linked_run_rows(rows: list[dict], latest: dict) -> list[dict]:
     """Keep exact runs by default. Only supplement:<parent>:<id> can extend a run."""
     run_id = latest["run_id"]
