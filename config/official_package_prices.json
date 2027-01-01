@@ -383,5 +383,63 @@
         "meal_plan": "含松鶴廳早餐及金龍餐廳晚餐各兩客"
       }
     ]
+  },
+  {
+    "hotel_id": "grand_hotel_taipei",
+    "source_type": "official",
+    "observed_at": "2027-01-01",
+    "currency": "TWD",
+    "source_url": "https://www.grand-hotel.org/TW/official/news-detail.aspx?gh=TP&id=2874",
+    "name": "圓苑餐廳一泊二食",
+    "stay_from": "2027-01-01",
+    "stay_through": "2027-03-31",
+    "terms": "週日至週四平日價，已含稅金及服務費。週五、週六及國定例假日每房每晚加收 NT$1,000。以兩人入住為原則，不能併用其他優惠",
+    "prices": [
+      {
+        "room": "精緻無窗客房",
+        "guests": 2,
+        "unit": "每房每晚",
+        "nights": 1,
+        "amount": 7160,
+        "starting": false,
+        "meal_plan": "含松鶴廳早餐及圓苑餐廳晚餐套餐各兩客"
+      },
+      {
+        "room": "高級客房",
+        "guests": 2,
+        "unit": "每房每晚",
+        "nights": 1,
+        "amount": 8160,
+        "starting": false,
+        "meal_plan": "含松鶴廳早餐及圓苑餐廳晚餐套餐各兩客"
+      },
+      {
+        "room": "豪華客房",
+        "guests": 2,
+        "unit": "每房每晚",
+        "nights": 1,
+        "amount": 8760,
+        "starting": false,
+        "meal_plan": "含松鶴廳早餐及圓苑餐廳晚餐套餐各兩客"
+      },
+      {
+        "room": "天際客房",
+        "guests": 2,
+        "unit": "每房每晚",
+        "nights": 1,
+        "amount": 9960,
+        "starting": false,
+        "meal_plan": "含松鶴廳早餐及圓苑餐廳晚餐套餐各兩客"
+      },
+      {
+        "room": "金龍客房",
+        "guests": 2,
+        "unit": "每房每晚",
+        "nights": 1,
+        "amount": 10560,
+        "starting": false,
+        "meal_plan": "含松鶴廳早餐及圓苑餐廳晚餐套餐各兩客"
+      }
+    ]
   }
 ]

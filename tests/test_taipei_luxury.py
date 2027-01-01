@@ -499,8 +499,8 @@ def test_grand_hotel_dual_meal_tariffs_do_not_expand_fixed_live_sample():
 
     offers = json.loads(Path("config/official_package_prices.json").read_bytes())
     grand = [o for o in offers if o["hotel_id"] == "grand_hotel_taipei"]
-    assert len(grand) == 1
-    assert grand[0]["source_url"] == "https://grand-hotel.org/TW/official/news-detail.aspx?gh=TP&id=2888"
+    assert sum(o["source_url"] == "https://grand-hotel.org/TW/official/news-detail.aspx?gh=TP&id=2888"
+               for o in grand) == 1
     names = {"grand_hotel_taipei": "台北圓山大飯店"}
     stats = coverage([], NOW, None)
     output = package_report(grand, names, date(2027, 3, 31), stats)
@@ -531,3 +531,26 @@ def test_overdue_details_sort_by_success_and_distinguish_expired_cooldown():
     assert "|無報價|2026-12-12 23:30:00|121|冷卻至 2026-12-18 01:30:00|" in table
     assert "|74|已結束 2026-12-18 00:30:00|" in table
     assert "|100|無有效冷卻時間|" in table
+
+
+def test_grand_yuan_yuan_tariffs_expire_and_remain_separate_from_other_meal_plans():
+    import json
+    from pathlib import Path
+    from scripts.taipei_luxury import package_report
+
+    offers = json.loads(Path("config/official_package_prices.json").read_bytes())
+    hotel = "grand_hotel_taipei"
+    names = {hotel: "台北圓山大飯店"}
+    grand = [o for o in offers if o["hotel_id"] == hotel]
+    yuan, = [o for o in grand if o["source_url"] == "https://www.grand-hotel.org/TW/official/news-detail.aspx?gh=TP&id=2874"]
+    assert [(p["room"], p["amount"]) for p in yuan["prices"]] == [
+        ("精緻無窗客房", 7160), ("高級客房", 8160), ("豪華客房", 8760), ("天際客房", 9960), ("金龍客房", 10560),
+    ]
+    assert not package_report([yuan], names, date(2026, 12, 31))
+    assert not package_report([yuan], names, date(2027, 4, 1))
+    output = package_report(grand, names, date(2027, 1, 1), coverage([], NOW, None))
+    rows = [line for line in output.splitlines() if "id=2874" in line]
+    assert len(rows) == 5 and "追蹤名單外另有公告價 1 館" in output
+    assert all("2 人，1 晚|每房每晚 TWD" in r and "含稅金及服務費" in r and "加收 NT$1,000" in r for r in rows)
+    assert "10,560|含松鶴廳早餐及圓苑餐廳晚餐" in output
+    assert "11,600|含松鶴廳早餐及金龍餐廳晚餐" in output
