@@ -581,3 +581,22 @@ def test_mayfull_multi_night_tariffs_keep_unconfirmed_billing_basis_out_of_live_
     stats = {hotel: {"dates": {}, "ota_dates": {}}}
     summary = package_report(mayfull, names, date(2027, 1, 1), stats)
     assert "（36 小時）0 館、OTA（24 小時）0 館、未過期公告價 1 館" in summary
+
+
+def test_mayfull_suite_package_does_not_infer_occupancy_from_two_breakfasts():
+    import json
+    from pathlib import Path
+    from scripts.taipei_luxury import package_report
+
+    offers = json.loads(Path("config/official_package_prices.json").read_bytes())
+    suite, = [o for o in offers if o["source_url"] == "https://www.grandmayfull.com/public/posts/1605"]
+    assert suite["hotel_id"] == "grand_mayfull_taipei"
+    assert not package_report([suite], {}, date(2026, 12, 31))
+    assert not package_report([suite], {}, date(2027, 3, 1))
+    output = package_report([suite], {}, date(2027, 2, 28))
+    assert "尊爵套房（一大床），人數未明，晚數未明|專案價 TWD 11,111|" in output
+    assert "皇家套房（一大床），人數未明，晚數未明|專案價 TWD 22,222|" in output
+    assert output.count("含早餐 2 客") == 2
+    assert "另加 10% 服務費及 5% 稅" in output and "2027/2/5–8 不適用" in output
+    assert "活動至 2027-02-28，入住日未確認" in output
+    assert "每房每晚 TWD" not in output

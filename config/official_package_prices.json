@@ -509,5 +509,35 @@
         "meal_plan": "不含早餐，可加購"
       }
     ]
+  },
+  {
+    "hotel_id": "grand_mayfull_taipei",
+    "source_type": "official",
+    "source_url": "https://www.grandmayfull.com/public/posts/1605",
+    "observed_at": "2027-01-01",
+    "name": "卓越五星．尊榮假期",
+    "campaign_through": "2027-02-28",
+    "currency": "TWD",
+    "terms": "限官網或電話預訂，另加 10% 服務費及 5% 稅。週日至週五適用，週六及連續假期每房每晚加收 NT$1,500。2026/12/30–31、2027/2/5–8 不適用，不得併用信用卡或其他優惠",
+    "prices": [
+      {
+        "room": "尊爵套房（一大床）",
+        "guests": null,
+        "nights": null,
+        "amount": 11111,
+        "unit": "專案價",
+        "breakfast_count": 2,
+        "starting": false
+      },
+      {
+        "room": "皇家套房（一大床）",
+        "guests": null,
+        "nights": null,
+        "amount": 22222,
+        "unit": "專案價",
+        "breakfast_count": 2,
+        "starting": false
+      }
+    ]
   }
 ]
