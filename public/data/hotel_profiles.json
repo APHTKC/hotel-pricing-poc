@@ -586,6 +586,113 @@
           {"name_zh": "總統套房", "name_en": "Royal Suite", "name_ja": "ロイヤルスイート", "size_sqm": 228}
         ]
       },
+      "banquet_evidence": {
+        "source_type": "official",
+        "source_url": "https://www.okurataipei.com.tw/meeting-detail/business/",
+        "observed_at": "2027-01-01",
+        "media_type": "plans_page",
+        "venues": [
+          {
+            "venue": "久和全廳",
+            "area_sqm": 356,
+            "ceiling_m": 4.1,
+            "banquet_capacity": 286,
+            "reception_capacity": 200,
+            "schoolroom_capacity": 150,
+            "theater_capacity": 320,
+            "floor_plan_url": "https://www.okurataipei.com.tw/download/Jiu-He-Quan-Ting/",
+            "venue_group": "banquet",
+            "source_url": "https://www.okurataipei.com.tw/hall/",
+            "divisible": true,
+            "partition_count": 2,
+            "sections": [
+              {
+                "venue": "久和廳 I",
+                "area_sqm": 202,
+                "ceiling_m": 4.1,
+                "banquet_capacity": 117,
+                "reception_capacity": 100,
+                "schoolroom_capacity": 100,
+                "theater_capacity": 180,
+                "floor_plan_url": "https://www.okurataipei.com.tw/download/Jiu-He-ITing/",
+                "conference_capacity": 40,
+                "u_shape_capacity": 36
+              },
+              {
+                "venue": "久和廳 II",
+                "area_sqm": 154,
+                "ceiling_m": 4.1,
+                "banquet_capacity": 104,
+                "reception_capacity": 100,
+                "schoolroom_capacity": 80,
+                "theater_capacity": 140,
+                "floor_plan_url": "https://www.okurataipei.com.tw/download/Jiu-HeII-Ting_Yan-Hui-Xing/",
+                "conference_capacity": 45,
+                "u_shape_capacity": 36
+              }
+            ]
+          },
+          {
+            "venue": "百禾廳",
+            "area_sqm": 150,
+            "banquet_capacity": 26,
+            "venue_group": "banquet",
+            "source_url": "https://www.okurataipei.com.tw/hall/"
+          },
+          {
+            "venue": "春熙廳",
+            "area_sqm": 37,
+            "ceiling_m": 4.1,
+            "banquet_capacity": 24,
+            "reception_capacity": 20,
+            "schoolroom_capacity": 20,
+            "theater_capacity": 30,
+            "floor_plan_url": "https://www.okurataipei.com.tw/download/Chun-Xi-Ting_Yan-Hui-Xing/",
+            "conference_capacity": 14,
+            "u_shape_capacity": 9,
+            "venue_group": "meeting"
+          },
+          {
+            "venue": "夏碧廳",
+            "area_sqm": 37,
+            "ceiling_m": 4.1,
+            "banquet_capacity": 24,
+            "reception_capacity": 20,
+            "schoolroom_capacity": 20,
+            "theater_capacity": 30,
+            "floor_plan_url": "https://www.okurataipei.com.tw/download/Xia-Bi-Ting_Yan-Hui-Xing/",
+            "conference_capacity": 14,
+            "u_shape_capacity": 9,
+            "venue_group": "meeting"
+          },
+          {
+            "venue": "秋宜廳",
+            "area_sqm": 37,
+            "ceiling_m": 4.1,
+            "banquet_capacity": 24,
+            "reception_capacity": 20,
+            "schoolroom_capacity": 20,
+            "theater_capacity": 30,
+            "floor_plan_url": "https://www.okurataipei.com.tw/download/Qiu-Yi-Ting_Yan-Hui-Xing/",
+            "conference_capacity": 14,
+            "u_shape_capacity": 9,
+            "venue_group": "meeting"
+          },
+          {
+            "venue": "冬余廳",
+            "area_sqm": 42,
+            "ceiling_m": 4.1,
+            "banquet_capacity": 24,
+            "reception_capacity": 20,
+            "schoolroom_capacity": 20,
+            "theater_capacity": 30,
+            "floor_plan_url": "https://www.okurataipei.com.tw/download/Dong-Yu-Ting_Yan-Hui-Xing/",
+            "conference_capacity": 14,
+            "u_shape_capacity": 9,
+            "venue_group": "meeting"
+          }
+        ]
+      },
       "source_urls": [
         "https://www.okurataipei.com.tw/dining-detail/yamazato/",
         "https://www.okurataipei.com.tw/dining-detail/toh-ka-lin/",
@@ -605,7 +712,16 @@
         "https://www.okurataipei.com.tw/en/room/",
         "https://www.okurataipei.com.tw/room/",
         "https://www.okurataipei.com.tw/jp/room/",
-        "https://www.taiwanstay.net.tw/TSA/web_page/TSA020200.jsp?hohi_id=824&lang2=cn"
+        "https://www.taiwanstay.net.tw/TSA/web_page/TSA020200.jsp?hohi_id=824&lang2=cn",
+        "https://www.okurataipei.com.tw/meeting-detail/business/",
+        "https://www.okurataipei.com.tw/hall/",
+        "https://www.okurataipei.com.tw/download/Jiu-He-Quan-Ting/",
+        "https://www.okurataipei.com.tw/download/Jiu-He-ITing/",
+        "https://www.okurataipei.com.tw/download/Jiu-HeII-Ting_Yan-Hui-Xing/",
+        "https://www.okurataipei.com.tw/download/Chun-Xi-Ting_Yan-Hui-Xing/",
+        "https://www.okurataipei.com.tw/download/Xia-Bi-Ting_Yan-Hui-Xing/",
+        "https://www.okurataipei.com.tw/download/Qiu-Yi-Ting_Yan-Hui-Xing/",
+        "https://www.okurataipei.com.tw/download/Dong-Yu-Ting_Yan-Hui-Xing/"
       ]
     },
     {

@@ -14,7 +14,7 @@ def test_benchmark_venue_evidence_and_counts():
         "mo_taipei": 2, "grand_hyatt_taipei": 2, "w_taipei": 2,
         "shangrila_taipei": 2, "taipei_marriott": 2, "sheraton_grand_taipei": 3,
         "le_meridien_taipei": 1, "renaissance_taipei_shihlin": 1, "le_meridien_taichung": 2,
-        "kaohsiung_marriott": 1, "sheraton_hsinchu": 4,
+        "kaohsiung_marriott": 1, "sheraton_hsinchu": 4, "okura_prestige_taipei": 2,
     }.items():
         e = evidence[hotel]
         sources = next(p["source_urls"] for p in profiles if p["hotel_id"] == hotel)
@@ -44,6 +44,10 @@ const data=JSON.parse(require('fs').readFileSync('public/data/hotel_profiles.jso
 const render=id=>banquetDetail(data.profiles.find(p=>p.hotel_id===id));
 for(const langCode of Object.keys(locale)){
   global.lang=langCode;
+  const okura=render('okura_prestige_taipei');
+  assert.ok(okura.includes(venueLabels[lang][1]+' 2 ·'));
+  assert.ok(okura.includes('(4)') && okura.includes('久和廳 II'));
+  assert.equal(okura.split('/download/').length-1,7);
   const w=render('w_taipei');
   assert.ok(w.includes(venueLabels[lang][1]+' 2 ·'));
   assert.ok(w.includes('(8)') && !w.split('<details>')[0].includes('STUDIO'));
@@ -128,3 +132,20 @@ assert.equal(compareVenues(selected,'banquet_capacity',805).length,0);
 assert.equal(compareVenues([{h:{},p:null}],'banquet_capacity',0).length,0);
 """
     subprocess.run(["node", "-"], input=script.encode(), check=True)
+
+
+def test_okura_ballroom_divisions_and_meeting_layouts():
+    profiles = json.loads(Path("public/data/hotel_profiles.json").read_bytes())["profiles"]
+    hotel = next(p for p in profiles if p["hotel_id"] == "okura_prestige_taipei")
+    chart = hotel["banquet_evidence"]
+    assert chart["source_url"] == "https://www.okurataipei.com.tw/meeting-detail/business/"
+    hall, small, *meetings = chart["venues"]
+    assert (hall["area_sqm"], hall["banquet_capacity"], hall["theater_capacity"]) == (356, 286, 320)
+    assert hall["partition_count"] == len(hall["sections"]) == 2
+    assert [(v["area_sqm"], v["banquet_capacity"]) for v in hall["sections"]] == [(202, 117), (154, 104)]
+    assert (small["area_sqm"], small["banquet_capacity"]) == (150, 26)
+    assert "theater_capacity" not in small
+    assert [m["area_sqm"] for m in meetings] == [37, 37, 37, 42]
+    assert all(m["venue_group"] == "meeting" and m["schoolroom_capacity"] == 20 for m in meetings)
+    plans = {v["floor_plan_url"] for v in [hall, *hall["sections"], *meetings]}
+    assert len(plans) == 7 and plans.issubset(hotel["source_urls"])

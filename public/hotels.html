@@ -391,6 +391,7 @@ function banquetDetail(profile){
     const parts=section?'':(v.sections||[]).map(part=>specs(part,true)).join('');
     if(!items.length&&!features.length&&!parts)return '';
     return '<div class="venue-spec"><strong>'+esc(v.venue)+'</strong>'+
+      (section&&v.floor_plan_url?' '+link(v.floor_plan_url,t[7]):'')+
       (features.length?'<div>'+features.join(' · ')+'</div>':'')+
       (items.length?'<dl>'+items.join('')+'</dl>':'')+
       (parts?'<small>'+layout[14]+'</small>'+parts:'')+'</div>';
