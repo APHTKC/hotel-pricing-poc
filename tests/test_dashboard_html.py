@@ -5252,3 +5252,27 @@ def test_hotel_profile_missing_fields_use_a_legend_and_combined_fees_stay_separa
     charge = hotel["combined_room_charge"]
     assert charge["percent"] == 15 and charge["source_type"] == "official"
     assert charge["source_url"].endswith("/room-detail/okura-prestige-room/")
+
+
+def test_marriott_official_room_links_and_published_terms():
+    data = Path("public/data")
+    hotel = next(h for h in json.loads((data / "hotel_profiles.json").read_bytes())["profiles"]
+                 if h["hotel_id"] == "taipei_marriott")
+    rooms = json.loads((data / "room_type_dimension.json").read_bytes())["room_types"]
+    expected = {"Classic Room": (10, 40), "Deluxe Room": (11, 40), "Premier Room": (81, 40),
+                "Homey Room": (13, 51), "Privilege Room": (14, 40), "Comfort Suite": (16, 65),
+                "Brilliant Suite": (18, 80)}
+    actual = {r["name_en"]: r for r in rooms if r["hotel_id"] == "taipei_marriott"}
+    assert actual.keys() == expected.keys()
+    for name, (page, area) in expected.items():
+        url = f"https://www.taipeimarriott.com.tw/websev?cat=page&id={page}"
+        assert url in hotel["source_urls"]
+        assert actual[name]["size_sqm"] == area
+        assert actual[name]["evidence"]["source_url"] == url
+        assert actual[name]["evidence"]["source_type"] == "official"
+    for lang in ("zh", "en", "ja"):
+        assert "5.5%" in hotel[f"service_charge_note_{lang}"]
+    assert "萬豪套房" in hotel["lounge"]["access_zh"]
+    html = Path("public/hotels.html").read_text(encoding="utf8")
+    assert "${roomSourceLabel(r)}" in html
+    assert "evidence?.source_type!=='official'" in html
