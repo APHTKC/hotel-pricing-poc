@@ -120,7 +120,7 @@ def test_ota_job_stops_provider_after_auth_failure(monkeypatch, tmp_path, status
     assert result.failures[0]["hotel_id"] == "a"
 
 
-@pytest.mark.parametrize("mode", ["valid", "mixed", "invalid"])
+@pytest.mark.parametrize("mode", ["valid", "mixed", "invalid", "cleanup"])
 def test_ota_job_uses_hotel_local_date_and_normalizes_lead_days(monkeypatch, tmp_path, mode):
     class SuccessfulProvider:
         instance = None
@@ -156,7 +156,7 @@ def test_ota_job_uses_hotel_local_date_and_normalizes_lead_days(monkeypatch, tmp
                     status=ScrapeStatus.LIVE,
                 )
             ]
-            if mode == "valid":
+            if mode in ("valid", "cleanup"):
                 return rows
             invalid = [rows[0].model_copy(update=change) for change in (
                 {"hotel_id": "b"}, {"source_property_id": "2"}, {"source_platform": "official"},
@@ -166,7 +166,8 @@ def test_ota_job_uses_hotel_local_date_and_normalizes_lead_days(monkeypatch, tmp
             return invalid + rows if mode == "mixed" else invalid
 
         async def close(self):
-            return None
+            if mode == "cleanup":
+                raise RuntimeError("secret")
 
     store = MemoryStore()
     monkeypatch.setattr(
@@ -190,6 +191,11 @@ def test_ota_job_uses_hotel_local_date_and_normalizes_lead_days(monkeypatch, tmp
     if mode == "invalid":
         assert not store.rows and len(result.failures) == 2
         return
+    if mode == "cleanup":
+        assert result.observations == 2
+        assert result.failures == [{
+            "hotel_id": "booking_com", "lead_days": "", "error": "Provider cleanup failed (RuntimeError)",
+        }]
     if mode == "mixed":
         assert [f["error"] for f in result.failures] == ["Excluded 10 mismatched OTA rows"] * 2
     assert [row.lead_days for row in store.rows] == [1, 7]

@@ -169,7 +169,15 @@ async def run_ota_rates(
                 if stop_provider:
                     break
         finally:
-            await provider.close()
+            try:
+                await provider.close()
+            except Exception as exc:
+                # Preserve validated rows without changing availability or cooldown state.
+                failures.append({
+                    "hotel_id": "booking_com",
+                    "lead_days": "",
+                    "error": f"Provider cleanup failed ({type(exc).__name__})",
+                })
 
     written = get_store(settings).append(observations)
     return JobResult(

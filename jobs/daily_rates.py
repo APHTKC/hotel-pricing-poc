@@ -443,7 +443,15 @@ async def run_daily_rates(
                         )
                         break
         finally:
-            await scraper.close()
+            try:
+                await scraper.close()
+            except Exception as exc:
+                # Preserve validated rows without changing availability or cooldown state.
+                failures.append({
+                    "hotel_id": hotel.id,
+                    "lead_days": "",
+                    "error": f"Scraper cleanup failed ({type(exc).__name__})",
+                })
 
     written = get_store(settings).append(observations)
     return JobResult(

@@ -228,10 +228,14 @@ def test_capella_revisits_two_check_in_dates_on_consecutive_days(monkeypatch, tm
     assert [failure["lead_days"] for failure in limited.failures] == ["7", "8"]
 
 
+@pytest.mark.parametrize("cleanup_error", [False, True])
 @pytest.mark.parametrize("hour, expected", [(15, [1, 7]), (16, [0, 6])])
-def test_daily_job_assigns_one_run_id_and_schedule_to_all_rows(monkeypatch, tmp_path, hour, expected):
+def test_daily_job_assigns_one_run_id_and_schedule_to_all_rows(monkeypatch, tmp_path, hour, expected, cleanup_error):
     queried = datetime(2026, 10, 7, hour, tzinfo=UTC)
     class SuccessfulScraper:
+        def __init__(self, first):
+            self.first = first
+
         async def fetch_rates(self, hotel, check_in, check_out, adults=2):
             from decimal import Decimal
 
@@ -258,7 +262,8 @@ def test_daily_job_assigns_one_run_id_and_schedule_to_all_rows(monkeypatch, tmp_
             ]
 
         async def close(self):
-            return None
+            if cleanup_error and self.first:
+                raise RuntimeError("secret")
 
     hotel = Hotel(
         id="hotel",
@@ -270,11 +275,13 @@ def test_daily_job_assigns_one_run_id_and_schedule_to_all_rows(monkeypatch, tmp_
         adapter="test",
     )
     store = MemoryStore()
-    monkeypatch.setattr(daily_rates, "load_hotels", lambda: [hotel])
-    monkeypatch.setattr(daily_rates, "get_scraper", lambda *args: SuccessfulScraper())
+    hotels = [hotel, hotel.model_copy(update={"id": "second"})]
+    scrapers = iter([SuccessfulScraper(True), SuccessfulScraper(False)])
+    monkeypatch.setattr(daily_rates, "load_hotels", lambda: hotels)
+    monkeypatch.setattr(daily_rates, "get_scraper", lambda *args: next(scrapers))
     monkeypatch.setattr(daily_rates, "get_store", lambda settings: store)
 
-    asyncio.run(daily_rates.run_daily_rates(
+    result = asyncio.run(daily_rates.run_daily_rates(
         Settings(
             demo_mode=False,
             lead_days="1,7",
@@ -285,11 +292,17 @@ def test_daily_job_assigns_one_run_id_and_schedule_to_all_rows(monkeypatch, tmp_
         started_at=datetime(2026, 10, 7, 15, 0, tzinfo=UTC),
     ))
 
-    assert len(store.rows) == 2
+    assert result.observations == 4
+    assert [row.hotel_id for row in store.rows] == ["hotel", "hotel", "second", "second"]
+    assert result.failures == ([{
+        "hotel_id": "hotel", "lead_days": "", "error": "Scraper cleanup failed (RuntimeError)",
+    }] if cleanup_error else [])
+    health = json.loads((tmp_path / "health.json").read_bytes())["adapters"]
+    assert all(r["last_status"] == "success" and not r["cooldown_until"] for r in health.values())
     assert {row.run_id for row in store.rows} == {"workflow-123"}
     assert all(row.scheduled_for is not None for row in store.rows)
-    assert [row.check_in.isoformat() for row in store.rows] == ["2026-10-08", "2026-10-14"]
-    assert [row.lead_days for row in store.rows] == expected
+    assert [row.check_in.isoformat() for row in store.rows] == ["2026-10-08", "2026-10-14"] * 2
+    assert [row.lead_days for row in store.rows] == expected * 2
 
 
 def test_daily_job_skips_supplemental_weekly_hotels_outside_sunday(monkeypatch, tmp_path):
