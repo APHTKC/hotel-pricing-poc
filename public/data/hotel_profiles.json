@@ -3301,6 +3301,44 @@
           {"name_zh": "特別室套房", "name_en": "Grand Special Suite", "name_ja": "スペシャルスイート", "size_sqm": 105, "room_count": 1}
         ]
       },
+      "banquet_evidence": {
+        "source_type": "official",
+        "source_url": "https://www.kagaya.com.tw/banquet-meeting/",
+        "observed_at": "2027-01-02",
+        "media_type": "photos_page",
+        "venues": [
+          {
+            "venue": "山嵐廳",
+            "venue_group": "banquet",
+            "area_sqm": 71.2,
+            "source_url": "https://www.kagaya.com.tw/banquet-meeting/yamaarashi-hall/"
+          },
+          {
+            "venue": "松風廳",
+            "venue_group": "banquet",
+            "area_sqm": 100.2,
+            "source_url": "https://www.kagaya.com.tw/banquet-meeting/matukaze-hall/"
+          },
+          {
+            "venue": "青雲廳",
+            "venue_group": "banquet",
+            "area_sqm": 74.85,
+            "source_url": "https://www.kagaya.com.tw/banquet-meeting/aogumo-hall/"
+          },
+          {
+            "venue": "初雪廳",
+            "venue_group": "banquet",
+            "area_sqm": 41.14,
+            "source_url": "https://www.kagaya.com.tw/banquet-meeting/hatuyuki-hall/"
+          },
+          {
+            "venue": "喜雨廳",
+            "venue_group": "banquet",
+            "area_sqm": 103.8,
+            "source_url": "https://www.kagaya.com.tw/banquet-meeting/kiu-hall/"
+          }
+        ]
+      },
       "source_urls": [
         "https://www.kagaya.com.tw/traffic/",
         "https://www.kagaya.com.tw/news/%E8%BE%B2%E6%9B%86%E6%98%A5%E7%AF%80%E5%B0%88%E6%A1%88/",
@@ -3316,7 +3354,13 @@
         "https://www.kagaya.com.tw/dining/",
         "https://www.kagaya.com.tw/wp-content/uploads/2025/03/%E5%AE%A2%E6%88%BF%E6%8C%87%E5%8D%97%E6%95%B8%E4%BD%8D%E7%89%88_%E8%8B%B1%E6%96%87_202503.pdf",
         "https://www.kagaya.com.tw/news/%E9%AB%98%E6%A8%99%E6%BA%96%E5%AE%89%E5%BF%83%E4%BD%8F%E6%88%BF%E7%92%B0%E5%A2%83-%E7%8D%A8%E7%AB%8B%E7%A9%BA%E8%AA%BF%E7%B3%BB%E7%B5%B1/",
-        "https://www.taiwanstay.net.tw/TSA/web_page/TSA020200.jsp?hohi_id=17412"
+        "https://www.taiwanstay.net.tw/TSA/web_page/TSA020200.jsp?hohi_id=17412",
+        "https://www.kagaya.com.tw/banquet-meeting/",
+        "https://www.kagaya.com.tw/banquet-meeting/yamaarashi-hall/",
+        "https://www.kagaya.com.tw/banquet-meeting/matukaze-hall/",
+        "https://www.kagaya.com.tw/banquet-meeting/aogumo-hall/",
+        "https://www.kagaya.com.tw/banquet-meeting/hatuyuki-hall/",
+        "https://www.kagaya.com.tw/banquet-meeting/kiu-hall/"
       ]
     },
     {

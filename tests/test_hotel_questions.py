@@ -154,6 +154,8 @@ def test_banquet_questions_distinguish_capacity_and_conflicting_areas():
     run_questions("""
 const {profiles}=JSON.parse(require('fs').readFileSync('public/data/hotel_profiles.json','utf8'));
 const ask=(id,q)=>HotelQuestions.profileFacts(profiles.find(p=>p.hotel_id===id),intent(q),'zh');
+const kagaya=ask('radium_kagaya_taipei','加賀屋宴會廳面積');
+assert.ok(kagaya.some(v=>v.title==='初雪廳' && v.note.includes('41.14 m²') && v.url.endsWith('/hatuyuki-hall/')));
 const pdc=ask('palais_de_chine','君品宴會廳桌數');
 assert.ok(pdc[1].note.includes('中式圓桌數 32') && !pdc[1].note.includes('宴會人數'));
 const mf=ask('grand_mayfull_taipei','美福宴會廳面積');

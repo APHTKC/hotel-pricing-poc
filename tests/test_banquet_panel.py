@@ -10,6 +10,7 @@ def test_benchmark_venue_evidence_and_counts():
     profiles = json.loads(Path("public/data/hotel_profiles.json").read_bytes())["profiles"]
     evidence = {p["hotel_id"]: p["banquet_evidence"] for p in profiles if "banquet_evidence" in p}
     for hotel, count in {
+        "radium_kagaya_taipei": 5,
         "humble_house_taipei": 1,
         "capella_taipei": 1, "intercontinental_taipei": 1, "regent_taipei": 2,
         "mo_taipei": 2, "grand_hyatt_taipei": 2, "w_taipei": 2,
@@ -46,6 +47,9 @@ const data=JSON.parse(require('fs').readFileSync('public/data/hotel_profiles.jso
 const render=id=>banquetDetail(data.profiles.find(p=>p.hotel_id===id));
 for(const langCode of Object.keys(locale)){
   global.lang=langCode;
+  const kagaya=render('radium_kagaya_taipei');
+  assert.ok(kagaya.includes(venueLabels[lang][1]+' 5 ·'));
+  assert.ok(kagaya.includes('青雲廳') && kagaya.includes('74.85') && kagaya.includes('aogumo-hall/'));
   const hh=render('humble_house_taipei');
   assert.ok(hh.includes('702') && hh.includes('The Cypress') && hh.includes('720') && hh.includes('360'));
   assert.ok(hh.includes('id=122') && hh.includes('tsaqqqq-humble-house-taipei/events/'));
@@ -236,3 +240,14 @@ def test_humble_house_layouts_do_not_infer_banquet_guests_or_sum_partitions():
     assert [s["area_sqm"] for s in hall["sections"]] == [482, 455, 241, 234, 221, 158, 82]
     for venue in [hall, *hall["sections"]]:
         assert "banquet_capacity" not in venue and "chinese_banquet_round_tables" not in venue
+
+
+def test_kagaya_separate_halls_exclude_combined_setup_and_performance_stage():
+    profiles = json.loads(Path("public/data/hotel_profiles.json").read_bytes())["profiles"]
+    hotel = next(p for p in profiles if p["hotel_id"] == "radium_kagaya_taipei")
+    halls = hotel["banquet_evidence"]["venues"]
+    assert {v["venue"]: v["area_sqm"] for v in halls} == {
+        "山嵐廳": 71.2, "松風廳": 100.2, "青雲廳": 74.85, "初雪廳": 41.14, "喜雨廳": 103.8,
+    }
+    assert len({v["source_url"] for v in halls}) == 5
+    assert all("banquet_capacity" not in v for v in halls)
