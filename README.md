@@ -116,6 +116,8 @@ python -m scripts.build_rate_warehouse
 python -m scripts.build_static_data
 ```
 
+`deduplicate_rate_history` 沿用既有指令名稱，僅列出各分片內重複的自然鍵筆數。同日不同時間的報價可能共用自然鍵，建置時保留所有原始紀錄。
+
 若未設定 Google Sheets 憑證，資料寫入 `data/rates/YYYY-MM/YYYY-MM-DD.jsonl`。完整部署步驟見
 [docs/deployment.md](docs/deployment.md)，欄位定義見 [docs/schema.md](docs/schema.md)，
 OTA 啟用條件見 [docs/ota-integration.md](docs/ota-integration.md)。

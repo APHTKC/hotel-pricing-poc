@@ -1,28 +1,15 @@
-import json
+"""Audit historical keys without changing committed observations.
+
+Keep the legacy command name for existing daily jobs. LocalJsonlStore
+already filters new writes. Same-day key collisions can represent repricing.
+"""
 from pathlib import Path
 
-from services.deduplication import deduplicate_observations
-from storage.local_jsonl import jsonl_partition_paths
+from services.deduplication import observation_natural_key
+from storage.local_jsonl import iter_jsonl_records, jsonl_partition_paths
 
 
 SOURCE = Path("data/rates")
-
-
-def deduplicate_file(path: Path) -> tuple[int, int]:
-    rows = [
-        json.loads(line)
-        for line in path.read_text(encoding="utf-8").splitlines()
-        if line.strip()
-    ]
-    unique = deduplicate_observations(rows, keep="latest")
-    if len(unique) == len(rows):
-        return len(rows), len(unique)
-    temporary = path.with_suffix(".jsonl.tmp")
-    with temporary.open("w", encoding="utf-8") as handle:
-        for row in unique:
-            handle.write(json.dumps(row, ensure_ascii=False, separators=(",", ":")) + "\n")
-    temporary.replace(path)
-    return len(rows), len(unique)
 
 
 def main() -> None:
@@ -30,12 +17,19 @@ def main() -> None:
     if not shards:
         print(f"No rate history found at {SOURCE}")
         return
-    before = after = 0
+    total = collisions = 0
     for shard in shards:
-        shard_before, shard_after = deduplicate_file(shard)
-        before += shard_before
-        after += shard_after
-    print(f"Deduplicated {len(shards)} rate shards: {before} -> {after} observations")
+        keys = set()
+        count = 0
+        for row in iter_jsonl_records(shard):
+            keys.add(observation_natural_key(row))
+            count += 1
+        repeated = count - len(keys)
+        if repeated:
+            print(f"{shard}: {repeated} repeated natural keys, all observations retained")
+        total += count
+        collisions += repeated
+    print(f"Audited {len(shards)} rate shards: {total} observations, {collisions} within-shard repeats")
 
 
 if __name__ == "__main__":
