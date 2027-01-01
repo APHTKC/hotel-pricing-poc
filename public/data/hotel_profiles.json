@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31",
+  "updated_at": "2027-01-01",
   "profiles": [
     {
       "hotel_id": "intercontinental_taipei",
@@ -6362,6 +6362,336 @@
         "https://rwd.ezhotel.cloud/wyndham/1",
         "https://wyndhamsunmoonlake.com/%E9%A4%90%E9%A3%B2%E7%BE%8E%E9%A5%8C/",
         "https://wyndhamsunmoonlake.com/%E8%A8%AD%E6%96%BD%E6%9C%8D%E5%8B%99/"
+      ]
+    },
+    {
+      "hotel_id": "voco_chiayi",
+      "verified_at": "2027-01-01",
+      "room_inventory": 369,
+      "room_inventory_evidence": {
+        "source_type": "official",
+        "source_url": "https://www.fullon-hotels.com.tw/voco/cy/tw/",
+        "observed_at": "2027-01-01"
+      },
+      "stay_times": {
+        "check_in": "15:00",
+        "check_out": "11:00",
+        "source_type": "official",
+        "source_url": "https://www.fullon-hotels.com.tw/voco/cy/tw/room/",
+        "observed_at": "2027-01-01"
+      },
+      "service_charge_percent": 10,
+      "service_charge_source_type": "official",
+      "service_charge_source_url": "https://www.fullon-hotels.com.tw/voco/cy/tw/room/",
+      "service_charge_note_zh": "客房定價另加 10% 服務費，房價與服務費合計後另加 5% 稅金。",
+      "service_charge_note_en": "Published room rates carry a 10% service charge. A 5% tax applies to the combined amount.",
+      "service_charge_note_ja": "客室の公示料金にサービス料10%を加えた合計額に、税金5%がかかります。",
+      "restaurants": [
+        {
+          "name": "福粵樓",
+          "type_zh": "粵菜與港式飲茶",
+          "type_en": "Cantonese cuisine and dim sum",
+          "type_ja": "広東料理・飲茶",
+          "source_type": "official",
+          "source_url": "https://www.fullon-hotels.com.tw/voco/cy/tw/",
+          "observed_at": "2027-01-01"
+        },
+        {
+          "name": "田園西餐廳",
+          "type_zh": "二樓國際料理",
+          "type_en": "International dining on the second floor",
+          "type_ja": "2階の各国料理レストラン",
+          "source_type": "official",
+          "source_url": "https://www.fullon-hotels.com.tw/voco/cy/tw/",
+          "observed_at": "2027-01-01"
+        },
+        {
+          "name": "Lobby Café",
+          "type_zh": "咖啡、飲品及輕食",
+          "type_en": "Coffee, drinks and light bites",
+          "type_ja": "コーヒー、ドリンク、軽食",
+          "source_type": "official",
+          "source_url": "https://www.fullon-hotels.com.tw/voco/cy/tw/",
+          "observed_at": "2027-01-01"
+        },
+        {
+          "name": "Join’s Café & Bistro",
+          "type_zh": "城市景觀餐酒館",
+          "type_en": "Bistro with city views",
+          "type_ja": "市街を望むビストロ",
+          "source_type": "official",
+          "source_url": "https://www.fullon-hotels.com.tw/voco/cy/tw/",
+          "observed_at": "2027-01-01"
+        }
+      ],
+      "facilities": {
+        "pool": true,
+        "fitness": true,
+        "spa": null,
+        "sauna": null,
+        "steam_room": null
+      },
+      "facilities_evidence": {
+        "pool": {
+          "source_type": "official",
+          "source_url": "https://www.ihg.com/voco/hotels/tw/zh/chiayi/cyiyi/hoteldetail/amenities",
+          "observed_at": "2027-01-01"
+        },
+        "fitness": {
+          "source_type": "official",
+          "source_url": "https://www.ihg.com/voco/hotels/tw/zh/chiayi/cyiyi/hoteldetail/amenities",
+          "observed_at": "2027-01-01"
+        }
+      },
+      "facility_notes": {
+        "zh": "室內溫水泳池開放 07:00–21:00，另有健身中心。芙蓉廳全開依婚宴規格表為 42 桌，IHG 總覽列上限 40 桌，訂席前請向飯店確認。",
+        "en": "Indoor heated pool open 07:00–21:00 and a fitness center. The wedding chart lists 42 tables for the full 3F hall. IHG lists a 40-table maximum. Confirm with the hotel.",
+        "ja": "屋内温水プールは07:00〜21:00営業。フィットネスセンターもあります。3階の芙蓉廳は全室利用で婚礼会場表に42卓、IHGの案内に最大40卓と記載があるため、予約前にご確認ください。"
+      },
+      "lounge": {
+        "available": null,
+        "name": null,
+        "kind": "unknown"
+      },
+      "room_snapshot": {
+        "source_type": "official",
+        "source_url": "https://www.fullon-hotels.com.tw/voco/cy/tw/room/",
+        "observed_at": "2027-01-01",
+        "rooms": [
+          {
+            "name_zh": "高級客房(1張超大床)",
+            "name_en": "1 King Standard",
+            "name_ja": "スーペリアルーム キングサイズベッド",
+            "room_evidence": {
+              "source_type": "official",
+              "source_url": "https://www.fullon-hotels.com.tw/voco/cy/tw/room/",
+              "observed_at": "2027-01-01",
+              "name_sources": {
+                "zh": "https://www.fullon-hotels.com.tw/voco/cy/tw/room/",
+                "en": "https://www.fullon-hotels.com.tw/voco/cy/en/room/",
+                "ja": "https://www.fullon-hotels.com.tw/voco/cy/jp/room/"
+              }
+            },
+            "size_sqm": 33
+          },
+          {
+            "name_zh": "高級客房(2張超大床)",
+            "name_en": "2 King Standard",
+            "name_ja": "スーペリアルーム キングサイズベッド2台",
+            "room_evidence": {
+              "source_type": "official",
+              "source_url": "https://www.fullon-hotels.com.tw/voco/cy/tw/room/",
+              "observed_at": "2027-01-01",
+              "name_sources": {
+                "zh": "https://www.fullon-hotels.com.tw/voco/cy/tw/room/",
+                "en": "https://www.fullon-hotels.com.tw/voco/cy/en/room/",
+                "ja": "https://www.fullon-hotels.com.tw/voco/cy/jp/room/"
+              }
+            },
+            "size_sqm": 33
+          },
+          {
+            "name_zh": "寵物房(1張超大床)",
+            "name_en": "1 King Standard Pet Friendly",
+            "name_ja": "ペットルーム（キングサイズベッド1台）",
+            "room_evidence": {
+              "source_type": "official",
+              "source_url": "https://www.fullon-hotels.com.tw/voco/cy/tw/room/",
+              "observed_at": "2027-01-01",
+              "name_sources": {
+                "zh": "https://www.fullon-hotels.com.tw/voco/cy/tw/room/",
+                "en": "https://www.fullon-hotels.com.tw/voco/cy/en/room/",
+                "ja": "https://www.fullon-hotels.com.tw/voco/cy/jp/room/"
+              }
+            },
+            "size_sqm": 33,
+            "size_evidence": {
+              "source_type": "official",
+              "source_url": "https://www.fullon-hotels.com.tw/voco/cy/en/room/",
+              "observed_at": "2027-01-01",
+              "approximate": true
+            }
+          },
+          {
+            "name_zh": "寵物房(2張超大床)",
+            "name_en": "2 King Standard Pet Friendly",
+            "name_ja": "ペットルーム（キングサイズベッド2台）",
+            "room_evidence": {
+              "source_type": "official",
+              "source_url": "https://www.fullon-hotels.com.tw/voco/cy/tw/room/",
+              "observed_at": "2027-01-01",
+              "name_sources": {
+                "zh": "https://www.fullon-hotels.com.tw/voco/cy/tw/room/",
+                "en": "https://www.fullon-hotels.com.tw/voco/cy/en/room/",
+                "ja": "https://www.fullon-hotels.com.tw/voco/cy/jp/room/"
+              }
+            },
+            "size_sqm": 33,
+            "size_evidence": {
+              "source_type": "official",
+              "source_url": "https://www.fullon-hotels.com.tw/voco/cy/en/room/",
+              "observed_at": "2027-01-01",
+              "approximate": true
+            }
+          },
+          {
+            "name_zh": "豪華客房(2張超大床)",
+            "name_en": "2 King Premium",
+            "name_ja": "デラックスルーム キングサイズベッド2台",
+            "room_evidence": {
+              "source_type": "official",
+              "source_url": "https://www.fullon-hotels.com.tw/voco/cy/tw/room/",
+              "observed_at": "2027-01-01",
+              "name_sources": {
+                "zh": "https://www.fullon-hotels.com.tw/voco/cy/tw/room/",
+                "en": "https://www.fullon-hotels.com.tw/voco/cy/en/room/",
+                "ja": "https://www.fullon-hotels.com.tw/voco/cy/jp/room/"
+              }
+            },
+            "size_sqm": 40
+          },
+          {
+            "name_zh": "開放式童趣主題套房",
+            "name_en": "2 King Suite Kids Theme",
+            "name_ja": "オープンスイートルーム キングサイズベッド2台 キッズテーマ",
+            "room_evidence": {
+              "source_type": "official",
+              "source_url": "https://www.fullon-hotels.com.tw/voco/cy/tw/room/",
+              "observed_at": "2027-01-01",
+              "name_sources": {
+                "zh": "https://www.fullon-hotels.com.tw/voco/cy/tw/room/",
+                "en": "https://www.fullon-hotels.com.tw/voco/cy/en/room/",
+                "ja": "https://www.fullon-hotels.com.tw/voco/cy/jp/room/"
+              }
+            },
+            "size_sqm_min": 50,
+            "size_sqm_max": 60
+          },
+          {
+            "name_zh": "和式套房",
+            "name_en": "Japanese Suite",
+            "name_ja": "和室スイートルーム",
+            "room_evidence": {
+              "source_type": "official",
+              "source_url": "https://www.fullon-hotels.com.tw/voco/cy/tw/room/",
+              "observed_at": "2027-01-01",
+              "name_sources": {
+                "zh": "https://www.fullon-hotels.com.tw/voco/cy/tw/room/",
+                "en": "https://www.fullon-hotels.com.tw/voco/cy/en/room/",
+                "ja": "https://www.fullon-hotels.com.tw/voco/cy/jp/room/"
+              }
+            },
+            "size_sqm": 69,
+            "size_evidence": {
+              "source_type": "official",
+              "source_url": "https://www.fullon-hotels.com.tw/voco/cy/en/room/",
+              "observed_at": "2027-01-01",
+              "approximate": false
+            }
+          },
+          {
+            "name_zh": "單臥套房",
+            "name_en": "1 Bedroom Suite",
+            "name_ja": "ワンベッドルームスイート",
+            "room_evidence": {
+              "source_type": "official",
+              "source_url": "https://www.fullon-hotels.com.tw/voco/cy/tw/room/",
+              "observed_at": "2027-01-01",
+              "name_sources": {
+                "zh": "https://www.fullon-hotels.com.tw/voco/cy/tw/room/",
+                "en": "https://www.fullon-hotels.com.tw/voco/cy/en/room/",
+                "ja": "https://www.fullon-hotels.com.tw/voco/cy/jp/room/"
+              }
+            },
+            "size_sqm": 69
+          }
+        ]
+      },
+      "banquet_evidence": {
+        "source_type": "official",
+        "source_url": "https://www.fullon-hotels.com.tw/voco/cy/tw/wedding/",
+        "observed_at": "2027-01-01",
+        "venues": [
+          {
+            "venue": "3F 芙蓉廳全開",
+            "area_ping": 201,
+            "chinese_banquet_round_tables": 42,
+            "ceiling_m": 3.2,
+            "divisible": true,
+            "sections": [
+              {
+                "venue": "芙蓉廳",
+                "area_ping": 98,
+                "chinese_banquet_round_tables": 20,
+                "ceiling_m": 3.2
+              },
+              {
+                "venue": "牡丹廳",
+                "area_ping": 37,
+                "chinese_banquet_round_tables": 8,
+                "ceiling_m": 3.2
+              },
+              {
+                "venue": "水仙廳",
+                "area_ping": 35,
+                "chinese_banquet_round_tables": 8,
+                "ceiling_m": 3.2
+              },
+              {
+                "venue": "百合廳",
+                "area_ping": 31,
+                "chinese_banquet_round_tables": 6,
+                "ceiling_m": 3.2
+              },
+              {
+                "venue": "牡丹＋水仙廳",
+                "area_ping": 72,
+                "chinese_banquet_round_tables": 16,
+                "ceiling_m": 3.2
+              },
+              {
+                "venue": "水仙＋百合廳",
+                "area_ping": 66,
+                "chinese_banquet_round_tables": 14,
+                "ceiling_m": 3.2
+              },
+              {
+                "venue": "牡丹＋水仙＋百合廳",
+                "area_ping": 103,
+                "chinese_banquet_round_tables": 22,
+                "ceiling_m": 3.2
+              }
+            ],
+            "venue_group": "banquet"
+          },
+          {
+            "venue": "4F 海棠廳",
+            "area_ping": 108,
+            "chinese_banquet_round_tables": 19,
+            "ceiling_m": 4,
+            "theater_capacity": 288,
+            "venue_group": "banquet"
+          },
+          {
+            "venue": "4F 櫻花廳",
+            "area_ping": 108,
+            "chinese_banquet_round_tables": 23,
+            "ceiling_m": 4,
+            "theater_capacity": 280,
+            "venue_group": "banquet"
+          }
+        ],
+        "overview_max_tables": 40,
+        "overview_source_url": "https://www.ihg.com/voco/hotels/tw/zh/chiayi/cyiyi/hoteldetail"
+      },
+      "source_urls": [
+        "https://www.fullon-hotels.com.tw/voco/cy/tw/",
+        "https://www.fullon-hotels.com.tw/voco/cy/tw/room/",
+        "https://www.fullon-hotels.com.tw/voco/cy/en/room/",
+        "https://www.fullon-hotels.com.tw/voco/cy/jp/room/",
+        "https://www.ihg.com/voco/hotels/tw/zh/chiayi/cyiyi/hoteldetail/amenities",
+        "https://www.ihg.com/voco/hotels/tw/zh/chiayi/cyiyi/hoteldetail",
+        "https://www.fullon-hotels.com.tw/voco/cy/tw/wedding/"
       ]
     }
   ]

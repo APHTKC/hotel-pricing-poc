@@ -145,8 +145,12 @@ const HotelQuestions = (() => {
       if(e?.source_type!=='official')continue;
       for(const v of e.venues||[]){
         if(v.venue_group!=='banquet')continue;
-        if(!Number.isFinite(v[key])){unknown++;continue}
-        if(v[key]>=guests)hits.push({h,venue:v.venue,capacity:v[key],url:v.source_url||e.source_url,date:v.observed_at||e.observed_at});
+        const capacity=v[key];
+        if(!Number.isFinite(capacity)){unknown++;continue}
+        const disputed=key==='chinese_banquet_round_tables'&&capacity>e.overview_max_tables;
+        if(disputed&&guests>e.overview_max_tables&&guests<=capacity){unknown++;continue}
+        if(capacity>=guests)hits.push({h,venue:v.venue,capacity,overview:disputed?e.overview_max_tables:null,overviewUrl:e.overview_source_url,
+          url:v.source_url||e.source_url,date:v.observed_at||e.observed_at});
       }
     }
     hits.sort((a,b)=>a.capacity-b.capacity);
@@ -211,11 +215,15 @@ const HotelQuestions = (() => {
           parts.push(t[12],t[13]+' '+v.area_sqm+' m²');
           if(alt!=null)parts.push(t[14]+' '+alt+' m²');
         }else if(v.area_sqm!=null)parts.push(v.area_sqm+' m²');
+        if(Number.isFinite(v.area_ping))parts.push(v.area_ping+(lang==='en'?' ping':' 坪'));
+        if(v.chinese_banquet_round_tables>e.overview_max_tables){
+          facts.push({title:t[14]+' · '+t[10],note:String(e.overview_max_tables),url:e.overview_source_url,date:e.observed_at});
+        }
         if(v.ceiling_m!=null)parts.push(t[4]+' '+v.ceiling_m+' m');
         if(v.pillar_free===true)parts.push(t[5]);
         const fields=['banquet_capacity','theater_capacity','schoolroom_capacity','reception_capacity','chinese_banquet_round_tables','wedding_description_capacity'];
         fields.forEach((key,i)=>{
-          if(v[key]!=null||i===0)parts.push(t[6+i]+' '+(v[key]??copy[4]));
+          if(v[key]!=null||(i===0&&v.chinese_banquet_round_tables==null))parts.push(t[6+i]+' '+(v[key]??copy[4]));
         });
         facts.push({title:v.venue,note:parts.join(' · '),url:v.source_url||e.source_url,date:v.observed_at||e.observed_at});
       }
@@ -539,8 +547,8 @@ function bindHotelQuestions(form,{lang,catalog,profiles,namesZh,hotelName,hotelD
         if(result.unsupported){out.textContent=l[7];return}
         const {hits,layout,guests,unknown}=result;
         const summary=[l[layout]+' ≥ '+guests,l[5]+' '+hits.length,l[6]+' '+unknown];
-        out.innerHTML='<div>'+summary.join(' · ')+'</div>'+hits.map(({h,venue,capacity,url,date})=>
-          `<div class="question-card"><strong>${esc(hotelDisplayName(h))}</strong><div>${sourceLink(url,venue)} · ${l[layout]} ${capacity} · ${esc(date||'')}</div><button type="button" data-open-id="${esc(h.id)}">${t[21]}</button></div>`
+        out.innerHTML='<div>'+summary.join(' · ')+'</div>'+hits.map(({h,venue,capacity,url,date,overview,overviewUrl})=>
+          `<div class="question-card"><strong>${esc(hotelDisplayName(h))}</strong><div>${sourceLink(url,venue)} · ${l[layout]} ${capacity}${overview?' / '+sourceLink(overviewUrl,{zh:'總覽上限',en:'Overview maximum',ja:'概要の上限'}[lang])+' '+overview:''} · ${esc(date||'')}</div><button type="button" data-open-id="${esc(h.id)}">${t[21]}</button></div>`
         ).join('');
         record([]);
         return;

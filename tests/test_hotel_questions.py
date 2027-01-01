@@ -220,6 +220,10 @@ const read=file=>JSON.parse(require('fs').readFileSync('public/data/'+file+'.jso
 const hotels=read('hotels').hotels;
 const profiles=new Map(read('hotel_profiles').profiles.map(p=>[p.hotel_id,p]));
 const search=q=>HotelQuestions.venueSearch(q,hotels,profiles);
+const cy=q=>search(q).hits.filter(x=>x.h.id==='voco_chiayi');
+assert.deepEqual(cy('宴會廳 40 桌').map(x=>[x.capacity,x.overview]),[[42,40]]);
+assert.equal(cy('宴會廳 41 桌').length,0);
+assert.equal(cy('宴會廳 40 人').length,0);
 const q='臺北哪些宴會廳能坐 500 人？';
 assert.equal(match(q,hotels,read('hotel_names_zh').names).length,0);
 const result=search(q);

@@ -373,12 +373,14 @@ function banquetDetail(profile){
     en:['Venue features and seating capacities','Ceiling height','High','Low','Pillar-free','Divisible','Pre-function area','VIP room','Chinese round tables','Theater','Classroom','Conference','U-shape','Reception','Sections (excluded from venue count)'],
     ja:['会場仕様とレイアウト別収容人数','天井高','最高','最低','柱なし','分割可','ホワイエあり','VIPルームあり','中華円卓（卓）','シアター','スクール','会議形式','コの字','レセプション','分割時の会場（総数に含まず）']
   }[lang];
+  const ping=lang==='en'?'ping':'坪';
   function specs(v,section=false){
+    const unit=Number.isFinite(v.area_ping)?ping:'m²';
     const items=[];
     const add=(label,value,unit='')=>{
       if(Number.isFinite(value))items.push('<dt>'+label+'</dt><dd>'+fmt(value)+unit+'</dd>');
     };
-    if(section){add(t[4],v.area_sqm,' m²');add(t[5],v.banquet_capacity)}
+    if(section){add(t[4],v.area_ping??v.area_sqm,' '+unit);add(t[5],v.banquet_capacity)}
     add(layout[1],v.ceiling_m,' m');
     add(layout[1]+' · '+layout[2],v.ceiling_high_m,' m');
     add(layout[1]+' · '+layout[3],v.ceiling_low_m,' m');
@@ -402,19 +404,24 @@ function banquetDetail(profile){
     en:['Capacity chart','Wedding maximum','Partitioned rooms'],
     ja:['収容人数表','婚礼案内の上限','分割時の室数']
   }[lang];
-  function row(v){
+  function row(v,tablesOnly){
     const other=v.description_area_sqm??e.area_sqm_greater_than;
-    const area=venueArea(v,other,fmt);
-    const guests=Number.isFinite(v.wedding_description_capacity)
+    const area=Number.isFinite(v.area_ping)?fmt(v.area_ping)+" "+ping:venueArea(v,other,fmt);
+    const guests=tablesOnly?fmt(v.chinese_banquet_round_tables):Number.isFinite(v.wedding_description_capacity)
       ? `${distinctions[0]} ${fmt(v.banquet_capacity)}<br>${distinctions[1]} ${fmt(v.wedding_description_capacity)}`
       : fmt(v.banquet_capacity);
     return `<tr><th scope="row">${esc(v.venue)}${v.floor_plan_url?'<br>'+link(v.floor_plan_url,t[7]):''}${v.source_url?'<br>'+link(v.source_url,t[13]):''}</th><td>${area}</td><td>${guests}</td></tr>`;
   }
-  const grid=items=>`<table><thead><tr><th>${t[3]}</th><th>${t[4]} (m²)</th><th>${t[5]}</th></tr></thead><tbody>${items.map(row).join('')}</tbody></table>`;
+  const grid=items=>{
+    const tablesOnly=items.every(v=>v.banquet_capacity==null&&Number.isFinite(v.chinese_banquet_round_tables));
+    const unit=items.every(v=>Number.isFinite(v.area_ping))?'':' (m²)';
+    return `<table><thead><tr><th>${t[3]}</th><th>${t[4]}${unit}</th><th>${tablesOnly?layout[8]:t[5]}</th></tr></thead><tbody>${items.map(v=>row(v,tablesOnly)).join('')}</tbody></table>`;
+  };
   const media=e.media_type==='plans_page'?t[9]:e.media_type==='photos_page'?t[8]:t[10];
   return `<div class="venue-panel"><h4>${t[0]}</h4>
     <small>${t[1]} ${halls.length} · ${t[2]}</small>
     ${grid(halls)}
+    ${Number.isFinite(e.overview_max_tables)?`<p>${layout[8]} · ${link(e.source_url,distinctions[0])} ${fmt(Math.max(...halls.map(v=>v.chinese_banquet_round_tables||0)))} / ${link(e.overview_source_url,{zh:'總覽上限',en:'Overview maximum',ja:'概要の上限'}[lang])} ${fmt(e.overview_max_tables)}</p>`:''}
     ${halls.some(v=>v.area_conflict)?`<p>* ${t[12]} · ${t[6]}</p>`:''}
     ${configurations(halls)}
     ${meetings.length?`<details><summary>${t[11]} (${meetings.length})</summary>${grid(meetings)}${configurations(meetings)}</details>`:''}

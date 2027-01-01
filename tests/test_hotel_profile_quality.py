@@ -313,19 +313,19 @@ def test_committed_profile_quality_has_complete_sourced_stay_times():
     assert tai_urban["lounge"]["source_type"] == "official"
     assert tai_urban["room_snapshot"]["observed_at"] == "2026-11-21"
     assert report["profile_coverage"]["monthly_review_current"] == {
-        "count": 15,
-        "total": 72,
-        "percent": 20.83,
+        "count": 16,
+        "total": 73,
+        "percent": 21.92,
     }
     assert report["profile_coverage"]["all_rooms_have_area"] == {
-        "count": 72,
-        "total": 72,
+        "count": 73,
+        "total": 73,
         "percent": 100.0,
     }
     assert report["profile_coverage"]["lounge_status_explicit"] == {
         "count": 58,
-        "total": 72,
-        "percent": 80.56,
+        "total": 73,
+        "percent": 79.45,
     }
     library_suite = next(
         room for room in eslite_rooms if room["name_en"] == "Library Suite"
@@ -335,8 +335,8 @@ def test_committed_profile_quality_has_complete_sourced_stay_times():
         182,
     )
     assert report["profile_coverage"]["stay_times_sourced"] == {
-        "count": 72,
-        "total": 72,
+        "count": 73,
+        "total": 73,
         "percent": 100.0,
     }
 
@@ -693,3 +693,24 @@ def test_w_taipei_capacity_chart_preserves_conflicting_area_and_layouts():
     }
     for lang in ("zh", "en", "ja"):
         assert all(value in hotel["facility_notes"][lang] for value in ("1,038", "902.7", "804", "66", "168"))
+
+
+def test_voco_chiayi_room_sources_and_banquet_units():
+    profiles = json.loads(Path("public/data/hotel_profiles.json").read_bytes())["profiles"]
+    hotel = next(h for h in profiles if h["hotel_id"] == "voco_chiayi")
+    assert hotel["room_inventory"] == 369
+    assert hotel["service_charge_percent"] == 10
+    assert hotel["lounge"]["available"] is None
+    rooms = hotel["room_snapshot"]["rooms"]
+    assert len(rooms) == 8
+    assert all(set(r["room_evidence"]["name_sources"]) == {"zh", "en", "ja"} for r in rooms)
+    assert sum(r.get("size_evidence", {}).get("approximate", False) for r in rooms) == 2
+    kids = next(r for r in rooms if r["name_en"] == "2 King Suite Kids Theme")
+    assert (kids["size_sqm_min"], kids["size_sqm_max"]) == (50, 60)
+    chart = hotel["banquet_evidence"]
+    assert chart["overview_max_tables"] == 40
+    full, east, west = chart["venues"]
+    assert full["chinese_banquet_round_tables"] == 42 and len(full["sections"]) == 7
+    assert full["area_ping"] == 201 and "area_sqm" not in full
+    assert (east["theater_capacity"], west["theater_capacity"]) == (288, 280)
+    assert all("banquet_capacity" not in v for v in chart["venues"])
