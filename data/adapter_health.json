@@ -4,17 +4,17 @@
     "capella:capella_taipei": {
       "adapter": "capella",
       "hotel_id": "capella_taipei",
-      "attempts": 567,
-      "successes": 506,
+      "attempts": 568,
+      "successes": 507,
       "failures": 61,
       "blocked_count": 0,
       "consecutive_failures": 0,
-      "total_response_ms": 6629512.807772001,
-      "average_response_ms": 11692.26,
-      "success_rate": 0.8924,
+      "total_response_ms": 6639809.575772001,
+      "average_response_ms": 11689.81,
+      "success_rate": 0.8926,
       "last_status": "success",
-      "last_attempt_at": "2027-01-02T10:12:21.540250+00:00",
-      "last_success_at": "2027-01-02T10:12:21.540250+00:00",
+      "last_attempt_at": "2027-01-02T12:06:33.895562+00:00",
+      "last_success_at": "2027-01-02T12:06:33.895562+00:00",
       "cooldown_until": null,
       "daily": {
         "2026-09-24": {
@@ -801,13 +801,13 @@
           "average_response_ms": 8238.59
         },
         "2027-01-02": {
-          "attempts": 14,
-          "successes": 14,
+          "attempts": 15,
+          "successes": 15,
           "failures": 0,
           "blocked": 0,
-          "response_ms": 113835.72,
+          "response_ms": 124132.49,
           "success_rate": 1.0,
-          "average_response_ms": 8131.12
+          "average_response_ms": 8275.5
         }
       }
     },
