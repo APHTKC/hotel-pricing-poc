@@ -8277,17 +8277,17 @@
     "synxis:hotel_metropolitan_premier_taipei": {
       "adapter": "synxis",
       "hotel_id": "hotel_metropolitan_premier_taipei",
-      "attempts": 312,
-      "successes": 180,
+      "attempts": 313,
+      "successes": 181,
       "failures": 132,
       "blocked_count": 0,
       "consecutive_failures": 0,
-      "total_response_ms": 6708609.752685005,
-      "average_response_ms": 21501.95,
-      "success_rate": 0.5769,
+      "total_response_ms": 6715367.275685005,
+      "average_response_ms": 21454.85,
+      "success_rate": 0.5783,
       "last_status": "success",
-      "last_attempt_at": "2027-01-02T05:08:30.752652+00:00",
-      "last_success_at": "2027-01-02T05:08:30.752652+00:00",
+      "last_attempt_at": "2027-01-02T06:12:02.294023+00:00",
+      "last_success_at": "2027-01-02T06:12:02.294023+00:00",
       "cooldown_until": null,
       "daily": {
         "2026-09-24": {
@@ -8904,13 +8904,13 @@
           "average_response_ms": 3403.37
         },
         "2027-01-02": {
-          "attempts": 8,
-          "successes": 8,
+          "attempts": 9,
+          "successes": 9,
           "failures": 0,
           "blocked": 0,
-          "response_ms": 31828.43,
+          "response_ms": 38585.95,
           "success_rate": 1.0,
-          "average_response_ms": 3978.55
+          "average_response_ms": 4287.33
         }
       }
     },
