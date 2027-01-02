@@ -20,34 +20,34 @@
     },
     {
       "month": "2027-01",
-      "sha256": "91bd4a2e60787759f371dffb86a9b8201aa109bace22aaedadf1c7b4748853ee"
+      "sha256": "d2abb8bd29e478c4063de0c9f662a32781ef5ca55dc83afe504db99d381408ad"
     }
   ],
-  "rows": 236307,
-  "natural_keys": 236307,
+  "rows": 236323,
+  "natural_keys": 236323,
   "hotels": 62,
   "queried_at": {
     "min": "2026-09-04 02:48:48.293979",
-    "max": "2027-01-02 10:12:12.472499"
+    "max": "2027-01-02 11:06:07.304379"
   },
   "quality": {
-    "known_room_size_rows": 232273,
-    "known_room_size_ratio": 0.982929,
-    "known_tax_rows": 107257,
-    "known_tax_ratio": 0.453888,
-    "known_cancellation_policy_rows": 137272,
-    "known_cancellation_policy_ratio": 0.580905,
-    "known_cancellation_class_rows": 114931,
-    "known_cancellation_class_ratio": 0.486363,
-    "known_cancellation_deadline_rows": 101199,
-    "known_cancellation_deadline_ratio": 0.428252,
+    "known_room_size_rows": 232289,
+    "known_room_size_ratio": 0.98293,
+    "known_tax_rows": 107273,
+    "known_tax_ratio": 0.453925,
+    "known_cancellation_policy_rows": 137288,
+    "known_cancellation_policy_ratio": 0.580934,
+    "known_cancellation_class_rows": 114947,
+    "known_cancellation_class_ratio": 0.486398,
+    "known_cancellation_deadline_rows": 101215,
+    "known_cancellation_deadline_ratio": 0.428291,
     "known_cancellation_schedule_rows": 5380,
-    "known_cancellation_schedule_ratio": 0.022767,
-    "strict_metadata_ready_rows": 57872,
-    "strict_metadata_ready_ratio": 0.244902,
-    "latest_rows": 3595,
-    "latest_strict_metadata_ready_rows": 991,
-    "latest_strict_metadata_ready_ratio": 0.275661,
+    "known_cancellation_schedule_ratio": 0.022765,
+    "strict_metadata_ready_rows": 57888,
+    "strict_metadata_ready_ratio": 0.244953,
+    "latest_rows": 3611,
+    "latest_strict_metadata_ready_rows": 1007,
+    "latest_strict_metadata_ready_ratio": 0.27887,
     "strict_metadata_missing_fields": {
       "cancellation_deadline": 135108,
       "tax_inclusion": 129050,
@@ -55,7 +55,7 @@
       "breakfast_included": 68285,
       "room_size": 4034
     },
-    "nightly_adr_rows": 236307,
+    "nightly_adr_rows": 236323,
     "nightly_adr_ratio": 1.0
   },
   "sources": [
@@ -91,16 +91,16 @@
     },
     {
       "source_platform": "official",
-      "rows": 235571,
+      "rows": 235587,
       "hotels": 33,
-      "known_room_size_rows": 231537,
-      "known_tax_rows": 106879,
-      "known_cancellation_policy_rows": 136536,
-      "known_cancellation_class_rows": 114195,
-      "known_cancellation_deadline_rows": 100463,
+      "known_room_size_rows": 231553,
+      "known_tax_rows": 106895,
+      "known_cancellation_policy_rows": 136552,
+      "known_cancellation_class_rows": 114211,
+      "known_cancellation_deadline_rows": 100479,
       "known_cancellation_schedule_rows": 5380,
-      "strict_metadata_ready_rows": 57494,
-      "strict_metadata_ready_ratio": 0.244062,
+      "strict_metadata_ready_rows": 57510,
+      "strict_metadata_ready_ratio": 0.244114,
       "strict_metadata_missing_fields": {
         "cancellation_deadline": 135108,
         "tax_inclusion": 128692,
@@ -246,9 +246,9 @@
     },
     {
       "hotel_id": "hotel_metropolitan_premier_taipei",
-      "rows": 1405,
-      "known_room_size_rows": 1405,
-      "known_tax_rows": 1391,
+      "rows": 1421,
+      "known_room_size_rows": 1421,
+      "known_tax_rows": 1407,
       "unknown_room_size_rows": 0
     },
     {
@@ -701,9 +701,9 @@
     },
     {
       "hotel_id": "hotel_metropolitan_premier_taipei",
-      "rows": 1405,
-      "known_room_size_rows": 1405,
-      "known_tax_rows": 1391,
+      "rows": 1421,
+      "known_room_size_rows": 1421,
+      "known_tax_rows": 1407,
       "unknown_room_size_rows": 0,
       "unknown_tax_rows": 14
     },
